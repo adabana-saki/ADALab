@@ -12,12 +12,14 @@ const footerLinksData = {
       { name: 'すべてのプロダクト', href: '/products' },
       { name: 'adalab focus', href: 'https://study.adalabtech.com' },
       { name: 'adalab shield', href: '/products/adalab-shield' },
+      { name: 'QRaft', href: '/products/qraft' },
       { name: 'ゲーム', href: '/games' },
     ],
     en: [
       { name: 'All Products', href: '/products' },
       { name: 'adalab focus', href: 'https://study.adalabtech.com' },
       { name: 'adalab shield', href: '/products/adalab-shield' },
+      { name: 'QRaft', href: '/products/qraft' },
       { name: 'Games', href: '/games' },
     ],
   },
@@ -84,7 +86,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-background border-t border-border relative z-10">
+    <footer className="bg-background border-t border-border relative z-10 overflow-hidden">
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-8">
           {/* Brand */}
@@ -223,6 +225,13 @@ export function Footer() {
           </p>
         </motion.div>
       </div>
+      {/* 締めの巨大ロゴ */}
+      <p
+        aria-hidden="true"
+        className="select-none overflow-hidden whitespace-nowrap text-center font-grotesk font-bold uppercase leading-[0.75] tracking-[-0.06em] text-foreground/[0.07] text-[clamp(4.5rem,23.5vw,24rem)] -mb-[0.06em]"
+      >
+        ADA.LAB
+      </p>
     </footer>
   );
 }

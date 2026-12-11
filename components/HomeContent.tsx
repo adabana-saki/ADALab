@@ -11,7 +11,7 @@ import { KeyboardShortcutsHelper } from '@/components/KeyboardShortcutsHelper';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
 import { GamesHighlight } from '@/components/sections/GamesHighlight';
-import { Projects } from '@/components/sections/Projects';
+import { ProductIndex } from '@/components/sections/ProductIndex';
 import { News } from '@/components/sections/News';
 import { FAQ } from '@/components/sections/FAQ';
 const Contact = dynamic(
@@ -128,7 +128,7 @@ export function HomeContent({ latestPosts }: HomeContentProps) {
       <Navigation />
       <main id="main-content" tabIndex={-1} className="focus:outline-none relative z-10">
         <Hero />
-        <Projects />
+        <ProductIndex />
         <GamesHighlight />
         <About />
         <LatestBlog posts={latestPosts} />

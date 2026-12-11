@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -50,32 +51,7 @@ export function GamesHighlight() {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary mb-6"
-          >
-            <Gamepad2 size={18} />
-            <span className="text-sm font-medium">ブラウザゲーム</span>
-            <Sparkles size={14} className="text-yellow-500" />
-          </motion.div>
-
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Play <span className="gradient-text">Games</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            ブラウザで今すぐプレイ可能！オンライン対戦でスキルを競い合おう
-          </p>
-        </motion.div>
+        <SectionHeading index="02" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス、2048、スネーク、タイピング、オンライン対戦も。'} />
 
         {/* Games Grid */}
         <div className="max-w-5xl mx-auto">

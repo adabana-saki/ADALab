@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import { WifiOff, SlidersHorizontal, Hand, MessageSquare } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -87,20 +88,7 @@ export function About() {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            {content[language].missionLabel}
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {content[language].description}
-          </p>
-        </motion.div>
+        <SectionHeading index="03" en="About" label={content[language].missionLabel} sub={content[language].description} />
 
         {/* Bento Grid Layout */}
         <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 md:gap-6">

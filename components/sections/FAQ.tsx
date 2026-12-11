@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
@@ -157,23 +158,7 @@ export function FAQ() {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <HelpCircle className="text-primary" size={40} />
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Frequently Asked <span className="gradient-text">Questions</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {content.subtitle}
-          </p>
-        </motion.div>
+        <SectionHeading index="06" en="FAQ" label={'よくある質問'} sub={content.subtitle} />
 
         {/* FAQ List */}
         <div className="max-w-3xl mx-auto space-y-4">
