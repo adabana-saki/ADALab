@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { BlogListClient } from './BlogListClient';
+import { PageHeader } from '@/components/design/PageHeader';
 
 export const metadata: Metadata = {
   title: 'Blog | ADA Lab',
@@ -48,18 +49,19 @@ export default function BlogPage() {
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-background pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              <span className="gradient-text">Blog</span>
-            </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              技術記事やプロジェクトの進捗、学んだことを発信しています
-            </p>
-          </div>
-
+      <main className="min-h-screen bg-background pb-16">
+        <PageHeader
+          eyebrow="Journal"
+          en="Journal"
+          label="ブログ"
+          sub="作りながら考えたこと、つまずいたこと、技術の話。開発ツール・Linux・Web の記事を書いています。"
+          meta={[
+            { value: posts.length, label: 'Articles' },
+            { value: categories.length, label: 'Categories' },
+            { value: tags.length, label: 'Tags' },
+          ]}
+        />
+        <div className="container mx-auto px-4 pt-10 md:pt-14">
           <Suspense fallback={<div className="text-center py-10">Loading...</div>}>
             <BlogListClient
               posts={posts}

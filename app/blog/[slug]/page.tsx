@@ -87,8 +87,73 @@ export default async function BlogPostPage({ params }: Props) {
         tags={post.tags}
       />
       <Navigation />
-      <main className="min-h-screen bg-background pt-24 pb-16">
-        <div className="container mx-auto px-4">
+      <main className="min-h-screen bg-background pb-16">
+        {/* 記事ヘッダー（全幅） */}
+        <header className="relative overflow-hidden pt-28 md:pt-36">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[size:calc(100%/6)_100%] md:bg-[size:calc(100%/12)_100%] bg-[linear-gradient(to_right,hsl(var(--foreground)/0.05)_1px,transparent_1px)]"
+          />
+          <div className="container relative mx-auto px-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-foreground/15 pb-4 text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              <Link href="/blog" className="inline-flex items-center gap-2 hover:text-primary transition-colors">
+                <ArrowLeft size={14} />
+                Journal
+              </Link>
+              <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                {post.category && <span className="text-primary">{post.category}</span>}
+                {seriesInfo && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <BookOpen size={13} />
+                    {seriesInfo.series.title} {seriesInfo.currentIndex + 1}/{seriesInfo.series.posts.length}
+                  </span>
+                )}
+              </span>
+            </div>
+
+            <h1 className="mt-8 md:mt-12 max-w-6xl text-[clamp(2rem,5.2vw,4.75rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+              {post.title}
+            </h1>
+
+            <div className="mt-10 grid gap-8 border-b border-foreground/15 pb-8 md:grid-cols-12 md:pb-10">
+              <p className="md:col-span-7 text-base md:text-lg leading-relaxed text-muted-foreground">
+                {post.description}
+              </p>
+              <dl className="md:col-span-5 grid grid-cols-3 gap-4 self-end">
+                <div className="border-l border-foreground/15 pl-4">
+                  <dt className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">Date</dt>
+                  <dd className="mt-1 font-grotesk text-sm md:text-base font-semibold"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date}</dd>
+                </div>
+                <div className="border-l border-foreground/15 pl-4">
+                  <dt className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">Read</dt>
+                  <dd className="mt-1 font-grotesk text-sm md:text-base font-semibold"><Clock size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.readingTime}</dd>
+                </div>
+                <div className="border-l border-foreground/15 pl-4">
+                  <dt className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">Author</dt>
+                  <dd className="mt-1 font-grotesk text-sm md:text-base font-semibold truncate"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.author || 'Adabana Saki'}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 py-5">
+              {post.tags.length > 0 ? (
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                  {post.tags.map((tag) => (
+                    <span key={tag} className="inline-flex items-center gap-1">
+                      <Tag size={12} className="opacity-60" />
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              ) : <span />}
+              <ArticleWithEngagement slug={post.slug} position="header">
+                <ArticleEngagement />
+              </ArticleWithEngagement>
+            </div>
+          </div>
+        </header>
+
+        <div className="container mx-auto px-4 pt-8 md:pt-12">
           {/* 3カラムレイアウト */}
           <div className="grid grid-cols-1 xl:grid-cols-[1fr_minmax(0,720px)_1fr] gap-8 max-w-7xl mx-auto">
             {/* 左サイドバー（著者情報・シェア） */}
@@ -130,81 +195,6 @@ export default async function BlogPostPage({ params }: Props) {
 
             {/* メインコンテンツ */}
             <article className="min-w-0">
-              {/* モバイル用戻るリンク */}
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6 xl:hidden"
-              >
-                <ArrowLeft size={16} />
-                記事一覧に戻る
-              </Link>
-
-              {/* 記事ヘッダー */}
-              <header className="mb-8">
-                {/* カテゴリー・シリーズバッジ */}
-                <div className="flex flex-wrap items-center gap-2 mb-4">
-                  {post.category && (
-                    <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
-                      {post.category}
-                    </span>
-                  )}
-                  {seriesInfo && (
-                    <span className="inline-flex items-center gap-1 px-3 py-1 bg-muted text-muted-foreground text-xs rounded-full">
-                      <BookOpen size={12} />
-                      {seriesInfo.series.title} ({seriesInfo.currentIndex + 1}/{seriesInfo.series.posts.length})
-                    </span>
-                  )}
-                </div>
-
-                {/* タイトル */}
-                <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 leading-tight">
-                  {post.title}
-                </h1>
-
-                {/* 説明文 */}
-                <p className="text-muted-foreground text-lg mb-6">
-                  {post.description}
-                </p>
-
-                {/* メタ情報 */}
-                <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground pb-6 border-b border-border/50">
-                  <div className="flex flex-wrap items-center gap-4">
-                    <span className="flex items-center gap-1.5">
-                      <Calendar size={16} />
-                      {post.date}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Clock size={16} />
-                      {post.readingTime}
-                    </span>
-                    {post.author && (
-                      <span className="flex items-center gap-1.5">
-                        <User size={16} />
-                        {post.author}
-                      </span>
-                    )}
-                  </div>
-                  {/* エンゲージメント（ビュー数・いいね） */}
-                  <ArticleWithEngagement slug={post.slug} position="header">
-                    <ArticleEngagement />
-                  </ArticleWithEngagement>
-                </div>
-
-                {/* タグ */}
-                {post.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-muted/50 text-muted-foreground text-xs rounded-lg hover:bg-muted transition-colors"
-                      >
-                        <Tag size={12} />
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </header>
 
               {/* シリーズナビゲーション */}
               {seriesInfo && (

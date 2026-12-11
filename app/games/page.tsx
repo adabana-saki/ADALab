@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageHeader } from '@/components/design/PageHeader';
 import Image from 'next/image';
 import { ArrowUpRight, Gamepad2, Play } from 'lucide-react';
 
@@ -81,38 +82,26 @@ const games: GameCard[] = [
 ];
 
 const cardClassName =
-  'group relative bg-card border border-border rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10';
+  'group relative bg-card border border-foreground/10 rounded-2xl overflow-hidden hover:border-foreground/40 transition-all duration-500 hover:-translate-y-1';
 
 export default function GamesPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
-      <div className="container mx-auto px-4 py-8">
-        {/* ヘッダー */}
-        <div className="mb-12 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 text-primary">
-            <Gamepad2 size={24} />
-            <span className="text-sm font-medium uppercase tracking-wider">
-              ADA Lab
-            </span>
-          </div>
-          <h1 className="mb-4 text-4xl font-bold">Games</h1>
-          <p className="mx-auto max-w-md text-muted-foreground">
-            ブラウザで遊べるミニゲームコレクション。息抜きにどうぞ！
-          </p>
-        </div>
+    <main className="min-h-screen">
+      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。息抜きにどうぞ。テトリスとリバーシはオンライン対戦もできます。'} topClassName="pt-8 md:pt-12" />
+      <div className="container mx-auto px-4 pt-12 pb-16">
 
         {/* ゲーム一覧 */}
-        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {games.map((game) => {
             const content = (
               <>
                 {/* サムネイル */}
-                <div className="relative h-40 overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={game.thumbnail}
                     alt={game.title}
                     fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
                   />
                   {game.isNew && (
                     <span className="absolute right-2 top-2 rounded-full bg-primary px-2 py-1 text-xs font-bold text-primary-foreground">
@@ -123,7 +112,7 @@ export default function GamesPage() {
 
                 {/* コンテンツ */}
                 <div className="p-5">
-                  <h2 className="mb-2 text-xl font-semibold transition-colors group-hover:text-primary">
+                  <h2 className="mb-2 font-grotesk text-2xl font-bold tracking-tight transition-colors group-hover:text-primary">
                     {game.title}
                   </h2>
                   <p className="mb-4 text-sm text-muted-foreground">
@@ -163,7 +152,7 @@ export default function GamesPage() {
 
           {/* Coming Soon カード */}
           <div className="relative overflow-hidden rounded-xl border border-dashed border-border bg-card/50 opacity-60">
-            <div className="flex h-40 items-center justify-center bg-muted/30">
+            <div className="flex aspect-[16/10] items-center justify-center bg-muted/30">
               <Gamepad2 size={48} className="text-muted-foreground/30" />
             </div>
             <div className="p-5">

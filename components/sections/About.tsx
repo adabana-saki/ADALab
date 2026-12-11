@@ -90,120 +90,78 @@ export function About() {
         {/* Section Header */}
         <SectionHeading index="03" en="About" label={content[language].missionLabel} sub={content[language].description} />
 
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 md:gap-6">
-          {/* Mission Statement - Large Card */}
+        {/* 物語と数字 */}
+        <div className="grid gap-12 md:grid-cols-12 md:gap-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="col-span-1 md:col-span-4 lg:col-span-8 row-span-2"
+            className="md:col-span-7"
           >
-            <div className="bento-card h-full p-8 md:p-10 rounded-3xl relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-neon-cyan/10 via-transparent to-neon-fuchsia/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="relative z-10 h-full flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{language === 'ja' ? 'はじまり' : 'The story'}</span>
-                </div>
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 leading-snug">
-                  {content[language].missionLabel}
-                </h3>
-                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                  {content[language].mission}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Stats Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="col-span-1 md:col-span-2 lg:col-span-4 row-span-2"
-          >
-            <div className="bento-card h-full p-6 md:p-8 rounded-3xl">
-              <div className="grid grid-cols-3 gap-4 h-full content-center">
-                {stats.map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.1 * index }}
-                    className="text-center"
-                  >
-                    <div className="text-3xl md:text-4xl font-bold mb-1">
-                      <span className="holographic-text">
-                        {stat.value}{stat.suffix}
-                      </span>
-                    </div>
-                    <div className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* 作るときのルール（一人称・言い切り） */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="col-span-1 md:col-span-6 lg:col-span-12"
-          >
-            <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-4">
-              {language === 'ja' ? '作るときに決めていること' : 'How I decide what to build'}
+            <p className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              {language === 'ja' ? 'はじまり' : 'The story'}
+            </p>
+            <p className="text-2xl md:text-[2.1rem] font-medium leading-[1.6] tracking-[-0.01em]">
+              {content[language].mission}
             </p>
           </motion.div>
+          <dl className="md:col-span-5 md:col-start-8">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 * index }}
+                className="flex items-end justify-between gap-6 border-t border-foreground/15 py-5 last:border-b"
+              >
+                <dt className="pb-2 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</dt>
+                <dd className="font-grotesk text-6xl md:text-7xl font-bold leading-none tracking-[-0.05em]">
+                  {stat.value < 100 ? String(stat.value).padStart(2, '0') : stat.value}
+                  {stat.suffix}
+                </dd>
+              </motion.div>
+            ))}
+          </dl>
+        </div>
 
-          {rules.map((rule, index) => (
-            <motion.div
-              key={rule.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 * (index + 2) }}
-              className="col-span-1 md:col-span-2 lg:col-span-4"
-            >
-              <div className="bento-card p-6 rounded-3xl h-full group">
-                <div className="w-11 h-11 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4">
-                  <rule.icon className="text-primary" size={20} />
-                </div>
-                <h3 className="text-lg font-semibold mb-2">{rule.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {rule.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-
-          {/* Philosophy Card - Wide */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+        {/* 作るときに決めていること */}
+        <div className="mt-20 md:mt-28">
+          <p className="mb-2 flex items-baseline justify-between text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            <span>{language === 'ja' ? '作るときに決めていること' : 'How I decide what to build'}</span>
+            <span>Principles</span>
+          </p>
+          <ol className="border-b border-foreground/15">
+            {rules.map((rule, index) => (
+              <motion.li
+                key={rule.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 * index }}
+                className="grid gap-3 border-t border-foreground/15 py-8 md:grid-cols-12 md:gap-8 md:py-10"
+              >
+                <span className="font-grotesk text-sm text-muted-foreground md:col-span-1 md:pt-2">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="text-2xl md:text-4xl font-bold leading-tight tracking-[-0.02em] md:col-span-6">{rule.title}</h3>
+                <p className="leading-relaxed text-muted-foreground md:col-span-5 md:pt-2">{rule.description}</p>
+              </motion.li>
+            ))}
+          </ol>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="col-span-1 md:col-span-6 lg:col-span-12"
+            transition={{ duration: 0.6 }}
+            className="mt-14 max-w-4xl text-xl md:text-3xl font-medium leading-relaxed"
           >
-            <div className="bento-card p-6 md:p-8 rounded-3xl relative overflow-hidden">
-              <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 md:gap-8">
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
-                  <MessageSquare className="text-primary" size={26} />
-                </div>
-                <div className="text-center md:text-left">
-                  <h3 className="text-xl md:text-2xl font-bold mb-2">{content[language].philosophy}</h3>
-                  <p className="text-muted-foreground">
-                    {content[language].philosophyDesc}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            <MessageSquare className="mr-3 inline -mt-1 text-primary" size={28} />
+            {content[language].philosophy}
+            <span className="mt-3 block text-base md:text-lg font-normal text-muted-foreground">{content[language].philosophyDesc}</span>
+          </motion.p>
+        </div>
 
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 md:gap-6">
           {/* 技術ブログ（Qiita） */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

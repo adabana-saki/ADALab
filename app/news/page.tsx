@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader } from '@/components/design/PageHeader';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -54,22 +55,10 @@ export default function NewsPage() {
   return (
     <>
       <Navigation />
-      <main id="main-content" className="min-h-screen pt-24 pb-16">
-        <div className="container mx-auto px-4">
+      <main id="main-content" className="min-h-screen pb-16">
+        <PageHeader eyebrow="Updates" en="News" label={content[language].title} sub={content[language].subtitle} />
+        <div className="container mx-auto px-4 pt-12">
           <div className="max-w-3xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                <span className="gradient-text">{content[language].title}</span>
-              </h1>
-              <p className="text-lg text-muted-foreground">
-                {content[language].subtitle}
-              </p>
-            </motion.div>
 
             <div className="space-y-6">
               {news.map((item, index) => {
