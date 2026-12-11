@@ -4,15 +4,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { ShieldCheck, MessageCircleQuestion, History, Sparkles, ArrowLeft } from 'lucide-react';
+import { ShieldCheck, MessageCircleQuestion, Scale, Sparkles, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const featuresData = {
   ja: [
     {
       icon: ShieldCheck,
-      title: 'パソコンの中だけで要約',
-      description: 'Chromeに内蔵されたAIで要約します。ページの内容は外に送られず、アカウント登録も料金も不要です。',
+      title: '社外秘の資料でも安心',
+      description: 'Chromeに内蔵されたAIがパソコンの中だけで要約。ページの内容は外に送られないので、クラウドのAIに貼れない社内資料にも使えます。登録・料金も不要です。',
     },
     {
       icon: MessageCircleQuestion,
@@ -20,21 +20,21 @@ const featuresData = {
       description: '「結論は？」「料金は？」など、読んでいるページの内容について質問できます。',
     },
     {
-      icon: Sparkles,
-      title: '理解度クイズ',
-      description: '読んだ内容から4択クイズを自動で作成。勉強や資料の読み込みに便利です。',
+      icon: Scale,
+      title: '判例・法律モード',
+      description: '判例や条文を【事案】【争点】【結論・判旨】に整理。司法試験・予備試験などの勉強に。',
     },
     {
-      icon: History,
-      title: '履歴と書き出し',
-      description: '要約は履歴に残り、検索やMarkdownでの書き出しができます。',
+      icon: Sparkles,
+      title: 'クイズとAnkiカード',
+      description: '読んだ内容から4択クイズや暗記カードを自動で作成。Ankiにそのまま取り込めます。',
     },
   ],
   en: [
     {
       icon: ShieldCheck,
-      title: 'Runs on your computer',
-      description: 'Summaries are made by the AI built into Chrome. Page content stays on your device. No account, no cost.',
+      title: 'Safe for confidential documents',
+      description: 'The AI built into Chrome summarizes on your computer. Page content never leaves your device, so you can use it on internal documents. No account, no cost.',
     },
     {
       icon: MessageCircleQuestion,
@@ -42,14 +42,14 @@ const featuresData = {
       description: 'Ask follow-up questions like "What is the conclusion?" about the page you are reading.',
     },
     {
-      icon: Sparkles,
-      title: 'Comprehension quiz',
-      description: 'Automatically turns what you read into a multiple-choice quiz. Great for studying.',
+      icon: Scale,
+      title: 'Law mode',
+      description: 'Organizes court decisions and statutes into facts, issues and holding. Built for law study.',
     },
     {
-      icon: History,
-      title: 'History & export',
-      description: 'Summaries are saved to history, searchable and exportable as Markdown.',
+      icon: Sparkles,
+      title: 'Quizzes & Anki cards',
+      description: 'Turns what you read into quizzes and flashcards you can import straight into Anki.',
     },
   ],
 };
