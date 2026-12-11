@@ -1,5 +1,3 @@
-import Script from 'next/script';
-
 interface FAQItem {
   question: string;
   answer: string;
@@ -24,10 +22,8 @@ export function FAQStructuredData({ faqs }: FAQStructuredDataProps) {
   };
 
   return (
-    <Script
-      id="faq-structured-data"
+    <script
       type="application/ld+json"
-      strategy="afterInteractive"
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(faqSchema),
       }}
