@@ -166,12 +166,13 @@ export const PROJECTS: Project[] = [
     id: '5',
     title: 'QRaft',
     description:
-      'QRコードの読み取り・生成・保存を素早く行えるオールインワンアプリ。',
+      'QRコードの読み取りと生成をブラウザで。広告なし・すべて端末内で処理する Web アプリ。',
     longDescription:
-      'カメラを向けるだけでQRコードを認識。Wi-Fi接続情報のQRコード化、スキャン履歴の自動保存、複数QRコードの一括生成など、QRコード周りの作業をまとめて扱えるユーティリティアプリです。',
-    category: 'mobile',
+      'カメラを向けるだけでQRコードを読み取り、Wi-Fi・URL・連絡先などのQRコードを作れます。CSV からの一括生成や印刷用レイアウトにも対応。通信もトラッキングもなく、履歴はブラウザ内にだけ保存します。',
+    category: 'web',
     image: '/images/products/QRaft.png',
-    technologies: ['Kotlin', 'Android', 'CameraX', 'ML Kit'],
+    technologies: ['Next.js', 'TypeScript', 'html5-qrcode', 'qr-code-styling', 'PWA'],
+    link: 'https://qraft.adalabtech.com',
     features: [
       '高速読み取り',
       'Wi-Fi QR生成',
@@ -181,16 +182,16 @@ export const PROJECTS: Project[] = [
       'クリップボード連携',
     ],
     gradient: 'from-violet-500 to-purple-500',
-    duration: '開発中',
+    duration: '公開中',
     teamSize: '1名',
-    role: 'モバイル開発',
+    role: 'フロントエンド開発',
     challenges: [
       '高速かつ正確なQRコード認識',
       '様々なQRコード形式への対応',
       '直感的なUI設計',
     ],
     results: [
-      'Coming Soon',
+      'qraft.adalabtech.com で公開中',
     ],
     detailPath: '/products/qraft',
   },

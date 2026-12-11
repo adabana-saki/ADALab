@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     'Wi-Fi QR',
     'バーコード',
     'スキャナー',
-    'Android',
-    'iOS',
+    'PWA',
+    '広告なし',
   ],
   alternates: {
     canonical: `${baseUrl}/products/qraft`,

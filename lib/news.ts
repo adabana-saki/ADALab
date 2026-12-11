@@ -16,6 +16,18 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
     {
       date: '2026-12-11',
       type: 'announcement',
+      title: 'Web アプリ「QRaft」「PuzzMe」を公開しました',
+      content: 'QR コードの読み取りと生成をブラウザで行える「QRaft」（qraft.adalabtech.com）と、写真をスライドパズルやジグソーパズルにして遊べる「PuzzMe」（puzzme.adalabtech.com）を公開しました。どちらも登録不要・広告なしで、すぐに使えます。',
+    },
+    {
+      date: '2026-12-11',
+      type: 'announcement',
+      title: '弾幕アクションゲーム「BoolShoot」を公開しました',
+      content: '敵の弾幕を吸収してエネルギーに変え、スキルをクラフトして戦うアクションゲーム「BoolShoot」（boolshoot.adalabtech.com）を公開しました。ブラウザですぐに遊べて、スマホにも対応しています。Games ページからも遊べます。',
+    },
+    {
+      date: '2026-12-11',
+      type: 'announcement',
       title: 'Chrome 拡張機能「Sumio」を公開します',
       content: '読んでいるページをサイドパネルで要約し、内容について質問したり、理解度をクイズで確かめたりできる Chrome 拡張機能「Sumio」を公開します。Chrome 内蔵の AI を使って端末内で処理するため、サーバーやアカウントは不要で無料です。判例・法律モードや Anki カードの書き出しにも対応しています。現在 Chrome ウェブストアへの申請を準備中です。詳しくは製品ページをご覧ください。',
     },
@@ -93,6 +105,18 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
     },
   ],
   en: [
+    {
+      date: '2026-12-11',
+      type: 'announcement',
+      title: 'Web Apps "QRaft" and "PuzzMe" Released',
+      content: 'We have released "QRaft" (qraft.adalabtech.com), which scans and creates QR codes right in your browser, and "PuzzMe" (puzzme.adalabtech.com), which turns your photos into sliding and jigsaw puzzles. Both are free to use with no sign-up and no ads.',
+    },
+    {
+      date: '2026-12-11',
+      type: 'announcement',
+      title: 'Bullet-Hell Action Game "BoolShoot" Released',
+      content: 'We have released "BoolShoot" (boolshoot.adalabtech.com), an action game where you absorb enemy bullets, turn them into energy, and craft skills to fight back. Play it right in your browser, on desktop or mobile. It is also listed on the Games page.',
+    },
     {
       date: '2026-12-11',
       type: 'announcement',
