@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'ユーザー補助サービス（アクセシビリティサービス）の使用',
-          content: 'Naviは、トラックパッドでのカーソル操作・タップ・スクロールを実現するためにAndroidユーザー補助サービスを使用します。\n\n【使用する内容】\n• トラックパッド領域内のタッチ座標とジェスチャーの検出\n• カーソル位置でのタップ・スクロールのジェスチャー注入（dispatchGesture）\n• 戻る・ホーム・通知などのシステムアクション実行（performGlobalAction）\n\n【アクセスしない内容】\n• 画面に表示されているコンテンツ\n• 他のアプリで入力されたテキストやパスワード\n• ブラウジング履歴やアプリ使用状況\n• 個人を特定できる情報\n\nすべてのジェスチャー処理は完全に端末上で行われ、外部に送信されることはありません。',
+          content: 'Naviは、トラックパッドでのカーソル操作・タップ・スクロールを実現するためにAndroidユーザー補助サービスを使用します。\n\n【使用する内容】\n• トラックパッド領域内のタッチ座標とジェスチャーの検出\n• カーソル位置でのタップ・スクロールのジェスチャー注入（dispatchGesture）\n• 戻る・ホーム・通知などのシステムアクション実行（performGlobalAction）\n• いま前面にあるアプリのパッケージ名の取得（アプリ別プロファイルの自動切り替えのため。保存・外部送信はしません）\n\n【アクセスしない内容】\n• 画面に表示されているコンテンツ\n• 他のアプリで入力されたテキストやパスワード\n• ブラウジング履歴、アプリの使用時間などの使用状況\n• 個人を特定できる情報\n\nすべてのジェスチャー処理は完全に端末上で行われ、外部に送信されることはありません。',
         },
         {
           title: '広告について',
@@ -143,7 +143,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'Accessibility Service Usage',
-          content: 'Navi uses the Android Accessibility Service to enable cursor control, tapping, and scrolling via the trackpad.\n\n[What we use]\n• Touch coordinate detection within the trackpad area\n• Gesture injection at cursor position (dispatchGesture)\n• System actions like Back, Home, Notifications (performGlobalAction)\n\n[What we do NOT access]\n• Screen content displayed by other apps\n• Text or passwords entered in other apps\n• Browsing history or app usage data\n• Personally identifiable information\n\nAll gesture processing is performed entirely on your device and is never transmitted externally.',
+          content: 'Navi uses the Android Accessibility Service to enable cursor control, tapping, and scrolling via the trackpad.\n\n[What we use]\n• Touch coordinate detection within the trackpad area\n• Gesture injection at cursor position (dispatchGesture)\n• System actions like Back, Home, Notifications (performGlobalAction)\n• The package name of the app in front (to switch per-app profiles automatically; never stored or sent)\n\n[What we do NOT access]\n• Screen content displayed by other apps\n• Text or passwords entered in other apps\n• Browsing history or app usage data such as screen time\n• Personally identifiable information\n\nAll gesture processing is performed entirely on your device and is never transmitted externally.',
         },
         {
           title: 'Advertising',
