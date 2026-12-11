@@ -28,10 +28,14 @@ const getGtag = () => {
   // Initialize dataLayer if not exists
   window.dataLayer = window.dataLayer || [];
 
-  // Initialize gtag function if not exists
+  // Initialize gtag function if not exists.
+  // gtag.js only processes `arguments` objects from dataLayer; pushing a plain
+  // array (rest params) is silently ignored, which dropped the first page_view
+  // and produced "(not set)" landing pages in GA4.
   if (!window.gtag) {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer.push(args);
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer.push(arguments);
     };
   }
 
@@ -55,11 +59,24 @@ export const trackEvent = (action: string, category: string, label?: string, val
 export const trackPageView = (url: string) => {
   const gtag = getGtag();
   if (gtag && GA_MEASUREMENT_ID) {
-    gtag('config', GA_MEASUREMENT_ID, {
+    // GA4: send an explicit page_view event instead of re-running `config`
+    gtag('event', 'page_view', {
       page_path: url,
+      page_location: window.location.origin + url,
+      page_title: document.title,
+      send_to: GA_MEASUREMENT_ID,
     });
   }
 };
+
+// Key events (mark these as key events in GA4 admin)
+export type KeyEvent =
+  | 'product_cta_click' // click to a product page / store / install link
+  | 'game_start' // a game round started
+  | 'deck_download'; // Anki deck downloaded
+
+export const trackKeyEvent = (name: KeyEvent, params?: Record<string, string | number | boolean>) =>
+  trackCustomEvent(name, params);
 
 // Track custom events
 export const trackCustomEvent = (eventName: string, eventParams?: Record<string, string | number | boolean>) => {

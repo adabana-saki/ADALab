@@ -1,8 +1,8 @@
 ---
-title: "【2025年版】Hyprland設定大全 - タイルウィンドウマネージャーを使いこなす"
+title: "Hyprland設定ガイド - hyprland.confのキーバインド・アニメーション・マルチモニター"
 date: "2025-12-01"
 publishDate: "2025-12-01"
-description: "Hyprlandの設定方法を初心者にもわかりやすく解説。キーバインド、アニメーション、ウィンドウルール、マルチモニターなど網羅的にカバーします。"
+description: "hyprland.confの書き方を、キーバインド・アニメーション・ウィンドウルール・マルチモニター設定ごとにコピペできる例つきで解説します。"
 tags: ["Hyprland", "Linux", "ウィンドウマネージャー", "カスタマイズ", "Omarchy"]
 author: "Adabana Saki"
 ---

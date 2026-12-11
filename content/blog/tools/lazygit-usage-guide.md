@@ -1,7 +1,7 @@
 ---
-title: "【2025年版】Lazygit使いこなし術 - Gitを視覚的に操作する最強ツール"
+title: "Lazygitの使い方 - 基本操作からリベース・チェリーピックまで"
 date: "2025-11-30T15:01:00"
-description: "Lazygitの使い方を初心者にもわかりやすく解説。コミット、ブランチ操作、リベース、チェリーピックなど、Git操作を劇的に効率化する方法を学びましょう。"
+description: "Lazygitのインストールと基本キー操作、コミット・ブランチ・stash・インタラクティブリベース・チェリーピックの手順を画面の流れに沿って解説します。"
 tags: ["Lazygit", "Git", "ターミナル", "開発ツール", "Omarchy"]
 author: "Adabana Saki"
 draft: false

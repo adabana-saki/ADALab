@@ -1,8 +1,8 @@
 ---
-title: "【2025年版】Omarchy vs Ubuntu・Fedora・Arch Linux徹底比較 - あなたに最適なLinuxは？"
+title: "Omarchy vs Ubuntu・Fedora・Arch Linux比較 - どれを選ぶべき？"
 date: "2025-12-08"
 publishDate: "2025-12-08"
-description: "Omarchyと主要Linuxディストリビューション（Ubuntu、Fedora、Arch Linux）を初心者にもわかりやすく徹底比較。それぞれの特徴、メリット・デメリット、選び方を解説します。"
+description: "OmarchyとUbuntu・Fedora・Arch Linuxを、導入の手間・安定性・カスタマイズ性・向いている人で比較。用途別のおすすめも紹介します。"
 tags: ["Omarchy", "Linux", "Ubuntu", "Fedora", "Arch Linux", "比較", "初心者向け"]
 author: "Adabana Saki"
 ---

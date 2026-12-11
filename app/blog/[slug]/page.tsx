@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImageUrl = `${baseUrl}/og/${slug}/og-image.png`;
 
   return {
-    title: `${post.title} | ADA Lab Blog`,
+    title: post.title,
     description: post.description,
     keywords: post.tags,
     alternates: {

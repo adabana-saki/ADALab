@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { SITE_CONFIG } from '@/lib/constants';
+import { FocusCta } from '@/components/games/FocusCta';
 
 export const metadata: Metadata = {
   title: {
@@ -38,6 +39,7 @@ export default function GamesLayout({
       <div className="pt-20">
         {children}
       </div>
+      <FocusCta />
       <Footer />
     </>
   );
