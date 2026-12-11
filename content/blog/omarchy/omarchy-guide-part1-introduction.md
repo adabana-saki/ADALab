@@ -1,7 +1,7 @@
 ---
-title: "【2025年版】Omarchy入門ガイド Part 1 - 美しいLinux開発環境を始めよう"
+title: "Omarchyとは？特徴とインストール方法 - 入門ガイド Part 1"
 date: "2025-11-29"
-description: "DHH（Ruby on Rails創設者）が作ったモダンなLinuxディストリビューション「Omarchy」の魅力と導入方法を初心者向けに解説します。"
+description: "DHHが作ったLinux環境「Omarchy」とは何か、Ubuntuなどとの違い、インストール手順と最初にやる設定を初心者向けに解説します。"
 tags: ["Omarchy", "Linux", "開発環境", "初心者向け", "Hyprland"]
 author: "Adabana Saki"
 ---
