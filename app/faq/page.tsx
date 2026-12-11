@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader } from '@/components/design/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
@@ -95,28 +96,11 @@ export default function FAQPage() {
     <>
       <FAQStructuredData faqs={t.faqs} />
       <Navigation />
-      <div className="min-h-screen bg-background pt-16">
-        {/* Background effects */}
-        <div className="fixed inset-0 -z-10">
-          <div className="absolute inset-0 bg-gradient-to-br from-neon-cyan/5 via-transparent to-neon-purple/5" />
-          <div className="scanlines opacity-10" />
-        </div>
+      <div className="min-h-screen bg-background">
+        <PageHeader eyebrow="Help" en="FAQ" label={t.title} sub={t.subtitle} />
 
-        <div className="container mx-auto px-4 py-16 max-w-4xl">
-          {/* Back button */}
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 mb-8 text-neon-cyan hover:text-neon-purple transition-colors"
-          >
-          <ArrowLeft className="w-5 h-5" />
-          <span>{language === 'ja' ? 'ホームに戻る' : 'Back to Home'}</span>
-        </Link>
+        <div className="container mx-auto px-4 pt-12 pb-16 max-w-4xl">
 
-        {/* Title */}
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 holographic-text">
-          {t.title}
-        </h1>
-        <p className="text-muted-foreground mb-12">{t.subtitle}</p>
 
         {/* FAQ Accordion */}
         <div className="space-y-4">

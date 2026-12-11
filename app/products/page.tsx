@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { PageHeader } from '@/components/design/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const productsData = {
@@ -53,10 +54,10 @@ const productsData = {
     {
       slug: 'qraft',
       name: 'QRaft',
-      tagline: 'QRコードユーティリティ',
-      description: 'QRコードの読み取りと生成をブラウザで。広告なし・登録なし、すべて端末内で処理します',
+      tagline: '期限切れしない、だまされないQRコード',
+      description: 'QRコードの読み取りと生成をブラウザで。サーバーを経由しないので期限切れなし、パスワードも外に出ません。読んだURLは詐欺サイトチェックつき',
       image: '/images/products/QRaft.png',
-      features: ['カメラ読み取り', 'Wi-Fi QR生成', 'CSV一括生成', '印刷レイアウト'],
+      features: ['期限切れしない', 'QR詐欺チェック', '読み取り確認', '4か国語Wi-Fiポスター'],
       externalUrl: 'https://qraft.adalabtech.com',
     },
     {
@@ -114,10 +115,10 @@ const productsData = {
     {
       slug: 'qraft',
       name: 'QRaft',
-      tagline: 'QR Code Utility',
-      description: 'Scan and create QR codes in your browser. No ads, no sign-up, everything stays on your device',
+      tagline: 'QR codes that never expire, and never fool you',
+      description: 'Scan and create QR codes in your browser. No redirect server, so codes never expire; passwords never leave your device; scanned links are checked for scams',
       image: '/images/products/QRaft.png',
-      features: ['Camera scan', 'Wi-Fi QR', 'CSV bulk export', 'Print layouts'],
+      features: ['Never expires', 'Scam check', 'Verified on creation', '4-language Wi-Fi poster'],
       externalUrl: 'https://qraft.adalabtech.com',
     },
     {
@@ -149,103 +150,103 @@ export default function ProductsPage() {
 
   const content = {
     ja: {
-      subtitle: 'シンプルで使いやすいプロダクト',
-      viewDetails: '詳細を見る',
+      subtitle: '自分が困ったから作ったものたち。今すぐ使えるものと、開発中のものを正直に分けています。',
       live: '公開中',
       dev: '開発中',
+      liveHead: '今すぐ使える',
+      devHead: '開発中',
+      open: 'サイトを開く',
+      details: '詳細を見る',
     },
     en: {
-      subtitle: 'Simple and easy-to-use products',
-      viewDetails: 'View Details',
+      subtitle: 'Things built because I needed them. Honestly split into what you can use today and what is still in progress.',
       live: 'Live',
-      dev: 'In Development',
+      dev: 'In development',
+      liveHead: 'Available now',
+      devHead: 'In development',
+      open: 'Open site',
+      details: 'View details',
     },
   };
+  const t = content[language];
+  const live = products.filter((p) => productStatus[p.slug] === 'live');
+  const dev = products.filter((p) => productStatus[p.slug] !== 'live');
+
+  const Row = ({ product, n }: { product: (typeof products)[number]; n: number }) => {
+    const isLive = productStatus[product.slug] === 'live';
+    const cls =
+      'group grid grid-cols-[auto_1fr] gap-x-5 gap-y-5 border-t border-foreground/15 py-8 md:grid-cols-12 md:gap-x-8 md:py-12 focus-visible:outline-none focus-visible:bg-foreground/5';
+    const inner = (
+      <>
+        <span className="font-grotesk text-sm text-muted-foreground md:col-span-1 md:pt-3">{String(n).padStart(2, '0')}</span>
+        <div className="min-w-0 md:col-span-5">
+          <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em]">
+            <span className={`inline-block h-2 w-2 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+            <span className="text-muted-foreground">{isLive ? t.live : t.dev}</span>
+          </div>
+          <h2 className="mt-3 font-grotesk text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] transition-[color,transform] duration-500 md:group-hover:translate-x-3 group-hover:text-primary">
+            {product.name}
+          </h2>
+          <p className="mt-3 text-base md:text-lg font-medium">{product.tagline}</p>
+        </div>
+        <div className="col-span-2 md:col-span-4 md:pt-3">
+          <p className="leading-relaxed text-muted-foreground">{product.description}</p>
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+            {product.features.map((f) => (
+              <li key={f} className="text-foreground/80">— {f}</li>
+            ))}
+          </ul>
+          <span className="mt-6 inline-flex items-center gap-2 font-grotesk text-sm font-medium uppercase tracking-[0.16em] group-hover:text-primary">
+            {product.externalUrl ? t.open : t.details}
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </div>
+        <div className="col-span-2 md:col-span-2 md:pt-2">
+          <div className="relative aspect-square w-24 overflow-hidden rounded-2xl md:w-full transition-transform duration-500 group-hover:scale-[1.04]">
+            <Image src={product.image} alt="" fill sizes="(min-width: 768px) 15vw, 96px" className="object-cover" />
+          </div>
+        </div>
+      </>
+    );
+    return product.externalUrl ? (
+      <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+    ) : (
+      <Link href={`/products/${product.slug}`} className={cls}>{inner}</Link>
+    );
+  };
+
+  const Group = ({ title, items, start }: { title: string; items: typeof products; start: number }) => (
+    <section className="mt-16 md:mt-24 first:mt-12">
+      <h2 className="mb-2 flex items-baseline justify-between text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+        <span>{title}</span>
+        <span>{String(items.length).padStart(2, '0')}</span>
+      </h2>
+      <div className="border-b border-foreground/15">
+        {items.map((p, i) => (
+          <Row key={p.slug} product={p} n={start + i} />
+        ))}
+      </div>
+    </section>
+  );
 
   return (
     <>
       <Navigation />
-      <main id="main-content" className="min-h-screen pt-24 pb-16">
+      <main id="main-content" className="min-h-screen pb-16">
+        <PageHeader
+          eyebrow="Work"
+          en="Products"
+          label={language === 'ja' ? 'プロダクト' : 'Products'}
+          sub={t.subtitle}
+          meta={[
+            { value: products.length, label: language === 'ja' ? 'Total' : 'Total' },
+            { value: live.length, label: 'Live' },
+            { value: dev.length, label: 'In dev' },
+          ]}
+        />
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              <span className="gradient-text">Products</span>
-            </h1>
-            <p className="text-lg text-muted-foreground mb-12">
-              {content[language].subtitle}
-            </p>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              {products.map((product) => {
-                const cardClass = 'glass p-6 rounded-2xl hover:bg-muted/30 transition-all group';
-                const Inner = (
-                  <>
-                    <div className="w-14 h-14 rounded-xl overflow-hidden mb-4">
-                      <Image
-                        src={product.image}
-                        alt={product.name}
-                        width={56}
-                        height={56}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-
-                    <div className="flex items-center gap-2 mb-1">
-                      <h2 className="text-2xl font-bold group-hover:text-primary transition-colors">
-                        {product.name}
-                      </h2>
-                      {productStatus[product.slug] === 'live' ? (
-                        <span className="px-2 py-0.5 bg-emerald-500/90 text-black text-[10px] font-bold rounded-full">
-                          {content[language].live}
-                        </span>
-                      ) : (
-                        <span className="px-2 py-0.5 bg-yellow-500/90 text-black text-[10px] font-bold rounded-full">
-                          {content[language].dev}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm text-primary mb-3">{product.tagline}</p>
-                    <p className="text-muted-foreground mb-4">{product.description}</p>
-
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {product.features.map((feature) => (
-                        <span
-                          key={feature}
-                          className="text-xs bg-muted px-2 py-1 rounded"
-                        >
-                          {feature}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2 text-primary group-hover:translate-x-1 transition-transform">
-                      {product.externalUrl ? (language === 'ja' ? 'サイトを開く' : 'Open Site') : content[language].viewDetails}
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
-                  </>
-                );
-                return product.externalUrl ? (
-                  <a
-                    key={product.slug}
-                    href={product.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cardClass}
-                  >
-                    {Inner}
-                  </a>
-                ) : (
-                  <Link
-                    key={product.slug}
-                    href={`/products/${product.slug}`}
-                    className={cardClass}
-                  >
-                    {Inner}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+          <Group title={t.liveHead} items={live} start={1} />
+          <Group title={t.devHead} items={dev} start={live.length + 1} />
         </div>
       </main>
       <Footer />

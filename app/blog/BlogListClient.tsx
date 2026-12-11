@@ -9,7 +9,6 @@ import { BlogCard } from '@/components/blog/BlogCard';
 import { BlogFilterBar } from '@/components/blog/BlogFilterBar';
 import { BlogPagination } from '@/components/blog/BlogPagination';
 import { BlogViewTabs } from '@/components/blog/BlogViewTabs';
-import { BlogStatsBar } from '@/components/blog/BlogStatsBar';
 import { BlogTrendingStrip } from '@/components/blog/BlogTrendingStrip';
 import { BlogArchiveView } from '@/components/blog/BlogArchiveView';
 import { BlogCalendarView } from '@/components/blog/BlogCalendarView';
@@ -120,42 +119,16 @@ export function BlogListClient({
     }));
   }, [categories, categoryCounts]);
 
-  // 統計用の総閲覧数
-  const totalViews = useMemo(() => {
-    return Object.values(engagement).reduce((sum, e) => sum + (e.views || 0), 0);
-  }, [engagement]);
 
-  // ユニークカテゴリー数
-  const uniqueCategories = useMemo(() => {
-    return new Set(posts.map((p) => p.category).filter(Boolean)).size;
-  }, [posts]);
 
   return (
     <div className="max-w-7xl mx-auto">
-      {/* ヘッダー */}
-      <div className="mb-6">
-        <h1 className="text-3xl md:text-4xl font-bold mb-2">ブログ</h1>
-        <p className="text-muted-foreground">
-          開発ツール、Linux環境、Web技術についての記事を発信しています。
-        </p>
-      </div>
-
       {/* 公開予定 */}
       {scheduledPosts.length > 0 && (
         <div className="mb-6">
           <UpcomingPosts posts={scheduledPosts} />
         </div>
       )}
-
-      {/* 統計バー */}
-      <div className="mb-6">
-        <BlogStatsBar
-          totalPosts={posts.length}
-          totalCategories={uniqueCategories}
-          totalTags={tags.length}
-          totalViews={totalViews}
-        />
-      </div>
 
       {/* フィルターバー */}
       <BlogFilterBar
@@ -243,7 +216,7 @@ export function BlogListClient({
                     ))}
                   </div>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="border-b border-foreground/15">
                     {regularPosts.map((post) => (
                       <BlogCard
                         key={post.slug}

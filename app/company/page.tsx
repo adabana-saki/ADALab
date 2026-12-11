@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader } from '@/components/design/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import { ArrowLeft, Code, Mail, Calendar } from 'lucide-react';
@@ -33,7 +34,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: '現在のプロダクト',
-          content: '• adalab focus — 集中管理アプリ / PWA（公開中）\n• adalab shield — 集中ガード拡張機能（GitHubで公開中）\n• Rem bot・Navi・Sumio・QRaft（開発中）\n\n自分が使いたいものを、自分のペースで作っています。',
+          content: '• adalab focus — 集中管理アプリ / PWA（公開中）\n• adalab shield — 集中ガード拡張機能（GitHubで公開中）\n• QRaft — 期限切れしないQRコード（公開中）\n• PuzzMe — 写真をパズルに（公開中）\n• Sumio — ページ要約の拡張機能（ストア審査中）\n• Rem bot・Navi（開発中）\n\n自分が使いたいものを、自分のペースで作っています。',
         },
         {
           title: 'お問い合わせ',
@@ -64,7 +65,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'Current Products',
-          content: '• adalab focus — study-focus app / PWA (Live)\n• adalab shield — focus-guard extension (Open source on GitHub)\n• Rem bot, Navi, Sumio, QRaft (In Development)\n\nI build what I want to use, at my own pace.',
+          content: '• adalab focus — study-focus app / PWA (Live)\n• adalab shield — focus-guard extension (Open source on GitHub)\n• QRaft — QR codes that never expire (Live)\n• PuzzMe — photos into puzzles (Live)\n• Sumio — page summary extension (In store review)\n• Rem bot, Navi (In Development)\n\nI build what I want to use, at my own pace.',
         },
         {
           title: 'Contact',
@@ -79,28 +80,11 @@ export default function CompanyInfoPage() {
   return (
     <>
       <Navigation />
-      <div className="min-h-screen bg-background pt-16">
-      {/* Background effects */}
-      <div className="fixed inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-neon-cyan/5 via-transparent to-neon-purple/5" />
-        <div className="scanlines opacity-10" />
-      </div>
+      <div className="min-h-screen bg-background">
+        <PageHeader eyebrow="Profile" en="About" label={t.title} sub={t.subtitle} />
 
-      <div className="container mx-auto px-4 py-16 max-w-4xl">
-        {/* Back button */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 mb-8 text-neon-cyan hover:text-neon-purple transition-colors"
-        >
-          <ArrowLeft className="w-5 h-5" />
-          <span>{language === 'ja' ? 'ホームに戻る' : 'Back to Home'}</span>
-        </Link>
+      <div className="container mx-auto px-4 pt-12 pb-16 max-w-4xl">
 
-        {/* Title */}
-        <h1 className="text-4xl md:text-5xl font-bold mb-2 holographic-text">
-          {t.title}
-        </h1>
-        <p className="text-lg text-muted-foreground mb-12">{t.subtitle}</p>
 
         {/* Info Cards */}
         <div className="grid gap-4 mb-12">
@@ -109,7 +93,7 @@ export default function CompanyInfoPage() {
             return (
               <div
                 key={index}
-                className="glass rounded-xl p-6 border border-border flex items-center gap-4"
+                className="border-t border-foreground/15 py-4 flex items-center gap-4"
               >
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center flex-shrink-0">
                   <Icon className="w-6 h-6 text-white" />
@@ -124,10 +108,10 @@ export default function CompanyInfoPage() {
         </div>
 
         {/* Content Sections */}
-        <div className="space-y-8">
+        <div className="space-y-10">
           {t.sections.map((section, index) => (
-            <section key={index} className="glass rounded-xl p-6 border border-border">
-              <h2 className="text-2xl font-bold mb-4 text-neon-cyan">
+            <section key={index} className="border-t border-foreground/15 pt-6">
+              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4">
                 {section.title}
               </h2>
               <p className="text-muted-foreground whitespace-pre-line leading-relaxed">

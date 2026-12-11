@@ -93,7 +93,7 @@ export function MDXContent({ content }: MDXContentProps) {
             return (
               <h2
                 id={id}
-                className="group text-2xl font-semibold mt-10 mb-4 pb-2 border-b border-border/30 scroll-mt-24"
+                className="group text-[1.6rem] md:text-[1.95rem] font-bold leading-snug tracking-[-0.015em] mt-16 mb-6 pt-6 border-t border-foreground/15 scroll-mt-24"
               >
                 <a href={`#${id}`} className="anchor-link">
                   {children}
@@ -107,7 +107,7 @@ export function MDXContent({ content }: MDXContentProps) {
             return (
               <h3
                 id={id}
-                className="group text-xl font-semibold mt-8 mb-3 scroll-mt-24"
+                className="group text-xl md:text-[1.35rem] font-bold leading-snug mt-10 mb-4 pl-4 border-l-2 border-primary scroll-mt-24"
               >
                 <a href={`#${id}`} className="anchor-link">
                   {children}
@@ -136,7 +136,7 @@ export function MDXContent({ content }: MDXContentProps) {
             // 空のパラグラフをスキップ
             if (!text.trim()) return null;
 
-            return <p className="mb-4 leading-relaxed text-gray-800 dark:text-gray-200">{children}</p>;
+            return <p className="mb-6 leading-[1.95] text-gray-800 dark:text-gray-200">{children}</p>;
           },
           a: ({ href, children }) => {
             const isExternal = href?.startsWith('http');
@@ -162,21 +162,21 @@ export function MDXContent({ content }: MDXContentProps) {
             );
           },
           ul: ({ children }) => (
-            <ul className="list-disc pl-6 mb-4 space-y-2 marker:text-primary/60">
+            <ul className="list-disc pl-6 mb-6 space-y-2 marker:text-primary">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal pl-6 mb-4 space-y-2 marker:text-primary/60">
+            <ol className="list-decimal pl-6 mb-6 space-y-2 marker:text-primary marker:font-semibold">
               {children}
             </ol>
           ),
           li: ({ children }) => (
-            <li className="leading-relaxed pl-2 text-gray-800 dark:text-gray-200">{children}</li>
+            <li className="leading-[1.9] pl-2 text-gray-800 dark:text-gray-200">{children}</li>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="border-l-4 border-primary/50 pl-4 py-3 my-6 bg-primary/5 rounded-r-lg">
-              <div className="text-gray-700 dark:text-gray-300 italic">{children}</div>
+            <blockquote className="border-l-2 border-primary pl-6 py-2 my-8">
+              <div className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">{children}</div>
             </blockquote>
           ),
           code: ({ className, children }) => {
