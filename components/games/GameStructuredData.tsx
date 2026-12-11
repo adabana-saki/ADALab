@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
 
 interface GameStructuredDataProps {
   name: string;
@@ -49,14 +50,24 @@ export function GameStructuredData({
     },
   };
 
+  const path = new URL(url).pathname;
+
   return (
-    <Script
-      id="game-structured-data"
-      type="application/ld+json"
-      strategy="afterInteractive"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(gameSchema),
-      }}
-    />
+    <>
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Games', path: '/games' },
+          { name, path },
+        ]}
+      />
+      <Script
+        id="game-structured-data"
+        type="application/ld+json"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(gameSchema),
+        }}
+      />
+    </>
   );
 }
