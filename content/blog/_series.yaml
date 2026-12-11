@@ -38,6 +38,16 @@ adalab-focus-dev:
   level: "中級者〜上級者"
   completed: true
 
+sumio-dev:
+  title: "Sumio 開発記"
+  description: "ページ要約の Chrome 拡張「Sumio」の開発記。Chrome 内蔵 AI への移行、サイドパネル化と最小権限、Anki 書き出しとストア申請準備まで"
+  posts:
+    - programming/sumio-chrome-built-in-ai
+    - programming/sumio-side-panel-extension
+    - programming/sumio-anki-export-and-store-release
+  level: "中級者〜上級者"
+  completed: true
+
 # 今後追加予定のシリーズ例:
 #
 # nextjs-tutorial:
