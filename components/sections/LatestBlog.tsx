@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
@@ -18,20 +19,7 @@ export function LatestBlog({ posts }: LatestBlogProps) {
     <section id="blog" className="py-20 md:py-32 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Latest <span className="gradient-text">Blog</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            最新の技術記事やプロジェクトの進捗をお届けします
-          </p>
-        </motion.div>
+        <SectionHeading index="04" en="Journal" label={'ブログ'} sub={'作りながら考えたことや、技術の話。'} />
 
         {/* Blog Posts */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">

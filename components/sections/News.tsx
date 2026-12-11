@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import { Megaphone, Wrench, AlertTriangle, Info, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -58,23 +59,7 @@ export function News() {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Megaphone className="text-primary" size={40} />
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">{t.title}</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t.subtitle}
-          </p>
-        </motion.div>
+        <SectionHeading index="05" en="News" label={'お知らせ'} sub={t.subtitle} />
 
         {/* News List */}
         <div className="max-w-3xl mx-auto space-y-4">

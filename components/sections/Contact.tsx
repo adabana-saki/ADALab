@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Mail, Github, Twitter, Send, AlertCircle } from 'lucide-react';
@@ -261,14 +262,22 @@ export function Contact() {
   if (!isConfigured) {
     return (
       <section id="contact" className="py-20 md:py-32 bg-muted/20 relative overflow-hidden">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Get in <span className="gradient-text">Touch</span>
-          </h2>
-          <p className="text-muted-foreground">
-            {content[language].formUnavailable}<br />
-            {content[language].contactByEmail}<a href="mailto:info.adalabtech@gmail.com" className="text-primary hover:underline">info.adalabtech@gmail.com</a>
-          </p>
+        <div className="container mx-auto px-4">
+          <SectionHeading
+            index="07"
+            en="Contact"
+            label={'お問い合わせ'}
+            sub={
+              <>
+                {content[language].formUnavailable}
+                <br />
+                {content[language].contactByEmail}
+                <a href="mailto:info.adalabtech@gmail.com" className="text-primary hover:underline">
+                  info.adalabtech@gmail.com
+                </a>
+              </>
+            }
+          />
         </div>
       </section>
     );
@@ -289,20 +298,7 @@ export function Contact() {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Get in <span className="gradient-text">Touch</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {content[language].subtitle}
-          </p>
-        </motion.div>
+        <SectionHeading index="07" en="Contact" label={'お問い合わせ'} sub={content[language].subtitle} />
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Info */}
