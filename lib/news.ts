@@ -20,6 +20,12 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
       content: 'QR コードの読み取りと生成をブラウザで行える「QRaft」（qraft.adalabtech.com）と、写真をスライドパズルやジグソーパズルにして遊べる「PuzzMe」（puzzme.adalabtech.com）を公開しました。どちらも登録不要・広告なしで、すぐに使えます。',
     },
     {
+      date: '2026-12-11',
+      type: 'announcement',
+      title: '弾幕アクションゲーム「BoolShoot」を公開しました',
+      content: '敵の弾幕を吸収してエネルギーに変え、スキルをクラフトして戦うアクションゲーム「BoolShoot」（boolshoot.adalabtech.com）を公開しました。ブラウザですぐに遊べて、スマホにも対応しています。Games ページからも遊べます。',
+    },
+    {
       date: '2026-06-12',
       type: 'announcement',
       title: '学習管理アプリ「adalab focus」を公開しました',
@@ -98,6 +104,12 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
       type: 'announcement',
       title: 'Web Apps "QRaft" and "PuzzMe" Released',
       content: 'We have released "QRaft" (qraft.adalabtech.com), which scans and creates QR codes right in your browser, and "PuzzMe" (puzzme.adalabtech.com), which turns your photos into sliding and jigsaw puzzles. Both are free to use with no sign-up and no ads.',
+    },
+    {
+      date: '2026-12-11',
+      type: 'announcement',
+      title: 'Bullet-Hell Action Game "BoolShoot" Released',
+      content: 'We have released "BoolShoot" (boolshoot.adalabtech.com), an action game where you absorb enemy bullets, turn them into energy, and craft skills to fight back. Play it right in your browser, on desktop or mobile. It is also listed on the Games page.',
     },
     {
       date: '2026-06-12',

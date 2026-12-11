@@ -68,6 +68,16 @@ const games: GameCard[] = [
     externalUrl:
       'https://puzzme.adalabtech.com/?utm_source=adalabtech&utm_medium=games&utm_campaign=games_list',
   },
+  {
+    id: 'boolshoot',
+    title: 'BoolShoot',
+    description:
+      '敵の弾幕を吸収してスキルをクラフト！避けるだけじゃない弾幕アクション。',
+    thumbnail: '/images/games/boolshoot-thumbnail.png',
+    isNew: true,
+    externalUrl:
+      'https://boolshoot.adalabtech.com/?utm_source=adalabtech&utm_medium=games&utm_campaign=games_list',
+  },
 ];
 
 const cardClassName =
