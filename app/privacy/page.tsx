@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
   const content = {
     ja: {
       title: 'プライバシーポリシー',
-      lastUpdated: '最終更新日: 2026年2月20日',
+      lastUpdated: '最終更新日: 2026年12月11日',
       sections: [
         {
           title: '収集する情報',
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: '各サービスでのデータ',
-          content: '• Rem bot: Discordサーバー内のコマンド使用履歴を一時保存（サーバー退出時に削除）\n• ブラウザ拡張機能: すべてのデータはローカル保存、外部送信なし\n• モバイルアプリ（Navi）: 下記「Navi プライバシーポリシー」をご参照ください',
+          content: '• Rem bot: Discordサーバー内のコマンド使用履歴を一時保存（サーバー退出時に削除）\n• ブラウザ拡張機能: すべてのデータはローカル保存、外部送信なし（Sumio で自分のAPIキーを設定した場合を除く。下記「Sumio プライバシーポリシー」参照）\n• モバイルアプリ（Navi）: 下記「Navi プライバシーポリシー」をご参照ください',
         },
         {
           title: '第三者への提供',
@@ -33,6 +33,25 @@ export default function PrivacyPolicyPage() {
         {
           title: 'お問い合わせ',
           content: 'プライバシーに関するご質問は info.adalabtech@gmail.com までお気軽にどうぞ。',
+        },
+      ],
+      sumioTitle: 'Sumio プライバシーポリシー',
+      sumioSections: [
+        {
+          title: '基本方針',
+          content: 'Sumio は、あなたが選んだ Web ページを要約する Chrome 拡張機能です。\n\n• サーバーを持たず、アカウント登録も不要です\n• 解析・広告・トラッキングは一切行いません\n• 初期設定では、要約はすべてパソコンの中で行われ、ページの内容は外部に送られません',
+        },
+        {
+          title: '要約の方法とデータの流れ',
+          content: '1. 端末内AI（初期設定）: Chrome に内蔵された AI（Gemini Nano）がパソコンの中で要約・質問への回答・クイズ作成を行います。\n2. 簡易要約: 端末内AIが使えないパソコンでは、文章から大事な文を抜き出す方式でパソコンの中だけで要約します。\n3. 自分の API キー（任意）: OpenAI / Google Gemini / Anthropic Claude の API キーを設定した場合に限り、要約・質問するページの本文と質問文が、ブラウザからそのサービスへ直接送られます。その場合は各サービスのプライバシーポリシーが適用されます。',
+        },
+        {
+          title: '端末に保存されるもの',
+          content: '設定、入力した API キー、要約履歴、最近の結果のキャッシュ（最大50件）をブラウザ内（chrome.storage.local）にだけ保存します。履歴とキャッシュは「履歴 > すべて削除」で消せます。Sumio をアンインストールするとすべて削除されます。シークレットウィンドウでは動作しません。',
+        },
+        {
+          title: '権限の利用目的',
+          content: '• activeTab / scripting: Sumio を開いた・要約を指示したページの本文を読み取り、要点の場所に印を付けるため（ページは書き換えません）\n• サイトへのアクセス（任意）: Chrome が読み取りを許可しない場合に、ボタンを押したときだけ許可を求めます。許可後も、読み取るのは要約などを指示したときだけです\n• sidePanel: 画面の横に表示するため\n• storage: 設定と履歴をローカルに保存するため\n• contextMenus: 右クリックの「要約」メニューのため',
         },
       ],
       naviTitle: 'Navi プライバシーポリシー',
@@ -73,7 +92,7 @@ export default function PrivacyPolicyPage() {
     },
     en: {
       title: 'Privacy Policy',
-      lastUpdated: 'Last Updated: February 20, 2026',
+      lastUpdated: 'Last Updated: December 11, 2026',
       sections: [
         {
           title: 'Information We Collect',
@@ -85,7 +104,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'Data in Our Services',
-          content: '• Rem bot: Temporarily stores command usage history within Discord servers (deleted when bot leaves)\n• Browser extensions: All data stored locally, nothing sent externally\n• Mobile apps (Navi): See "Navi Privacy Policy" section below',
+          content: '• Rem bot: Temporarily stores command usage history within Discord servers (deleted when bot leaves)\n• Browser extensions: All data stored locally, nothing sent externally (except when you add your own API key in Sumio; see "Sumio Privacy Policy" below)\n• Mobile apps (Navi): See "Navi Privacy Policy" section below',
         },
         {
           title: 'Third-Party Sharing',
@@ -94,6 +113,25 @@ export default function PrivacyPolicyPage() {
         {
           title: 'Contact',
           content: 'Privacy questions? Email us at info.adalabtech@gmail.com.',
+        },
+      ],
+      sumioTitle: 'Sumio Privacy Policy',
+      sumioSections: [
+        {
+          title: 'Core Principles',
+          content: 'Sumio is a Chrome extension that summarizes the web page you choose.\n\n• No servers and no account\n• No analytics, advertising or tracking\n• By default, summarization happens entirely on your computer and page content never leaves your device',
+        },
+        {
+          title: 'How Summaries Are Made',
+          content: '1. On-device AI (default): Chrome\'s built-in AI (Gemini Nano) runs on your computer for summaries, answers and quizzes.\n2. Basic summary: on computers that cannot run the on-device AI, Sumio picks the most important sentences locally.\n3. Your own API key (optional): only if you add an OpenAI / Google Gemini / Anthropic Claude API key, the page text and your question are sent directly from your browser to that provider, under its privacy policy.',
+        },
+        {
+          title: 'Stored on Your Device',
+          content: 'Settings, your API key, summary history and a cache of recent results (up to 50) are kept only in the browser (chrome.storage.local). Clear history and cache with "History > Clear all". Uninstalling Sumio removes everything. Sumio does not run in Incognito windows.',
+        },
+        {
+          title: 'Permissions',
+          content: '• activeTab / scripting: read the page you open Sumio on or ask it to summarize, and mark where the key points are (the page is not modified)\n• Site access (optional): requested only when you press the button after Chrome refuses to let Sumio read a page; even then a page is read only when you ask\n• sidePanel: show Sumio next to the page\n• storage: keep settings and history locally\n• contextMenus: the right-click "Summarize" menu',
         },
       ],
       naviTitle: 'Navi Privacy Policy',
@@ -174,6 +212,25 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
           ))}
+        </div>
+
+        {/* Sumio Privacy Policy */}
+        <div id="sumio" className="mt-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 holographic-text">
+            {t.sumioTitle}
+          </h2>
+          <div className="space-y-8">
+            {t.sumioSections.map((section, index) => (
+              <section key={index} className="glass rounded-xl p-6 border border-border">
+                <h3 className="text-2xl font-bold mb-4 text-neon-cyan">
+                  {section.title}
+                </h3>
+                <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
+                  {section.content}
+                </p>
+              </section>
+            ))}
+          </div>
         </div>
 
         {/* Navi Privacy Policy */}
