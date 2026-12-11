@@ -14,6 +14,12 @@ export interface NewsItem {
 export const newsData: Record<'ja' | 'en', NewsItem[]> = {
   ja: [
     {
+      date: '2026-12-11',
+      type: 'announcement',
+      title: 'Web アプリ「QRaft」「PuzzMe」を公開しました',
+      content: 'QR コードの読み取りと生成をブラウザで行える「QRaft」（qraft.adalabtech.com）と、写真をスライドパズルやジグソーパズルにして遊べる「PuzzMe」（puzzme.adalabtech.com）を公開しました。どちらも登録不要・広告なしで、すぐに使えます。',
+    },
+    {
       date: '2026-06-12',
       type: 'announcement',
       title: '学習管理アプリ「adalab focus」を公開しました',
@@ -87,6 +93,12 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
     },
   ],
   en: [
+    {
+      date: '2026-12-11',
+      type: 'announcement',
+      title: 'Web Apps "QRaft" and "PuzzMe" Released',
+      content: 'We have released "QRaft" (qraft.adalabtech.com), which scans and creates QR codes right in your browser, and "PuzzMe" (puzzme.adalabtech.com), which turns your photos into sliding and jigsaw puzzles. Both are free to use with no sign-up and no ads.',
+    },
     {
       date: '2026-06-12',
       type: 'announcement',

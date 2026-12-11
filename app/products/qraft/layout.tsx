@@ -5,7 +5,7 @@ const baseUrl = 'https://adalabtech.com';
 export const metadata: Metadata = {
   title: 'QRaft - QRコードユーティリティ',
   description: 'QRaftは、QRコードの読み取り・生成・保存を素早く行えるオールインワンアプリ。Wi-FiのQRコード化や履歴管理も可能です。',
-  keywords: ['QRコード', 'QRコードリーダー', 'QRコード生成', 'Wi-Fi QR', 'バーコード', 'スキャナー', 'Android', 'iOS'],
+  keywords: ['QRコード', 'QRコードリーダー', 'QRコード生成', 'Wi-Fi QR', 'バーコード', 'スキャナー', 'PWA', '広告なし'],
   alternates: {
     canonical: `${baseUrl}/products/qraft`,
   },

@@ -58,11 +58,11 @@ const faqsData = {
   ja: [
     {
       q: '対応デバイスは？',
-      a: 'Android 8.0以上、iOS 14以上のデバイスに対応予定です。',
+      a: 'PC・スマホのブラウザで使えます（qraft.adalabtech.com）。ホーム画面に追加するとアプリのように起動できます。',
     },
     {
       q: '無料で使えますか？',
-      a: 'はい、基本機能はすべて無料でご利用いただけます。',
+      a: 'はい、すべての機能を無料で使えます。広告もありません。',
     },
     {
       q: 'どんな種類のQRコードに対応していますか？',
@@ -72,11 +72,11 @@ const faqsData = {
   en: [
     {
       q: 'What devices are supported?',
-      a: 'Planned to support Android 8.0+ and iOS 14+ devices.',
+      a: 'It runs in any modern browser on PC or phone (qraft.adalabtech.com). Add it to your home screen to launch it like an app.',
     },
     {
       q: 'Is it free to use?',
-      a: 'Yes, all basic features are free to use.',
+      a: 'Yes, every feature is free, with no ads.',
     },
     {
       q: 'What types of QR codes are supported?',

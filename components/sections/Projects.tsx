@@ -214,7 +214,7 @@ export function Projects() {
           className="text-center mt-12"
         >
           <p className="text-muted-foreground mb-4">
-            このほか Rem bot・Navi・Sumio・QRaft などを開発中です。
+            このほか QRaft・PuzzMe などのツールも公開しています。
           </p>
           <Link
             href="/products"

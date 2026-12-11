@@ -54,9 +54,19 @@ const productsData = {
       slug: 'qraft',
       name: 'QRaft',
       tagline: 'QRコードユーティリティ',
-      description: 'QRコードの読み取り・生成・保存を素早く行えるオールインワンアプリ',
+      description: 'QRコードの読み取りと生成をブラウザで。広告なし・登録なし、すべて端末内で処理します',
       image: '/images/products/QRaft.png',
-      features: ['高速読み取り', 'Wi-Fi QR生成', '履歴保存', 'バッチ処理'],
+      features: ['カメラ読み取り', 'Wi-Fi QR生成', 'CSV一括生成', '印刷レイアウト'],
+      externalUrl: 'https://qraft.adalabtech.com',
+    },
+    {
+      slug: 'puzzme',
+      name: 'PuzzMe',
+      tagline: '写真をパズルに',
+      description: '好きな写真をスライドパズルやジグソーパズルにして遊べる Web アプリ。登録なしで、ブラウザだけで遊べます',
+      image: '/images/products/PuzzMe.png',
+      features: ['スライド', 'ジグソー', '4段階の難易度', '実績・ベストタイム'],
+      externalUrl: 'https://puzzme.adalabtech.com',
     },
   ],
   en: [
@@ -105,9 +115,19 @@ const productsData = {
       slug: 'qraft',
       name: 'QRaft',
       tagline: 'QR Code Utility',
-      description: 'An all-in-one app for quick QR code reading, generation, and saving',
+      description: 'Scan and create QR codes in your browser. No ads, no sign-up, everything stays on your device',
       image: '/images/products/QRaft.png',
-      features: ['Fast Scan', 'Wi-Fi QR', 'History', 'Batch Processing'],
+      features: ['Camera scan', 'Wi-Fi QR', 'CSV bulk export', 'Print layouts'],
+      externalUrl: 'https://qraft.adalabtech.com',
+    },
+    {
+      slug: 'puzzme',
+      name: 'PuzzMe',
+      tagline: 'Turn Photos into Puzzles',
+      description: 'A web app that turns your photos into sliding and jigsaw puzzles. No sign-up, plays right in the browser',
+      image: '/images/products/PuzzMe.png',
+      features: ['Sliding', 'Jigsaw', '4 difficulty levels', 'Achievements'],
+      externalUrl: 'https://puzzme.adalabtech.com',
     },
   ],
 };
@@ -119,7 +139,8 @@ const productStatus: Record<string, 'live' | 'dev'> = {
   sumio: 'dev',
   rem: 'dev',
   navi: 'dev',
-  qraft: 'dev',
+  qraft: 'live',
+  puzzme: 'live',
 };
 
 export default function ProductsPage() {
