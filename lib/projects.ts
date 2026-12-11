@@ -166,9 +166,9 @@ export const PROJECTS: Project[] = [
     id: '5',
     title: 'QRaft',
     description:
-      'QRコードの読み取りと生成をブラウザで。広告なし・すべて端末内で処理する Web アプリ。',
+      '期限切れしない・パスワードを送らないQRコードアプリ。作ったQRはその場で読み取り確認、読んだURLは詐欺サイトチェック。',
     longDescription:
-      'カメラを向けるだけでQRコードを読み取り、Wi-Fi・URL・連絡先などのQRコードを作れます。CSV からの一括生成や印刷用レイアウトにも対応。通信もトラッキングもなく、履歴はブラウザ内にだけ保存します。',
+      'カメラを向けるだけでQRコードを読み取り、Wi-Fi・URL・連絡先などのQRコードを作れます。サーバーを経由しないので、作ったQRが期限切れや有料化で使えなくなることはありません。Wi-Fi のパスワードも端末の外に出ません。作った直後にその場で読み取って中身を確認し、読み取ったURLは偽サイト・短縮URLなどをチェックしてから開きます。お店や民泊向けに、日本語・英語・中国語・韓国語の Wi-Fi 案内ポスター（PDF）も作れます。',
     category: 'web',
     image: '/images/products/QRaft.png',
     technologies: ['Next.js', 'TypeScript', 'html5-qrcode', 'qr-code-styling', 'PWA'],

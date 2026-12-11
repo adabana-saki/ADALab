@@ -10,7 +10,6 @@ import { SkipToContent } from '@/components/SkipToContent';
 import { KeyboardShortcutsHelper } from '@/components/KeyboardShortcutsHelper';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
-import { Technologies } from '@/components/sections/Technologies';
 import { GamesHighlight } from '@/components/sections/GamesHighlight';
 import { Projects } from '@/components/sections/Projects';
 import { News } from '@/components/sections/News';
@@ -74,10 +73,6 @@ export function HomeContent({ latestPosts }: HomeContentProps) {
           e.preventDefault();
           scrollToSection('about');
           break;
-        case 't':
-          e.preventDefault();
-          scrollToSection('technologies');
-          break;
         case 'p':
           e.preventDefault();
           scrollToSection('projects');
@@ -133,11 +128,10 @@ export function HomeContent({ latestPosts }: HomeContentProps) {
       <Navigation />
       <main id="main-content" tabIndex={-1} className="focus:outline-none relative z-10">
         <Hero />
-        <About />
         <Projects />
-        <LatestBlog posts={latestPosts} />
         <GamesHighlight />
-        <Technologies />
+        <About />
+        <LatestBlog posts={latestPosts} />
         <News />
         <FAQ />
         <Contact />

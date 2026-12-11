@@ -29,7 +29,7 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
       date: '2026-12-11',
       type: 'announcement',
       title: 'Chrome 拡張機能「Sumio」を公開します',
-      content: '読んでいるページをサイドパネルで要約し、内容について質問したり、理解度をクイズで確かめたりできる Chrome 拡張機能「Sumio」を公開します。Chrome 内蔵の AI を使って端末内で処理するため、サーバーやアカウントは不要で無料です。判例・法律モードや Anki カードの書き出しにも対応しています。現在 Chrome ウェブストアへの申請を準備中です。詳しくは製品ページをご覧ください。',
+      content: '読んでいるページをサイドパネルで要約し、内容について質問したり、理解度をクイズで確かめたりできる Chrome 拡張機能「Sumio」を公開します。Chrome 内蔵の AI を使って端末内で処理するため、サーバーやアカウントは不要で無料です。判例・法律モードや Anki カードの書き出しにも対応しています。現在 Chrome ウェブストアで審査中です。詳しくは製品ページをご覧ください。',
     },
     {
       date: '2026-06-12',
@@ -121,7 +121,7 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
       date: '2026-12-11',
       type: 'announcement',
       title: 'Introducing the Chrome Extension "Sumio"',
-      content: 'We are releasing "Sumio", a Chrome side-panel extension that summarizes the page you are reading, answers questions about it, and quizzes you to check your understanding. It runs on your computer with Chrome\'s built-in AI, so it needs no server or account and is free. It also offers a law mode for case study and Anki card export. Chrome Web Store submission is in preparation. See the product page for details.',
+      content: 'We are releasing "Sumio", a Chrome side-panel extension that summarizes the page you are reading, answers questions about it, and quizzes you to check your understanding. It runs on your computer with Chrome\'s built-in AI, so it needs no server or account and is free. It also offers a law mode for case study and Anki card export. It is currently under review on the Chrome Web Store. See the product page for details.',
     },
     {
       date: '2026-06-12',

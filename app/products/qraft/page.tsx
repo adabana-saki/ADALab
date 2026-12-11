@@ -4,52 +4,52 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { Zap, Wifi, History, Layers, ArrowLeft } from 'lucide-react';
+import { Infinity as InfinityIcon, Wifi, ShieldCheck, BadgeCheck, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const featuresData = {
   ja: [
     {
-      icon: Zap,
-      title: '高速読み取り',
-      description: 'カメラを向けるだけで瞬時に認識。複数のQRコードも連続スキャン可能。',
+      icon: InfinityIcon,
+      title: '期限切れしない',
+      description: 'サーバーを経由しないQRなので、あとから有料化や期限切れで使えなくなることがありません。',
     },
     {
       icon: Wifi,
-      title: 'Wi-Fi QR生成',
-      description: 'Wi-Fi接続情報をQRコード化。友人やゲストへの共有が簡単に。',
+      title: 'Wi-Fiはかざすだけ',
+      description: 'パスワードは端末の外に出しません。お店や民泊向けに4か国語の案内ポスター（PDF）も作れます。',
     },
     {
-      icon: History,
-      title: '履歴保存',
-      description: 'スキャン・生成したQRコードを自動保存。いつでも再利用可能。',
+      icon: ShieldCheck,
+      title: 'QR詐欺チェック',
+      description: '読み取ったURLを開く前に、なりすましドメインや短縮URLなどを端末内でチェックします。',
     },
     {
-      icon: Layers,
-      title: 'バッチ処理',
-      description: '複数のQRコードを一括生成。ビジネス利用にも対応。',
+      icon: BadgeCheck,
+      title: '読み取り確認つき',
+      description: '作ったQRをその場で読み取り、中身が入力どおりか確かめます。CSVからの一括生成にも対応。',
     },
   ],
   en: [
     {
-      icon: Zap,
-      title: 'Fast Scanning',
-      description: 'Instant recognition just by pointing the camera. Continuous scanning of multiple QR codes.',
+      icon: InfinityIcon,
+      title: 'Never expires',
+      description: 'Static QR codes with no redirect server, so they never stop working or get paywalled later.',
     },
     {
       icon: Wifi,
-      title: 'Wi-Fi QR Generation',
-      description: 'Convert Wi-Fi connection info to QR code. Easy sharing with friends and guests.',
+      title: 'Tap-to-join Wi-Fi',
+      description: 'Your password never leaves the device. Print a guest poster in Japanese, English, Chinese and Korean.',
     },
     {
-      icon: History,
-      title: 'History Saving',
-      description: 'Automatically save scanned and generated QR codes. Reuse anytime.',
+      icon: ShieldCheck,
+      title: 'QR scam check',
+      description: 'Scanned links are checked on-device for lookalike domains, shorteners and more before opening.',
     },
     {
-      icon: Layers,
-      title: 'Batch Processing',
-      description: 'Generate multiple QR codes at once. Ready for business use.',
+      icon: BadgeCheck,
+      title: 'Verified on creation',
+      description: 'Each QR code is read back right after you make it to confirm it works. Bulk CSV generation too.',
     },
   ],
 };
@@ -93,14 +93,14 @@ export default function QRaftPage() {
   const content = {
     ja: {
       backToProducts: '製品一覧に戻る',
-      tagline: 'QRコードをもっと便利に',
+      tagline: '期限切れしない、だまされないQRコード',
       comingSoon: 'Coming Soon',
       featuresTitle: '機能',
       faqTitle: 'よくある質問',
     },
     en: {
       backToProducts: 'Back to Products',
-      tagline: 'Make QR codes more convenient',
+      tagline: 'QR codes that never expire, and never fool you',
       comingSoon: 'Coming Soon',
       featuresTitle: 'Features',
       faqTitle: 'FAQ',

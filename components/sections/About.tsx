@@ -5,9 +5,6 @@ import { WifiOff, SlidersHorizontal, Hand, MessageSquare } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { QiitaFeed } from '../QiitaFeed';
-import { GitHubContributions } from '../GitHubContributions';
-import { WakaTimeStats } from '../WakaTimeStats';
-import { WakaTimeProjects } from '../WakaTimeProjects';
 
 // 作るときに決めているルール（一人称・言い切り）
 const rulesData = {
@@ -49,7 +46,8 @@ const rulesData = {
 
 // サイトに嘘の数字を置かないため、実際に稼働している事実だけを表示
 const stats = [
-  { value: 2, suffix: '', label: 'Live' },
+  // 公開中: adalab focus / adalab shield / QRaft / PuzzMe / BoolShoot（ゲーム一覧の各ゲームは除く）
+  { value: 5, suffix: '', label: 'Live' },
   { value: 2025, suffix: '', label: 'Since' },
   { value: 1, suffix: '', label: 'Developer' },
 ];
@@ -218,51 +216,16 @@ export function About() {
             </div>
           </motion.div>
 
-          {/* GitHub Stats & Contributions */}
+          {/* 技術ブログ（Qiita） */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="col-span-1 md:col-span-6 lg:col-span-12 h-full"
+            className="col-span-1 md:col-span-6 lg:col-span-12"
           >
-            <div className="h-full">
-              <GitHubContributions />
-            </div>
+            <QiitaFeed />
           </motion.div>
-
-          {/* WakaTime & Qiita/Projects */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="col-span-1 md:col-span-3 lg:col-span-6"
-          >
-            <WakaTimeStats />
-          </motion.div>
-
-          <div className="col-span-1 md:col-span-3 lg:col-span-6 flex flex-col gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 1.0 }}
-              className="flex-1"
-            >
-              <QiitaFeed />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 1.1 }}
-              className="flex-1"
-            >
-              <WakaTimeProjects />
-            </motion.div>
-          </div>
         </div>
       </div>
     </section>
