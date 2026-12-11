@@ -18,9 +18,20 @@
 
 ## Overview
 
-ADA Labの公式Webサイト。個人開発チームのポートフォリオサイトとして、プロダクト紹介・技術ブログ・ブラウザゲームを提供しています。
+ADA Lab の公式 Web サイトです。ADA Lab は、自分が困ったものを自分のために作っている個人開発で、このサイトではプロダクト紹介・技術ブログ・ブラウザゲームを公開しています。
 
 **運営**: Adabana Saki
+
+## Products
+
+| プロダクト | 種類 | 概要 | 状態 |
+|---|---|---|---|
+| [adalab focus](https://study.adalabtech.com) | PWA | TODO・ポモドーロ・学習記録・統計・カウントダウンをまとめた集中管理アプリ | 公開中 |
+| [adalab shield](https://adalabtech.com/products/adalab-shield) | ブラウザ拡張 | adalab focus と連携し、フォーカス中だけ誘惑サイトをブロック | ストア申請準備中 |
+| [Sumio](https://adalabtech.com/products/sumio) | Chrome 拡張 | Chrome 内蔵 AI で読んでいるページを要約・質問・クイズ（端末内処理） | ストア申請準備中 |
+| [Games](https://adalabtech.com/games) | Web | テトリス・2048・Snake・Typing・マインスイーパー・リバーシ（オンライン対戦対応） | 公開中 |
+
+開発の裏側は [ブログ](https://adalabtech.com/blog) の連載（adalab focus 開発記、Sumio 開発記、リバーシ開発の舞台裏）で書いています。
 
 ## Architecture
 
@@ -97,7 +108,7 @@ Next.js の `output: 'export'` を使用した完全静的サイト。サーバ�
 
 - **Product Showcase** - プロダクト紹介ページ
 - **Tech Blog** - Markdown対応の技術ブログ
-- **Browser Games** - テトリスなどのミニゲーム
+- **Browser Games** - 6 種類のミニゲーム（ランキング・実績・オンライン対戦）
 - **Multilingual** - 日本語/英語対応
 
 ### Blog Features
