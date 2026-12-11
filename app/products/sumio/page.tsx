@@ -4,52 +4,52 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { Zap, Globe, History, Sparkles, ArrowLeft } from 'lucide-react';
+import { ShieldCheck, MessageCircleQuestion, History, Sparkles, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const featuresData = {
   ja: [
     {
-      icon: Zap,
-      title: 'ワンクリック要約',
-      description: 'ボタンひとつでページ全体をAIが要約。複雑な操作は一切不要。',
+      icon: ShieldCheck,
+      title: 'パソコンの中だけで要約',
+      description: 'Chromeに内蔵されたAIで要約します。ページの内容は外に送られず、アカウント登録も料金も不要です。',
+    },
+    {
+      icon: MessageCircleQuestion,
+      title: 'ページについて質問',
+      description: '「結論は？」「料金は？」など、読んでいるページの内容について質問できます。',
     },
     {
       icon: Sparkles,
-      title: 'AIモデル選択',
-      description: 'ChatGPT、Claude、Geminiなど、お好みのAIモデルを選択可能。',
-    },
-    {
-      icon: Globe,
-      title: '多言語対応',
-      description: '英語のページも日本語で要約。言語の壁を越えて情報収集。',
+      title: '理解度クイズ',
+      description: '読んだ内容から4択クイズを自動で作成。勉強や資料の読み込みに便利です。',
     },
     {
       icon: History,
-      title: '要約履歴',
-      description: '過去の要約をいつでも確認。後から見返すのも簡単。',
+      title: '履歴と書き出し',
+      description: '要約は履歴に残り、検索やMarkdownでの書き出しができます。',
     },
   ],
   en: [
     {
-      icon: Zap,
-      title: 'One-click Summary',
-      description: 'AI summarizes the entire page with one button. No complex operations needed.',
+      icon: ShieldCheck,
+      title: 'Runs on your computer',
+      description: 'Summaries are made by the AI built into Chrome. Page content stays on your device. No account, no cost.',
+    },
+    {
+      icon: MessageCircleQuestion,
+      title: 'Ask about the page',
+      description: 'Ask follow-up questions like "What is the conclusion?" about the page you are reading.',
     },
     {
       icon: Sparkles,
-      title: 'AI Model Selection',
-      description: 'Choose your preferred AI model: ChatGPT, Claude, Gemini, and more.',
-    },
-    {
-      icon: Globe,
-      title: 'Multi-language Support',
-      description: 'Summarize English pages in Japanese. Gather information beyond language barriers.',
+      title: 'Comprehension quiz',
+      description: 'Automatically turns what you read into a multiple-choice quiz. Great for studying.',
     },
     {
       icon: History,
-      title: 'Summary History',
-      description: 'Access past summaries anytime. Easy to review later.',
+      title: 'History & export',
+      description: 'Summaries are saved to history, searchable and exportable as Markdown.',
     },
   ],
 };
@@ -57,30 +57,30 @@ const featuresData = {
 const faqsData = {
   ja: [
     {
-      q: 'APIキーは必要ですか？',
-      a: 'はい、お好みのAIサービス（OpenAI、Anthropic等）のAPIキーが必要になる予定です。',
+      q: 'お金やAPIキーは必要ですか？',
+      a: '不要です。Chromeに内蔵されたAIを使うので無料で使えます。より高品質にしたい場合だけ、ご自身のOpenAI・Gemini・ClaudeのAPIキーを登録することもできます。',
     },
     {
-      q: '対応予定のブラウザは？',
-      a: 'Chrome、Firefox、Edge への対応を予定しています。',
+      q: '内蔵AIが使えないパソコンでは？',
+      a: 'ページから重要な文を抜き出す「簡易要約」に自動で切り替わります。こちらもパソコンの中だけで動きます。',
     },
     {
       q: 'データはどこに保存されますか？',
-      a: '要約データは端末内にローカル保存し、外部サーバーには送信しない設計を予定しています。',
+      a: '設定と履歴はブラウザの中にだけ保存されます。Sumioはサーバーを持たず、解析やトラッキングも行いません。',
     },
   ],
   en: [
     {
-      q: 'Will I need an API key?',
-      a: 'Yes, you\'ll need an API key from your preferred AI service (OpenAI, Anthropic, etc.).',
+      q: 'Do I need to pay or bring an API key?',
+      a: 'No. Sumio uses the AI built into Chrome for free. Optionally, you can add your own OpenAI, Gemini or Claude key for higher quality.',
     },
     {
-      q: 'Which browsers will be supported?',
-      a: 'Chrome, Firefox, and Edge are planned.',
+      q: 'What if my computer cannot run the built-in AI?',
+      a: 'Sumio switches to a basic summary that picks the most important sentences, also entirely on your device.',
     },
     {
-      q: 'Where will data be stored?',
-      a: 'Summary data is planned to be stored locally on your device and not sent to external servers.',
+      q: 'Where is my data stored?',
+      a: 'Settings and history stay in your browser. Sumio has no servers and no analytics or tracking.',
     },
   ],
 };
@@ -93,14 +93,14 @@ export default function SumioPage() {
   const content = {
     ja: {
       backToProducts: '製品一覧に戻る',
-      tagline: '長文記事も3行で把握',
+      tagline: '読んでいるページを、パソコンの中のAIで要約',
       comingSoon: 'Coming Soon',
       featuresTitle: '機能',
       faqTitle: 'よくある質問',
     },
     en: {
       backToProducts: 'Back to Products',
-      tagline: 'Understand long articles in 3 lines',
+      tagline: 'Summarize the page you are reading with on-device AI',
       comingSoon: 'Coming Soon',
       featuresTitle: 'Features',
       faqTitle: 'FAQ',

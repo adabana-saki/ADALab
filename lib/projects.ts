@@ -72,17 +72,17 @@ export const PROJECTS: Project[] = [
     description:
       '閲覧中のWebページをAIが要約。長文記事も数行で把握できるブラウザ拡張機能。',
     longDescription:
-      'ワンクリックでページ全体をAIが要約。ChatGPT、Claude、Geminiなど複数のAIモデルに対応し、長文記事も3行で把握できます。多言語対応で、英語のページも日本語で要約可能。',
+      'Chromeに内蔵されたAIで、読んでいるページをパソコンの中だけで要約。サーバーを持たないので無料・データは外に出ません。ページへの質問や理解度クイズにも対応し、任意で自分のAPIキー（OpenAI/Gemini/Claude）も使えます。',
     category: 'web',
     image: '/images/products/Sumio.png',
-    technologies: ['TypeScript', 'Chrome Extension API', 'OpenAI API', 'Anthropic API'],
+    technologies: ['JavaScript', 'Chrome Extension (MV3)', 'Chrome Built-in AI', 'Gemini Nano'],
     features: [
       'ワンクリック要約',
-      'AIモデル選択',
+      '端末内AI（無料）',
+      'ページへの質問',
+      '理解度クイズ',
+      '要約履歴・書き出し',
       '多言語対応',
-      '要約履歴',
-      'カスタムプロンプト',
-      'オフライン履歴',
     ],
     gradient: 'from-emerald-500 to-teal-500',
     duration: '開発中',
@@ -90,8 +90,8 @@ export const PROJECTS: Project[] = [
     role: 'フルスタック開発',
     challenges: [
       '様々なWebサイトからのコンテンツ抽出',
-      'APIコスト最適化',
-      'プライバシー保護',
+      'サーバー不要の構成（運用コストゼロ）',
+      'プライバシー保護（端末内処理）',
     ],
     results: [
       'Coming Soon',

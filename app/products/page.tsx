@@ -30,9 +30,9 @@ const productsData = {
       slug: 'sumio',
       name: 'Sumio',
       tagline: 'AI要約アシスタント',
-      description: '閲覧中のWebページをAIが瞬時に要約。情報収集を効率化するブラウザ拡張機能',
+      description: '閲覧中のWebページをChrome内蔵AIで要約。データは外に出ず、無料で使えるブラウザ拡張機能',
       image: '/images/products/Sumio.png',
-      features: ['AI要約', 'ワンクリック', '多言語対応', '要約履歴'],
+      features: ['端末内AI', 'ページに質問', '理解度クイズ', '要約履歴'],
     },
     {
       slug: 'rem',
@@ -81,9 +81,9 @@ const productsData = {
       slug: 'sumio',
       name: 'Sumio',
       tagline: 'AI Summary Assistant',
-      description: 'AI instantly summarizes web pages you\'re viewing. Browser extension for efficient information gathering',
+      description: 'Summarizes the page you are viewing with Chrome\'s built-in AI. Private and free',
       image: '/images/products/Sumio.png',
-      features: ['AI Summary', 'One-click', 'Multi-language', 'History'],
+      features: ['On-device AI', 'Ask the page', 'Quiz', 'History'],
     },
     {
       slug: 'rem',
