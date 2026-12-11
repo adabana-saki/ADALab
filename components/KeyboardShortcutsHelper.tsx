@@ -9,7 +9,6 @@ const shortcutsData = {
   ja: [
     { keys: ['H'], description: 'ホームへ移動' },
     { keys: ['A'], description: 'About セクションへ移動' },
-    { keys: ['T'], description: 'Technologies セクションへ移動' },
     { keys: ['P'], description: 'Projects セクションへ移動' },
     { keys: ['N'], description: 'News セクションへ移動' },
     { keys: ['F'], description: 'FAQ セクションへ移動' },
@@ -21,7 +20,6 @@ const shortcutsData = {
   en: [
     { keys: ['H'], description: 'Go to Home' },
     { keys: ['A'], description: 'Go to About section' },
-    { keys: ['T'], description: 'Go to Technologies section' },
     { keys: ['P'], description: 'Go to Projects section' },
     { keys: ['N'], description: 'Go to News section' },
     { keys: ['F'], description: 'Go to FAQ section' },

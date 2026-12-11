@@ -10,7 +10,7 @@ import { PROJECTS } from '@/lib/projects';
 import { useTheme } from '@/contexts/ThemeContext';
 
 // トップには今すぐ使えるものだけ載せる（開発中は /products へ）
-const FEATURED_IDS = ['0', '1']; // adalab focus / adalab shield
+const FEATURED_IDS = ['0', '1', '5']; // adalab focus / adalab shield / QRaft
 const featuredProjects = PROJECTS.filter((p) => FEATURED_IDS.includes(p.id));
 
 export function Projects() {
@@ -47,7 +47,7 @@ export function Projects() {
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {featuredProjects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -214,7 +214,7 @@ export function Projects() {
           className="text-center mt-12"
         >
           <p className="text-muted-foreground mb-4">
-            このほか QRaft・PuzzMe などのツールも公開しています。
+            このほか画像パズル PuzzMe や、ブラウザゲームも公開しています。
           </p>
           <Link
             href="/products"
