@@ -11,8 +11,8 @@ const config: Config = {
     extend: {
       fontFamily: {
         orbitron: ['var(--font-orbitron)', 'sans-serif'],
-        grotesk: ['var(--font-geist)', 'var(--font-noto-jp)', 'sans-serif'],
-        sans: ['var(--font-geist)', 'var(--font-noto-jp)', 'system-ui', 'sans-serif'],
+        grotesk: ['var(--font-geist-sans)', 'var(--font-noto-jp)', 'sans-serif'],
+        sans: ['var(--font-geist-sans)', 'var(--font-noto-jp)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'var(--font-noto-jp)', 'ui-monospace', 'monospace'],
         jp: ['var(--font-noto-jp)', 'sans-serif'],
       },
