@@ -13,16 +13,16 @@ export default function CompanyInfoPage() {
   const content = {
     ja: {
       title: 'About ADA Lab',
-      subtitle: '自分が困ったものを、自分のために。',
+      subtitle: 'ご依頼の開発も、作りたいサービスも。幅広い分野 × AI を追いかける開発ラボです。',
       info: [
-        { icon: Code, label: '運営', value: '個人開発' },
+        { icon: Code, label: '活動', value: '受託開発・自社サービス・AI 研究' },
         { icon: Calendar, label: '活動開始', value: '2025年' },
         { icon: Mail, label: 'メール', value: 'info.adalabtech@gmail.com' },
       ],
       sections: [
         {
           title: 'ADA Labとは',
-          content: 'ADA Labは、日常の「あったらいいな」を形にする個人開発です。\n\n使いやすさとシンプルさを大切に、自分が本当に欲しいと思えるアプリを作っています。',
+          content: 'ADA Lab は、お客様のご依頼に沿ったサービス開発と、自分たちが作りたいサービスづくりを自由に行っている開発ラボ（組織）です。\n\nAI 駆動開発・AI が自律的に運用する SNS 戦略の研究・3D モデリングなど、幅広い分野 × AI を追求しています。',
         },
         {
           title: '開発スタイル',
@@ -44,16 +44,16 @@ export default function CompanyInfoPage() {
     },
     en: {
       title: 'About ADA Lab',
-      subtitle: 'The things I got stuck on, built for myself.',
+      subtitle: 'Client work and our own services — a lab exploring many fields × AI.',
       info: [
-        { icon: Code, label: 'Operation', value: 'Independent Development' },
+        { icon: Code, label: 'Work', value: 'Client work, own services, AI research' },
         { icon: Calendar, label: 'Started', value: '2025' },
         { icon: Mail, label: 'Email', value: 'info.adalabtech@gmail.com' },
       ],
       sections: [
         {
           title: 'What is ADA Lab',
-          content: 'ADA Lab is a one-person project that turns everyday "nice to haves" into real tools.\n\nI focus on usability and simplicity, building the apps I genuinely want to use myself.',
+          content: 'ADA Lab is a development lab that builds services to match client requests, and freely builds the services we want to make ourselves.\n\nWe explore many fields × AI: AI-driven development, research into AI-run social media strategy, 3D modeling and more.',
         },
         {
           title: 'Development Style',
@@ -83,44 +83,33 @@ export default function CompanyInfoPage() {
       <div className="min-h-screen bg-background">
         <PageHeader eyebrow="Profile" en="About" label={t.title} sub={t.subtitle} />
 
-      <div className="container mx-auto px-4 pt-12 pb-16 max-w-4xl">
+      <div className="container mx-auto px-4 pt-12 pb-24">
 
 
-        {/* Info Cards */}
-        <div className="grid gap-4 mb-12">
-          {t.info.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={index}
-                className="border-t border-foreground/15 py-4 flex items-center gap-4"
-              >
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-sm text-muted-foreground mb-1">{item.label}</p>
-                  <p className="text-lg font-semibold">{item.value}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        {/* 基本情報（キー / 値の行） */}
+        <dl className="mb-16 border-b border-foreground/15">
+          {t.info.map((item) => (
+            <div key={item.label} className="grid gap-1 border-t border-foreground/15 py-5 md:grid-cols-12 md:gap-8">
+              <dt className="font-mono text-sm text-muted-foreground md:col-span-4">{item.label}</dt>
+              <dd className="text-lg font-semibold break-all md:col-span-8">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
 
-        {/* Content Sections */}
-        <div className="space-y-10">
+        {/* 本文（左に見出し、右に本文） */}
+        <div className="border-b border-foreground/15">
           {t.sections.map((section, index) => (
-            <section key={index} className="border-t border-foreground/15 pt-6">
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4">
-                {section.title}
-              </h2>
-              <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
+            <section key={index} className="grid gap-4 border-t border-foreground/15 py-10 md:grid-cols-12 md:gap-8 md:py-14">
+              <div className="md:col-span-4">
+                <span className="font-mono text-sm text-primary">{String(index + 1).padStart(2, '0')}</span>
+                <h2 className="mt-2 text-2xl md:text-3xl font-bold leading-snug">{section.title}</h2>
+              </div>
+              <p className="md:col-span-8 max-w-[38em] whitespace-pre-line text-base md:text-[17px] leading-[1.95] text-foreground/85">
                 {section.content}
               </p>
             </section>
           ))}
         </div>
-
       </div>
       </div>
       <Footer />

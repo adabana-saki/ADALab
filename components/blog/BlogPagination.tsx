@@ -84,12 +84,12 @@ export function BlogPagination({
       aria-label="ページネーション"
     >
       {/* メインページネーション */}
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
         {/* 最初へ */}
         <button
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
-          className="p-2 rounded-lg border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+          className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
           aria-label="最初のページへ"
         >
           <ChevronsLeft className="w-4 h-4" />
@@ -99,7 +99,7 @@ export function BlogPagination({
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="flex items-center gap-1 px-3 py-2 rounded-lg border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+          className="flex items-center gap-1 px-4 h-10 rounded-full border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
           aria-label="前のページへ"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -120,9 +120,9 @@ export function BlogPagination({
               <button
                 key={page}
                 onClick={() => onPageChange(page)}
-                className={`min-w-[40px] h-10 rounded-lg font-medium transition-all duration-200 cursor-pointer ${
+                className={`min-w-[40px] h-10 rounded-full font-mono font-medium transition-all duration-200 cursor-pointer ${
                   currentPage === page
-                    ? 'bg-primary text-primary-foreground shadow-md'
+                    ? 'bg-foreground text-background'
                     : 'border border-border bg-background hover:bg-muted hover:border-primary/50'
                 }`}
                 aria-label={`${page}ページへ`}
@@ -138,7 +138,7 @@ export function BlogPagination({
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="flex items-center gap-1 px-3 py-2 rounded-lg border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+          className="flex items-center gap-1 px-4 h-10 rounded-full border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
           aria-label="次のページへ"
         >
           <span className="hidden sm:inline text-sm">次へ</span>
@@ -149,7 +149,7 @@ export function BlogPagination({
         <button
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
-          className="p-2 rounded-lg border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+          className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
           aria-label="最後のページへ"
         >
           <ChevronsRight className="w-4 h-4" />
@@ -171,7 +171,7 @@ export function BlogPagination({
               onBlur={() => setIsJumpFocused(false)}
               onKeyDown={handleJumpKeyDown}
               placeholder={`1-${totalPages}`}
-              className="w-20 px-3 py-2 rounded-lg border border-border bg-background text-center text-sm focus:outline-none"
+              className="w-20 px-4 h-10 rounded-full border border-border bg-background text-center text-sm focus:outline-none"
               aria-label="ページ番号を入力"
             />
           </div>

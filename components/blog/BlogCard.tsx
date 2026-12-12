@@ -98,7 +98,7 @@ export function BlogCard({
           transition={{ duration: 0.5 }}
           className="relative border-y border-foreground/15 py-10 md:py-14"
         >
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">
             <span className="text-primary">{isNewPost ? 'New — Latest' : 'Latest'}</span>
             <span>{formatDotDate(post.date)}</span>
             {post.category && <span>{post.category}</span>}
@@ -139,11 +139,11 @@ export function BlogCard({
     return (
       <Link href={`/blog/${post.slug}`} className="group block border-t border-foreground/15 focus-visible:outline-none focus-visible:bg-foreground/5">
         <article className="grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-2 py-6 md:grid-cols-[8.5rem_9rem_1fr_auto] md:py-7">
-          <span className="col-span-2 flex items-center gap-3 font-grotesk text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground md:col-span-1 md:pt-1.5 md:text-sm">
+          <span className="col-span-2 flex items-center gap-3 font-mono text-xs  uppercase tracking-[0.06em] text-muted-foreground md:col-span-1 md:pt-1.5 md:text-sm">
             {formatDotDate(post.date)}
             {isNewPost && <span className="text-primary md:hidden">New</span>}
           </span>
-          <span className="hidden md:block pt-1.5 font-grotesk text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+          <span className="hidden md:block pt-1.5 font-mono text-xs  uppercase tracking-[0.06em] text-muted-foreground">
             {post.category || '—'}
             {isNewPost && <span className="mt-1 block text-primary">New</span>}
           </span>

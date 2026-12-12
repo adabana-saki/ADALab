@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Audiowide, Space_Grotesk, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Geist, Geist_Mono, Noto_Sans_JP } from 'next/font/google';
 import './globals.css';
 import { StructuredData } from '@/components/StructuredData';
 import { WebVitals } from '@/components/WebVitals';
@@ -10,22 +10,22 @@ import { ThemeProvider } from '@/contexts/ThemeContext';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { KeyboardShortcutsProvider } from '@/components/KeyboardShortcutsProvider';
 
-const audiowide = Audiowide({
+// 英字: Geist（すっきりした現代的なサンセリフ）/ 数字・ラベル: Geist Mono / 日本語: Noto Sans JP（読みやすさ優先）
+const geist = Geist({
   subsets: ['latin'],
-  variable: '--font-audiowide',
-  weight: ['400'],
+  variable: '--font-geist',
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-geist-mono',
   display: 'swap',
 });
 
-const zenKakuGothicNew = Zen_Kaku_Gothic_New({
+const notoSansJp = Noto_Sans_JP({
   subsets: ['latin'],
-  variable: '--font-zen-kaku',
+  variable: '--font-noto-jp',
   weight: ['400', '500', '700'],
   display: 'swap',
 });
@@ -129,7 +129,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className={`dark scroll-smooth ${audiowide.variable} ${spaceGrotesk.variable} ${zenKakuGothicNew.variable}`}>
+    <html lang="ja" className={`dark scroll-smooth ${geist.variable} ${geistMono.variable} ${notoSansJp.variable}`}>
       <body className="font-sans antialiased">
         <StructuredData />
         <a

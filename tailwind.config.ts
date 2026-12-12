@@ -11,9 +11,10 @@ const config: Config = {
     extend: {
       fontFamily: {
         orbitron: ['var(--font-orbitron)', 'sans-serif'],
-        grotesk: ['var(--font-space-grotesk)', 'sans-serif'],
-        sans: ['var(--font-space-grotesk)', 'var(--font-zen-kaku)', 'system-ui', 'sans-serif'],
-        jp: ['var(--font-zen-kaku)', 'sans-serif'],
+        grotesk: ['var(--font-geist)', 'var(--font-noto-jp)', 'sans-serif'],
+        sans: ['var(--font-geist)', 'var(--font-noto-jp)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'var(--font-noto-jp)', 'ui-monospace', 'monospace'],
+        jp: ['var(--font-noto-jp)', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

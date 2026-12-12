@@ -22,11 +22,11 @@ export default function FAQPage() {
   const content = {
     ja: {
       title: 'よくある質問',
-      subtitle: 'adalab focus をはじめ、プロダクトについてよくいただく質問をまとめました。',
+      subtitle: 'ADA Lab の活動や、adalab focus についてよくいただく質問をまとめました。',
       faqs: [
         {
-          question: 'ADA Labはどんなことをしていますか？',
-          answer: '個人開発です。自分が困ったものを自分のために作って公開しています。今は集中管理アプリ「adalab focus」がメインで、連携する集中ガード拡張「adalab shield」も公開しています。',
+          question: 'ADA Lab はどんなことをしていますか？',
+          answer: 'ADA Lab は、お客様のご依頼に沿ったサービス開発と、自分たちが作りたいサービスづくりを自由に行っている開発ラボ（組織）です。\n\nあわせて、AI 駆動開発・AI が自律的に運用する SNS 戦略の研究・3D モデリングなど、幅広い分野 × AI を追求しています。',
         },
         {
           question: 'adalab focus は無料で使えますか？',
@@ -34,57 +34,41 @@ export default function FAQPage() {
         },
         {
           question: 'PC とスマホでデータは同期できますか？',
-          answer: 'はい。Google ログインをすると、TODO・ポモドーロ・学習記録などが PC とスマホで自動同期します。データは Cloudflare D1 に保存されます。',
-        },
-        {
-          question: 'オフラインでも使えますか？',
-          answer: 'はい。PWA として動作するので、オフラインでも記録でき、オンラインに戻ったタイミングで自動的に同期します。',
+          answer: 'はい。Google ログインをすると、TODO・ポモドーロ・学習記録などが PC とスマホで自動同期します。',
         },
         {
           question: 'アカウントやデータを削除したいときは？',
-          answer: 'アプリ内の設定から削除できます。うまくいかない場合は info.adalabtech@gmail.com までご連絡いただければ対応します。',
-        },
-        {
-          question: '不具合の報告や機能リクエストはどこに送ればいいですか？',
-          answer: 'メール（info.adalabtech@gmail.com）、X（@ADA_Lab_tech）、Discord でお気軽にどうぞ。もらった意見はかなりの割合でそのまま取り込んでいます。',
+          answer: 'アプリ内の設定から削除できます。うまくいかないときは info.adalabtech@gmail.com までご連絡ください。',
         },
         {
           question: '開発の依頼はできますか？',
-          answer: '個人開発なので基本は自分のプロダクトが中心ですが、余裕があればご相談をお受けする場合があります。詳しくは「作っている人（About）」ページをご覧ください。',
+          answer: '可能です。遠慮なくご相談ください。トップページのお問い合わせフォーム、メール（info.adalabtech@gmail.com）、X（@ADA_Lab_tech）から受け付けています。',
         },
       ] as FAQItem[],
     },
     en: {
       title: 'Frequently Asked Questions',
-      subtitle: 'Common questions about adalab focus and my other products.',
+      subtitle: 'Common questions about ADA Lab and adalab focus.',
       faqs: [
         {
           question: 'What does ADA Lab do?',
-          answer: 'It\'s a one-person project. I build the tools I wish existed, for myself first, then ship them. Right now the main one is adalab focus, a study-focus app, along with adalab shield, a companion focus-guard extension.',
+          answer: 'ADA Lab is a development lab that builds services to match our clients\' requests, and freely builds the services we want to make ourselves.\n\nWe also explore many fields × AI: AI-driven development, research into AI-run social media strategy, 3D modeling and more.',
         },
         {
           question: 'Is adalab focus free to use?',
-          answer: 'Yes, it\'s free. It\'s a web app (PWA) you can use right in your browser — just head to study.adalabtech.com.',
+          answer: 'Yes, it\'s free. It\'s a web app (PWA) that runs right in your browser. Get started at study.adalabtech.com.',
         },
         {
           question: 'Can I sync data between my PC and phone?',
-          answer: 'Yes. Sign in with Google and your TODOs, Pomodoro sessions, and study logs sync automatically across PC and phone. Data is stored on Cloudflare D1.',
-        },
-        {
-          question: 'Does it work offline?',
-          answer: 'Yes. It runs as a PWA, so you can keep logging offline and it syncs automatically once you\'re back online.',
+          answer: 'Yes. Sign in with Google and your to-dos, Pomodoro sessions and study logs sync automatically between PC and phone.',
         },
         {
           question: 'How do I delete my account or data?',
-          answer: 'You can delete it from the in-app settings. If you run into trouble, email me at info.adalabtech@gmail.com and I\'ll take care of it.',
+          answer: 'You can delete it from the in-app settings. If anything goes wrong, email info.adalabtech@gmail.com.',
         },
         {
-          question: 'Where can I send bug reports or feature requests?',
-          answer: 'Email (info.adalabtech@gmail.com), X (@ADA_Lab_tech), or Discord — whatever\'s easiest. A good chunk of what people ask for ends up shipped as-is.',
-        },
-        {
-          question: 'Can I commission you for development work?',
-          answer: 'As a solo developer I mostly focus on my own products, but I occasionally take requests when I have room. See the About page for details.',
+          question: 'Can I commission development work?',
+          answer: 'Yes. Feel free to get in touch through the contact form on the home page, by email (info.adalabtech@gmail.com) or on X (@ADA_Lab_tech).',
         },
       ] as FAQItem[],
     },
@@ -99,26 +83,28 @@ export default function FAQPage() {
       <div className="min-h-screen bg-background">
         <PageHeader eyebrow="Help" en="FAQ" label={t.title} sub={t.subtitle} />
 
-        <div className="container mx-auto px-4 pt-12 pb-16 max-w-4xl">
+        <div className="container mx-auto px-4 pt-12 pb-24">
 
 
         {/* FAQ Accordion */}
-        <div className="space-y-4">
+        <div>
           {t.faqs.map((faq, index) => (
             <div
               key={index}
-              className="glass rounded-xl border border-border overflow-hidden"
+              className="border-t border-foreground/15 last:border-b"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full p-6 flex items-center justify-between gap-4 text-left hover:bg-white/5 transition-colors"
+                aria-expanded={openIndex === index}
+                className="group w-full py-6 md:py-7 flex items-center gap-5 text-left"
               >
-                <span className="font-semibold text-lg">{faq.question}</span>
+                <span className="font-mono text-sm text-primary w-8 shrink-0">Q{index + 1}</span>
+                <span className="flex-1 text-lg md:text-xl font-bold leading-snug [word-break:auto-phrase] transition-colors group-hover:text-primary">{faq.question}</span>
                 <motion.div
                   animate={{ rotate: openIndex === index ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <ChevronDown className="w-5 h-5 text-neon-cyan flex-shrink-0" />
+                  <ChevronDown className="w-5 h-5 text-primary flex-shrink-0" />
                 </motion.div>
               </button>
 
@@ -131,8 +117,8 @@ export default function FAQPage() {
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 pb-6 pt-0 text-muted-foreground leading-relaxed border-t border-border/50">
-                      <div className="pt-4">{faq.answer}</div>
+                    <div className="pb-7 pl-[3.25rem] pr-8">
+                      <div className="max-w-3xl whitespace-pre-line text-base md:text-[17px] text-foreground/80 leading-[1.9]">{faq.answer}</div>
                     </div>
                   </motion.div>
                 )}
@@ -142,18 +128,20 @@ export default function FAQPage() {
         </div>
 
         {/* CTA Section */}
-        <div className="mt-16 glass rounded-xl p-8 border border-border text-center">
-          <h2 className="text-2xl font-bold mb-4 holographic-text">
+        <div className="mt-16 flex flex-col gap-6 border-t border-foreground/15 pt-8 md:flex-row md:items-end md:justify-between">
+          <div>
+          <h2 className="text-2xl md:text-3xl font-bold mb-3">
             {language === 'ja' ? 'その他のご質問はこちら' : 'Have More Questions?'}
           </h2>
-          <p className="text-muted-foreground mb-6">
+          <p className="text-foreground/80">
             {language === 'ja'
-              ? 'お気軽にお問い合わせください。個人開発のため、返信までに数日いただくことがあります。'
-              : 'Feel free to reach out. As a solo developer, replies may take a few days.'}
+              ? 'お気軽にお問い合わせください。返信までに数日いただくことがあります。'
+              : 'Feel free to reach out. Replies may take a few days.'}
           </p>
+          </div>
           <Link
             href="/#contact"
-            className="inline-block px-8 py-3 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-lg font-semibold hover:scale-105 transition-transform"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-foreground px-7 py-3.5 font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             {language === 'ja' ? 'お問い合わせ' : 'Contact Us'}
           </Link>

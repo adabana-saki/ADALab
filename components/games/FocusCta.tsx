@@ -13,7 +13,7 @@ export function FocusCta() {
   return (
     <aside className="container mx-auto px-4 py-10">
       <div className="max-w-3xl mx-auto rounded-xl border border-border bg-card p-6 md:flex md:items-center md:gap-6">
-        <div className="flex-shrink-0 mb-4 md:mb-0 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <div className="flex-shrink-0 mb-4 md:mb-0 inline-flex h-12 w-12 items-center justify-center rounded-full border border-foreground/20 text-foreground">
           <Timer size={24} aria-hidden />
         </div>
         <div className="flex-1">
@@ -28,7 +28,7 @@ export function FocusCta() {
           target="_blank"
           rel="noopener"
           onClick={() => trackKeyEvent('product_cta_click', { product: 'focus', placement: 'games' })}
-          className="mt-4 md:mt-0 inline-flex items-center gap-1 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
+          className="mt-4 md:mt-0 inline-flex shrink-0 items-center gap-1 rounded-full border border-foreground/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
         >
           focus を使ってみる
           <ArrowUpRight size={16} aria-hidden />

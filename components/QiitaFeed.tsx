@@ -82,18 +82,18 @@ export function QiitaFeed() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="glass p-6 rounded-2xl h-full flex flex-col"
+      className="border-t border-foreground/15 pt-6 h-full flex flex-col"
     >
       <div className="flex items-center gap-3 mb-4">
-        <BookOpen className="w-5 h-5 text-neon-cyan" />
+        <BookOpen className="w-5 h-5 text-primary" />
         <h3 className="text-lg font-bold">{content[language].title}</h3>
       </div>
 
-      <div className="space-y-4 flex-1 overflow-auto">
+      <div className="flex-1">
         {isLoading ? (
           <div className="text-center py-4">
             <motion.div
-              className="inline-block w-5 h-5 border-2 border-neon-cyan border-t-transparent rounded-full"
+              className="inline-block w-5 h-5 border-2 border-primary border-t-transparent rounded-full"
               animate={{ rotate: 360 }}
               transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
             />
@@ -117,10 +117,10 @@ export function QiitaFeed() {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
-              className="block p-3 rounded-lg hover:bg-white/5 transition-colors group"
+              className="block border-b border-foreground/10 py-4 transition-colors group"
             >
               <div className="flex items-start justify-between gap-2 mb-2">
-                <h4 className="font-medium text-sm group-hover:text-neon-cyan transition-colors line-clamp-2">
+                <h4 className="font-semibold text-base group-hover:text-primary transition-colors line-clamp-2">
                   {article.title}
                 </h4>
                 <ExternalLink className="w-4 h-4 flex-shrink-0 text-muted-foreground" />
@@ -128,7 +128,7 @@ export function QiitaFeed() {
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <div className="flex gap-2">
                   {article.tags.slice(0, 2).map((tag) => (
-                    <span key={tag.name} className="px-1.5 py-0.5 bg-white/5 rounded">
+                    <span key={tag.name} className="font-mono">#
                       {tag.name}
                     </span>
                   ))}
@@ -153,7 +153,7 @@ export function QiitaFeed() {
         href="https://qiita.com/adabana-saki"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 block text-center text-sm text-neon-cyan hover:text-neon-cyan/80 transition-colors"
+        className="mt-6 inline-flex items-center gap-3 self-start rounded-full border border-foreground/30 px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
       >
         {content[language].viewAll} →
       </a>

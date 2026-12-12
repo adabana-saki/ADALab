@@ -5,21 +5,13 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { motion } from 'framer-motion';
-import { Calendar, Megaphone, Wrench, AlertTriangle, Info } from 'lucide-react';
 import { getAllNews, type NewsType } from '@/lib/news';
 
-const typeIcons: Record<NewsType, typeof Megaphone> = {
-  announcement: Megaphone,
-  maintenance: Wrench,
-  important: AlertTriangle,
-  info: Info,
-};
-
-const typeColors: Record<NewsType, string> = {
-  announcement: 'text-neon-cyan bg-neon-cyan/20',
-  maintenance: 'text-yellow-400 bg-yellow-400/20',
-  important: 'text-red-400 bg-red-400/20',
-  info: 'text-blue-400 bg-blue-400/20',
+const typeText: Record<NewsType, string> = {
+  announcement: 'text-muted-foreground',
+  maintenance: 'text-yellow-400',
+  important: 'text-red-400',
+  info: 'text-sky-400',
 };
 
 const typeLabels: Record<'ja' | 'en', Record<NewsType, string>> = {
@@ -58,41 +50,26 @@ export default function NewsPage() {
       <main id="main-content" className="min-h-screen pb-16">
         <PageHeader eyebrow="Updates" en="News" label={content[language].title} sub={content[language].subtitle} />
         <div className="container mx-auto px-4 pt-12">
-          <div className="max-w-3xl mx-auto">
-
-            <div className="space-y-6">
-              {news.map((item, index) => {
-                const Icon = typeIcons[item.type];
-                const colorClass = typeColors[item.type];
-                const label = typeLabels[language][item.type];
-
-                return (
-                  <motion.article
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="glass p-6 rounded-2xl"
-                  >
-                    <div className="flex flex-wrap items-center gap-3 mb-3">
-                      <span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium ${colorClass}`}>
-                        <Icon className="w-4 h-4" />
-                        {label}
-                      </span>
-                      <span className="flex items-center gap-1 text-sm text-muted-foreground">
-                        <Calendar className="w-4 h-4" />
-                        {item.date}
-                      </span>
-                    </div>
-
-                    <h2 className="text-xl font-bold mb-3">{item.title}</h2>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {item.content}
-                    </p>
-                  </motion.article>
-                );
-              })}
-            </div>
+          <div className="border-b border-foreground/15">
+            {news.map((item, index) => {
+              const label = typeLabels[language][item.type];
+              return (
+                <motion.article
+                  key={index}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: Math.min(index, 6) * 0.06 }}
+                  className="grid gap-2 border-t border-foreground/15 py-8 md:grid-cols-[8.5rem_8rem_1fr] md:gap-6 md:py-10"
+                >
+                  <span className="font-mono text-sm tabular-nums text-muted-foreground">{item.date.replaceAll('-', '.')}</span>
+                  <span className={`font-mono text-sm ${typeText[item.type]}`}>{label}</span>
+                  <div className="min-w-0">
+                    <h2 className="text-xl md:text-2xl font-bold leading-snug">{item.title}</h2>
+                    <p className="mt-3 max-w-[42em] text-base leading-[1.9] text-foreground/80">{item.content}</p>
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </main>

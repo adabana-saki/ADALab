@@ -48,7 +48,7 @@ const rulesData = {
 // サイトに嘘の数字を置かないため、実際に稼働している事実だけを表示
 const stats = [
   // 公開中: adalab focus / adalab shield / QRaft / PuzzMe / BoolShoot（ゲーム一覧の各ゲームは除く）
-  { value: 5, suffix: '', label: 'Live' },
+  { value: 3, suffix: '', label: 'Live' },
   { value: 2025, suffix: '', label: 'Since' },
   { value: 1, suffix: '', label: 'Developer' },
 ];
@@ -77,7 +77,7 @@ export function About() {
   };
 
   return (
-    <section id="about" className="py-20 md:py-32 bg-background relative overflow-hidden">
+    <section id="about" className="py-20 md:py-28 bg-background relative overflow-hidden">
       {/* Background decoration */}
       <div className={`hidden md:block absolute top-0 right-0 w-96 h-96 rounded-full blur-[120px] ${
         isLight ? 'bg-primary/10' : 'bg-primary/5'
@@ -99,10 +99,10 @@ export function About() {
             transition={{ duration: 0.6 }}
             className="md:col-span-7"
           >
-            <p className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="mb-6 text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">
               {language === 'ja' ? 'はじまり' : 'The story'}
             </p>
-            <p className="text-2xl md:text-[2.1rem] font-medium leading-[1.6] tracking-[-0.01em]">
+            <p className="max-w-[34em] text-lg md:text-[1.375rem] font-medium leading-[1.9]">
               {content[language].mission}
             </p>
           </motion.div>
@@ -116,7 +116,7 @@ export function About() {
                 transition={{ duration: 0.6, delay: 0.1 * index }}
                 className="flex items-end justify-between gap-6 border-t border-foreground/15 py-5 last:border-b"
               >
-                <dt className="pb-2 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</dt>
+                <dt className="pb-2 text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">{stat.label}</dt>
                 <dd className="font-grotesk text-6xl md:text-7xl font-bold leading-none tracking-[-0.05em]">
                   {stat.value < 100 ? String(stat.value).padStart(2, '0') : stat.value}
                   {stat.suffix}
@@ -128,7 +128,7 @@ export function About() {
 
         {/* 作るときに決めていること */}
         <div className="mt-20 md:mt-28">
-          <p className="mb-2 flex items-baseline justify-between text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+          <p className="mb-2 flex items-baseline justify-between text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">
             <span>{language === 'ja' ? '作るときに決めていること' : 'How I decide what to build'}</span>
             <span>Principles</span>
           </p>

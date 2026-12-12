@@ -90,11 +90,10 @@ export function Navigation() {
             <Link href="/">
               <motion.span
                 className="text-xl sm:text-2xl logo-text cursor-pointer"
-                data-text="ADA LAB"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                data-text="ADA.LAB"
+                whileTap={{ scale: 0.97 }}
               >
-                ADA LAB
+                ADA<span className="text-primary">.</span>LAB
               </motion.span>
             </Link>
 

@@ -25,20 +25,20 @@ export function BlogViewTabs({ activeTab, onTabChange }: BlogViewTabsProps) {
           <button
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
-            className={`relative flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-              isActive ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+            className={`relative flex items-center gap-2 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+              isActive ? 'text-background' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             {isActive && (
               <motion.div
                 layoutId="blog-view-tab-bg"
-                className="absolute inset-0 rounded-lg bg-primary shadow-md pointer-events-none"
+                className="absolute inset-0 rounded-lg bg-foreground pointer-events-none"
                 transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
               />
             )}
             <span className="relative z-10 flex items-center gap-2">
               <Icon className="w-4 h-4" />
-              <span className="hidden sm:inline">{tab.label}</span>
+              <span>{tab.label}</span>
             </span>
           </button>
         );

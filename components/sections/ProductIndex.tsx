@@ -76,7 +76,7 @@ export function ProductIndex() {
   };
 
   return (
-    <section id="projects" className="relative py-24 md:py-36">
+    <section id="projects" className="relative py-20 md:py-28">
       <div className="container mx-auto px-4">
         <SectionHeading
           index="01"
@@ -98,13 +98,19 @@ export function ProductIndex() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-grotesk text-[clamp(1.9rem,5.5vw,4.75rem)] font-bold leading-none tracking-[-0.035em] transition-transform duration-500 ease-out md:group-hover:translate-x-4">
+                  <span className="block font-grotesk text-[clamp(1.9rem,5vw,4.25rem)] font-semibold leading-none tracking-[-0.04em] transition-colors group-hover:text-primary transition-transform duration-500 ease-out md:group-hover:translate-x-4">
                     {item.name}
                   </span>
-                  <span className="mt-2 block text-sm text-muted-foreground md:hidden">{ja ? item.ja : item.en}</span>
+                  <span className="mt-2 block text-sm text-foreground/75 md:hidden">{ja ? item.ja : item.en}</span>
                 </span>
-                <span className="hidden w-64 shrink-0 text-muted-foreground md:block">{ja ? item.ja : item.en}</span>
-                <span className="hidden w-20 shrink-0 font-grotesk text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:block">
+                <span className="hidden w-64 shrink-0 text-[15px] text-foreground/80 md:block">{ja ? item.ja : item.en}</span>
+                <span className="hidden w-24 shrink-0 items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] text-foreground/80 sm:inline-flex">
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 rounded-full ${
+                      item.status === 'Live' ? 'bg-emerald-400' : item.status === 'Review' ? 'bg-amber-400' : 'bg-foreground/40'
+                    }`}
+                  />
                   {item.status}
                 </span>
                 {/* スマホでは小さな画像を行の中に */}
@@ -161,7 +167,7 @@ export function ProductIndex() {
         <div className="mt-10 flex justify-end">
           <Link
             href="/products"
-            className="group inline-flex items-center gap-3 font-grotesk text-sm font-medium uppercase tracking-[0.18em] hover:text-primary"
+            className="group inline-flex items-center gap-3 font-mono text-sm  uppercase tracking-[0.06em] hover:text-primary"
           >
             {ja ? '開発中のものも含めて全部見る' : 'All products, including in progress'}
             <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

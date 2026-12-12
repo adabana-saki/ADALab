@@ -74,7 +74,7 @@ export function ShareButtons({ title, slug, variant = 'horizontal' }: ShareButto
         href={shareLinks.line}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${buttonClass} text-[#00B900]`}
+        className={buttonClass}
         title="LINEでシェア"
         aria-label="LINEでシェア"
       >

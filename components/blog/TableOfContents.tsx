@@ -16,7 +16,8 @@ interface TableOfContentsProps {
 
 export function TableOfContents({ content, variant = 'inline' }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>('');
-  const [isOpen, setIsOpen] = useState(true);
+  // インライン版（スマホ）は本文を先に読めるよう閉じた状態から始める
+  const [isOpen, setIsOpen] = useState(variant !== 'inline');
   const [readProgress, setReadProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const tocRef = useRef<HTMLDivElement>(null);
@@ -29,7 +30,8 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
     // ```で囲まれた部分を一時的に削除
     const contentWithoutCodeBlocks = content.replace(/```[\s\S]*?```/g, '');
 
-    const headingRegex = /^(#{1,3})\s+(.+)$/gm;
+    // H1 は記事タイトルと重複するので目次には入れない
+    const headingRegex = /^(#{2,3})\s+(.+)$/gm;
     let match;
 
     while ((match = headingRegex.exec(contentWithoutCodeBlocks)) !== null) {
