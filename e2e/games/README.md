@@ -28,5 +28,6 @@ API calls (`/api/...`) and analytics requests fail on a local static server; tho
 | `40-snake.js` | Direction buffer, tail chase, score-0 record, auto-pause |
 | `50-minesweeper.js` | Safe first click, chord, long-press flag, flag mode, mobile board size |
 | `60-reversi.js` | Full game vs AI on desktop and mobile |
+| `80-sweep.js` | Every game played to the end: best scores, sound/BGM settings saved, modals open and close (Escape), all typing modes x languages, all minesweeper and reversi levels, navigation, mobile overflow. `ONLY=tetris,typing` runs a subset |
 
-Online battles need the production backend, so their logic is covered by unit tests in `tests/`.
+Online battles: see [`battle/README.md`](battle/README.md) (two real users against a battle worker).
