@@ -2,19 +2,19 @@
 
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { Mail, Github, Twitter, Send, AlertCircle, ArrowUpRight } from 'lucide-react';
+import { Github, Twitter, Send, AlertCircle, ArrowUpRight } from 'lucide-react';
 import { FaDiscord } from 'react-icons/fa';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { Toast } from '../ui/toast';
+import { EmailLink } from '../ui/EmailLink';
 import { FormProgress } from '../ui/ProgressIndicator';
 import { SuccessCelebration } from '../effects/SuccessCelebration';
 import emailjs from '@emailjs/browser';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const socialLinks = [
-  { icon: Mail, label: 'Email', href: 'mailto:info.adalabtech@gmail.com' },
   { icon: Github, label: 'GitHub', href: 'https://github.com/adabana-saki' },
   { icon: Twitter, label: 'X', href: 'https://x.com/adasaki_159tech' },
   { icon: FaDiscord, label: 'Discord', href: 'https://discord.gg/7Egm8uJPDs' },
@@ -273,13 +273,10 @@ export function Contact() {
                 ? '開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
                 : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
             </p>
-            <a
-              href="mailto:info.adalabtech@gmail.com"
-              className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-foreground/30 pb-2 font-grotesk text-xl md:text-4xl font-medium tracking-[-0.02em] transition-colors hover:border-primary hover:text-primary"
-            >
+            <EmailLink className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-foreground/30 pb-2 font-grotesk text-xl md:text-4xl font-medium tracking-[-0.02em] transition-colors hover:border-primary hover:text-primary">
               info.adalabtech@gmail.com
               <ArrowUpRight className="h-6 w-6 shrink-0 md:h-9 md:w-9 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-            </a>
+            </EmailLink>
           </div>
 
         </div>
@@ -318,13 +315,10 @@ export function Contact() {
               ? '開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
               : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
           </p>
-          <a
-            href="mailto:info.adalabtech@gmail.com"
-            className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-foreground/30 pb-2 font-grotesk text-xl md:text-4xl font-medium tracking-[-0.02em] transition-colors hover:border-primary hover:text-primary"
-          >
+          <EmailLink className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-foreground/30 pb-2 font-grotesk text-xl md:text-4xl font-medium tracking-[-0.02em] transition-colors hover:border-primary hover:text-primary">
             info.adalabtech@gmail.com
             <ArrowUpRight className="h-6 w-6 shrink-0 md:h-9 md:w-9 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-          </a>
+          </EmailLink>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
@@ -341,12 +335,9 @@ export function Contact() {
               <div className="space-y-6 mb-8">
                 <div>
                   <h4 className="font-semibold mb-2">{content[language].email}</h4>
-                  <a
-                    href="mailto:info.adalabtech@gmail.com"
-                    className="text-primary hover:underline"
-                  >
+                  <EmailLink className="text-primary hover:underline">
                     info.adalabtech@gmail.com
-                  </a>
+                  </EmailLink>
                 </div>
 
                 <div>
