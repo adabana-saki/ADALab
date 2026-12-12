@@ -1,15 +1,47 @@
 name: Scheduled Deploy
 
+# 予約投稿（publishDate）の記事を公開するため、毎日サイトを再ビルドする。
+#
+# 公開リポジトリでは、60 日間リポジトリに動きがないと schedule のワークフローが
+# GitHub に自動で無効化される（disabled_inactivity）。記事を予約しておくだけの期間は
+# push がないので止まりやすい。keepalive ジョブが毎回このワークフロー自身を
+# 「有効化」API（PUT .../actions/workflows/{id}/enable）で有効にし直し、
+# 無効化までのカウントをリセットする（keepalive-workflow v2 の API モードと同じ方式）。
+# すでに無効化された後はこのワークフロー自体が動かないので、そのときは一度だけ
+# `gh workflow enable scheduled-deploy.yml` を手動で実行する。
+
 on:
   schedule:
     # 毎日 AM 9:00 JST (UTC 0:00) にビルド
+    # ※ GitHub の混雑で数十分〜2 時間ほど遅れて動くことがある
     - cron: '0 0 * * *'
   workflow_dispatch: # 手動実行も可能
+
+permissions:
+  contents: read
 
 jobs:
   trigger-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Cloudflare Pages Deploy
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |
-          curl -X POST "${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}"
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::CLOUDFLARE_DEPLOY_HOOK が設定されていません"
+            exit 1
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK"
+
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable this workflow (reset the 60-day inactivity timer)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/scheduled-deploy.yml/enable"
+          echo "scheduled-deploy.yml を有効化し直しました"
