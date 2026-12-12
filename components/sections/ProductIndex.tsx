@@ -84,7 +84,7 @@ export function ProductIndex() {
           label={ja ? 'プロダクト' : 'Products'}
           sub={
             ja
-              ? '今すぐ使えるもの。ステータスは正直に書いています。'
+              ? 'いま使えるものを、正直なステータスで。'
               : 'Things you can use today. Statuses are honest.'
           }
         />
@@ -169,7 +169,7 @@ export function ProductIndex() {
             href="/products"
             className="group inline-flex items-center gap-3 font-mono text-sm  uppercase tracking-[0.06em] hover:text-primary"
           >
-            {ja ? '開発中のものも含めて全部見る' : 'All products, including in progress'}
+            {ja ? 'すべてのプロダクトへ' : 'All products'}
             <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>

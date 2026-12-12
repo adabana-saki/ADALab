@@ -37,8 +37,8 @@ const newsTypeConfig: Record<NewsType, { icon: typeof Megaphone; color: string; 
 const content = {
   ja: {
     title: 'News',
-    subtitle: '最新のお知らせ',
-    viewAll: 'すべてのお知らせを見る',
+    subtitle: 'ADA Lab の最新情報。',
+    viewAll: 'すべてのお知らせへ',
   },
   en: {
     title: 'News',

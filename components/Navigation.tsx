@@ -74,14 +74,13 @@ export function Navigation() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+      <header
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+          // 透明だと本文がヘッダーの下に透けて重なるので、最初から背景を敷く
           isScrolled
-            ? 'bg-background/90 backdrop-blur-xl shadow-lg shadow-neon-cyan/10 border-b border-border/50'
-            : 'bg-transparent'
+            ? 'bg-background/90 backdrop-blur-xl border-b border-foreground/10'
+            : 'bg-background/70 backdrop-blur-md border-b border-transparent'
         )}
       >
         <nav className="container mx-auto px-4 py-4">
@@ -158,7 +157,7 @@ export function Navigation() {
             </button>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       {/* Mobile Menu */}
       <AnimatePresence>

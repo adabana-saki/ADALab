@@ -26,7 +26,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: '開発スタイル',
-          content: 'のんびり、マイペースに開発しています。\n\n急ぎの案件や厳しい納期には対応できませんが、じっくり丁寧に作りたい方には向いているかもしれません。',
+          content: '速さは AI で、仕上げは手で。\n\n極端に短い納期の案件はお受けできないことがありますが、企画から一緒に考えて、じっくり形にしたい方に向いています。',
         },
         {
           title: '受託開発について',
@@ -57,7 +57,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'Development Style',
-          content: 'I work at my own relaxed pace.\n\nI can\'t handle urgent projects or tight deadlines, but it might be a good fit if you prefer careful, thoughtful development.',
+          content: 'Speed from AI, finish by hand.\n\nWe may not take projects with extremely tight deadlines, but we are a good fit if you want to plan together and build carefully.',
         },
         {
           title: 'About Commissions',

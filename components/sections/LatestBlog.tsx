@@ -19,7 +19,7 @@ export function LatestBlog({ posts }: LatestBlogProps) {
     <section id="blog" className="py-20 md:py-28 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <SectionHeading index="04" en="Journal" label={'ブログ'} sub={'作りながら考えたことや、技術の話。'} />
+        <SectionHeading index="04" en="Journal" label={'ブログ'} sub={'つくる過程で考えたこと、つまずいたこと。'} />
 
         {/* 行で区切った記事一覧 */}
         <ul className="border-b border-foreground/15">
@@ -59,7 +59,7 @@ export function LatestBlog({ posts }: LatestBlogProps) {
             href="/blog"
             className="group inline-flex items-center gap-4 rounded-full border border-foreground/30 px-7 py-4 font-mono text-sm  uppercase tracking-[0.06em] transition-colors hover:bg-foreground hover:text-background"
           >
-            すべての記事を見る
+            すべての記事へ
             <ArrowUpRight size={18} />
           </Link>
         </div>

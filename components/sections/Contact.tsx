@@ -22,12 +22,14 @@ const socialLinks = [
 
 const inquiryTypesData = {
   ja: [
+    '開発のご依頼・ご相談',
     'プロダクトに関するお問い合わせ',
     'バグ報告・機能要望',
     'パートナーシップ',
     'その他',
   ],
   en: [
+    'Development request',
     'Product Inquiry',
     'Bug Report / Feature Request',
     'Partnership',
@@ -48,17 +50,17 @@ export function Contact() {
   const content = {
     ja: {
       subtitle: 'プロダクトに関するお問い合わせ、ご質問などお気軽にご連絡ください',
-      contactUs: 'お気軽にご連絡ください',
+      contactUs: '連絡先',
       email: 'メールアドレス',
       hours: '返信の目安',
-      operator: '作っている人',
+      operator: '運営',
       name: 'お名前',
       namePlaceholder: '山田太郎',
       emailLabel: 'メールアドレス',
       inquiryType: 'お問い合わせ種別',
       selectPlaceholder: '選択してください',
       message: 'メッセージ',
-      messagePlaceholder: 'プロダクトに関するご質問やフィードバックをお書きください',
+      messagePlaceholder: 'ご依頼の内容、ご質問、ご感想など',
       submit: '送信する',
       submitting: '送信中...',
       submitted: '送信完了',
@@ -277,7 +279,7 @@ export function Contact() {
             </h2>
             <p className="mt-6 max-w-2xl text-base md:text-lg leading-[1.9] text-foreground/85">
               {language === 'ja'
-                ? '開発のご依頼・ご相談、プロダクトへのご意見など、お気軽にどうぞ。'
+                ? '開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
                 : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
             </p>
             <a
@@ -322,7 +324,7 @@ export function Contact() {
           </h2>
           <p className="mt-6 max-w-2xl text-base md:text-lg leading-[1.9] text-foreground/85">
             {language === 'ja'
-              ? '開発のご依頼・ご相談、プロダクトへのご意見など、お気軽にどうぞ。'
+              ? '開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
               : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
           </p>
           <a
