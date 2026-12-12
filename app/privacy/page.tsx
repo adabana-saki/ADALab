@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: '必要な権限',
-          content: '• SYSTEM_ALERT_WINDOW: カーソルとトラックパッドをオーバーレイ表示するために必要\n• ユーザー補助サービス: タップ・スクロール等のジェスチャー実行に必要\n• INTERNET: 広告表示およびGoogle Play課金通信に使用\n\n個人データの送信には使用しません。',
+          content: '• ユーザー補助サービス: カーソルとトラックパッドの画面表示、およびタップ・スクロール等のジェスチャー実行に必要\n• INTERNET: 広告表示およびGoogle Play課金通信に使用\n\n個人データの送信には使用しません。',
         },
         {
           title: 'データの削除',
@@ -155,7 +155,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'Required Permissions',
-          content: '• SYSTEM_ALERT_WINDOW: Required to display cursor and trackpad as overlay\n• Accessibility Service: Required for tap, scroll, and gesture execution\n• INTERNET: Used for ad display and Google Play Billing\n\nNo personal data is transmitted.',
+          content: '• Accessibility Service: Required to display the cursor and trackpad and to perform taps, scrolls and gestures\n• INTERNET: Used for ad display and Google Play Billing\n\nNo personal data is transmitted.',
         },
         {
           title: 'Data Deletion',
