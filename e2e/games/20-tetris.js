@@ -24,7 +24,7 @@ const { findState, startTetris, snapshot } = require('./tetris-helpers');
   await page.keyboard.press('Space');
   await page.waitForTimeout(500);
   const after = await snapshot(page);
-  check('second drop does not clear phantom lines', after.lines === 2 && after.filled.slice(-2).every((n) => n <= 4), `lines=${after.lines} bottom=${after.filled.slice(-4)}`);
+  check('second drop does not clear phantom lines', after.lines === 2 && after.filled.every((n) => n <= 5), `lines=${after.lines} bottom=${after.filled.slice(-4)}`);
 
   // 2. Pause stops the play clock
   await set('for (const r of s.field) r.fill(0);');
