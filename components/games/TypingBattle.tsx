@@ -605,8 +605,8 @@ export function TypingBattle({
               autoCorrect="off"
               spellCheck={false}
             />
-            <p role="status" className={`-mt-2 text-center text-sm text-yellow-500 transition-opacity ${showImeHint ? 'opacity-100' : 'opacity-0'}`}>
-              半角英数で入力してください
+            <p role="status" className="-mt-2 min-h-5 text-center text-sm text-yellow-500">
+              {showImeHint ? '半角英数で入力してください' : ''}
             </p>
 
             {/* Stats */}

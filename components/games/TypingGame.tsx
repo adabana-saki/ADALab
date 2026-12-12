@@ -654,9 +654,9 @@ export function TypingGame() {
             <p
               id="typing-ime-hint"
               role="status"
-              className={`mt-2 text-center text-sm text-yellow-500 transition-opacity ${showImeHint ? 'opacity-100' : 'opacity-0'}`}
+              className="mt-2 min-h-5 text-center text-sm text-yellow-500"
             >
-              半角英数で入力してください
+              {showImeHint ? '半角英数で入力してください' : ''}
             </p>
           </>
         ) : (

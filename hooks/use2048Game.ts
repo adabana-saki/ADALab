@@ -373,6 +373,9 @@ export function use2048Game(options: Use2048GameOptions = {}) {
 
       if (!moved) {
         isMovingRef.current = false;
+        // 動かなかった入力は飛ばして、ためてある次の入力へ
+        const next = inputQueueRef.current.shift();
+        if (next) setTimeout(() => moveRef.current(next), 0);
         return false;
       }
 
