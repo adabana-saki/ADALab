@@ -14,7 +14,7 @@ export function StructuredData() {
         foundingDate: '2025',
         sameAs: [
           'https://github.com/adabana-saki',
-          'https://x.com/ADA_Lab_tech',
+          'https://x.com/adasaki_159tech',
           'https://discord.gg/7Egm8uJPDs',
         ],
         contactPoint: {

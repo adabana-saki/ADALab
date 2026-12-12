@@ -16,8 +16,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const socialLinks = [
   { icon: Mail, label: 'Email', href: 'mailto:info.adalabtech@gmail.com' },
   { icon: Github, label: 'GitHub', href: 'https://github.com/adabana-saki' },
-  { icon: Twitter, label: 'X', href: 'https://x.com/saki_18191' },
-  { icon: FaDiscord, label: 'Discord', href: 'https://discord.com/users/adabana_saki' },
+  { icon: Twitter, label: 'X', href: 'https://x.com/adasaki_159tech' },
+  { icon: FaDiscord, label: 'Discord', href: 'https://discord.gg/7Egm8uJPDs' },
 ];
 
 const inquiryTypesData = {

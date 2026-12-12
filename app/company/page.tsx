@@ -38,7 +38,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'お問い合わせ',
-          content: 'プロダクトへのご質問、ご依頼のご相談など、お気軽にどうぞ。\n\nメール: info.adalabtech@gmail.com\nX: @ADA_Lab_tech',
+          content: 'プロダクトへのご質問、ご依頼のご相談など、お気軽にどうぞ。\n\nメール: info.adalabtech@gmail.com\nX: @adasaki_159tech',
         },
       ],
     },
@@ -69,7 +69,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'Contact',
-          content: 'Feel free to reach out for product questions or project inquiries.\n\nEmail: info.adalabtech@gmail.com\nX: @ADA_Lab_tech',
+          content: 'Feel free to reach out for product questions or project inquiries.\n\nEmail: info.adalabtech@gmail.com\nX: @adasaki_159tech',
         },
       ],
     },

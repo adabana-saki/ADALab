@@ -54,7 +54,7 @@ const faqsData = {
       id: '5',
       question: '開発の依頼はできますか？',
       answer:
-        '可能です。遠慮なくご相談ください。このページ下のお問い合わせフォーム、メール（info.adalabtech@gmail.com）、X（@ADA_Lab_tech）から受け付けています。',
+        '可能です。遠慮なくご相談ください。このページ下のお問い合わせフォーム、メール（info.adalabtech@gmail.com）、X（@adasaki_159tech）から受け付けています。',
     },
   ],
   en: [
@@ -86,7 +86,7 @@ const faqsData = {
       id: '5',
       question: 'Can I commission development work?',
       answer:
-        'Yes. Feel free to get in touch through the contact form below, by email (info.adalabtech@gmail.com) or on X (@ADA_Lab_tech).',
+        'Yes. Feel free to get in touch through the contact form below, by email (info.adalabtech@gmail.com) or on X (@adasaki_159tech).',
     },
   ],
 };

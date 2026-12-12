@@ -75,8 +75,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@ADA_Lab_tech',
-    creator: '@ADA_Lab_tech',
+    site: '@adasaki_159tech',
+    creator: '@adasaki_159tech',
     title: 'ADA Lab | 集中できない人のための集中アプリ adalab focus',
     description:
       '勉強に集中できなかったので、集中するためのアプリを作りました。ポモドーロ・TODO・学習記録・誘惑サイトブロックを1つに。無料・個人開発。',
