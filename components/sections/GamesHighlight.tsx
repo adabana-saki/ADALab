@@ -45,7 +45,7 @@ export function GamesHighlight() {
           index="02"
           en="Games"
           label="ゲーム"
-          sub="ブラウザで、すぐ遊べる。テトリスとリバーシはオンライン対戦にも対応。"
+          sub="ブラウザで、すぐ遊べる。6つのミニゲームはすべてオンライン対戦に対応。"
         />
         <div className="-mt-4 mb-8 flex items-center justify-between gap-4">
           <Link
