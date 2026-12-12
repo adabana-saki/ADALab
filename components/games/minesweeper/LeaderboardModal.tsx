@@ -6,6 +6,7 @@ import type { Difficulty } from '@/hooks/useMinesweeperGame';
 import { DIFFICULTIES } from '@/hooks/useMinesweeperGame';
 import type { LeaderboardEntry, LeaderboardPeriod } from '@/hooks/useMinesweeperLeaderboard';
 import { LEADERBOARD_PERIOD_LABELS } from '@/hooks/useMinesweeperLeaderboard';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   beginner: '初級',
@@ -36,6 +37,7 @@ export function LeaderboardModal({
   onDifficultyChange,
   onFetchLeaderboard,
 }: LeaderboardModalProps) {
+  useEscapeKey(show, onClose);
   return (
     <AnimatePresence>
       {show && (

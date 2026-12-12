@@ -54,10 +54,10 @@ export function TypingPageClient() {
           <div className="rounded-xl border border-border bg-card p-6">
             <h2 className="mb-3 font-semibold">遊び方</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>• 画面に表示される単語を入力</li>
-              <li>• 正確に速く入力するほど高得点</li>
+              <li>• 表示された単語をタイプし、スペースで次へ</li>
+              <li>• 日本語はローマ字で入力</li>
               <li>• WPM（1分あたりの単語数）で計測</li>
-              <li>• 日本語・英語モードから選択可能</li>
+              <li>• ランキングはモード・出題の種類・難易度ごと</li>
             </ul>
           </div>
           <div className="rounded-xl border border-border bg-card p-6">

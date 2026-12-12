@@ -285,41 +285,54 @@ export interface Use2048GameOptions {
 export function use2048Game(options: Use2048GameOptions = {}) {
   const { onScoreChange, onGameOver, onWin, onMerge } = options;
 
-  const [gameState, setGameState] = useState<GameState>(() => {
+  // SSR と初回描画を一致させるため、乱数タイルとベストスコアはマウント後に用意する
+  const [gameState, setGameState] = useState<GameState>(() => ({
+    grid: createEmptyGrid(),
+    score: 0,
+    bestScore: 0,
+    maxTile: 0,
+    moves: 0,
+    won: false,
+    gameOver: false,
+    keepPlaying: false,
+  }));
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
     const grid = createEmptyGrid();
     addRandomTile(grid);
     addRandomTile(grid);
-
     let bestScore = 0;
-    if (typeof window !== 'undefined') {
+    try {
       const stored = localStorage.getItem(BEST_SCORE_KEY);
       if (stored) bestScore = parseInt(stored, 10) || 0;
+    } catch {
+      // ignore
     }
-
-    return {
-      grid,
-      score: 0,
-      bestScore,
-      maxTile: getMaxTile(grid),
-      moves: 0,
-      won: false,
-      gameOver: false,
-      keepPlaying: false,
-    };
-  });
+    setGameState((prev) => ({ ...prev, grid, bestScore, maxTile: getMaxTile(grid) }));
+    setIsReady(true);
+  }, []);
 
   const [history, setHistory] = useState<{ grid: Grid; score: number }[]>([]);
   const [undoCount, setUndoCount] = useState(0);
   const maxUndos = 3;
 
   const isMovingRef = useRef(false);
+  // アニメーション中に来た入力は捨てずに順番に処理する（最大 2 件）
+  const inputQueueRef = useRef<Direction[]>([]);
+  const moveRef = useRef<(direction: Direction) => boolean>(() => false);
+  // ゲームオーバーの記録は 1 ゲーム 1 回（アンドゥ後の再ゲームオーバーで二重記録しない）
+  const gameOverReportedRef = useRef(false);
 
   // ベストスコアを保存
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (!isReady) return;
+    try {
       localStorage.setItem(BEST_SCORE_KEY, gameState.bestScore.toString());
+    } catch {
+      // ignore
     }
-  }, [gameState.bestScore]);
+  }, [gameState.bestScore, isReady]);
 
   // 新しいゲームを開始
   const newGame = useCallback(() => {
@@ -340,12 +353,17 @@ export function use2048Game(options: Use2048GameOptions = {}) {
     }));
     setHistory([]);
     setUndoCount(0);
+    inputQueueRef.current = [];
+    gameOverReportedRef.current = false;
   }, []);
 
   // 移動を実行
   const move = useCallback(
     (direction: Direction) => {
-      if (isMovingRef.current) return false;
+      if (isMovingRef.current) {
+        if (inputQueueRef.current.length < 2) inputQueueRef.current.push(direction);
+        return false;
+      }
       if (gameState.gameOver) return false;
       if (gameState.won && !gameState.keepPlaying) return false;
 
@@ -355,6 +373,9 @@ export function use2048Game(options: Use2048GameOptions = {}) {
 
       if (!moved) {
         isMovingRef.current = false;
+        // 動かなかった入力は飛ばして、ためてある次の入力へ
+        const next = inputQueueRef.current.shift();
+        if (next) setTimeout(() => moveRef.current(next), 0);
         return false;
       }
 
@@ -392,11 +413,17 @@ export function use2048Game(options: Use2048GameOptions = {}) {
       }
 
       if (newGameOver) {
-        onGameOver?.(newScore, newMaxTile, gameState.moves + 1);
+        inputQueueRef.current = [];
+        if (!gameOverReportedRef.current) {
+          gameOverReportedRef.current = true;
+          onGameOver?.(newScore, newMaxTile, gameState.moves + 1);
+        }
       }
 
       setTimeout(() => {
         isMovingRef.current = false;
+        const next = inputQueueRef.current.shift();
+        if (next) moveRef.current(next);
       }, 100);
 
       return true;
@@ -404,11 +431,14 @@ export function use2048Game(options: Use2048GameOptions = {}) {
     [gameState, onScoreChange, onGameOver, onWin, onMerge]
   );
 
+  useEffect(() => {
+    moveRef.current = move;
+  }, [move]);
+
   // アンドゥ
   const undo = useCallback(() => {
     if (history.length === 0) return false;
     if (undoCount >= maxUndos) return false;
-    if (gameState.gameOver) return false;
 
     const lastState = history[history.length - 1];
     setHistory(prev => prev.slice(0, -1));
@@ -424,7 +454,7 @@ export function use2048Game(options: Use2048GameOptions = {}) {
     }));
 
     return true;
-  }, [history, undoCount, maxUndos, gameState.gameOver]);
+  }, [history, undoCount, maxUndos]);
 
   // 続けてプレイ
   const continueGame = useCallback(() => {
@@ -488,7 +518,8 @@ export function use2048Game(options: Use2048GameOptions = {}) {
     keepPlaying: gameState.keepPlaying,
 
     // Undo
-    canUndo: history.length > 0 && undoCount < maxUndos && !gameState.gameOver,
+    // ゲームオーバーからでも戻せる
+    canUndo: history.length > 0 && undoCount < maxUndos,
     undosRemaining: maxUndos - undoCount,
 
     // Actions

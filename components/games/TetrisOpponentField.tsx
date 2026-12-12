@@ -10,6 +10,8 @@ interface TetrisOpponentFieldProps {
   level: number;
   isAlive?: boolean;
   scale?: number;
+  /** スマホ用: 名前を省略表示し、スコアは 1 行にまとめる */
+  compact?: boolean;
 }
 
 // ミニフィールド用の設定
@@ -37,6 +39,7 @@ export function TetrisOpponentField({
   level,
   isAlive = true,
   scale = 0.5,
+  compact = false,
 }: TetrisOpponentFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const BLOCK_SIZE = Math.floor(28 * scale);
@@ -108,10 +111,31 @@ export function TetrisOpponentField({
     }
   }, [field, isAlive, BLOCK_SIZE, scale]);
 
+  if (compact) {
+    return (
+      <div className="flex flex-col items-center gap-0.5 w-full min-w-0">
+        <div
+          className={`w-full truncate text-center text-[10px] font-medium ${isAlive ? 'text-foreground' : 'text-muted-foreground line-through'}`}
+          title={nickname}
+        >
+          {nickname}
+        </div>
+        <canvas ref={canvasRef} className="border border-border rounded" style={{ imageRendering: 'pixelated' }} />
+        <div className="text-[10px] leading-tight text-center text-muted-foreground tabular-nums">
+          <div>{score.toLocaleString()}点</div>
+          <div>{lines}ライン</div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col items-center gap-2">
       {/* プレイヤー名 */}
-      <div className={`text-sm font-medium ${isAlive ? 'text-foreground' : 'text-muted-foreground line-through'}`}>
+      <div
+        className={`max-w-[12rem] truncate text-sm font-medium ${isAlive ? 'text-foreground' : 'text-muted-foreground line-through'}`}
+        title={nickname}
+      >
         {nickname}
       </div>
 
@@ -125,15 +149,15 @@ export function TetrisOpponentField({
       {/* スコア情報 */}
       <div className="grid grid-cols-3 gap-2 text-xs text-center w-full">
         <div>
-          <div className="text-muted-foreground">SCORE</div>
+          <div className="text-muted-foreground">スコア</div>
           <div className="font-mono font-bold">{score.toLocaleString()}</div>
         </div>
         <div>
-          <div className="text-muted-foreground">LINES</div>
+          <div className="text-muted-foreground">ライン</div>
           <div className="font-mono font-bold">{lines}</div>
         </div>
         <div>
-          <div className="text-muted-foreground">LV</div>
+          <div className="text-muted-foreground">レベル</div>
           <div className="font-mono font-bold">{level}</div>
         </div>
       </div>

@@ -6,12 +6,16 @@ import { createSeededRandom } from '@/lib/seededRandom';
 import { getWords, TypingWord, Language, Difficulty } from '@/lib/typing-words';
 import { OpponentProgress, OpponentInput, GameSettings, GameResult, StreakAttack, TypingAttackType } from '@/hooks/useTypingBattle';
 import { matchPartialRomaji, getFirstRomajiPattern } from '@/lib/romaji-converter';
+import { evaluateTypingInput, normalizeTypingInput } from '@/lib/typing-engine';
+import { useImeSafeInput } from '@/hooks/useImeSafeInput';
 
 interface TypingBattleProps {
   nickname: string;
   seed: number;
   settings: GameSettings;
   opponentProgress: OpponentProgress | null;
+  /** 相手の名前（進捗がまだ届いていなくても表示するため） */
+  opponentNickname?: string;
   opponentInput: OpponentInput | null;
   winner: { id: string; nickname: string } | null;
   myPlayerId: string | null;
@@ -55,9 +59,10 @@ export function TypingBattle({
   seed,
   settings,
   opponentProgress,
+  opponentNickname,
   opponentInput,
   winner,
-  myPlayerId: _myPlayerId,
+  myPlayerId,
   onInputUpdate,
   onWordComplete,
   onGameFinished,
@@ -92,6 +97,7 @@ export function TypingBattle({
     const wordList = getWords(settings.language as Language, settings.difficulty as Difficulty);
     const shuffledWords = rng.shuffle([...wordList]).slice(0, settings.wordCount);
 
+    setForceEndCountdown(null);
     setGameState({
       words: shuffledWords,
       currentWordIndex: 0,
@@ -138,25 +144,15 @@ export function TypingBattle({
   }, [gameState.correctChars, gameState.totalChars, gameState.startTime]);
 
   // 相手終了後の強制終了カウントダウン
+  // （以前は forceEndCountdown を依存配列に入れていたため、5 にセットした直後の再実行で
+  //  インターバルが解除され「あと 5 秒...」のまま止まり、対戦が終わらなかった）
+  const forceEndActive = !!opponentProgress?.isFinished && !gameState.isFinished;
   useEffect(() => {
-    // 相手が終了し、自分がまだ終了していない場合
-    if (opponentProgress?.isFinished && !gameState.isFinished && forceEndCountdown === null) {
-      setForceEndCountdown(FORCE_END_COUNTDOWN);
-
-      forceEndTimerRef.current = setInterval(() => {
-        setForceEndCountdown(prev => {
-          if (prev === null || prev <= 1) {
-            // カウントダウン終了 - ゲームを強制終了
-            if (forceEndTimerRef.current) {
-              clearInterval(forceEndTimerRef.current);
-              forceEndTimerRef.current = null;
-            }
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
+    if (!forceEndActive) return;
+    setForceEndCountdown(FORCE_END_COUNTDOWN);
+    forceEndTimerRef.current = setInterval(() => {
+      setForceEndCountdown(prev => (prev === null || prev <= 1 ? 0 : prev - 1));
+    }, 1000);
 
     return () => {
       if (forceEndTimerRef.current) {
@@ -164,7 +160,7 @@ export function TypingBattle({
         forceEndTimerRef.current = null;
       }
     };
-  }, [opponentProgress?.isFinished, gameState.isFinished, forceEndCountdown]);
+  }, [forceEndActive]);
 
   // 強制終了カウントダウンが0になったらゲームを終了
   useEffect(() => {
@@ -183,53 +179,25 @@ export function TypingBattle({
   }, [forceEndCountdown, gameState.isFinished, gameState.startTime, calculateStats, onGameFinished]);
 
   // Handle input
-  const handleInput = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target.value;
+  const handleInput = useCallback((rawInput: string) => {
+    // 先頭のスペースは無視（単語が自動確定した直後の Space で次の単語を飛ばさない）
+    const input = normalizeTypingInput(rawInput);
 
     setGameState(prev => {
       if (prev.isFinished) return prev;
+      if (input === prev.currentInput) return prev;
 
       const currentWord = prev.words[prev.currentWordIndex];
       if (!currentWord) return prev;
 
       // 日本語判定（readingまたはhiraganaがあれば日本語）
-      const isJapanese = settings.language === 'ja' && (!!currentWord.reading || !!(currentWord as { hiragana?: string }).hiragana);
-      // ひらがなテキスト（hiraganaフィールド優先、なければtextを使用）
-      const hiraganaText = isJapanese
-        ? ((currentWord as { hiragana?: string }).hiragana || currentWord.text)
-        : '';
-      // フォールバック用ターゲットテキスト
-      const targetText = currentWord.reading || currentWord.text;
+      const japanese = settings.language === 'ja' && (!!currentWord.reading || !!(currentWord as { hiragana?: string }).hiragana);
+      const evaluation = evaluateTypingInput(currentWord, input, true, japanese);
+      const { targetText, shouldComplete, isCorrect } = evaluation;
 
       // Start on first input
       const isStarted = prev.isStarted || input.length > 0;
       const startTime = prev.startTime || (isStarted ? Date.now() : null);
-
-      // 日本語のローマ字マッチング
-      const romajiMatch = isJapanese ? matchPartialRomaji(hiraganaText, input) : null;
-
-      // 完了判定
-      let shouldComplete = false;
-      let isCorrect = false;
-
-      if (isJapanese) {
-        // 日本語: ローマ字マッチングで完了判定
-        if (romajiMatch?.isComplete) {
-          shouldComplete = true;
-          isCorrect = true;
-        } else if (input.endsWith(' ')) {
-          // スペースで強制次へ（間違い扱い）
-          shouldComplete = true;
-          isCorrect = false;
-        }
-      } else {
-        // 英語: 従来の判定
-        shouldComplete = input.endsWith(' ') || input === targetText;
-        if (shouldComplete) {
-          const typedWord = input.trim();
-          isCorrect = typedWord === targetText;
-        }
-      }
 
       if (shouldComplete) {
         const typedWord = input.trim();
@@ -246,7 +214,9 @@ export function TypingBattle({
           : 100;
 
         // Send progress to server
-        onWordComplete(nextIndex, isCorrect, currentWpm, currentAccuracy, newCorrectChars, newTotalChars);
+        // サーバーは「完了した単語の番号 + 1」を進捗にするので、完了した単語の番号を送る
+        // （nextIndex を送ると相手側で 1 語先に表示され、最後は 21/20 になっていた）
+        onWordComplete(prev.currentWordIndex, isCorrect, currentWpm, currentAccuracy, newCorrectChars, newTotalChars);
 
         // Check if finished
         if (nextIndex >= prev.words.length) {
@@ -340,6 +310,13 @@ export function TypingBattle({
     return 'incorrect';
   }, [gameState.currentInput, targetText, isJapanese, currentRomajiMatch]);
 
+  // IME（日本語入力）対策
+  const { inputProps: imeInputProps, showImeHint } = useImeSafeInput({
+    value: gameState.currentInput,
+    onInput: handleInput,
+    acceptKana: !!isJapanese,
+  });
+
   const { wpm, accuracy } = calculateStats();
 
   const myProgress = (gameState.currentWordIndex / gameState.words.length) * 100;
@@ -349,9 +326,9 @@ export function TypingBattle({
 
   // Show results if winner is declared
   if (winner) {
-    const isWinner = winner.nickname === nickname;
-    const myResult = results.find(r => r.nickname === nickname);
-    const opponentResult = results.find(r => r.nickname !== nickname);
+    const isWinner = winner.id === myPlayerId;
+    const myResult = results.find((r) => r.id === myPlayerId);
+    const opponentResult = results.find((r) => r.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
@@ -468,34 +445,34 @@ export function TypingBattle({
           </div>
         </div>
 
-        {/* Opponent progress */}
-        {opponentProgress && (
-          <div className="space-y-1">
-            <div className="flex justify-between text-sm">
-              <div className="flex items-center gap-2">
-                <span className="font-medium text-orange-500">{opponentProgress.nickname}</span>
-                {opponentProgress.streak && opponentProgress.streak >= 3 && (
-                  <span className="flex items-center gap-1 px-2 py-0.5 bg-orange-500/20 rounded-full text-xs text-orange-500 animate-pulse">
-                    <Flame className="w-3 h-3" />
-                    {opponentProgress.streak}連続
-                  </span>
-                )}
-              </div>
-              <span className="text-muted-foreground">
-                {opponentProgress.wordIndex}/{settings.wordCount}
-                {opponentProgress.isFinished && ' (完了)'}
+        {/* Opponent progress（最初の単語を打つ前から表示する） */}
+        <div className="space-y-1" data-testid="typing-opponent-progress">
+          <div className="flex justify-between text-sm">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-medium text-orange-500 truncate">
+                {opponentProgress?.nickname || opponentNickname || '相手'}
               </span>
+              {!!opponentProgress?.streak && opponentProgress.streak >= 3 && (
+                <span className="flex items-center gap-1 px-2 py-0.5 bg-orange-500/20 rounded-full text-xs text-orange-500 animate-pulse">
+                  <Flame className="w-3 h-3" />
+                  {opponentProgress.streak}連続
+                </span>
+              )}
             </div>
-            <div className="h-4 bg-muted rounded-full overflow-hidden">
-              <div
-                className={`h-full transition-all duration-300 ${
-                  opponentProgress.isFinished ? 'bg-green-500' : 'bg-orange-500'
-                }`}
-                style={{ width: `${opponentProgressPercent}%` }}
-              />
-            </div>
+            <span className="text-muted-foreground tabular-nums">
+              {opponentProgress?.wordIndex ?? 0}/{settings.wordCount}
+              {opponentProgress?.isFinished && ' (完了)'}
+            </span>
           </div>
-        )}
+          <div className="h-4 bg-muted rounded-full overflow-hidden">
+            <div
+              className={`h-full transition-all duration-300 ${
+                opponentProgress?.isFinished ? 'bg-green-500' : 'bg-orange-500'
+              }`}
+              style={{ width: `${opponentProgressPercent}%` }}
+            />
+          </div>
+        </div>
 
         {/* My streak display */}
         {myStreak >= 3 && (
@@ -615,8 +592,8 @@ export function TypingBattle({
             <input
               ref={inputRef}
               type="text"
-              value={gameState.currentInput}
-              onChange={handleInput}
+              {...imeInputProps}
+              lang="en"
               className="w-full px-6 py-4 bg-card border border-border rounded-lg text-center text-2xl font-mono focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder={gameState.isStarted ? '' : 'ここに入力...'}
               autoComplete="off"
@@ -624,6 +601,9 @@ export function TypingBattle({
               autoCorrect="off"
               spellCheck={false}
             />
+            <p role="status" className="-mt-2 min-h-5 text-center text-sm text-yellow-500">
+              {showImeHint ? '半角英数で入力してください' : ''}
+            </p>
 
             {/* Stats */}
             <div className="flex justify-center gap-8 text-sm text-muted-foreground">

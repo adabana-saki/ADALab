@@ -73,7 +73,7 @@ const gameInfo: GameAchievementInfo[] = [
   },
   {
     key: 'othello',
-    name: 'Othello',
+    name: 'リバーシ',
     icon: <Circle size={18} />,
     color: 'bg-emerald-500',
     bgColor: 'bg-emerald-500/10',

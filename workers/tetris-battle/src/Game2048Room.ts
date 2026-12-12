@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { acceptSocket } from './socket';
 
 // 2048 Attack Types
 export type Attack2048Type = 'lockTile' | 'shuffleTiles' | 'addBlocker' | 'freezeInput';
@@ -59,7 +60,7 @@ export type Game2048ClientMessage =
 
 // Server -> Client messages
 export type Game2048ServerMessage =
-  | { type: 'room_joined'; roomId: string; roomCode?: string; players: { id: string; nickname: string; isReady: boolean }[]; settings: { timeLimit: number; targetTile: number } }
+  | { type: 'room_joined'; roomId: string; roomCode?: string; yourId?: string; players: { id: string; nickname: string; isReady: boolean }[]; settings: { timeLimit: number; targetTile: number } }
   | { type: 'player_joined'; id: string; nickname: string }
   | { type: 'player_left'; id: string; nickname: string }
   | { type: 'player_ready'; id: string; isReady: boolean }
@@ -97,6 +98,9 @@ export class Game2048Room extends DurableObject<Env> {
   private roomState: Game2048RoomState;
   private countdownInterval?: ReturnType<typeof setInterval>;
   private gameTimer?: ReturnType<typeof setInterval>;
+  // 片方がゲームオーバーになった後の強制終了タイマー。
+  // 終了時に解除しないと、すぐ再戦した次の対戦を 5 秒後に終わらせてしまう。
+  private forceEndTimer?: ReturnType<typeof setTimeout>;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -159,7 +163,7 @@ export class Game2048Room extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
 
-    this.ctx.acceptWebSocket(server);
+    acceptSocket(server, this, this.sessions);
 
     const playerId = crypto.randomUUID();
     this.sessions.set(server, { ws: server, playerId, nickname: '' });
@@ -359,6 +363,7 @@ export class Game2048Room extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: session.playerId,
       players: [{ id: session.playerId, nickname: session.nickname, isReady: false }],
       settings: {
         timeLimit: this.roomState.timeLimit,
@@ -414,6 +419,7 @@ export class Game2048Room extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: session.playerId,
       players: existingPlayers,
       settings: {
         timeLimit: this.roomState.timeLimit,
@@ -470,6 +476,7 @@ export class Game2048Room extends DurableObject<Env> {
   }
 
   private startGame(): void {
+    this.clearGameTimers();
     this.roomState.gameStatus = 'playing';
     this.roomState.startTime = Date.now();
     this.roomState.seed = Math.floor(Math.random() * 2147483647);
@@ -534,7 +541,7 @@ export class Game2048Room extends DurableObject<Env> {
     moves: number;
   }): Promise<void> {
     const player = this.roomState.players.get(session.playerId);
-    if (!player || player.reachedTarget) return;
+    if (!player || player.reachedTarget || this.roomState.gameStatus !== 'playing') return;
 
     player.reachedTarget = true;
     player.score = data.score;
@@ -558,7 +565,7 @@ export class Game2048Room extends DurableObject<Env> {
     moves: number;
   }): Promise<void> {
     const player = this.roomState.players.get(session.playerId);
-    if (!player || player.isFinished) return;
+    if (!player || player.isFinished || this.roomState.gameStatus !== 'playing') return;
 
     player.isFinished = true;
     player.score = data.score;
@@ -579,7 +586,9 @@ export class Game2048Room extends DurableObject<Env> {
       this.endGameByScore();
     } else {
       // 片方だけ終了 → 5秒後に強制終了
-      setTimeout(() => {
+      if (this.forceEndTimer) clearTimeout(this.forceEndTimer);
+      this.forceEndTimer = setTimeout(() => {
+        this.forceEndTimer = undefined;
         if (this.roomState.gameStatus === 'playing') {
           this.endGameByScore();
         }
@@ -608,9 +617,7 @@ export class Game2048Room extends DurableObject<Env> {
     this.roomState.gameStatus = 'finished';
     this.roomState.winner = winnerId;
 
-    if (this.gameTimer) {
-      clearInterval(this.gameTimer);
-    }
+    this.clearGameTimers();
 
     const winner = this.roomState.players.get(winnerId);
     const results = Array.from(this.roomState.players.values()).map(p => ({
@@ -635,6 +642,17 @@ export class Game2048Room extends DurableObject<Env> {
     this.roomState.gameStatus = 'waiting';
   }
 
+  private clearGameTimers(): void {
+    if (this.gameTimer) {
+      clearInterval(this.gameTimer);
+      this.gameTimer = undefined;
+    }
+    if (this.forceEndTimer) {
+      clearTimeout(this.forceEndTimer);
+      this.forceEndTimer = undefined;
+    }
+  }
+
   private async handleDisconnect(ws: WebSocket): Promise<void> {
     const session = this.sessions.get(ws);
     if (!session) return;
@@ -655,6 +673,10 @@ export class Game2048Room extends DurableObject<Env> {
         const remaining = Array.from(this.roomState.players.values())[0];
         if (remaining) {
           this.endGame(remaining.id, 'opponent_quit');
+        } else {
+          // 全員いなくなった: タイマーを止めて部屋を待機状態に戻す
+          this.clearGameTimers();
+          this.roomState.gameStatus = 'waiting';
         }
       }
 

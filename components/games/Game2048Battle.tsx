@@ -318,7 +318,7 @@ export function Game2048Battle({
   opponentState,
   timeRemaining,
   winner,
-  myPlayerId: _myPlayerId,
+  myPlayerId,
   onMoveUpdate,
   onReachedTarget,
   onGameOver,
@@ -500,9 +500,9 @@ export function Game2048Battle({
 
   // Show results if winner is declared
   if (winner) {
-    const isWinner = winner.nickname === nickname;
-    const myResult = results.find(r => r.nickname === nickname);
-    const opponentResult = results.find(r => r.nickname !== nickname);
+    const isWinner = winner.id === myPlayerId;
+    const myResult = results.find((r) => r.id === myPlayerId);
+    const opponentResult = results.find((r) => r.id !== myPlayerId);
 
     const reasonText = {
       'reached_target': '2048達成！',

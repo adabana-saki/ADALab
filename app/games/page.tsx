@@ -87,7 +87,7 @@ const cardClassName =
 export default function GamesPage() {
   return (
     <main className="min-h-screen">
-      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。息抜きにどうぞ。テトリスとリバーシはオンライン対戦もできます。'} topClassName="pt-8 md:pt-12" />
+      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。6タイトルすべてオンライン対戦に対応。'} topClassName="pt-8 md:pt-12" />
       <div className="container mx-auto px-4 pt-12 pb-16">
 
         {/* ゲーム一覧 */}

@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
+import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
+import { BattleConnectionLost } from './BattleConnectionLost';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -152,6 +154,25 @@ export function TypingBattleLobby() {
     setFinalResults([]);
   };
 
+
+  // 通信が途切れて切断された（対戦中の画面を残さない）
+  if (gameStatus === 'disconnected' && error === CONNECTION_LOST_MESSAGE && lobbyMode !== 'menu') {
+    const lostCode = roomCode;
+    return (
+      <BattleConnectionLost
+        onBack={handleBack}
+        onRetry={
+          isShareableRoomCode(lostCode)
+            ? () => {
+                handleBack();
+                setLobbyMode('join');
+                joinRoom(lostCode, nickname);
+              }
+            : undefined
+        }
+      />
+    );
+  }
   // Main menu
   if (lobbyMode === 'menu') {
     return (
@@ -457,7 +478,7 @@ export function TypingBattleLobby() {
 
   // Waiting room
   if (gameStatus === 'waiting') {
-    const otherPlayer = players.find(p => p.nickname !== nickname);
+    const otherPlayer = players.find((p) => p.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
@@ -472,7 +493,7 @@ export function TypingBattleLobby() {
 
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">対戦部屋</h2>
-            {roomCode && (
+            {isShareableRoomCode(roomCode) && (
               <div className="space-y-2">
                 <p className="text-muted-foreground text-sm">ルームコードを共有してください</p>
                 <div className="flex items-center justify-center gap-2">
@@ -598,6 +619,7 @@ export function TypingBattleLobby() {
         seed={gameSeed}
         settings={gameSettings}
         opponentProgress={opponentProgress}
+        opponentNickname={players.find((p) => p.id !== myPlayerId)?.nickname}
         opponentInput={opponentInput}
         winner={winner}
         myPlayerId={myPlayerId}
@@ -613,9 +635,9 @@ export function TypingBattleLobby() {
 
   // Game finished
   if (gameStatus === 'finished' && winner) {
-    const isWinner = winner.nickname === nickname;
-    const myResult = finalResults.find(r => r.nickname === nickname);
-    const opponentResult = finalResults.find(r => r.nickname !== nickname);
+    const isWinner = winner.id === myPlayerId;
+    const myResult = finalResults.find((r) => r.id === myPlayerId);
+    const opponentResult = finalResults.find((r) => r.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">

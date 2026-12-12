@@ -16,7 +16,9 @@ export function OnlineIndicator({ page, activity = 'viewing', showDetails = fals
     return null;
   }
 
-  const currentPageCount = stats.byPage[page] || 0;
+  // 自分のハートビートが集計に反映される前でも、自分は数に含める
+  const total = Math.max(1, stats.total);
+  const currentPageCount = Math.max(1, stats.byPage[page] || 0);
 
   return (
     <div className="flex items-center gap-3 text-sm">
@@ -27,7 +29,7 @@ export function OnlineIndicator({ page, activity = 'viewing', showDetails = fals
           <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
         </span>
         <Users className="w-4 h-4" />
-        <span>{stats.total}人がオンライン</span>
+        <span>{total}人がオンライン</span>
       </div>
 
       {/* プレイ中の人数 */}

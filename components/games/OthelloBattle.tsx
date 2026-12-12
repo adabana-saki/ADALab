@@ -16,6 +16,8 @@ interface OthelloBattleProps {
   whiteCount: number;
   validMoves: [number, number][];
   timeRemaining: number;
+  /** 終了理由（opponent_left など） */
+  endReason?: string | null;
   lastMove: { row: number; col: number; player: CellState; flips: [number, number][] } | null;
   winner: { id: string | null; nickname: string | null } | null;
   myPlayerId: string | null;
@@ -36,6 +38,7 @@ export function OthelloBattle({
   whiteCount,
   validMoves,
   timeRemaining,
+  endReason,
   lastMove,
   winner,
   myPlayerId,
@@ -202,6 +205,8 @@ export function OthelloBattle({
 
             return (
               <button
+                type="button"
+                data-board-cell=""
                 key={`${r}-${c}`}
                 className={`flex items-center justify-center transition-all duration-150 ${
                   isValid && isMyTurn ? 'cursor-pointer hover:bg-green-500' : 'cursor-default'
@@ -278,11 +283,15 @@ export function OthelloBattle({
                 {isDraw ? '引き分け' : isWinner ? '勝利！' : '敗北...'}
               </h2>
               <p className="text-muted-foreground mb-4">
-                {isDraw
-                  ? '互角の戦いでした'
-                  : isWinner
-                    ? `${opponentNickname}に勝ちました！`
-                    : `${opponentNickname}に負けました`}
+                {endReason === 'opponent_left' && isWinner
+                  ? '相手が退出しました'
+                  : endReason === 'timeout' || endReason === 'time_up'
+                    ? '時間切れ'
+                    : isDraw
+                      ? '互角の戦いでした'
+                      : isWinner
+                        ? `${opponentNickname}に勝ちました！`
+                        : `${opponentNickname}に負けました`}
               </p>
 
               {/* スコア */}

@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { acceptSocket } from './socket';
 import {
   PlayerState,
   RoomState,
@@ -85,8 +86,8 @@ export class TetrisRoom extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
 
-    // Accept the WebSocket with hibernation support
-    this.ctx.acceptWebSocket(server);
+    // Accept the WebSocket (no hibernation: room state is in memory)
+    acceptSocket(server, this, this.sessions);
 
     const playerId = crypto.randomUUID();
     this.sessions.set(server, { ws: server, playerId, nickname: '' });
@@ -196,6 +197,7 @@ export class TetrisRoom extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: session.playerId,
       players: [{ id: session.playerId, nickname: session.nickname, isReady: false }],
     });
   }
@@ -249,6 +251,7 @@ export class TetrisRoom extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: session.playerId,
       players: existingPlayers,
     });
 
@@ -426,24 +429,27 @@ export class TetrisRoom extends DurableObject<Env> {
     const alivePlayers = Array.from(this.roomState.players.values()).filter(p => p.isAlive);
 
     if (alivePlayers.length <= 1) {
-      // Game ended
-      this.roomState.gameStatus = 'finished';
-      const winner = alivePlayers[0] || player; // Last alive or the one who died (if everyone died)
-
-      this.roomState.winner = winner.id;
-
-      this.broadcast({
-        type: 'game_end',
-        winner: winner.id,
-        winnerNickname: winner.nickname,
-      });
-
-      // Reset ready status for rematch
-      for (const p of this.roomState.players.values()) {
-        p.isReady = false;
-      }
-      this.roomState.gameStatus = 'waiting';
+      // Last alive or the one who died (if everyone died)
+      this.finishGame(alivePlayers[0] || player);
     }
+  }
+
+  private finishGame(winner: PlayerState): void {
+    if (this.roomState.gameStatus !== 'playing') return;
+    this.roomState.gameStatus = 'finished';
+    this.roomState.winner = winner.id;
+
+    this.broadcast({
+      type: 'game_end',
+      winner: winner.id,
+      winnerNickname: winner.nickname,
+    });
+
+    // Reset ready status for rematch
+    for (const p of this.roomState.players.values()) {
+      p.isReady = false;
+    }
+    this.roomState.gameStatus = 'waiting';
   }
 
   private async handleDisconnect(ws: WebSocket): Promise<void> {
@@ -463,10 +469,16 @@ export class TetrisRoom extends DurableObject<Env> {
         nickname: player.nickname,
       });
 
-      // If game was in progress, handle as game over
+      // If game was in progress, the remaining player wins.
+      // (The leaver is already removed from players, so handleGameOver() cannot be used here:
+      //  it returned early and the game never ended.)
       if (this.roomState.gameStatus === 'playing') {
-        player.isAlive = false;
-        await this.handleGameOver(session);
+        const remaining = Array.from(this.roomState.players.values())[0];
+        if (remaining) {
+          this.finishGame(remaining);
+        } else {
+          this.roomState.gameStatus = 'waiting';
+        }
       }
 
       // Cancel countdown if someone leaves during countdown

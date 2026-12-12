@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
+import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
+import { BattleConnectionLost } from './BattleConnectionLost';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -42,6 +44,7 @@ export function TetrisBattleLobby() {
     countdown,
     winner,
     error,
+    myPlayerId,
     createRoom,
     joinRoom,
     quickMatch,
@@ -145,6 +148,25 @@ export function TetrisBattleLobby() {
     setGameSeed(0);
   };
 
+
+  // 通信が途切れて切断された（対戦中の画面を残さない）
+  if (gameStatus === 'disconnected' && error === CONNECTION_LOST_MESSAGE && lobbyMode !== 'menu') {
+    const lostCode = roomCode;
+    return (
+      <BattleConnectionLost
+        onBack={handleBack}
+        onRetry={
+          isShareableRoomCode(lostCode)
+            ? () => {
+                handleBack();
+                setLobbyMode('join');
+                joinRoom(lostCode, nickname);
+              }
+            : undefined
+        }
+      />
+    );
+  }
   // メインメニュー
   if (lobbyMode === 'menu') {
     return (
@@ -426,7 +448,7 @@ export function TetrisBattleLobby() {
 
   // 待機室（ルームコード共有・準備）
   if (gameStatus === 'waiting') {
-    const otherPlayer = players.find(p => p.nickname !== nickname);
+    const otherPlayer = players.find((p) => p.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
@@ -441,7 +463,7 @@ export function TetrisBattleLobby() {
 
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">対戦部屋</h2>
-            {roomCode && (
+            {isShareableRoomCode(roomCode) && (
               <div className="space-y-2">
                 <p className="text-muted-foreground text-sm">ルームコードを共有してください</p>
                 <div className="flex items-center justify-center gap-2">
@@ -556,7 +578,10 @@ export function TetrisBattleLobby() {
     return (
       <TetrisBattle
         roomId={roomId || 'unknown'}
+        roomCode={roomCode}
         nickname={nickname}
+        myPlayerId={myPlayerId}
+        opponentNickname={players.find((p) => p.id !== myPlayerId)?.nickname}
         seed={gameSeed}
         onLeave={handleBack}
         onRematch={handleRematch}
@@ -574,7 +599,7 @@ export function TetrisBattleLobby() {
 
   // ゲーム終了
   if (gameStatus === 'finished' && winner) {
-    const isWinner = winner.nickname === nickname;
+    const isWinner = winner.id === myPlayerId;
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">

@@ -53,3 +53,4 @@ workers/tetris-battle/node_modules/
 # Windows reserved names & temp
 nul
 out_tmp/
+e2e/games/screenshots/

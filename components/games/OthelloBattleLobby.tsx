@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useOthelloBattle, GameResult } from '@/hooks/useOthelloBattle';
 import { OthelloBattle } from './OthelloBattle';
 import type { CellState } from '@/lib/othello-ai';
@@ -21,6 +21,8 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
+import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
+import { BattleConnectionLost } from './BattleConnectionLost';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -46,6 +48,7 @@ export function OthelloBattleLobby() {
     whiteCount,
     validMoves,
     timeRemaining,
+    endReason,
     winner,
     error,
     myPlayerId,
@@ -151,12 +154,38 @@ export function OthelloBattleLobby() {
   const colorLabel = (color: CellState) => (color === 1 ? '黒 ●' : '白 ○');
 
   // Main menu
+  // 相手が退出した後も結果画面で名前を表示できるよう覚えておく
+  const lastOpponentNameRef = useRef('');
+  const currentOpponentName = players.find((p) => p.id !== myPlayerId)?.nickname;
+  useEffect(() => {
+    if (currentOpponentName) lastOpponentNameRef.current = currentOpponentName;
+  }, [currentOpponentName]);
+
+  // 通信が途切れて切断された（対戦中の画面を残さない）
+  if (gameStatus === 'disconnected' && error === CONNECTION_LOST_MESSAGE && lobbyMode !== 'menu') {
+    const lostCode = roomCode;
+    return (
+      <BattleConnectionLost
+        onBack={handleBack}
+        onRetry={
+          isShareableRoomCode(lostCode)
+            ? () => {
+                handleBack();
+                setLobbyMode('join');
+                joinRoom(lostCode, nickname);
+              }
+            : undefined
+        }
+      />
+    );
+  }
+
   if (lobbyMode === 'menu') {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-foreground mb-2">Othello Battle</h1>
+            <h1 className="text-3xl font-bold text-foreground mb-2">リバーシ対戦</h1>
             <p className="text-muted-foreground">オンライン対戦モード</p>
           </div>
 
@@ -350,7 +379,7 @@ export function OthelloBattleLobby() {
 
   // Waiting room
   if (gameStatus === 'waiting') {
-    const otherPlayer = players.find((p) => p.nickname !== nickname);
+    const otherPlayer = players.find((p) => p.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
@@ -365,7 +394,7 @@ export function OthelloBattleLobby() {
 
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">対戦部屋</h2>
-            {roomCode && (
+            {isShareableRoomCode(roomCode) && (
               <div className="space-y-2">
                 <p className="text-muted-foreground text-sm">ルームコードを共有してください</p>
                 <div className="flex items-center justify-center gap-2">
@@ -487,7 +516,7 @@ export function OthelloBattleLobby() {
   // Playing
   if ((gameStatus === 'playing' || lobbyMode === 'playing') && board) {
     const opponent = players.find(p => p.id !== myPlayerId);
-    const opponentNickname = opponent?.nickname || '対戦相手';
+    const opponentNickname = opponent?.nickname || lastOpponentNameRef.current || '対戦相手';
 
     return (
       <OthelloBattle
@@ -500,6 +529,7 @@ export function OthelloBattleLobby() {
         whiteCount={whiteCount}
         validMoves={validMoves}
         timeRemaining={timeRemaining}
+        endReason={endReason}
         lastMove={lastMove}
         winner={winner}
         myPlayerId={myPlayerId}

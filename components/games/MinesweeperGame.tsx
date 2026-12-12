@@ -160,6 +160,14 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
   // Sound
   const soundEngineRef = useRef(getSoundEngine());
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // 長押しで旗を切り替えた直後の click（指を離したとき）を無視する
+  const longPressFiredRef = useRef(false);
+  // タッチ端末用：タップで旗を立てるモード
+  const [flagMode, setFlagMode] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
+  useEffect(() => {
+    setIsTouch(window.matchMedia('(pointer: coarse)').matches);
+  }, []);
 
   // 実績キュー処理
   useEffect(() => {
@@ -231,10 +239,24 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
     }
   };
 
-  // セルクリック
+  // セルクリック（開いた数字のセルならコード）
   const handleCellClick = (x: number, y: number) => {
+    if (longPressFiredRef.current) {
+      longPressFiredRef.current = false;
+      return;
+    }
     if (gameStatus === 'won' || gameStatus === 'lost') return;
+    const cell = board[y]?.[x];
+    if (!cell) return;
+    if (cell.isRevealed) {
+      chord(x, y);
+      return;
+    }
     soundEngineRef.current?.click();
+    if (flagMode && gameStatus === 'playing') {
+      toggleFlag(x, y);
+      return;
+    }
     revealCell(x, y);
   };
 
@@ -252,12 +274,19 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
     chord(x, y);
   };
 
-  // モバイル用長押し
+  // モバイル用長押し（旗の切り替え）
   const handleTouchStart = (x: number, y: number) => {
-    longPressTimerRef.current = setTimeout(() => {
-      soundEngineRef.current?.click();
-      toggleFlag(x, y);
-    }, 500);
+    longPressFiredRef.current = false;
+    const cell = board[y]?.[x];
+    if (cell && !cell.isRevealed) {
+      longPressTimerRef.current = setTimeout(() => {
+        longPressFiredRef.current = true;
+        longPressTimerRef.current = null;
+        soundEngineRef.current?.click();
+        toggleFlag(x, y);
+        if ('vibrate' in navigator) navigator.vibrate?.(20);
+      }, 450);
+    }
     setIsPressing(true);
   };
 
@@ -272,12 +301,14 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
   // セルサイズ計算
   const getCellSize = () => {
     if (typeof window === 'undefined') return 28;
-    const containerPadding = window.innerWidth < 400 ? 16 : 32;
+    const containerPadding = window.innerWidth < 640 ? 16 : 32;
     const boardPadding = 8;
     const gaps = width - 1;
-    const availableWidth = window.innerWidth - containerPadding - boardPadding - gaps;
+    const availableWidth = Math.min(window.innerWidth, 1280) - containerPadding - boardPadding - gaps;
     const maxCellSize = Math.floor(availableWidth / width);
-    return Math.min(Math.max(maxCellSize, 10), 32);
+    // タッチ端末は押しやすさを優先（収まらない分は盤面の中で横スクロール）
+    const minCellSize = window.matchMedia('(pointer: coarse)').matches ? 22 : 16;
+    return Math.min(Math.max(maxCellSize, minCellSize), 32);
   };
 
   const [cellSize, setCellSize] = useState(28);
@@ -321,6 +352,9 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
     return (
       <button
         key={`${x}-${y}`}
+        type="button"
+        data-board-cell=""
+        aria-label={`${x + 1}列 ${y + 1}行`}
         className={`flex items-center justify-center ${bgClass} ${borderClass} transition-colors select-none`}
         style={{ width: cellSize, height: cellSize }}
         onClick={() => handleCellClick(x, y)}
@@ -328,10 +362,11 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
         onDoubleClick={() => handleCellDoubleClick(x, y)}
         onTouchStart={() => handleTouchStart(x, y)}
         onTouchEnd={handleTouchEnd}
+        onTouchMove={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
         onMouseDown={() => setIsPressing(true)}
         onMouseUp={() => setIsPressing(false)}
         onMouseLeave={() => setIsPressing(false)}
-        disabled={cell.isRevealed && !cell.isMine}
       >
         {content}
       </button>
@@ -344,7 +379,7 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
   };
 
   return (
-    <div className="flex flex-col items-center gap-4 p-2 sm:p-4">
+    <div className="flex flex-col items-center gap-4 p-2 sm:p-4 w-full min-w-0">
       {/* ヘッダー */}
       <div className="flex items-center justify-between w-full max-w-md bg-gray-800 rounded-lg p-2 sm:p-3">
         {/* 残り地雷数 */}
@@ -388,24 +423,41 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
         <BgmControl game="minesweeper" isPlaying={gameStatus === 'playing'} />
       </div>
 
-      {/* ゲーム盤 */}
-      <div
-        className="bg-gray-400 p-1 rounded shadow-lg"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: `repeat(${width}, ${cellSize}px)`,
-          gap: '1px',
-        }}
-      >
-        {board.map((row, y) =>
-          row.map((cell, x) => renderCell(cell, x, y))
-        )}
+      {/* 旗モード切り替え（タッチ端末） */}
+      {isTouch && (
+        <button
+          type="button"
+          onClick={() => setFlagMode((v) => !v)}
+          aria-pressed={flagMode}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
+            flagMode ? 'bg-red-500/15 border-red-500 text-red-500' : 'bg-muted border-border'
+          }`}
+        >
+          <Flag size={16} />
+          {flagMode ? 'タップで旗を立てる' : 'タップで開く'}
+        </button>
+      )}
+
+      {/* ゲーム盤（はみ出す場合は盤面の中だけ横スクロール） */}
+      <div className="max-w-full overflow-x-auto overscroll-x-contain" data-testid="minesweeper-board-scroll">
+        <div
+          className="bg-gray-400 p-1 rounded shadow-lg w-max mx-auto [touch-action:manipulation]"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: `repeat(${width}, ${cellSize}px)`,
+            gap: '1px',
+          }}
+        >
+          {board.map((row, y) =>
+            row.map((cell, x) => renderCell(cell, x, y))
+          )}
+        </div>
       </div>
 
-      {/* 上級モード小画面警告 */}
-      {difficulty === 'expert' && cellSize < 16 && (
-        <p className="text-xs text-amber-600 dark:text-amber-400 text-center">
-          横画面での操作を推奨します
+      {/* 盤面が画面より広いときの案内 */}
+      {isTouch && cellSize * width > (typeof window !== 'undefined' ? window.innerWidth - 24 : 9999) && (
+        <p className="text-xs text-muted-foreground text-center">
+          盤面は左右にスクロールできます
         </p>
       )}
 

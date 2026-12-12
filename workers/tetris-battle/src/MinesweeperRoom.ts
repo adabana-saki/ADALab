@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { acceptSocket } from './socket';
 
 // 難易度設定
 type Difficulty = 'beginner' | 'intermediate' | 'expert';
@@ -58,7 +59,7 @@ type ClientMessage =
 
 // サーバー → クライアント メッセージ
 type ServerMessage =
-  | { type: 'room_joined'; roomId: string; roomCode: string; players: PlayerInfo[]; settings: GameSettings }
+  | { type: 'room_joined'; roomId: string; roomCode: string; yourId?: string; players: PlayerInfo[]; settings: GameSettings }
   | { type: 'player_joined'; player: PlayerInfo }
   | { type: 'player_left'; playerId: string }
   | { type: 'player_ready'; playerId: string; isReady: boolean }
@@ -122,7 +123,7 @@ export class MinesweeperRoom extends DurableObject<Env> {
       const pair = new WebSocketPair();
       const [client, server] = Object.values(pair);
 
-      this.ctx.acceptWebSocket(server);
+      acceptSocket(server, this, this.sessions);
 
       return new Response(null, {
         status: 101,
@@ -159,6 +160,9 @@ export class MinesweeperRoom extends DurableObject<Env> {
           roomId: this.roomState.roomId,
           roomCode: this.roomState.roomCode,
           status: this.roomState.status,
+          // index.ts の参加チェックは gameStatus を見る。無いと待機中の部屋にも
+          // 「Game already in progress」が返り、コードで参加できなかった
+          gameStatus: this.roomState.status,
           playerCount: this.players.size,
           settings: this.getGameSettings(),
         }),
@@ -230,7 +234,7 @@ export class MinesweeperRoom extends DurableObject<Env> {
 
   private async handleJoin(ws: WebSocket, nickname: string, roomCode?: string): Promise<void> {
     // ルームコード確認
-    if (roomCode && roomCode !== this.roomState.roomCode) {
+    if (roomCode && roomCode.toUpperCase() !== this.roomState.roomCode.toUpperCase()) {
       this.send(ws, { type: 'error', message: 'Invalid room code' });
       return;
     }
@@ -247,6 +251,7 @@ export class MinesweeperRoom extends DurableObject<Env> {
       return;
     }
 
+    nickname = (nickname || '').trim().slice(0, 12) || 'Player';
     const playerId = crypto.randomUUID();
     const player: PlayerState = {
       id: playerId,
@@ -267,6 +272,7 @@ export class MinesweeperRoom extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: playerId,
       players: this.getPlayerInfoList(),
       settings: this.getGameSettings(),
     });
@@ -425,6 +431,8 @@ export class MinesweeperRoom extends DurableObject<Env> {
   private startGame(): void {
     this.roomState.status = 'playing';
     this.roomState.startTime = Date.now();
+    // 対戦ごとに新しい盤面にする（以前は部屋作成時の seed のままで、再戦でも同じ地雷配置だった）
+    this.roomState.seed = Math.floor(Math.random() * 2147483647);
 
     // プレイヤー状態をリセット
     for (const player of this.players.values()) {

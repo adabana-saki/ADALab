@@ -35,15 +35,26 @@ import {
 import { AchievementToast } from './AchievementToast';
 import { AchievementPanel } from './AchievementPanel';
 import { StatsPanel } from './StatsPanel';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { ShareButton } from './ShareButton';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
+import {
+  FIELD_COL,
+  FIELD_ROW,
+  TETRO_SIZE,
+  TETRO_TYPES,
+  SPAWN_X,
+  getPieceMatrix,
+  tryRotatePiece,
+  clearFullLines,
+  isTSpinPosition,
+} from '@/lib/tetris-engine';
 
 // ゲーム設定
-const FIELD_COL = 10;
-const FIELD_ROW = 20;
 const BLOCK_SIZE = 28;
-const TETRO_SIZE = 4;
+const BOARD_W = FIELD_COL * BLOCK_SIZE;
+const BOARD_H = FIELD_ROW * BLOCK_SIZE;
 const PREVIEW_BLOCK_SIZE = 16;
 const NEXT_COUNT = 3;
 
@@ -133,17 +144,6 @@ const THEMES: Record<ThemeType, { colors: string[]; bg: string; grid: string }> 
     grid: '#2a2a2a',
   },
 };
-
-const TETRO_TYPES = [
-  [],
-  [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]], // I
-  [[0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 1, 0], [0, 0, 0, 0]], // L
-  [[0, 0, 1, 0], [0, 0, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]], // J
-  [[0, 1, 0, 0], [0, 1, 1, 0], [0, 1, 0, 0], [0, 0, 0, 0]], // T
-  [[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]], // O
-  [[0, 0, 0, 0], [1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 0, 0]], // Z
-  [[0, 0, 0, 0], [0, 1, 1, 0], [1, 1, 0, 0], [0, 0, 0, 0]], // S
-];
 
 type TetroType = number[][];
 
@@ -337,6 +337,18 @@ class SoundEngine {
 
 const soundEngine = new SoundEngine();
 
+// ハイスコアを保存（ライン消去時だけでなく、ハードドロップ等の得点で終わった場合も）
+function saveHighScore(stats: { score: number; highScore: number }): void {
+  if (stats.score > stats.highScore) {
+    stats.highScore = stats.score;
+    try {
+      localStorage.setItem('tetris-highscore-v2', stats.score.toString());
+    } catch {
+      // ignore
+    }
+  }
+}
+
 export function TetrisGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [stats, setStats] = useState<GameStats>({
@@ -378,6 +390,23 @@ export function TetrisGame() {
   const [lineClearAnim, setLineClearAnim] = useState<LineClearAnimation | null>(null);
   const [gameComplete, setGameComplete] = useState(false);
 
+  // モバイル（タッチ）レイアウト用
+  const [isTouch, setIsTouch] = useState(false);
+  const [viewport, setViewport] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const update = () => {
+      setIsTouch(window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+      setViewport({ w: window.innerWidth, h: window.innerHeight });
+    };
+    update();
+    window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      window.removeEventListener('orientationchange', update);
+    };
+  }, []);
+
   // グローバルリーダーボード（D1 API）
   const {
     leaderboard,
@@ -412,6 +441,7 @@ export function TetrisGame() {
     field: [] as number[][],
     tetro: [] as TetroType,
     tetroType: 0,
+    rotation: 0,
     tetroX: 0,
     tetroY: 0,
     nextQueue: [] as number[],
@@ -423,6 +453,7 @@ export function TetrisGame() {
     lastRotation: false,
     lastKick: false,
     startTime: 0,
+    pausedAt: 0,
     timeAcceleration: 0,
     // ロック遅延
     lockTimer: 0,
@@ -481,6 +512,10 @@ export function TetrisGame() {
       }
     }
 
+    // 効果音 ON/OFF（以前は保存しておらず、再読み込みすると常に ON に戻っていた）
+    const savedSoundEnabled = localStorage.getItem('tetris-sound-enabled');
+    if (savedSoundEnabled !== null) setSoundEnabled(savedSoundEnabled === 'true');
+
     const savedSeVolume = localStorage.getItem('tetris-se-volume');
     if (savedSeVolume !== null) {
       const vol = parseFloat(savedSeVolume);
@@ -531,6 +566,19 @@ export function TetrisGame() {
     soundEngine.setEnabled(soundEnabled);
   }, [soundEnabled]);
 
+  // モーダルは Escape で閉じる（ゲームのポーズより優先）
+  useEscapeKey(showSettings, () => setShowSettings(false));
+  useEscapeKey(showModeSelect, () => setShowModeSelect(false));
+  useEscapeKey(showLeaderboard, () => setShowLeaderboard(false));
+
+  const toggleSound = useCallback(() => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('tetris-sound-enabled', String(next));
+      return next;
+    });
+  }, []);
+
   useEffect(() => {
     soundEngine.setSeVolume(seVolume);
     localStorage.setItem('tetris-se-volume', seVolume.toString());
@@ -541,6 +589,8 @@ export function TetrisGame() {
     soundEngine.setBgmTrack(bgmTrack);
     if (bgmEnabled && bgmTrack !== 'none' && isStarted && !gameOver && !isPaused) {
       soundEngine.startBgm();
+      // ポーズから戻った場合は再開
+      soundEngine.resumeBgm();
     } else if (!isStarted || gameOver) {
       soundEngine.stopBgm();
     } else if (isPaused) {
@@ -609,21 +659,23 @@ export function TetrisGame() {
     }
   }, [generateBag]);
 
-  const spawnTetro = useCallback(() => {
+  // resetHold=false はホールドからの呼び出し（同じピースで 2 回ホールドできないようにする）
+  const spawnTetro = useCallback((resetHold: boolean = true) => {
     refillQueue();
     const type = gameState.current.nextQueue.shift()!;
     gameState.current.tetroType = type;
-    gameState.current.tetro = TETRO_TYPES[type].map((row) => [...row]);
-    gameState.current.tetroX = Math.floor(FIELD_COL / 2 - TETRO_SIZE / 2);
+    gameState.current.rotation = 0;
+    gameState.current.tetro = getPieceMatrix(type, 0);
+    gameState.current.tetroX = SPAWN_X;
     gameState.current.tetroY = 0;
-    gameState.current.canHold = true;
+    if (resetHold) gameState.current.canHold = true;
     gameState.current.lastRotation = false;
     gameState.current.lastKick = false;
     gameState.current.isLocking = false;
     gameState.current.lockMoves = 0;
     gameState.current.lockTimer = 0;
     setNextPieces([...gameState.current.nextQueue.slice(0, NEXT_COUNT)]);
-    setCanHold(true);
+    setCanHold(gameState.current.canHold);
   }, [refillQueue]);
 
   // 衝突判定
@@ -652,50 +704,31 @@ export function TetrisGame() {
     return ghostY;
   }, [checkCollision]);
 
-  const rotate = useCallback((tetro: TetroType) => {
-    const newTetro: TetroType = [];
-    for (let y = 0; y < TETRO_SIZE; y++) {
-      newTetro[y] = [];
-      for (let x = 0; x < TETRO_SIZE; x++) {
-        newTetro[y][x] = tetro[TETRO_SIZE - x - 1][y];
-      }
-    }
-    return newTetro;
-  }, []);
-
   const detectTSpin = useCallback(() => {
     const { tetroType, tetroX, tetroY, field, lastRotation } = gameState.current;
     if (tetroType !== 4 || !lastRotation) return false;
-    const corners = [[tetroY, tetroX], [tetroY, tetroX + 2], [tetroY + 2, tetroX], [tetroY + 2, tetroX + 2]];
-    let filledCorners = 0;
-    for (const [cy, cx] of corners) {
-      if (cy < 0 || cy >= FIELD_ROW || cx < 0 || cx >= FIELD_COL || field[cy]?.[cx]) {
-        filledCorners++;
-      }
-    }
-    return filledCorners >= 3;
+    return isTSpinPosition(field, tetroX, tetroY);
   }, []);
 
-  const tryRotate = useCallback(() => {
-    const rotated = rotate(gameState.current.tetro);
-    const kicks = [0, -1, 1, -2, 2];
-    for (const kick of kicks) {
-      if (!checkCollision(kick, 0, rotated)) {
-        gameState.current.tetro = rotated;
-        gameState.current.tetroX += kick;
-        gameState.current.lastRotation = true;
-        gameState.current.lastKick = kick !== 0;
-        // ロック遅延リセット
-        if (gameState.current.isLocking && gameState.current.lockMoves < MAX_LOCK_MOVES) {
-          gameState.current.lockMoves++;
-          gameState.current.lockTimer = Date.now();
-        }
-        soundEngine.rotate();
-        return true;
-      }
+  // SRS 回転（dir: 1 = 右回転, -1 = 左回転）
+  const tryRotate = useCallback((dir: 1 | -1 = 1) => {
+    const g = gameState.current;
+    const result = tryRotatePiece(g.field, g.tetroType, g.rotation, g.tetroX, g.tetroY, dir);
+    if (!result) return false;
+    g.tetro = result.matrix;
+    g.rotation = result.rotation;
+    g.tetroX = result.x;
+    g.tetroY = result.y;
+    g.lastRotation = true;
+    g.lastKick = result.kickIndex !== 0;
+    // ロック遅延リセット
+    if (g.isLocking && g.lockMoves < MAX_LOCK_MOVES) {
+      g.lockMoves++;
+      g.lockTimer = Date.now();
     }
-    return false;
-  }, [rotate, checkCollision]);
+    soundEngine.rotate();
+    return true;
+  }, []);
 
   // パーフェクトクリア判定
   const isPerfectClear = useCallback(() => {
@@ -715,100 +748,87 @@ export function TetrisGame() {
     soundEngine.lock();
   }, []);
 
-  // ライン消去（アニメーション対応）
+  // ライン消去（フィールドは同期的に更新し、アニメーションは見た目だけ）
   const checkLines = useCallback(() => {
-    const { field, stats, mode } = gameState.current;
-    const linesToClear: number[] = [];
-
-    for (let y = 0; y < FIELD_ROW; y++) {
-      if (field[y].every((cell) => cell !== 0)) {
-        linesToClear.push(y);
-      }
-    }
-
+    const { stats, mode } = gameState.current;
+    // T スピン判定は消去前のフィールドで行う
     const isTSpin = detectTSpin();
+    const { field: clearedField, cleared: linesToClear } = clearFullLines(gameState.current.field);
     const lineCount = linesToClear.length;
 
     if (lineCount > 0) {
-      // アニメーション開始
+      gameState.current.field = clearedField;
+      // 消えた行をフラッシュ表示（見た目のみ）
       setLineClearAnim({ lines: linesToClear, frame: 0, maxFrames: 10 });
 
-      setTimeout(() => {
-        // ラインを消去
-        for (const y of linesToClear) {
-          field.splice(y, 1);
-          field.unshift(Array(FIELD_COL).fill(0));
-        }
+      let action = '';
+      let basePoints = 0;
 
-        let action = '';
-        let basePoints = 0;
+      if (isTSpin) {
+        stats.tSpins++;
+        if (lineCount === 1) { action = 'T-SPIN SINGLE!'; basePoints = 800; }
+        else if (lineCount === 2) { action = 'T-SPIN DOUBLE!'; basePoints = 1200; }
+        else if (lineCount === 3) { action = 'T-SPIN TRIPLE!'; basePoints = 1600; }
+        soundEngine.tSpin();
+      } else if (lineCount === 4) {
+        action = 'TETRIS!';
+        basePoints = 800;
+        stats.tetrises++;
+        soundEngine.tetris();
+      } else {
+        basePoints = [0, 100, 300, 500][lineCount] || 0;
+        if (lineCount >= 2) action = ['', 'SINGLE', 'DOUBLE', 'TRIPLE'][lineCount];
+        soundEngine.lineClear(lineCount);
+      }
 
-        if (isTSpin) {
-          stats.tSpins++;
-          if (lineCount === 1) { action = 'T-SPIN SINGLE!'; basePoints = 800; }
-          else if (lineCount === 2) { action = 'T-SPIN DOUBLE!'; basePoints = 1200; }
-          else if (lineCount === 3) { action = 'T-SPIN TRIPLE!'; basePoints = 1600; }
-          soundEngine.tSpin();
-        } else if (lineCount === 4) {
-          action = 'TETRIS!';
-          basePoints = 800;
-          stats.tetrises++;
-          soundEngine.tetris();
-        } else {
-          basePoints = [0, 100, 300, 500][lineCount] || 0;
-          if (lineCount >= 2) action = ['', 'SINGLE', 'DOUBLE', 'TRIPLE'][lineCount];
-          soundEngine.lineClear(lineCount);
-        }
+      // パーフェクトクリア判定
+      if (isPerfectClear()) {
+        action = 'PERFECT CLEAR!';
+        basePoints += PERFECT_CLEAR_BONUS;
+        stats.perfectClears++;
+        soundEngine.perfectClear();
+      }
 
-        // パーフェクトクリア判定
-        if (isPerfectClear()) {
-          action = 'PERFECT CLEAR!';
-          basePoints += PERFECT_CLEAR_BONUS;
-          stats.perfectClears++;
-          soundEngine.perfectClear();
-        }
+      // Back-to-Back
+      const isSpecial = lineCount === 4 || isTSpin;
+      if (isSpecial && stats.backToBack > 0) {
+        basePoints = Math.floor(basePoints * 1.5);
+        action = 'B2B ' + action;
+      }
+      stats.backToBack = isSpecial ? stats.backToBack + 1 : 0;
 
-        // Back-to-Back
-        const isSpecial = lineCount === 4 || isTSpin;
-        if (isSpecial && stats.backToBack > 0) {
-          basePoints = Math.floor(basePoints * 1.5);
-          action = 'B2B ' + action;
-        }
-        stats.backToBack = isSpecial ? stats.backToBack + 1 : 0;
+      const points = (basePoints + stats.combo * 50) * stats.level;
+      stats.score += points;
+      stats.lines += lineCount;
+      stats.combo++;
 
-        const points = (basePoints + stats.combo * 50) * stats.level;
-        stats.score += points;
-        stats.lines += lineCount;
-        stats.combo++;
+      if (action) {
+        setLastAction(action);
+        setTimeout(() => setLastAction(''), 1500);
+      }
 
-        if (action) {
-          setLastAction(action);
-          setTimeout(() => setLastAction(''), 1500);
-        }
+      // レベルアップ
+      const newLevel = Math.floor(stats.lines / 10) + 1;
+      if (newLevel > stats.level) {
+        stats.level = Math.min(newLevel, LEVEL_SPEEDS.length);
+        soundEngine.levelUp();
+      }
 
-        // レベルアップ
-        const newLevel = Math.floor(stats.lines / 10) + 1;
-        if (newLevel > stats.level) {
-          stats.level = Math.min(newLevel, LEVEL_SPEEDS.length);
-          soundEngine.levelUp();
-        }
+      // ハイスコア
+      if (stats.score > stats.highScore) {
+        stats.highScore = stats.score;
+        localStorage.setItem('tetris-highscore-v2', stats.score.toString());
+      }
 
-        // ハイスコア
-        if (stats.score > stats.highScore) {
-          stats.highScore = stats.score;
-          localStorage.setItem('tetris-highscore-v2', stats.score.toString());
-        }
+      setStats({ ...stats });
 
-        setStats({ ...stats });
-        setLineClearAnim(null);
-
-        // スプリントモードクリア判定
-        if (mode === 'sprint' && stats.lines >= SPRINT_LINES) {
-          gameState.current.gameOver = true;
-          setGameOver(true);
-          setGameComplete(true);
-        }
-      }, 200);
+      // スプリントモードクリア判定
+      if (mode === 'sprint' && stats.lines >= SPRINT_LINES) {
+        saveHighScore(stats);
+        gameState.current.gameOver = true;
+        setGameOver(true);
+        setGameComplete(true);
+      }
     } else {
       if (stats.combo > 0) {
         stats.combo = 0;
@@ -830,14 +850,16 @@ export function TetrisGame() {
     soundEngine.hold();
     if (holdType) {
       gameState.current.tetroType = holdType;
-      gameState.current.tetro = TETRO_TYPES[holdType].map((row) => [...row]);
-      gameState.current.tetroX = Math.floor(FIELD_COL / 2 - TETRO_SIZE / 2);
+      gameState.current.rotation = 0;
+      gameState.current.tetro = getPieceMatrix(holdType, 0);
+      gameState.current.tetroX = SPAWN_X;
       gameState.current.tetroY = 0;
       gameState.current.lastRotation = false;
       gameState.current.isLocking = false;
       gameState.current.lockMoves = 0;
     } else {
-      spawnTetro();
+      // canHold は false のまま次のピースを出す
+      spawnTetro(false);
     }
   }, [spawnTetro]);
 
@@ -848,6 +870,8 @@ export function TetrisGame() {
     soundEngine.stopBgm();
 
     const finalStats = gameState.current.stats;
+    saveHighScore(finalStats);
+    setStats({ ...finalStats });
 
     // ゲーム統計を更新
     updateStats({
@@ -874,7 +898,8 @@ export function TetrisGame() {
     });
 
     const finalScore = finalStats.score;
-    if (isRankingScore(finalScore)) {
+    // ライン 0 のゲーム（ハードドロップ点だけ）はランキング入りにしない
+    if (finalStats.lines > 0 && isRankingScore(finalScore)) {
       setPendingScore({
         score: finalScore,
         lines: finalStats.lines,
@@ -909,11 +934,23 @@ export function TetrisGame() {
   }, []);
 
   // 描画
+  // 高解像度の画面や拡大表示でもくっきり描く: 内部解像度 = 表示倍率 × devicePixelRatio
+  const renderScaleRef = useRef(1);
+  const prepareCanvas = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
+    const sc = renderScaleRef.current;
+    const pw = Math.round(BOARD_W * sc);
+    const ph = Math.round(BOARD_H * sc);
+    if (canvas.width !== pw) canvas.width = pw;
+    if (canvas.height !== ph) canvas.height = ph;
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
+  };
+
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    prepareCanvas(canvas, ctx);
 
     const colors = getColors();
     const { field, tetro, tetroType, tetroX, tetroY, gameOver: isGameOver } = gameState.current;
@@ -921,21 +958,21 @@ export function TetrisGame() {
     // フィールドが初期化されていない場合はカウントダウンのみ描画
     if (!field || field.length === 0) {
       ctx.fillStyle = THEMES[theme].bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, BOARD_W, BOARD_H);
       if (countdown !== null) {
         ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillRect(0, 0, BOARD_W, BOARD_H);
         ctx.font = 'bold 72px sans-serif';
         ctx.fillStyle = countdown === 0 ? '#22c55e' : '#06b6d4';
         ctx.textAlign = 'center';
-        ctx.fillText(countdown === 0 ? 'GO!' : countdown.toString(), canvas.width / 2, canvas.height / 2 + 20);
+        ctx.fillText(countdown === 0 ? 'GO!' : countdown.toString(), BOARD_W / 2, BOARD_H / 2 + 20);
       }
       return;
     }
 
     // 背景
     ctx.fillStyle = THEMES[theme].bg;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, BOARD_W, BOARD_H);
 
     // グリッド
     ctx.strokeStyle = THEMES[theme].grid;
@@ -967,19 +1004,21 @@ export function TetrisGame() {
     ctx.setLineDash([]);
     ctx.restore();
 
-    // ライン消去アニメーション
-    const animLines = lineClearAnim?.lines || [];
-
     // フィールド
     for (let y = 0; y < FIELD_ROW; y++) {
       for (let x = 0; x < FIELD_COL; x++) {
         if (field[y][x]) {
-          if (animLines.includes(y) && lineClearAnim) {
-            ctx.globalAlpha = 1 - lineClearAnim.frame / lineClearAnim.maxFrames;
-          }
           drawBlock(ctx, x, y, field[y][x], BLOCK_SIZE, colors);
-          ctx.globalAlpha = 1;
         }
+      }
+    }
+
+    // ライン消去アニメーション（消えた行の位置をフラッシュ。フィールドは消去済み）
+    if (lineClearAnim) {
+      const alpha = Math.max(0, 1 - lineClearAnim.frame / lineClearAnim.maxFrames) * 0.7;
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      for (const y of lineClearAnim.lines) {
+        ctx.fillRect(0, y * BLOCK_SIZE, FIELD_COL * BLOCK_SIZE, BLOCK_SIZE);
       }
     }
 
@@ -1009,29 +1048,29 @@ export function TetrisGame() {
     // ゲームオーバー/クリア
     if (isGameOver) {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, BOARD_W, BOARD_H);
       ctx.font = 'bold 28px sans-serif';
       ctx.fillStyle = gameComplete ? '#22c55e' : '#ef4444';
       ctx.textAlign = 'center';
-      ctx.fillText(gameComplete ? 'CLEAR!' : 'GAME OVER', canvas.width / 2, canvas.height / 2 - 30);
+      ctx.fillText(gameComplete ? 'クリア！' : 'ゲームオーバー', BOARD_W / 2, BOARD_H / 2 - 30);
       ctx.font = '18px sans-serif';
       ctx.fillStyle = '#eab308';
-      ctx.fillText(`Score: ${gameState.current.stats.score.toLocaleString()}`, canvas.width / 2, canvas.height / 2 + 10);
+      ctx.fillText(`スコア ${gameState.current.stats.score.toLocaleString()}`, BOARD_W / 2, BOARD_H / 2 + 10);
       ctx.font = '14px sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('Press SPACE to restart', canvas.width / 2, canvas.height / 2 + 45);
+      ctx.fillText(isTouch ? '「もう一度」で再挑戦' : 'SPACE キーでもう一度', BOARD_W / 2, BOARD_H / 2 + 45);
     }
 
     // カウントダウン
     if (countdown !== null) {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, BOARD_W, BOARD_H);
       ctx.font = 'bold 72px sans-serif';
       ctx.fillStyle = countdown === 0 ? '#22c55e' : '#06b6d4';
       ctx.textAlign = 'center';
-      ctx.fillText(countdown === 0 ? 'GO!' : countdown.toString(), canvas.width / 2, canvas.height / 2 + 20);
+      ctx.fillText(countdown === 0 ? 'GO!' : countdown.toString(), BOARD_W / 2, BOARD_H / 2 + 20);
     }
-  }, [getGhostY, ghostEnabled, theme, getColors, lineClearAnim, countdown, gameComplete]);
+  }, [getGhostY, ghostEnabled, theme, getColors, lineClearAnim, countdown, gameComplete, isTouch]);
 
   const drawBlock = (ctx: CanvasRenderingContext2D, x: number, y: number, color: number, size: number, colors: string[]) => {
     const px = x * size;
@@ -1058,8 +1097,9 @@ export function TetrisGame() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     if (type !== null && type > 0) {
       const tetro = TETRO_TYPES[type];
-      const offsetX = type === 1 ? 0 : type === 5 ? 0.5 : 0.5;
-      const offsetY = type === 1 ? 0.5 : type === 5 ? 1 : 0.5;
+      // 4x4 の枠の中央に寄せる（I: 4x1, O: 列1-2, その他: 3x2 を左上詰め）
+      const offsetX = type === 1 || type === 5 ? 0 : 0.5;
+      const offsetY = type === 1 ? 0.5 : 1;
       for (let y = 0; y < TETRO_SIZE; y++) {
         for (let x = 0; x < TETRO_SIZE; x++) {
           if (tetro[y][x]) {
@@ -1075,10 +1115,32 @@ export function TetrisGame() {
 
   useEffect(() => {
     drawPreview('hold-canvas', holdPiece, 18);
+    drawPreview('hold-canvas-m', holdPiece, 14);
     nextPieces.forEach((piece, index) => {
       drawPreview(`next-canvas-${index}`, piece, 14);
+      drawPreview(`next-canvas-m-${index}`, piece, 14);
     });
-  }, [holdPiece, nextPieces, drawPreview]);
+  }, [holdPiece, nextPieces, drawPreview, isTouch, isStarted, countdown, gameOver]);
+
+  // ポーズ切り替え（ポーズ中は経過時間を止める）
+  const setPausedState = useCallback((paused: boolean) => {
+    const g = gameState.current;
+    if (g.isPaused === paused || g.gameOver) return;
+    if (paused) {
+      g.pausedAt = Date.now();
+    } else if (g.pausedAt) {
+      const pausedFor = Date.now() - g.pausedAt;
+      g.startTime += pausedFor;
+      if (g.isLocking) g.lockTimer += pausedFor;
+      g.pausedAt = 0;
+    }
+    g.isPaused = paused;
+    setIsPaused(paused);
+  }, []);
+
+  const togglePause = useCallback(() => {
+    setPausedState(!gameState.current.isPaused);
+  }, [setPausedState]);
 
   // 落下処理（ロック遅延対応）
   const drop = useCallback(() => {
@@ -1110,7 +1172,15 @@ export function TetrisGame() {
 
   // キー入力
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (countdown !== null) return;
+    // 入力欄（設定のキー割り当て・ニックネーム）ではゲーム操作をしない
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+    // カウントダウン中も Space / 矢印でページがスクロールしないようにする
+    const isGameKey = e.code === 'Space' || e.code.startsWith('Arrow');
+    if (countdown !== null) {
+      if (isGameKey) e.preventDefault();
+      return;
+    }
 
     if (!isStarted) {
       if (e.code === 'Space') {
@@ -1130,8 +1200,8 @@ export function TetrisGame() {
 
     // ポーズ判定（カスタムキーバインド使用）
     if (keyBindings.pause.includes(e.code)) {
-      gameState.current.isPaused = !gameState.current.isPaused;
-      setIsPaused(gameState.current.isPaused);
+      e.preventDefault();
+      togglePause();
       return;
     }
 
@@ -1169,9 +1239,9 @@ export function TetrisGame() {
         setStats({ ...gameState.current.stats });
       }
     } else if (keyBindings.rotateClockwise.includes(e.code)) {
-      tryRotate();
+      tryRotate(1);
     } else if (keyBindings.rotateCounterClockwise.includes(e.code)) {
-      tryRotate(); tryRotate(); tryRotate();
+      tryRotate(-1);
     } else if (keyBindings.hardDrop.includes(e.code)) {
       hardDrop();
     } else if (keyBindings.hold.includes(e.code)) {
@@ -1182,10 +1252,36 @@ export function TetrisGame() {
     }
     draw();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isStarted, checkCollision, tryRotate, hardDrop, holdTetro, draw, countdown, keyBindings]);
+  }, [isStarted, checkCollision, tryRotate, hardDrop, holdTetro, draw, countdown, keyBindings, togglePause]);
+
+  // タブ切り替え・フォーカス喪失で自動ポーズ
+  useEffect(() => {
+    if (!isStarted || gameOver || countdown !== null) return;
+    const autoPause = () => setPausedState(true);
+    const onVisibility = () => {
+      if (document.hidden) autoPause();
+    };
+    window.addEventListener('blur', autoPause);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', autoPause);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [isStarted, gameOver, countdown, setPausedState]);
 
   // ゲーム開始（カウントダウン付き）
+  // startGame は BGM 設定などに依存して作り直されるので ref で最新を呼ぶ。
+  // タイマーは保持して、再開始やアンマウント時に解除する。
+  const startGameRef = useRef<() => void>(() => {});
+  const countdownTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const clearCountdownTimers = useCallback(() => {
+    countdownTimersRef.current.forEach(clearTimeout);
+    countdownTimersRef.current = [];
+  }, []);
+  useEffect(() => clearCountdownTimers, [clearCountdownTimers]);
+
   const startGameWithCountdown = useCallback((mode: GameMode) => {
+    clearCountdownTimers();
     setShowModeSelect(false);
     setGameMode(mode);
     gameState.current.mode = mode;
@@ -1195,17 +1291,20 @@ export function TetrisGame() {
     setCountdown(3);
     soundEngine.countdown();
 
-    setTimeout(() => { setCountdown(2); soundEngine.countdown(); }, 1000);
-    setTimeout(() => { setCountdown(1); soundEngine.countdown(); }, 2000);
-    setTimeout(() => {
+    const later = (fn: () => void, ms: number) => {
+      countdownTimersRef.current.push(setTimeout(fn, ms));
+    };
+    later(() => { setCountdown(2); soundEngine.countdown(); }, 1000);
+    later(() => { setCountdown(1); soundEngine.countdown(); }, 2000);
+    later(() => {
       setCountdown(0);
       soundEngine.countdownGo();
-      setTimeout(() => {
-        setCountdown(null);
-        startGame();
-      }, 500);
     }, 3000);
-  }, []);
+    later(() => {
+      setCountdown(null);
+      startGameRef.current();
+    }, 3500);
+  }, [clearCountdownTimers]);
 
   const startGame = useCallback(() => {
     gameState.current.field = initField();
@@ -1219,6 +1318,7 @@ export function TetrisGame() {
     gameState.current.canHold = true;
     gameState.current.gameOver = false;
     gameState.current.isPaused = false;
+    gameState.current.pausedAt = 0;
     gameState.current.nextQueue = [];
     gameState.current.startTime = Date.now();
     gameState.current.timeAcceleration = 0;
@@ -1241,26 +1341,33 @@ export function TetrisGame() {
 
     if (bgmEnabled && bgmTrack !== 'none') soundEngine.startBgm();
   }, [initField, refillQueue, spawnTetro, draw, bgmEnabled, bgmTrack]);
+  useEffect(() => {
+    startGameRef.current = startGame;
+  }, [startGame]);
 
-  // Canvas初期化
+  // Canvas初期化（タイトル表示）
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.width = FIELD_COL * BLOCK_SIZE;
-    canvas.height = FIELD_ROW * BLOCK_SIZE;
+    if (gameState.current.field.length > 0) {
+      draw();
+      return;
+    }
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      prepareCanvas(canvas, ctx);
       ctx.fillStyle = THEMES[theme].bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, BOARD_W, BOARD_H);
       ctx.font = 'bold 24px sans-serif';
       ctx.fillStyle = '#06b6d4';
       ctx.textAlign = 'center';
-      ctx.fillText('TETRIS', canvas.width / 2, canvas.height / 2 - 30);
+      ctx.fillText('TETRIS', BOARD_W / 2, BOARD_H / 2 - 30);
       ctx.font = '14px sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('Press SPACE to start', canvas.width / 2, canvas.height / 2 + 10);
+      ctx.fillText(isTouch ? 'スタートを押して開始' : 'SPACE キーでスタート', BOARD_W / 2, BOARD_H / 2 + 10);
     }
-  }, [theme]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [theme, isTouch]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
@@ -1318,6 +1425,8 @@ export function TetrisGame() {
       if (gameState.current.mode === 'timeAttack') {
         const elapsedSeconds = Math.floor(elapsed / 1000);
         if (elapsedSeconds >= TIME_ATTACK_DURATION) {
+          saveHighScore(gameState.current.stats);
+          setStats({ ...gameState.current.stats });
           gameState.current.gameOver = true;
           setGameOver(true);
           setGameComplete(true);
@@ -1430,27 +1539,132 @@ export function TetrisGame() {
     return labels[mode];
   };
 
+  // モバイルの全画面プレイ（カウントダウン〜ゲーム中）
+  const mobilePlay = isTouch && (countdown !== null || (isStarted && !gameOver));
+  const landscape = viewport.w > viewport.h;
+  const cellSize = (() => {
+    if (!mobilePlay || viewport.h === 0) return BLOCK_SIZE;
+    const raw = landscape
+      ? Math.min((viewport.h - 16) / FIELD_ROW, (viewport.w - 240) / FIELD_COL)
+      : Math.min((viewport.h - 168) / FIELD_ROW, (viewport.w - 16) / FIELD_COL);
+    return Math.max(12, Math.min(40, Math.floor(raw)));
+  })();
+
+  useEffect(() => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    renderScaleRef.current = dpr * (mobilePlay ? Math.max(1, cellSize / BLOCK_SIZE) : 1);
+    draw();
+  }, [mobilePlay, cellSize, draw]);
+
+  // 全画面プレイ中はページのスクロールを止める
+  useEffect(() => {
+    if (!mobilePlay) return;
+    const { body, documentElement } = document;
+    const prevOverflow = body.style.overflow;
+    const prevOverscroll = documentElement.style.overscrollBehavior;
+    body.style.overflow = 'hidden';
+    documentElement.style.overscrollBehavior = 'none';
+    return () => {
+      body.style.overflow = prevOverflow;
+      documentElement.style.overscrollBehavior = prevOverscroll;
+    };
+  }, [mobilePlay]);
+
+  const pauseButton = (
+    <button
+      type="button"
+      onClick={togglePause}
+      aria-label={isPaused ? '再開' : 'ポーズ'}
+      title={isPaused ? '再開' : 'ポーズ'}
+      className="flex items-center justify-center w-11 h-11 bg-muted rounded-lg"
+      disabled={!isStarted || gameOver}
+    >
+      {isPaused ? <Play size={20} /> : <Pause size={20} />}
+    </button>
+  );
+
+  const mobileHold = (
+    <div className="flex flex-col items-center">
+      <span className="text-[10px] text-muted-foreground">ホールド</span>
+      <canvas id="hold-canvas-m" width={56} height={56} className={`rounded w-9 h-9 ${!canHold ? 'opacity-40' : ''}`} />
+    </div>
+  );
+
+  const mobileNext = (
+    <div className="flex flex-col items-center">
+      <span className="text-[10px] text-muted-foreground">ネクスト</span>
+      <div className={`flex ${landscape ? 'flex-col' : 'flex-row'} gap-1`}>
+        {nextPieces.map((_, index) => (
+          <canvas
+            key={index}
+            id={`next-canvas-m-${index}`}
+            width={56}
+            height={56}
+            className={`rounded ${index === 0 ? 'w-9 h-9' : 'w-7 h-7 opacity-60'}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+
+  const mobileScore = (
+    <div className={`flex ${landscape ? 'flex-col' : 'flex-row'} gap-2 text-center leading-tight`}>
+      <div>
+        <div className="text-[10px] text-muted-foreground">スコア</div>
+        <div className="text-sm font-bold text-primary tabular-nums">{stats.score.toLocaleString()}</div>
+      </div>
+      <div>
+        <div className="text-[10px] text-muted-foreground">{gameMode === 'sprint' ? `ライン/${SPRINT_LINES}` : 'ライン'}</div>
+        <div className="text-sm font-bold tabular-nums">{stats.lines}</div>
+      </div>
+      <div>
+        <div className="text-[10px] text-muted-foreground">{gameMode === 'timeAttack' ? '残り' : 'レベル'}</div>
+        <div className="text-sm font-bold tabular-nums">
+          {gameMode === 'timeAttack' ? formatTime(Math.max(0, TIME_ATTACK_DURATION - stats.playTime)) : stats.level}
+        </div>
+      </div>
+    </div>
+  );
+
+  const controlButton = (action: string, label: string, icon: React.ReactNode, className = 'bg-muted') => (
+    <button
+      type="button"
+      key={action}
+      onClick={() => handleMobileControl(action)}
+      aria-label={label}
+      className={`flex items-center justify-center w-12 h-12 rounded-xl active:scale-95 transition-transform ${className}`}
+    >
+      {icon}
+    </button>
+  );
+  const holdBtn = controlButton('hold', 'ホールド', <Square size={20} className="text-purple-500" />, 'bg-purple-500/20');
+  const leftBtn = controlButton('left', '左へ移動', <ArrowLeft size={22} />);
+  const downBtn = controlButton('down', '下へ移動', <ArrowDown size={22} />);
+  const rightBtn = controlButton('right', '右へ移動', <ArrowRight size={22} />);
+  const rotateBtn = controlButton('rotate', '回転', <RotateCw size={22} className="text-primary" />, 'bg-primary/20');
+  const dropBtn = controlButton('hardDrop', 'ハードドロップ', <ChevronsDown size={22} className="text-yellow-500" />, 'bg-yellow-500/20');
+
   return (
     <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6">
       {/* 左サイドパネル */}
-      <div className="flex lg:flex-col gap-4 order-2 lg:order-1">
+      <div className={`${mobilePlay ? 'hidden' : 'flex'} flex-wrap justify-center lg:flex-col gap-4 [&>*]:shrink-0 order-2 lg:order-1`}>
         <div className="bg-card border border-border rounded-lg p-3">
-          <div className="text-xs text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-1">
-            <Square size={12} />Hold
+          <div className="text-xs text-muted-foreground tracking-wider mb-2 flex items-center gap-1">
+            <Square size={12} />ホールド
           </div>
-          <canvas id="hold-canvas" width={72} height={72} className={`rounded ${!canHold ? 'opacity-40' : ''}`} />
+          <canvas id="hold-canvas" width={72} height={72} className={`rounded w-[72px] h-[72px] ${!canHold ? 'opacity-40' : ''}`} />
         </div>
 
         <div className="bg-card border border-border rounded-lg p-3">
-          <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1 flex items-center gap-1">
-            <Zap size={12} />Level
+          <div className="text-xs text-muted-foreground tracking-wider mb-1 flex items-center gap-1">
+            <Zap size={12} />レベル
           </div>
           <div className="text-2xl font-bold text-primary">{stats.level}</div>
         </div>
 
         <div className="bg-card border border-border rounded-lg p-3">
-          <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1 flex items-center gap-1">
-            <Clock size={12} />{gameMode === 'timeAttack' ? '残り時間' : 'Time'}
+          <div className="text-xs text-muted-foreground tracking-wider mb-1 flex items-center gap-1">
+            <Clock size={12} />{gameMode === 'timeAttack' ? '残り時間' : 'タイム'}
           </div>
           {gameMode === 'timeAttack' ? (
             <>
@@ -1475,8 +1689,8 @@ export function TetrisGame() {
         {/* モード表示 */}
         {isStarted && (
           <div className="bg-card border border-border rounded-lg p-3">
-            <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1 flex items-center gap-1">
-              <Timer size={12} />Mode
+            <div className="text-xs text-muted-foreground tracking-wider mb-1 flex items-center gap-1">
+              <Timer size={12} />モード
             </div>
             <div className="text-sm font-medium">{getModeLabel(gameMode)}</div>
             {gameMode === 'sprint' && (
@@ -1489,67 +1703,175 @@ export function TetrisGame() {
         )}
       </div>
 
-      {/* メインゲーム */}
-      <div className="flex flex-col items-center gap-4 order-1 lg:order-2">
-        <div className="flex gap-3 flex-wrap justify-center">
-          <div className="bg-card border border-border rounded-lg px-4 py-2 text-center">
-            <div className="text-xs text-muted-foreground uppercase tracking-wider">Score</div>
-            <div className="text-xl font-bold text-primary">{stats.score.toLocaleString()}</div>
+      {/* メインゲーム（モバイルのプレイ中は全画面） */}
+      <div
+        data-testid="tetris-play-area"
+        className={
+          mobilePlay
+            ? `fixed inset-0 z-[100] bg-background touch-none select-none overscroll-none flex ${
+                landscape ? 'flex-row items-center justify-center gap-3 px-2' : 'flex-col items-center justify-between py-2 px-2'
+              }`
+            : 'flex flex-col items-center gap-4 order-1 lg:order-2 w-full lg:w-auto'
+        }
+        style={mobilePlay ? { height: '100dvh' } : undefined}
+      >
+        {/* モバイル: 上部バー（縦） / 左カラム（横） */}
+        {mobilePlay && !landscape && (
+          <div className="w-full flex items-center justify-between gap-2 px-1" style={{ height: 56 }}>
+            {mobileHold}
+            {mobileScore}
+            {mobileNext}
+            {pauseButton}
           </div>
-          <div className="bg-card border border-border rounded-lg px-4 py-2 text-center">
-            <div className="text-xs text-muted-foreground uppercase tracking-wider">Lines</div>
-            <div className="text-xl font-bold text-primary">{stats.lines}</div>
-          </div>
-          <div className="bg-card border border-border rounded-lg px-4 py-2 text-center">
-            <div className="text-xs text-muted-foreground uppercase tracking-wider flex items-center gap-1 justify-center">
-              <Trophy size={12} />Best
+        )}
+        {mobilePlay && landscape && (
+          <div className="flex flex-col items-center gap-3">
+            {mobileHold}
+            {mobileScore}
+            <div className="grid grid-cols-2 gap-2">
+              {holdBtn}
+              {downBtn}
+              {leftBtn}
+              {rightBtn}
             </div>
-            <div className="text-xl font-bold text-yellow-500">{stats.highScore.toLocaleString()}</div>
           </div>
-        </div>
+        )}
 
-        {(lastAction || stats.combo > 1) && (
+        {!mobilePlay && (
+          <div className="flex gap-3 flex-wrap justify-center">
+            <div className="bg-card border border-border rounded-lg px-4 py-2 text-center">
+              <div className="text-xs text-muted-foreground tracking-wider">スコア</div>
+              <div className="text-xl font-bold text-primary">{stats.score.toLocaleString()}</div>
+            </div>
+            <div className="bg-card border border-border rounded-lg px-4 py-2 text-center">
+              <div className="text-xs text-muted-foreground tracking-wider">ライン</div>
+              <div className="text-xl font-bold text-primary">{stats.lines}</div>
+            </div>
+            <div className="bg-card border border-border rounded-lg px-4 py-2 text-center">
+              <div className="text-xs text-muted-foreground tracking-wider flex items-center gap-1 justify-center">
+                <Trophy size={12} />ベスト
+              </div>
+              <div className="text-xl font-bold text-yellow-500">{stats.highScore.toLocaleString()}</div>
+            </div>
+          </div>
+        )}
+
+        {!mobilePlay && (lastAction || stats.combo > 1) && (
           <div className="flex flex-col items-center gap-1">
             {lastAction && <div className="text-lg font-bold text-cyan-400 animate-pulse">{lastAction}</div>}
             {stats.combo > 1 && (
               <div className="flex items-center gap-2 text-orange-500">
-                <Flame size={16} /><span className="font-bold">{stats.combo}x COMBO</span>
+                <Flame size={16} /><span className="font-bold">{stats.combo} コンボ</span>
               </div>
             )}
           </div>
         )}
 
         <div
-          className="relative"
+          className="relative touch-none"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <canvas ref={canvasRef} className="border-4 border-border rounded-lg shadow-2xl" style={{ imageRendering: 'pixelated' }} />
+          <canvas
+            ref={canvasRef}
+            className="border-4 border-border rounded-lg shadow-2xl block max-w-full h-auto"
+            style={
+              mobilePlay
+                ? { width: cellSize * FIELD_COL + 8, height: cellSize * FIELD_ROW + 8 }
+                : { width: BOARD_W + 8, aspectRatio: `${BOARD_W + 8} / ${BOARD_H + 8}` }
+            }
+          />
+          {mobilePlay && (lastAction || stats.combo > 1) && (
+            <div className="pointer-events-none absolute top-2 inset-x-0 flex flex-col items-center gap-0.5">
+              {lastAction && <div className="text-sm font-bold text-cyan-300 drop-shadow">{lastAction}</div>}
+              {stats.combo > 1 && <div className="text-xs font-bold text-orange-400 drop-shadow">{stats.combo} コンボ</div>}
+            </div>
+          )}
           {isPaused && (
             <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-lg">
               <div className="text-center">
-                <Pause size={48} className="mx-auto mb-2 text-white" />
-                <div className="text-2xl font-bold text-white mb-2">PAUSED</div>
-                <div className="text-sm text-gray-400">Press P to resume</div>
+                <Pause size={40} className="mx-auto mb-2 text-white" />
+                <div className="text-2xl font-bold text-white mb-4">一時停止中</div>
+                <div className="flex flex-col gap-2 items-center">
+                  <button
+                    type="button"
+                    onClick={() => setPausedState(false)}
+                    className="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium"
+                  >
+                    再開
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      gameState.current.isPaused = false;
+                      setIsPaused(false);
+                      handleGameOver();
+                      draw();
+                    }}
+                    className="px-6 py-2 bg-muted text-foreground rounded-lg text-sm"
+                  >
+                    やめる
+                  </button>
+                  {!isTouch && <div className="text-xs text-gray-400 mt-1">P キーでも再開できます</div>}
+                </div>
               </div>
             </div>
           )}
         </div>
 
-        <div className="w-full p-4 rounded-lg bg-muted/50 text-sm hidden md:block">
-          <h3 className="font-bold mb-2">遊び方</h3>
-          <ul className="space-y-1 text-muted-foreground">
-            <li><strong>操作:</strong> ← → 移動 / ↓ 落下 / ↑・X 回転 / Z 逆回転</li>
-            <li><strong>特殊:</strong> SPACE ハードドロップ / C・Shift ホールド / G ゴースト</li>
-            <li><strong>目標:</strong> ラインを揃えて消していこう</li>
-          </ul>
-        </div>
+        {/* モバイル: 下部コントロール（縦） / 右カラム（横） */}
+        {mobilePlay && !landscape && (
+          <div data-testid="tetris-controls" className="flex items-center justify-center gap-2 pb-[env(safe-area-inset-bottom)]" style={{ height: 64 }}>
+            {holdBtn}
+            {leftBtn}
+            {downBtn}
+            {rightBtn}
+            {rotateBtn}
+            {dropBtn}
+          </div>
+        )}
+        {mobilePlay && landscape && (
+          <div data-testid="tetris-controls" className="flex flex-col items-center gap-3">
+            {mobileNext}
+            {pauseButton}
+            <div className="flex flex-col gap-2">
+              {rotateBtn}
+              {dropBtn}
+            </div>
+          </div>
+        )}
 
+        {!mobilePlay && (
+          <div className="w-full p-4 rounded-lg bg-muted/50 text-sm">
+            <h3 className="font-bold mb-2">遊び方</h3>
+            {isTouch ? (
+              <ul className="space-y-1 text-muted-foreground">
+                <li><strong>操作:</strong> 下のボタン / 盤面タップで回転</li>
+                <li><strong>スワイプ:</strong> 左右で移動・下でハードドロップ</li>
+                <li><strong>目標:</strong> ラインを揃えて消していこう</li>
+              </ul>
+            ) : (
+              <ul className="space-y-1 text-muted-foreground">
+                <li><strong>操作:</strong> ← → 移動 / ↓ 落下 / ↑・X 回転 / Z 逆回転</li>
+                <li><strong>特殊:</strong> SPACE ハードドロップ / C・Shift ホールド / G ゴースト / P ポーズ</li>
+                <li><strong>目標:</strong> ラインを揃えて消していこう</li>
+              </ul>
+            )}
+          </div>
+        )}
+
+        {!mobilePlay && (
         <div className="flex gap-2 flex-wrap justify-center">
           {(!isStarted || gameOver) && (
             <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setShowModeSelect(true)} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium">
               {gameOver ? <RotateCcw size={18} /> : <Play size={18} />}
-              {gameOver ? 'Retry' : 'Start'}
+              {gameOver ? 'もう一度' : 'スタート'}
+            </motion.button>
+          )}
+          {isStarted && !gameOver && (
+            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={togglePause} className="flex items-center gap-2 px-4 py-2 bg-muted rounded-lg font-medium">
+              {isPaused ? <Play size={18} /> : <Pause size={18} />}
+              {isPaused ? '再開' : 'ポーズ'}
             </motion.button>
           )}
           {/* ゲームオーバー時のシェアボタン */}
@@ -1561,61 +1883,62 @@ export function TetrisGame() {
               mode={gameMode === 'sprint' ? 'sprint' : gameMode === 'timeAttack' ? 'timeAttack' : 'marathon'}
             />
           )}
-          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setSoundEnabled(!soundEnabled)} className="p-2 bg-muted rounded-lg" title={soundEnabled ? 'Mute SE' : 'Unmute SE'}>
+          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={toggleSound} className="p-2 bg-muted rounded-lg" title={soundEnabled ? '効果音をオフ' : '効果音をオン'} aria-label={soundEnabled ? '効果音をオフ' : '効果音をオン'}>
             {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </motion.button>
           <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => {
             const currentIndex = BGM_TRACKS.findIndex(t => t.id === bgmTrack);
             const nextIndex = (currentIndex + 1) % BGM_TRACKS.length;
             handleBgmTrackChange(BGM_TRACKS[nextIndex].id);
-          }} className="p-2 bg-muted rounded-lg" title={`BGM: ${BGM_TRACKS.find(t => t.id === bgmTrack)?.label}`}>
+          }} className="p-2 bg-muted rounded-lg" title={`BGM: ${BGM_TRACKS.find(t => t.id === bgmTrack)?.label}`} aria-label="BGM 切り替え">
             <Music size={18} className={bgmTrack !== 'none' ? 'text-primary' : ''} />
           </motion.button>
-          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setShowAchievements(true)} className="p-2 bg-muted rounded-lg" title="実績">
+          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setShowAchievements(true)} className="p-2 bg-muted rounded-lg" title="実績" aria-label="実績">
             <Award size={18} className={getProgress().percentage > 0 ? 'text-yellow-500' : ''} />
           </motion.button>
-          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setShowStatsPanel(true)} className="p-2 bg-muted rounded-lg" title="統計">
+          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setShowStatsPanel(true)} className="p-2 bg-muted rounded-lg" title="統計" aria-label="統計">
             <BarChart3 size={18} />
           </motion.button>
-          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setShowSettings(true)} className="p-2 bg-muted rounded-lg" title="Settings">
+          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setShowSettings(true)} className="p-2 bg-muted rounded-lg" title="設定" aria-label="設定">
             <Settings size={18} />
           </motion.button>
         </div>
+        )}
       </div>
 
       {/* 右サイドパネル */}
-      <div className="flex lg:flex-col gap-4 order-3">
+      <div className={`${mobilePlay ? 'hidden' : 'flex'} flex-wrap justify-center lg:flex-col gap-4 [&>*]:shrink-0 order-3`}>
         <div className="bg-card border border-border rounded-lg p-3">
-          <div className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Next</div>
+          <div className="text-xs text-muted-foreground tracking-wider mb-2">ネクスト</div>
           <div className="flex lg:flex-col gap-2">
             {nextPieces.map((_, index) => (
-              <canvas key={index} id={`next-canvas-${index}`} width={56} height={56} className={`rounded ${index === 0 ? '' : 'opacity-60'}`} />
+              <canvas key={index} id={`next-canvas-${index}`} width={56} height={56} className={`rounded w-14 h-14 ${index === 0 ? '' : 'opacity-60'}`} />
             ))}
           </div>
         </div>
 
         {/* スコアボード */}
         <div className="bg-card border-2 border-primary/30 rounded-lg p-3">
-          <div className="text-xs text-primary uppercase tracking-wider mb-2 flex items-center gap-1 font-bold">
-            <Trophy size={12} />Scoreboard
+          <div className="text-xs text-primary tracking-wider mb-2 flex items-center gap-1 font-bold">
+            <Trophy size={12} />スコアボード
           </div>
           <div className="space-y-2">
             <div className="text-center p-2 bg-primary/10 rounded-lg">
-              <div className="text-xs text-muted-foreground">Score</div>
+              <div className="text-xs text-muted-foreground">スコア</div>
               <div className="text-xl font-bold text-primary">{stats.score.toLocaleString()}</div>
             </div>
             <div className="grid grid-cols-2 gap-2 text-center">
               <div className="p-1.5 bg-muted/50 rounded">
-                <div className="text-[10px] text-muted-foreground">Lines</div>
+                <div className="text-[10px] text-muted-foreground">ライン</div>
                 <div className="text-sm font-bold">{stats.lines}</div>
               </div>
               <div className="p-1.5 bg-muted/50 rounded">
-                <div className="text-[10px] text-muted-foreground">Level</div>
+                <div className="text-[10px] text-muted-foreground">レベル</div>
                 <div className="text-sm font-bold text-cyan-500">{stats.level}</div>
               </div>
             </div>
             <div className="text-center p-2 bg-yellow-500/10 rounded-lg border border-yellow-500/30">
-              <div className="text-[10px] text-muted-foreground">High Score</div>
+              <div className="text-[10px] text-muted-foreground">ハイスコア</div>
               <div className="text-lg font-bold text-yellow-500">{stats.highScore.toLocaleString()}</div>
             </div>
             <button
@@ -1629,44 +1952,20 @@ export function TetrisGame() {
         </div>
 
         <div className="bg-card border border-border rounded-lg p-3">
-          <div className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Stats</div>
+          <div className="text-xs text-muted-foreground tracking-wider mb-2">統計</div>
           <div className="text-xs space-y-1">
-            <div className="flex justify-between gap-4"><span className="text-muted-foreground">Speed</span><span>{getCurrentSpeed()}ms</span></div>
-            <div className="flex justify-between gap-4"><span className="text-muted-foreground">Combo</span><span className={stats.combo > 0 ? 'text-orange-500' : ''}>{stats.combo}x</span></div>
-            <div className="flex justify-between gap-4"><span className="text-muted-foreground">T-Spins</span><span className={stats.tSpins > 0 ? 'text-purple-500' : ''}>{stats.tSpins}</span></div>
-            <div className="flex justify-between gap-4"><span className="text-muted-foreground">Tetrises</span><span className={stats.tetrises > 0 ? 'text-cyan-500' : ''}>{stats.tetrises}</span></div>
-            <div className="flex justify-between gap-4"><span className="text-muted-foreground">Pieces</span><span>{stats.piecesPlaced}</span></div>
+            <div className="flex justify-between gap-4"><span className="text-muted-foreground">落下速度</span><span>{getCurrentSpeed()}ms</span></div>
+            <div className="flex justify-between gap-4"><span className="text-muted-foreground">コンボ</span><span className={stats.combo > 0 ? 'text-orange-500' : ''}>{stats.combo}</span></div>
+            <div className="flex justify-between gap-4"><span className="text-muted-foreground">Tスピン</span><span className={stats.tSpins > 0 ? 'text-purple-500' : ''}>{stats.tSpins}</span></div>
+            <div className="flex justify-between gap-4"><span className="text-muted-foreground">4ライン消し</span><span className={stats.tetrises > 0 ? 'text-cyan-500' : ''}>{stats.tetrises}</span></div>
+            <div className="flex justify-between gap-4"><span className="text-muted-foreground">設置数</span><span>{stats.piecesPlaced}</span></div>
             {stats.perfectClears > 0 && (
-              <div className="flex justify-between gap-4"><span className="text-muted-foreground">Perfect</span><span className="text-yellow-500">{stats.perfectClears}</span></div>
+              <div className="flex justify-between gap-4"><span className="text-muted-foreground">全消し</span><span className="text-yellow-500">{stats.perfectClears}</span></div>
             )}
             {stats.backToBack > 1 && (
-              <div className="flex justify-between gap-4"><span className="text-muted-foreground">B2B</span><span className="text-yellow-500">{stats.backToBack - 1}x</span></div>
+              <div className="flex justify-between gap-4"><span className="text-muted-foreground">B2B</span><span className="text-yellow-500">{stats.backToBack - 1}</span></div>
             )}
           </div>
-        </div>
-      </div>
-
-      {/* モバイルコントロール */}
-      <div className="fixed bottom-4 left-0 right-0 flex justify-center gap-2 md:hidden order-4">
-        <div className="bg-card/90 backdrop-blur border border-border rounded-xl p-3 flex items-center gap-3">
-          <button onClick={() => handleMobileControl('hold')} className="p-3 bg-purple-500/20 hover:bg-purple-500/30 rounded-lg transition-colors">
-            <Square size={20} className="text-purple-500" />
-          </button>
-          <button onClick={() => handleMobileControl('left')} className="p-3 bg-muted hover:bg-muted/80 rounded-lg transition-colors">
-            <ArrowLeft size={20} />
-          </button>
-          <button onClick={() => handleMobileControl('down')} className="p-3 bg-muted hover:bg-muted/80 rounded-lg transition-colors">
-            <ArrowDown size={20} />
-          </button>
-          <button onClick={() => handleMobileControl('right')} className="p-3 bg-muted hover:bg-muted/80 rounded-lg transition-colors">
-            <ArrowRight size={20} />
-          </button>
-          <button onClick={() => handleMobileControl('rotate')} className="p-3 bg-primary/20 hover:bg-primary/30 rounded-lg transition-colors">
-            <RotateCw size={20} className="text-primary" />
-          </button>
-          <button onClick={() => handleMobileControl('hardDrop')} className="p-3 bg-yellow-500/20 hover:bg-yellow-500/30 rounded-lg transition-colors">
-            <ChevronsDown size={20} className="text-yellow-500" />
-          </button>
         </div>
       </div>
 
@@ -1727,7 +2026,7 @@ export function TetrisGame() {
                   <Volume2 size={16} />
                   <span className="font-medium">効果音</span>
                   <button
-                    onClick={() => setSoundEnabled(!soundEnabled)}
+                    onClick={toggleSound}
                     className={`ml-auto px-2 py-0.5 rounded text-xs font-medium transition-colors ${
                       soundEnabled
                         ? 'bg-green-500/20 text-green-400'

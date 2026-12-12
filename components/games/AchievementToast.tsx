@@ -38,11 +38,10 @@ export function AchievementToast({
           exit={{ opacity: 0, y: -20, scale: 0.9 }}
           transition={{ type: 'spring', damping: 20, stiffness: 300 }}
           className={`
-            fixed top-4 right-4 z-[100]
-            max-w-sm w-full
-            p-4 rounded-xl
+            fixed top-4 left-4 right-4 sm:left-auto z-[100]
+            sm:max-w-sm sm:w-full
+            p-4 rounded-xl bg-card
             border-2 ${rarityStyle.border}
-            ${rarityStyle.bg}
             backdrop-blur-md
             shadow-2xl ${rarityStyle.glow}
           `}

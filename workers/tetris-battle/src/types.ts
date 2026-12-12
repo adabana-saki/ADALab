@@ -55,7 +55,7 @@ export type ClientMessage =
 
 // Server -> Client messages
 export type ServerMessage =
-  | { type: 'room_joined'; roomId: string; roomCode?: string; players: { id: string; nickname: string; isReady: boolean }[] }
+  | { type: 'room_joined'; roomId: string; roomCode?: string; yourId?: string; players: { id: string; nickname: string; isReady: boolean }[] }
   | { type: 'player_joined'; id: string; nickname: string }
   | { type: 'player_left'; id: string; nickname: string }
   | { type: 'player_ready'; id: string; isReady: boolean }

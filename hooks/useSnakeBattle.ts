@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
+import { BATTLE_PING_INTERVAL_MS, CONNECTION_LOST_MESSAGE, battleErrorMessage, closeSocket, resolveMyId, setBattleConnection, watchSocket } from './battleSocket';
 
 // Types matching the server
 export interface Position {
@@ -106,19 +107,39 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
   const [availableColors, setAvailableColors] = useState<AvailableColor[]>([]);
 
   const wsRef = useRef<WebSocket | null>(null);
+  // 回線の状態（自分の通信が不安定 / 相手の通信が不安定）
+  const stopWatchRef = useRef<(() => void) | null>(null);
+  const [connectionUnstable, setConnectionUnstable] = useState(false);
+  const [opponentUnstable, setOpponentUnstable] = useState(false);
+  useEffect(() => {
+    setBattleConnection({ selfUnstable: connectionUnstable, opponentUnstable });
+  }, [connectionUnstable, opponentUnstable]);
+  useEffect(() => () => setBattleConnection({ selfUnstable: false, opponentUnstable: false }), []);
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const optionsRef = useRef(options);
+  // handleMessage は接続時の版が使われ続けるので、最新のプレイヤー一覧は ref で参照する
+  const playersRef = useRef<PlayerInfo[]>([]);
+  const knownNamesRef = useRef<Record<string, string>>({});
+  useEffect(() => {
+    playersRef.current = players;
+    // 退出したプレイヤーの名前も覚えておく（結果画面で「相手」にならないように）
+    players.forEach((p) => {
+      knownNamesRef.current[p.id] = p.nickname;
+    });
+  }, [players]);
 
   useEffect(() => {
     optionsRef.current = options;
   }, [options]);
 
   const cleanup = useCallback(() => {
-    if (wsRef.current) {
-      wsRef.current.close();
-      wsRef.current = null;
-    }
+    closeSocket(wsRef.current);
+    wsRef.current = null;
+    stopWatchRef.current?.();
+    stopWatchRef.current = null;
+    setConnectionUnstable(false);
+    setOpponentUnstable(false);
     if (reconnectTimeoutRef.current) {
       clearTimeout(reconnectTimeoutRef.current);
       reconnectTimeoutRef.current = null;
@@ -134,6 +155,10 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
       const data = JSON.parse(event.data);
 
       switch (data.type) {
+        case 'player_connection':
+          // サーバーから: 相手の通信が途切れている / 回復した
+          setOpponentUnstable(!!data.unstable);
+          break;
         case 'room_joined':
           setRoomId(data.roomId);
           setRoomCode(data.roomCode || null);
@@ -150,9 +175,7 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
           if (data.availableColors) {
             setAvailableColors(data.availableColors);
           }
-          if (data.players.length > 0) {
-            setMyPlayerId(data.players[data.players.length - 1].id);
-          }
+          setMyPlayerId(resolveMyId(data));
           setGameStatus('waiting');
           break;
 
@@ -167,6 +190,7 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
           break;
 
         case 'player_left':
+          setOpponentUnstable(false);
           setPlayers(prev => prev.filter(p => p.id !== data.id));
           setOpponent(null);
           break;
@@ -222,7 +246,7 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
         case 'opponent_update':
           setOpponent({
             id: data.id,
-            nickname: players.find(p => p.id === data.id)?.nickname || 'Opponent',
+            nickname: knownNamesRef.current[data.id] || '相手',
             snake: data.snake,
             direction: data.direction,
             score: data.score,
@@ -230,7 +254,7 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
           });
           optionsRef.current.onOpponentUpdate?.({
             id: data.id,
-            nickname: players.find(p => p.id === data.id)?.nickname || 'Opponent',
+            nickname: knownNamesRef.current[data.id] || '相手',
             snake: data.snake,
             direction: data.direction,
             score: data.score,
@@ -282,13 +306,15 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
 
         case 'game_end':
           setGameStatus('finished');
+          // サーバー側では準備状態がリセットされる（通知はない）ので合わせる
+          setPlayers(prev => prev.map(p => ({ ...p, isReady: false })));
           setWinner({ id: data.winner, nickname: data.winnerNickname });
           setResults(data.results);
           optionsRef.current.onGameEnd?.(data.winner, data.winnerNickname, data.reason, data.results);
           break;
 
         case 'error':
-          setError(data.message);
+          setError(battleErrorMessage(data.message));
           optionsRef.current.onError?.(data.message);
           break;
 
@@ -329,17 +355,30 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
           if (ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ type: 'ping' }));
           }
-        }, 30000);
+        }, BATTLE_PING_INTERVAL_MS);
       };
 
       ws.onmessage = handleMessage;
+      stopWatchRef.current = watchSocket(ws, {
+        onUnstable: setConnectionUnstable,
+        onDead: () => {
+          // close が届かないまま通信が途絶えた（回線断など）
+          cleanup();
+          setError(CONNECTION_LOST_MESSAGE);
+          setGameStatus('disconnected');
+        },
+      });
 
       ws.onerror = () => {
-        setError('Connection error');
+        setError(battleErrorMessage('Connection error'));
         setGameStatus('disconnected');
       };
 
       ws.onclose = () => {
+        stopWatchRef.current?.();
+        stopWatchRef.current = null;
+        setConnectionUnstable(false);
+        setError((prev) => prev ?? CONNECTION_LOST_MESSAGE);
         if (pingIntervalRef.current) {
           clearInterval(pingIntervalRef.current);
         }
@@ -347,7 +386,7 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
       };
     } catch (e) {
       console.error('WebSocket connection error:', e);
-      setError('Failed to connect');
+      setError(battleErrorMessage('Failed to connect'));
       setGameStatus('disconnected');
     }
   }, [cleanup, handleMessage, roomCode]);
@@ -366,11 +405,11 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
       if (data.success && data.wsUrl) {
         await connectToRoom(data.wsUrl, nickname, true, createSettings);
       } else {
-        setError(data.error || 'Failed to create room');
+        setError(battleErrorMessage(data.error || 'Failed to create room'));
       }
     } catch (e) {
       console.error('Create room error:', e);
-      setError('Failed to create room');
+      setError(battleErrorMessage('Failed to create room'));
     }
   }, [connectToRoom]);
 
@@ -390,11 +429,11 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
       if (data.success && data.wsUrl) {
         await connectToRoom(data.wsUrl, nickname, false);
       } else {
-        setError(data.error || 'Failed to join room');
+        setError(battleErrorMessage(data.error || 'Failed to join room'));
       }
     } catch (e) {
       console.error('Join room error:', e);
-      setError('Failed to join room');
+      setError(battleErrorMessage('Failed to join room'));
     }
   }, [connectToRoom]);
 
@@ -439,12 +478,12 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
 
         reconnectTimeoutRef.current = setTimeout(pollForMatch, 500);
       } else {
-        setError(data.error || 'Matchmaking failed');
+        setError(battleErrorMessage(data.error || 'Matchmaking failed'));
         setGameStatus('disconnected');
       }
     } catch (e) {
       console.error('Quick match error:', e);
-      setError('Matchmaking failed');
+      setError(battleErrorMessage('Matchmaking failed'));
       setGameStatus('disconnected');
     }
   }, [connectToRoom]);
@@ -553,6 +592,8 @@ export function useSnakeBattle(options: UseSnakeBattleOptions = {}) {
   }, [cleanup]);
 
   return {
+    connectionUnstable,
+    opponentUnstable,
     // State
     gameStatus,
     roomId,

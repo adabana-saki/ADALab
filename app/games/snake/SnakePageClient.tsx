@@ -10,7 +10,7 @@ export function SnakePageClient() {
     <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 py-4">
         {/* ナビゲーション */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-3 sm:mb-6 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/games"
             className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
@@ -21,25 +21,23 @@ export function SnakePageClient() {
           <OnlineIndicator page="snake" />
         </div>
 
-        {/* ヘッダー */}
-        <div className="mb-8 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 text-primary">
-            <Gamepad2 size={24} />
-            <span className="text-sm font-medium uppercase tracking-wider">
-              ADA Lab Games
-            </span>
-          </div>
-          <h1 className="mb-4 text-4xl font-bold">Snake</h1>
-          <p className="mx-auto max-w-md text-muted-foreground">
+        {/* 盤面が 1 画面に収まるよう見出しはコンパクトに */}
+        <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-y-2 text-center">
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-primary">
+            <Gamepad2 size={16} />
+            ADA Lab Games
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-bold">Snake</h1>
+          <p className="hidden sm:block text-sm text-muted-foreground">
             クラシックなスネークゲーム。エサを食べて長くなろう！
           </p>
 
           {/* 対戦モードへのリンク */}
           <Link
             href="/games/snake/battle"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5 sm:px-4 sm:py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            <Swords className="h-5 w-5" />
+            <Swords className="h-4 w-4" />
             オンライン対戦
           </Link>
         </div>

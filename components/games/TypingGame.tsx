@@ -20,6 +20,7 @@ import {
   Hash,
   Award,
 } from 'lucide-react';
+import { useImeSafeInput } from '@/hooks/useImeSafeInput';
 import { useTypingGame, GameMode, TypingLanguage, TypingDifficulty, InputType } from '@/hooks/useTypingGame';
 import { SentenceCategory, CATEGORY_LABELS } from '@/lib/typing-sentences';
 import { useTypingLeaderboard, MODE_LABELS, LANGUAGE_LABELS } from '@/hooks/useTypingLeaderboard';
@@ -44,7 +45,7 @@ const MODE_INFO: Record<GameMode, { icon: React.ReactNode; name: string; descrip
   },
   word_count: {
     icon: <Hash size={20} />,
-    name: '文字数モード',
+    name: '単語数モード',
     description: '指定数の単語を最速でタイプ',
   },
 };
@@ -72,6 +73,7 @@ export function TypingGame() {
   const [mode, setMode] = useState<GameMode>('time');
   const [inputType, setInputType] = useState<InputType>('word');
   const [sentenceCategory, setSentenceCategory] = useState<SentenceCategory | undefined>(undefined);
+  const [wordCategory, setWordCategory] = useState<'general' | 'programming'>('general');
   const [wordCount, setWordCount] = useState(30);
   const [itemCount, setItemCount] = useState(10); // 文章モード用
   const [timeLimit, setTimeLimit] = useState(60);
@@ -96,6 +98,14 @@ export function TypingGame() {
   const userNickname = profile?.displayName || profile?.email?.split('@')[0] || 'ゲスト';
 
   // Hooks
+  // ランキングは出題の種類（単語 / 文章 / プログラミング用語）と難易度ごとに分ける。
+  // 従来どおりの「単語・普通」は既存のランキングをそのまま使う
+  const wordSet = inputType === 'sentence' ? 'sentence' : wordCategory === 'programming' ? 'programming' : 'word';
+  const leaderboardVariant = wordSet === 'word' && difficulty === 'normal' ? '' : `${wordSet}-${difficulty}`;
+  const leaderboardVariantLabel = `${wordSet === 'sentence' ? '文章' : wordSet === 'programming' ? 'プログラミング用語' : '単語'}・${
+    difficulty === 'easy' ? '易しい' : difficulty === 'hard' ? '難しい' : '普通'
+  }`;
+
   const {
     leaderboard,
     mode: leaderboardMode,
@@ -109,7 +119,7 @@ export function TypingGame() {
     isOnline,
     submitScore,
     isRankingScore,
-  } = useTypingLeaderboard(mode, language);
+  } = useTypingLeaderboard(mode, language, leaderboardVariant);
 
   const {
     stats: _typingStats,
@@ -140,6 +150,7 @@ export function TypingGame() {
     handleInput,
     resetGame,
     getCharacterStatus,
+    isJapaneseItem,
   } = useTypingGame({
     language,
     difficulty,
@@ -149,12 +160,13 @@ export function TypingGame() {
     wordCount: mode === 'word_count' ? wordCount : 100,
     timeLimit: mode === 'time' ? timeLimit : 0,
     sentenceCategory,
-    onGameEnd: (finalStats) => {
+    wordCategory,
+    onGameEnd: (finalStats, elapsedSeconds) => {
       recordGameOver(
         finalStats.wpm,
         finalStats.accuracy,
         finalStats.correctWords,
-        elapsedTime,
+        elapsedSeconds,
         language,
         mode
       );
@@ -165,19 +177,34 @@ export function TypingGame() {
           wpm: finalStats.wpm,
           accuracy: finalStats.accuracy,
           wordsTyped: finalStats.correctWords,
-          timeSeconds: Math.floor(elapsedTime),
+          timeSeconds: Math.floor(elapsedSeconds),
         });
         setShowNicknameInput(true);
       }
     },
   });
 
-  // Focus input on start
+  // IME（日本語入力）対策
+  const { inputProps: imeInputProps, showImeHint } = useImeSafeInput({
+    value: currentInput,
+    onInput: handleInput,
+    acceptKana: isJapaneseItem,
+  });
+
+  // 開始時: プレイ画面を固定ヘッダーの下に表示し、入力欄はスクロールさせずにフォーカス
+  const playAreaRef = useRef<HTMLDivElement>(null);
+  const focusInput = useCallback(() => {
+    inputRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    if (showSettings) return;
+    playAreaRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [showSettings]);
   useEffect(() => {
     if (!showSettings && inputRef.current && !isFinished) {
-      inputRef.current.focus();
+      focusInput();
     }
-  }, [showSettings, isFinished]);
+  }, [showSettings, isFinished, focusInput]);
 
   // Format time
   const formatTime = (seconds: number) => {
@@ -214,7 +241,7 @@ export function TypingGame() {
     setShowSettings(false);
     resetGame();
     recordGameStart();
-    setTimeout(() => inputRef.current?.focus(), 100);
+    setTimeout(focusInput, 100);
   };
 
   // Reset to settings
@@ -373,6 +400,31 @@ export function TypingGame() {
             </div>
           </div>
 
+          {/* Word Category (単語モード時のみ) */}
+          {inputType === 'word' && (
+            <div>
+              <label className="block text-sm font-medium mb-2">単語の種類</label>
+              <div className="grid grid-cols-2 gap-2">
+                {([
+                  ['general', '一般の単語'],
+                  ['programming', 'プログラミング用語'],
+                ] as const).map(([cat, label]) => (
+                  <button
+                    key={cat}
+                    onClick={() => setWordCategory(cat)}
+                    className={`px-4 py-2 rounded-lg border transition-colors ${
+                      wordCategory === cat
+                        ? 'border-primary bg-primary/10 text-primary'
+                        : 'border-border hover:border-primary/50'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Sentence Category (文章モード時のみ) */}
           {inputType === 'sentence' && (
             <div>
@@ -476,20 +528,10 @@ export function TypingGame() {
           スタート
         </motion.button>
 
-        {/* Instructions */}
-        <div className="w-full p-4 rounded-lg bg-muted/50 text-sm">
-          <h3 className="font-bold mb-2">遊び方</h3>
-          <ul className="space-y-1 text-muted-foreground">
-            <li><strong>操作:</strong> 表示された単語をタイプしてスペースで次へ</li>
-            <li><strong>日本語モード:</strong> ローマ字で入力</li>
-            <li><strong>WPM:</strong> Words Per Minute（1分あたりの単語数）</li>
-            <li><strong>目標:</strong> 速く正確にタイプしよう！</li>
-          </ul>
-        </div>
-
         {/* Leaderboard Modal */}
         <AnimatePresence>
           <TypingLeaderboardModal
+            variantLabel={leaderboardVariantLabel}
             isOpen={showLeaderboard}
             onClose={() => setShowLeaderboard(false)}
             leaderboard={leaderboard}
@@ -508,13 +550,14 @@ export function TypingGame() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full max-w-2xl mx-auto p-4">
+    <div ref={playAreaRef} className="flex flex-col items-center gap-4 w-full max-w-2xl mx-auto p-4 scroll-mt-20">
       {/* Header */}
       <div className="w-full flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-primary">Typing</h1>
           <p className="text-sm text-muted-foreground">
             {MODE_INFO[mode].name} / {LANGUAGE_INFO[language].name}
+            {inputType === 'word' && wordCategory === 'programming' && ' / プログラミング用語'}
           </p>
         </div>
         <div className="flex gap-2">
@@ -631,15 +674,24 @@ export function TypingGame() {
             <input
               ref={inputRef}
               type="text"
-              value={currentInput}
-              onChange={(e) => handleInput(e.target.value)}
+              {...imeInputProps}
+              inputMode="text"
+              lang="en"
               className="w-full text-center text-2xl font-mono p-4 rounded-lg bg-muted border border-border focus:border-primary focus:outline-none"
               placeholder={isStarted ? '' : 'タイプを開始...'}
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck={false}
+              aria-describedby="typing-ime-hint"
             />
+            <p
+              id="typing-ime-hint"
+              role="status"
+              className="mt-2 min-h-5 text-center text-sm text-yellow-500"
+            >
+              {showImeHint ? '半角英数で入力してください' : ''}
+            </p>
           </>
         ) : (
           /* Results */
@@ -698,7 +750,7 @@ export function TypingGame() {
                 onClick={() => {
                   resetGame();
                   setShowNicknameInput(false);
-                  setTimeout(() => inputRef.current?.focus(), 100);
+                  setTimeout(focusInput, 100);
                 }}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium"
               >
@@ -873,6 +925,7 @@ export function TypingGame() {
       {/* Leaderboard Modal */}
       <AnimatePresence>
         <TypingLeaderboardModal
+            variantLabel={leaderboardVariantLabel}
           isOpen={showLeaderboard}
           onClose={() => setShowLeaderboard(false)}
           leaderboard={leaderboard}

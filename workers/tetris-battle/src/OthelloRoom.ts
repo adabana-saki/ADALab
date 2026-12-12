@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { acceptSocket } from './socket';
 
 // ===== リバーシ盤面ロジック（サーバー側） =====
 
@@ -120,7 +121,7 @@ type ClientMessage =
 
 // サーバー → クライアント
 type ServerMessage =
-  | { type: 'room_joined'; roomId: string; roomCode: string; players: PlayerInfo[]; yourColor: CellState }
+  | { type: 'room_joined'; roomId: string; roomCode: string; yourId?: string; players: PlayerInfo[]; yourColor: CellState }
   | { type: 'player_joined'; player: PlayerInfo }
   | { type: 'player_left'; playerId: string }
   | { type: 'player_ready'; playerId: string; isReady: boolean }
@@ -171,7 +172,7 @@ export class OthelloRoom extends DurableObject<Env> {
     if (request.headers.get('Upgrade') === 'websocket') {
       const pair = new WebSocketPair();
       const [client, server] = Object.values(pair);
-      this.ctx.acceptWebSocket(server);
+      acceptSocket(server, this, this.sessions);
       return new Response(null, { status: 101, webSocket: client });
     }
 
@@ -256,7 +257,7 @@ export class OthelloRoom extends DurableObject<Env> {
   }
 
   private async handleJoin(ws: WebSocket, nickname: string, roomCode?: string): Promise<void> {
-    if (roomCode && roomCode !== this.roomState.roomCode) {
+    if (roomCode && roomCode.toUpperCase() !== this.roomState.roomCode.toUpperCase()) {
       this.send(ws, { type: 'error', message: 'Invalid room code' });
       return;
     }
@@ -271,9 +272,12 @@ export class OthelloRoom extends DurableObject<Env> {
       return;
     }
 
+    nickname = (nickname || '').trim().slice(0, 12) || 'Player';
     const playerId = crypto.randomUUID();
-    // 最初のプレイヤーは黒(1)、2番目は白(2)
-    const color: CellState = this.players.size === 0 ? 1 : 2;
+    // 空いている色を割り当てる（最初は黒）。
+    // 以前は人数だけで決めていたため、黒の人が抜けた後に入った人も白になり、白同士で対戦が始まっていた
+    const usedColors = new Set(Array.from(this.players.values()).map(p => p.color));
+    const color: CellState = usedColors.has(1) ? 2 : 1;
 
     const player: PlayerState = {
       id: playerId,
@@ -289,6 +293,7 @@ export class OthelloRoom extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: playerId,
       players: this.getPlayerInfoList(),
       yourColor: color,
     });

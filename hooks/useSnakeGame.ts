@@ -1,19 +1,16 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef } from 'react';
+import { enqueueDirection, stepSnake, type Direction, type Position } from '@/lib/snake-engine';
 
-export type Direction = 'up' | 'down' | 'left' | 'right';
-
-export interface Position {
-  x: number;
-  y: number;
-}
+export type { Direction, Position } from '@/lib/snake-engine';
 
 export interface GameState {
   snake: Position[];
   food: Position;
   direction: Direction;
-  nextDirection: Direction;
+  /** 次以降に曲がる方向（最大 2 件） */
+  dirQueue: Direction[];
   score: number;
   highScore: number;
   gameOver: boolean;
@@ -60,35 +57,57 @@ export interface UseSnakeGameOptions {
 export function useSnakeGame(options: UseSnakeGameOptions = {}) {
   const { onScoreChange, onGameOver, onEat } = options;
 
-  const [gameState, setGameState] = useState<GameState>(() => {
-    const snake = getInitialSnake();
+  // SSR と初回描画を一致させるため、乱数とハイスコアはマウント後に反映する
+  const [gameState, setGameState] = useState<GameState>(() => ({
+    snake: getInitialSnake(),
+    food: { x: Math.floor(GRID_SIZE * 0.75), y: Math.floor(GRID_SIZE / 2) },
+    direction: 'right',
+    dirQueue: [],
+    score: 0,
+    highScore: 0,
+    gameOver: false,
+    isPaused: true,
+    speed: INITIAL_SPEED,
+  }));
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
     let highScore = 0;
-    if (typeof window !== 'undefined') {
+    try {
       const stored = localStorage.getItem(HIGH_SCORE_KEY);
       if (stored) highScore = parseInt(stored, 10) || 0;
+    } catch {
+      // ignore
     }
-    return {
-      snake,
-      food: getRandomPosition(snake),
-      direction: 'right',
-      nextDirection: 'right',
-      score: 0,
-      highScore,
-      gameOver: false,
-      isPaused: true,
-      speed: INITIAL_SPEED,
-    };
-  });
+    setGameState((prev) => ({ ...prev, highScore, food: getRandomPosition(prev.snake) }));
+    setIsReady(true);
+  }, []);
 
   const gameLoopRef = useRef<number | null>(null);
   const lastUpdateRef = useRef<number>(0);
+  // プレイ時間（ポーズ中は数えない）
+  const playMsRef = useRef(0);
 
   // ハイスコアを保存
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (!isReady) return;
+    try {
       localStorage.setItem(HIGH_SCORE_KEY, gameState.highScore.toString());
+    } catch {
+      // ignore
     }
-  }, [gameState.highScore]);
+  }, [gameState.highScore, isReady]);
+
+  // プレイ時間の計測（動いている間だけ加算）
+  useEffect(() => {
+    if (gameState.isPaused || gameState.gameOver) return;
+    const since = performance.now();
+    return () => {
+      playMsRef.current += performance.now() - since;
+    };
+  }, [gameState.isPaused, gameState.gameOver]);
+
+  const getPlayTimeSeconds = useCallback(() => Math.floor(playMsRef.current / 1000), []);
 
   // ゲームループ
   const gameLoop = useCallback((timestamp: number) => {
@@ -107,61 +126,26 @@ export function useSnakeGame(options: UseSnakeGameOptions = {}) {
     setGameState(prev => {
       if (prev.gameOver || prev.isPaused) return prev;
 
-      const head = prev.snake[0];
-      const direction = prev.nextDirection;
+      const [direction = prev.direction, ...restQueue] = prev.dirQueue;
+      const result = stepSnake(prev.snake, direction, prev.food, GRID_SIZE);
 
-      // 新しい頭の位置を計算
-      let newHead: Position;
-      switch (direction) {
-        case 'up':
-          newHead = { x: head.x, y: head.y - 1 };
-          break;
-        case 'down':
-          newHead = { x: head.x, y: head.y + 1 };
-          break;
-        case 'left':
-          newHead = { x: head.x - 1, y: head.y };
-          break;
-        case 'right':
-          newHead = { x: head.x + 1, y: head.y };
-          break;
-      }
-
-      // 壁との衝突チェック
-      if (
-        newHead.x < 0 ||
-        newHead.x >= GRID_SIZE ||
-        newHead.y < 0 ||
-        newHead.y >= GRID_SIZE
-      ) {
+      // 壁・自分自身との衝突
+      if (result.type === 'dead') {
         onGameOver?.(prev.score);
-        return { ...prev, gameOver: true, direction };
+        return { ...prev, gameOver: true, direction, dirQueue: [] };
       }
 
-      // 自分自身との衝突チェック
-      if (prev.snake.some(segment => segment.x === newHead.x && segment.y === newHead.y)) {
-        onGameOver?.(prev.score);
-        return { ...prev, gameOver: true, direction };
-      }
-
-      // 新しいスネークを作成
-      const newSnake = [newHead, ...prev.snake];
-
-      // 食べ物を食べたかチェック
+      const newSnake = result.snake;
       let newFood = prev.food;
       let newScore = prev.score;
       let newSpeed = prev.speed;
 
-      if (newHead.x === prev.food.x && newHead.y === prev.food.y) {
-        // 食べた！
+      if (result.ate) {
         newScore = prev.score + 10;
         newFood = getRandomPosition(newSnake);
         newSpeed = Math.max(MIN_SPEED, prev.speed - SPEED_INCREASE);
         onEat?.();
         onScoreChange?.(newScore);
-      } else {
-        // 食べていなければ尻尾を削除
-        newSnake.pop();
       }
 
       const newHighScore = Math.max(prev.highScore, newScore);
@@ -173,6 +157,7 @@ export function useSnakeGame(options: UseSnakeGameOptions = {}) {
         score: newScore,
         highScore: newHighScore,
         direction,
+        dirQueue: restQueue,
         speed: newSpeed,
       };
     });
@@ -197,19 +182,10 @@ export function useSnakeGame(options: UseSnakeGameOptions = {}) {
   // 方向を変更
   const changeDirection = useCallback((newDirection: Direction) => {
     setGameState(prev => {
-      // 反対方向への移動は無効
-      const opposites: Record<Direction, Direction> = {
-        up: 'down',
-        down: 'up',
-        left: 'right',
-        right: 'left',
-      };
-
-      if (opposites[newDirection] === prev.direction) {
-        return prev;
-      }
-
-      return { ...prev, nextDirection: newDirection };
+      // 反対方向・同じ方向は無視し、素早い連続入力は 2 件までためる
+      const dirQueue = enqueueDirection(prev.dirQueue, prev.direction, newDirection);
+      if (dirQueue === prev.dirQueue) return prev;
+      return { ...prev, dirQueue };
     });
   }, []);
 
@@ -242,11 +218,12 @@ export function useSnakeGame(options: UseSnakeGameOptions = {}) {
   // 新しいゲーム
   const newGame = useCallback(() => {
     const snake = getInitialSnake();
+    playMsRef.current = 0;
     setGameState(prev => ({
       snake,
       food: getRandomPosition(snake),
       direction: 'right',
-      nextDirection: 'right',
+      dirQueue: [],
       score: 0,
       highScore: prev.highScore,
       gameOver: false,
@@ -302,6 +279,21 @@ export function useSnakeGame(options: UseSnakeGameOptions = {}) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [gameState.gameOver, changeDirection, togglePause, pauseGame]);
 
+  // タブ切り替え・フォーカス喪失で自動ポーズ
+  useEffect(() => {
+    if (gameState.isPaused || gameState.gameOver) return;
+    const onBlur = () => pauseGame();
+    const onVisibility = () => {
+      if (document.hidden) pauseGame();
+    };
+    window.addEventListener('blur', onBlur);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', onBlur);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [gameState.isPaused, gameState.gameOver, pauseGame]);
+
   return {
     // State
     snake: gameState.snake,
@@ -320,5 +312,6 @@ export function useSnakeGame(options: UseSnakeGameOptions = {}) {
     togglePause,
     newGame,
     changeDirection,
+    getPlayTimeSeconds,
   };
 }

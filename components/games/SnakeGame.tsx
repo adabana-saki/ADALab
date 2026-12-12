@@ -30,6 +30,7 @@ import { getSoundEngine } from '@/lib/sound-engine';
 import type { GameAchievement } from '@/lib/game-achievements';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 // 色定義
 const COLORS = {
@@ -48,6 +49,7 @@ export function SnakeGame() {
   const [cellSize, setCellSize] = useState(20);
   const [showShare, setShowShare] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
+  useEscapeKey(showLeaderboard, () => setShowLeaderboard(false));
   const [showNicknameInput, setShowNicknameInput] = useState(false);
   const [copied, setCopied] = useState(false);
   const [achievementQueue, setAchievementQueue] = useState<GameAchievement[]>([]);
@@ -83,6 +85,7 @@ export function SnakeGame() {
     togglePause,
     newGame: originalNewGame,
     changeDirection,
+    getPlayTimeSeconds,
   } = useSnakeGame();
 
   // スコア変更時の効果音
@@ -107,14 +110,14 @@ export function SnakeGame() {
 
   // ゲームオーバー時の処理（1回だけ実行）
   useEffect(() => {
-    if (gameOver && score > 0 && !gameOverHandledRef.current) {
+    if (gameOver && !gameOverHandledRef.current) {
       gameOverHandledRef.current = true;
       soundEngineRef.current?.snakeCrash();
-      // recordGameOver(score, length, survivalTime, foodEaten)
-      achievements.recordGameOver(score, snake.length, 0, score);
+      // recordGameOver(score, length, survivalTime, foodEaten)。スコア 0 でもプレイとして記録する
+      achievements.recordGameOver(score, snake.length, getPlayTimeSeconds(), Math.floor(score / 10));
 
       // ランキング入りチェック
-      if (leaderboard.isRankingScore(score)) {
+      if (score > 0 && leaderboard.isRankingScore(score)) {
         setPendingScore({ score, length: snake.length });
         setShowNicknameInput(true);
       }
@@ -123,13 +126,24 @@ export function SnakeGame() {
     if (!gameOver) {
       gameOverHandledRef.current = false;
     }
-  }, [gameOver, score, snake.length, achievements, leaderboard]);
+  }, [gameOver, score, snake.length, achievements, leaderboard, getPlayTimeSeconds]);
 
   // ゲーム開始
+  // 盤面を画面内に表示する（スマホで下端が画面外になるのを防ぐ）
+  const scrollBoardIntoView = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < 64 || rect.bottom > window.innerHeight) {
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }, []);
+
   const startGame = useCallback(() => {
     achievements.recordGameStart();
     originalStartGame();
-  }, [achievements, originalStartGame]);
+    scrollBoardIntoView();
+  }, [achievements, originalStartGame, scrollBoardIntoView]);
 
   // 新しいゲーム
   const newGame = useCallback(() => {
@@ -163,8 +177,10 @@ export function SnakeGame() {
     const updateSize = () => {
       if (containerRef.current) {
         const containerWidth = containerRef.current.offsetWidth;
-        const maxCellSize = Math.floor((containerWidth - 20) / gridSize);
-        setCellSize(Math.min(maxCellSize, 25));
+        // スマホでは盤面全体が画面に収まるよう高さにも合わせる（ヘッダー分を引く）
+        const availableHeight = window.innerHeight - 140;
+        const maxCellSize = Math.floor((Math.min(containerWidth - 20, availableHeight) ) / gridSize);
+        setCellSize(Math.max(10, Math.min(maxCellSize, 25)));
       }
     };
 
@@ -263,6 +279,14 @@ export function SnakeGame() {
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     const touch = e.touches[0];
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    // 盤面は touch-none でページをスクロールできないので、盤面が画面からはみ出していたら全体が見える位置へ動かす
+    const el = containerRef.current;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      if (r.top < 56 || r.bottom > window.innerHeight) {
+        el.scrollIntoView({ block: r.height + 56 > window.innerHeight ? 'end' : 'center', behavior: 'smooth' });
+      }
+    }
   }, []);
 
   const handleTouchEnd = useCallback(
@@ -347,18 +371,18 @@ export function SnakeGame() {
 
       {/* ヘッダー */}
       <div className="w-full flex items-center justify-between">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-3xl font-bold text-primary">Snake</h1>
-          <p className="text-sm text-muted-foreground">矢印キーまたはスワイプで操作</p>
+          <p className="text-xs sm:text-sm text-muted-foreground">矢印キーまたはスワイプで操作</p>
         </div>
         <div className="flex gap-2">
-          <div className="flex flex-col items-center px-4 py-2 rounded-lg bg-primary text-primary-foreground">
-            <span className="text-xs uppercase opacity-80">スコア</span>
-            <span className="text-2xl font-bold">{score}</span>
+          <div className="flex flex-col items-center px-3 sm:px-4 py-2 rounded-lg min-w-[4.5rem] shrink-0 bg-primary text-primary-foreground">
+            <span className="text-xs uppercase opacity-80 whitespace-nowrap">スコア</span>
+            <span className="text-xl sm:text-2xl font-bold tabular-nums">{score}</span>
           </div>
-          <div className="flex flex-col items-center px-4 py-2 rounded-lg bg-muted">
-            <span className="text-xs uppercase opacity-80">ベスト</span>
-            <span className="text-2xl font-bold">{highScore}</span>
+          <div className="flex flex-col items-center px-3 sm:px-4 py-2 rounded-lg min-w-[4.5rem] shrink-0 bg-muted">
+            <span className="text-xs uppercase opacity-80 whitespace-nowrap">ベスト</span>
+            <span className="text-xl sm:text-2xl font-bold tabular-nums">{highScore}</span>
           </div>
         </div>
       </div>
@@ -427,7 +451,7 @@ export function SnakeGame() {
       {/* ゲームエリア */}
       <div
         ref={containerRef}
-        className="relative w-full select-none"
+        className="relative w-full select-none touch-none"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >

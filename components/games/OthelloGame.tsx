@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import dynamic from 'next/dynamic';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, HelpCircle, Award } from 'lucide-react';
 import { useOthelloGame, Difficulty, CellState } from '@/hooks/useOthelloGame';
 import { useOthelloAchievements } from '@/hooks/useOthelloAchievements';
@@ -97,6 +97,7 @@ export function OthelloGame() {
     lastFlips,
     difficulty,
     isAIThinking,
+    passNotice,
     placePiece,
     newGame,
     setDifficulty,
@@ -157,6 +158,10 @@ export function OthelloGame() {
   };
 
   const [cellSize, setCellSize] = useState(48);
+  const [isTouch, setIsTouch] = useState(false);
+  useEffect(() => {
+    setIsTouch(window.matchMedia('(pointer: coarse)').matches);
+  }, []);
 
   useEffect(() => {
     const updateSize = () => setCellSize(getCellSize());
@@ -172,10 +177,11 @@ export function OthelloGame() {
   };
 
   const statusText = () => {
-    if (gameStatus === 'idle') return 'クリックで開始';
+    if (gameStatus === 'idle') return isTouch ? 'タップで開始' : 'クリックで開始';
     if (gameStatus === 'won') return '勝利！';
     if (gameStatus === 'lost') return '敗北...';
     if (gameStatus === 'draw') return '引き分け';
+    if (passNotice) return passNotice.player === 1 ? 'あなたはパス' : '相手はパス';
     if (isAIThinking) return 'AI思考中...';
     if (currentPlayer === 1) return 'あなたの番';
     return '相手の番';
@@ -190,6 +196,8 @@ export function OthelloGame() {
 
     return (
       <button
+        type="button"
+        data-board-cell=""
         key={`${row}-${col}`}
         className={`flex items-center justify-center transition-all duration-150 ${
           isValid ? 'cursor-pointer hover:bg-green-500' : 'cursor-default'
@@ -306,6 +314,7 @@ export function OthelloGame() {
       </div>
 
       {/* ゲーム盤 */}
+      <div className="relative">
       <div
         className="rounded-lg shadow-lg overflow-hidden"
         style={{
@@ -319,6 +328,28 @@ export function OthelloGame() {
         {board.map((row, r) =>
           row.map((cell, c) => renderCell(cell, r, c))
         )}
+      </div>
+
+      {/* パスのお知らせ */}
+      <AnimatePresence>
+        {passNotice && (
+          <motion.div
+            key={passNotice.key}
+            role="status"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            <div className="rounded-xl bg-black/80 px-6 py-3 text-center text-white shadow-xl">
+              <div className="text-2xl font-bold">パス</div>
+              <div className="text-sm text-gray-300">
+                {passNotice.player === 1 ? '置ける場所がありません。相手が続けて打ちます' : '相手は置ける場所がありません'}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       </div>
 
       {/* コントロールボタン */}

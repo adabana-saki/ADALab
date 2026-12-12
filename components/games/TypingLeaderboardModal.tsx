@@ -5,9 +5,12 @@ import { Medal, X, AlertTriangle } from 'lucide-react';
 import type { GameMode, TypingLanguage } from '@/hooks/useTypingGame';
 import type { LeaderboardPeriod, TypingLeaderboardEntry } from '@/hooks/useTypingLeaderboard';
 import { MODE_LABELS, LANGUAGE_LABELS, LEADERBOARD_PERIOD_LABELS } from '@/hooks/useTypingLeaderboard';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface TypingLeaderboardModalProps {
   isOpen: boolean;
+  /** 今の設定の出題の種類・難易度（ランキングはこれごとに分かれる） */
+  variantLabel?: string;
   onClose: () => void;
   leaderboard: TypingLeaderboardEntry[];
   leaderboardMode: GameMode;
@@ -22,6 +25,7 @@ interface TypingLeaderboardModalProps {
 
 export function TypingLeaderboardModal({
   isOpen,
+  variantLabel,
   onClose,
   leaderboard,
   leaderboardMode,
@@ -33,6 +37,7 @@ export function TypingLeaderboardModal({
   isLoading,
   isOnline,
 }: TypingLeaderboardModalProps) {
+  useEscapeKey(isOpen, onClose);
   if (!isOpen) return null;
 
   return (
@@ -53,7 +58,10 @@ export function TypingLeaderboardModal({
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Medal className="w-6 h-6 text-yellow-500" />
-            <h3 className="text-xl font-bold">ランキング</h3>
+            <div>
+              <h3 className="text-xl font-bold">ランキング</h3>
+              {variantLabel && <p className="text-xs text-muted-foreground">{variantLabel}</p>}
+            </div>
           </div>
           <button
             onClick={onClose}

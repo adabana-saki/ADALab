@@ -401,7 +401,8 @@ export function matchPartialRomaji(hiragana: string, input: string): MatchResult
 
     // 拗音(2文字)を優先チェック
     const twoChar = normalizedHiragana.slice(hiraganaIndex, hiraganaIndex + 2);
-    let patterns = HIRAGANA_TO_ROMAJI[twoChar];
+    // 末尾では slice が 1 文字になるので、2 文字のときだけ拗音として扱う
+    let patterns = twoChar.length === 2 ? HIRAGANA_TO_ROMAJI[twoChar] : undefined;
     let charLength = 2;
 
     if (!patterns) {
