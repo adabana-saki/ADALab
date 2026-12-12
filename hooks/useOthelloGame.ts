@@ -37,6 +37,11 @@ interface UseOthelloGameOptions {
   onDraw?: () => void;
 }
 
+/** パス表示の時間 */
+const PASS_NOTICE_MS = 1600;
+/** あなたがパスした後、相手が続けて打つまでの待ち時間 */
+const AFTER_HUMAN_PASS_DELAY = 1200;
+
 export function useOthelloGame(options: UseOthelloGameOptions = {}) {
   const [board, setBoard] = useState<Board>(createInitialBoard);
   const [currentPlayer, setCurrentPlayer] = useState<CellState>(1);
@@ -46,6 +51,15 @@ export function useOthelloGame(options: UseOthelloGameOptions = {}) {
   const [lastFlips, setLastFlips] = useState<[number, number][]>([]);
   const [isAIThinking, setIsAIThinking] = useState(false);
   const [passCount, setPassCount] = useState(0);
+  // パスのお知らせ（1=あなた, 2=相手）。key は同じプレイヤーの連続パスでも再表示するため
+  const [passNotice, setPassNotice] = useState<{ player: 1 | 2; key: number } | null>(null);
+  const passNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showPassNotice = useCallback((player: 1 | 2) => {
+    setPassNotice({ player, key: Date.now() });
+    if (passNoticeTimerRef.current) clearTimeout(passNoticeTimerRef.current);
+    passNoticeTimerRef.current = setTimeout(() => setPassNotice(null), PASS_NOTICE_MS);
+  }, []);
 
   // 実績用トラッキング: ゲーム中の最大ビハインド
   const worstDeficitRef = useRef(0);
@@ -104,7 +118,8 @@ export function useOthelloGame(options: UseOthelloGameOptions = {}) {
           setIsAIThinking(false);
           return;
         }
-        // 人間のターンに戻す
+        // 相手のパスを知らせて人間のターンに戻す
+        showPassNotice(2);
         setCurrentPlayer(1);
         setIsAIThinking(false);
         return;
@@ -141,20 +156,19 @@ export function useOthelloGame(options: UseOthelloGameOptions = {}) {
       // 人間に有効手があるかチェック
       const humanMoves = getValidMoves(newBoard, 1);
       if (humanMoves.length === 0) {
-        // 人間パス → AIがもう一回
+        // 人間パス → 知らせてから AI がもう一回（連続で打つときは間を空ける）
         setPassCount(1);
-        setIsAIThinking(false);
-        // 次のAIターンをスケジュール
+        showPassNotice(1);
         aiTimerRef.current = setTimeout(() => {
           executeAIMove(newBoard, diff, 1);
-        }, 300);
+        }, AFTER_HUMAN_PASS_DELAY);
         return;
       }
 
       setCurrentPlayer(1);
       setIsAIThinking(false);
     }, delay);
-  }, [checkGameEnd]);
+  }, [checkGameEnd, showPassNotice]);
 
   // 人間が駒を置く
   const placePiece = useCallback((row: number, col: number) => {
@@ -199,6 +213,7 @@ export function useOthelloGame(options: UseOthelloGameOptions = {}) {
     setLastFlips([]);
     setIsAIThinking(false);
     setPassCount(0);
+    setPassNotice(null);
     worstDeficitRef.current = 0;
   }, [difficulty]);
 
@@ -212,6 +227,9 @@ export function useOthelloGame(options: UseOthelloGameOptions = {}) {
     return () => {
       if (aiTimerRef.current) {
         clearTimeout(aiTimerRef.current);
+      }
+      if (passNoticeTimerRef.current) {
+        clearTimeout(passNoticeTimerRef.current);
       }
     };
   }, []);
@@ -228,6 +246,7 @@ export function useOthelloGame(options: UseOthelloGameOptions = {}) {
     difficulty,
     isAIThinking,
     passCount,
+    passNotice,
     placePiece,
     newGame,
     setDifficulty,

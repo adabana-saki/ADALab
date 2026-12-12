@@ -202,6 +202,8 @@ export function OthelloBattle({
 
             return (
               <button
+                type="button"
+                data-board-cell=""
                 key={`${r}-${c}`}
                 className={`flex items-center justify-center transition-all duration-150 ${
                   isValid && isMyTurn ? 'cursor-pointer hover:bg-green-500' : 'cursor-default'
