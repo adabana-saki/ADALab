@@ -5,6 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Timer, Flag, Bomb, Trophy, XCircle, Skull, Zap } from 'lucide-react';
 import { Difficulty, DIFFICULTIES, Cell } from '@/hooks/useMinesweeperGame';
 import { OpponentProgress, GameResult } from '@/hooks/useMinesweeperBattle';
+import {
+  cloneBoard,
+  generateBoard,
+  revealFrom,
+  getChordTargets,
+  pickSeededStart,
+} from '@/lib/minesweeper-board';
 
 // Mulberry32 seeded random (must match useMinesweeperGame.ts)
 function mulberry32(seed: number) {
@@ -66,58 +73,25 @@ export function MinesweeperBattle({
   const [startTime] = useState(Date.now());
   const [elapsedTime, setElapsedTime] = useState(0);
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [isLongPress, setIsLongPress] = useState(false);
+  // 長押しで旗を立てた直後のクリック（指を離したとき）を無視する
+  const longPressFiredRef = useRef(false);
+  const [flagMode, setFlagMode] = useState(false);
 
-  // Initialize board with seed
+  // シードから盤面を生成。初手のセルもシードで決め、両者とも最初から開いた状態で始める
+  // （初手で地雷を踏むことがなく、両者とも同じ条件になる）
   useEffect(() => {
     const random = mulberry32(seed);
-
-    // Create empty board
-    const newBoard: Cell[][] = Array(height)
-      .fill(null)
-      .map(() =>
-        Array(width)
-          .fill(null)
-          .map(() => ({
-            isMine: false,
-            isRevealed: false,
-            isFlagged: false,
-            adjacentMines: 0,
-          }))
-      );
-
-    // Place mines randomly using seeded random
-    let minesPlaced = 0;
-    while (minesPlaced < mines) {
-      const x = Math.floor(random() * width);
-      const y = Math.floor(random() * height);
-
-      if (!newBoard[y][x].isMine) {
-        newBoard[y][x].isMine = true;
-        minesPlaced++;
-      }
-    }
-
-    // Calculate adjacent mines
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
-        if (!newBoard[y][x].isMine) {
-          let count = 0;
-          for (let dy = -1; dy <= 1; dy++) {
-            for (let dx = -1; dx <= 1; dx++) {
-              const ny = y + dy;
-              const nx = x + dx;
-              if (ny >= 0 && ny < height && nx >= 0 && nx < width && newBoard[ny][nx].isMine) {
-                count++;
-              }
-            }
-          }
-          newBoard[y][x].adjacentMines = count;
-        }
-      }
-    }
-
-    setBoard(newBoard);
+    const [sx, sy] = pickSeededStart(width, height, random);
+    // 時間ではなく試行回数で打ち切るので、どの端末でも同じ盤面になる
+    const { board: generated } = generateBoard(width, height, mines, sx, sy, random, {
+      timeBudgetMs: Number.POSITIVE_INFINITY,
+      maxAttempts: 30,
+    });
+    const { revealed } = revealFrom(generated, [[sx, sy]]);
+    setBoard(generated);
+    setRevealedCount(revealed);
+    setFlagCount(0);
+    setGameStatus('playing');
   }, [seed, width, height, mines]);
 
   // Timer
@@ -138,18 +112,14 @@ export function MinesweeperBattle({
     }
   }, [revealedCount, flagCount, totalNonMines, gameStatus, onProgress]);
 
-  const revealCell = useCallback(
-    (x: number, y: number) => {
-      if (gameStatus !== 'playing' || board.length === 0) return;
-      const cell = board[y]?.[x];
-      if (!cell || cell.isRevealed || cell.isFlagged) return;
+  // セル群を開く（通常クリック・コード共通）
+  const revealTargets = useCallback(
+    (targets: [number, number][]) => {
+      if (gameStatus !== 'playing' || board.length === 0 || targets.length === 0) return;
+      const newBoard = cloneBoard(board);
+      const { revealed, hitMine } = revealFrom(newBoard, targets);
 
-      const newBoard = board.map((row) => row.map((c) => ({ ...c })));
-
-      if (cell.isMine) {
-        // Hit a mine - lose
-        newBoard[y][x].isRevealed = true;
-        // Reveal all mines
+      if (hitMine) {
         for (const row of newBoard) {
           for (const c of row) {
             if (c.isMine) c.isRevealed = true;
@@ -161,42 +131,24 @@ export function MinesweeperBattle({
         return;
       }
 
-      // Flood fill for empty cells
-      const reveal = (rx: number, ry: number) => {
-        if (rx < 0 || rx >= width || ry < 0 || ry >= height) return;
-        const c = newBoard[ry][rx];
-        if (c.isRevealed || c.isFlagged || c.isMine) return;
-
-        c.isRevealed = true;
-
-        if (c.adjacentMines === 0) {
-          for (let dy = -1; dy <= 1; dy++) {
-            for (let dx = -1; dx <= 1; dx++) {
-              reveal(rx + dx, ry + dy);
-            }
-          }
-        }
-      };
-
-      reveal(x, y);
       setBoard(newBoard);
-
-      // Count revealed
-      let count = 0;
-      for (const row of newBoard) {
-        for (const c of row) {
-          if (c.isRevealed && !c.isMine) count++;
-        }
-      }
+      const count = revealedCount + revealed;
       setRevealedCount(count);
-
-      // Check win
       if (count === totalNonMines) {
         setGameStatus('won');
-        onFinished(elapsedTime);
+        onFinished(Math.floor((Date.now() - startTime) / 1000));
       }
     },
-    [board, gameStatus, width, height, totalNonMines, elapsedTime, onLost, onFinished]
+    [board, gameStatus, revealedCount, totalNonMines, startTime, onLost, onFinished]
+  );
+
+  const revealCell = useCallback(
+    (x: number, y: number) => {
+      const cell = board[y]?.[x];
+      if (!cell || cell.isRevealed || cell.isFlagged) return;
+      revealTargets([[x, y]]);
+    },
+    [board, revealTargets]
   );
 
   const toggleFlag = useCallback(
@@ -206,17 +158,10 @@ export function MinesweeperBattle({
       const cell = board[y]?.[x];
       if (!cell || cell.isRevealed) return;
 
-      const newBoard = board.map((row) => row.map((c) => ({ ...c })));
+      const newBoard = cloneBoard(board);
       newBoard[y][x].isFlagged = !newBoard[y][x].isFlagged;
       setBoard(newBoard);
-
-      let count = 0;
-      for (const row of newBoard) {
-        for (const c of row) {
-          if (c.isFlagged) count++;
-        }
-      }
-      setFlagCount(count);
+      setFlagCount(newBoard.flat().filter((c) => c.isFlagged).length);
     },
     [board, gameStatus]
   );
@@ -224,40 +169,25 @@ export function MinesweeperBattle({
   const chord = useCallback(
     (x: number, y: number) => {
       if (gameStatus !== 'playing' || board.length === 0) return;
-      const cell = board[y]?.[x];
-      if (!cell || !cell.isRevealed || cell.adjacentMines === 0) return;
-
-      // Count adjacent flags
-      let flagged = 0;
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const ny = y + dy;
-          const nx = x + dx;
-          if (ny >= 0 && ny < height && nx >= 0 && nx < width) {
-            if (board[ny][nx].isFlagged) flagged++;
-          }
-        }
-      }
-
-      // If flag count matches, reveal surrounding cells
-      if (flagged === cell.adjacentMines) {
-        for (let dy = -1; dy <= 1; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            const ny = y + dy;
-            const nx = x + dx;
-            if (ny >= 0 && ny < height && nx >= 0 && nx < width) {
-              revealCell(nx, ny);
-            }
-          }
-        }
-      }
+      revealTargets(getChordTargets(board, x, y));
     },
-    [board, gameStatus, height, width, revealCell]
+    [board, gameStatus, revealTargets]
   );
 
+  // 開いた数字のセルはクリック（タップ）でもコード
   const handleCellClick = (x: number, y: number) => {
-    if (isLongPress) {
-      setIsLongPress(false);
+    if (longPressFiredRef.current) {
+      longPressFiredRef.current = false;
+      return;
+    }
+    const cell = board[y]?.[x];
+    if (!cell) return;
+    if (cell.isRevealed) {
+      chord(x, y);
+      return;
+    }
+    if (flagMode) {
+      toggleFlag(x, y);
       return;
     }
     revealCell(x, y);
@@ -268,11 +198,12 @@ export function MinesweeperBattle({
   };
 
   const handleTouchStart = (x: number, y: number) => {
-    setIsLongPress(false);
+    longPressFiredRef.current = false;
     longPressTimerRef.current = setTimeout(() => {
-      setIsLongPress(true);
+      longPressFiredRef.current = true;
       toggleFlag(x, y);
-    }, 500);
+      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate?.(20);
+    }, 450);
   };
 
   const handleTouchEnd = () => {
@@ -295,7 +226,9 @@ export function MinesweeperBattle({
     const calculateCellSize = () => {
       const maxWidth = Math.min(window.innerWidth, 600) - 32;
       const maxHeight = window.innerHeight - 280;
-      const size = Math.floor(Math.min(maxWidth / width, maxHeight / height, 24));
+      // タッチ端末では押しやすさを優先し、はみ出す分は盤面の中で横スクロール
+      const minSize = window.matchMedia('(pointer: coarse)').matches ? 24 : 14;
+      const size = Math.max(minSize, Math.floor(Math.min(maxWidth / width, maxHeight / height, 24)));
       setCellSize(size);
     };
 
@@ -482,6 +415,17 @@ export function MinesweeperBattle({
           <Bomb className="w-5 h-5" />
           {mines - flagCount}
         </div>
+        <button
+          type="button"
+          onClick={() => setFlagMode((v) => !v)}
+          aria-pressed={flagMode}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
+            flagMode ? 'bg-red-500/15 border-red-500 text-red-500' : 'bg-muted border-border'
+          }`}
+        >
+          <Flag className="w-4 h-4" />
+          {flagMode ? '旗モード' : '開くモード'}
+        </button>
         <div className="flex items-center gap-2 text-lg font-mono">
           <Timer className="w-5 h-5" />
           {formatTime(elapsedTime)}
@@ -489,8 +433,9 @@ export function MinesweeperBattle({
       </div>
 
       {/* Board */}
+      <div className="max-w-full overflow-x-auto">
       <div
-        className="grid gap-[1px] bg-border p-[1px] rounded-lg select-none"
+        className="grid gap-[1px] bg-border p-[1px] rounded-lg select-none [touch-action:manipulation]"
         style={{
           gridTemplateColumns: `repeat(${width}, ${cellSize}px)`,
         }}
@@ -521,10 +466,11 @@ export function MinesweeperBattle({
           ))
         )}
       </div>
+      </div>
 
       {/* Instructions */}
       <div className="mt-4 text-xs text-muted-foreground text-center">
-        <p>クリック: セルを開く | 右クリック/長押し: 旗を立てる | ダブルクリック: 周囲を開く</p>
+        <p>タップ/クリックで開く・右クリック/長押しで旗・開いた数字をタップで周囲を開く</p>
       </div>
     </div>
   );

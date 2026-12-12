@@ -388,8 +388,8 @@
 
 /* Touch Device Optimizations */
 @media (hover: none) and (pointer: coarse) {
-  /* Larger tap targets for mobile */
-  button, a {
+  /* Larger tap targets for mobile（ゲーム盤のセルは盤面サイズを崩すので除外） */
+  button:not([data-board-cell]), a {
     min-height: 44px;
     min-width: 44px;
   }
