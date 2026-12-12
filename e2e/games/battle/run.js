@@ -56,8 +56,8 @@ const SKIP = new Set((process.env.SKIP || '').split(',').filter(Boolean));
     const [W, Lo] = r % 2 ? [A, B] : [B, A];
     if (r === 2) await Promise.all([L.ready(A), L.ready(B)]); // simultaneous ready
     else await L.readyBoth(A, B);
-    const pa = await L.waitText(A, D.playing, 15000);
-    const pb = await L.waitText(B, D.playing, 15000);
+    // Watch both at once: an idle snake match is over (draw) about 2.5 s after the start.
+    const [pa, pb] = await Promise.all([L.waitText(A, D.playing, 15000), L.waitText(B, D.playing, 15000)]);
     check(`R${r} match starts for both`, !!(pa && pb));
     if (!(pa && pb)) { await L.shot(A, `${game}-R${r}-nostart-A`); await L.shot(B, `${game}-R${r}-nostart-B`); break; }
     check(`R${r} fresh state (scores/boards reset)`, D.fresh(pa) && D.fresh(pb), D.fresh(pa) ? '' : pa.slice(0, 200).replace(/\s+/g, ' '));
@@ -102,8 +102,9 @@ const SKIP = new Set((process.env.SKIP || '').split(',').filter(Boolean));
     // --- reload mid-match: the remaining player wins
     if (!SKIP.has('reload')) {
       await L.readyBoth(A, B);
-      const started = (await L.waitText(A, D.playing, 15000)) && (await L.waitText(B, D.playing, 15000));
+      const started = (await Promise.all([L.waitText(A, D.playing, 15000), L.waitText(B, D.playing, 15000)])).every(Boolean);
       check('match after rejoin starts', !!started);
+      if (D.keepAlive) await D.keepAlive(A);
       await L.sleep(1500);
       await B.reload({ waitUntil: 'domcontentloaded' });
       const ra = await L.waitResult(A, 15000);
@@ -131,8 +132,7 @@ const SKIP = new Set((process.env.SKIP || '').split(',').filter(Boolean));
     check('quick match pairs two users', ok, ok ? '' : (await L.text(qa)).slice(0, 160).replace(/\s+/g, ' '));
     if (ok) {
       await L.readyBoth(qa, qb);
-      const pa = await L.waitText(qa, D.playing, 15000);
-      const pb = await L.waitText(qb, D.playing, 15000);
+      const [pa, pb] = await Promise.all([L.waitText(qa, D.playing, 15000), L.waitText(qb, D.playing, 15000)]);
       check('quick match starts (mobile)', !!(pa && pb));
       await L.sleep(500);
       const ov = await overflow(qa);

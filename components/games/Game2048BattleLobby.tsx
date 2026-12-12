@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { use2048Battle, OpponentState, GameSettings, GameResult } from '@/hooks/use2048Battle';
 import { Game2048Battle } from './Game2048Battle';
 import {
@@ -91,7 +91,15 @@ export function Game2048BattleLobby() {
   });
 
   // Load nickname from localStorage
+  // 読み込み中（ハイドレーション前）に入力された名前は DOM にだけ残り state に入らないため、
+  // そのままだと名前が表示されているのにボタンが押せない。入力済みならそれを優先して取り込む。
+  const nicknameInputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
+    const typed = nicknameInputRef.current?.value;
+    if (typed) {
+      setNickname(typed.slice(0, 12));
+      return;
+    }
     const saved = localStorage.getItem('2048-nickname');
     if (saved) {
       setNickname(saved);
@@ -203,6 +211,7 @@ export function Game2048BattleLobby() {
             <input
               type="text"
               value={nickname}
+              ref={nicknameInputRef}
               onChange={(e) => setNickname(e.target.value.slice(0, 12))}
               placeholder="名前を入力..."
               className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"

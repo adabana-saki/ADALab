@@ -51,6 +51,11 @@ const drivers = {
     deterministic: true,
     playing: /長さ:/,
     fresh: (t) => (t.match(/長さ: 3/g) || []).length >= 2,
+    // Both idle snakes start symmetric and hit the wall on the same tick (~2.5 s) = a legitimate draw.
+    // Before a mid-match reload, turn the remaining player so the draw cannot beat the disconnect.
+    async keepAlive(p) {
+      await p.keyboard.press('ArrowDown');
+    },
     async play(W, L) {
       // L goes straight into the wall; W loops in a small square.
       const seq = ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'];
