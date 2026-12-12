@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
-import { BATTLE_PING_INTERVAL_MS, closeSocket, resolveMyId } from './battleSocket';
+import { BATTLE_PING_INTERVAL_MS, CONNECTION_LOST_MESSAGE, battleErrorMessage, closeSocket, resolveMyId, setBattleConnection, watchSocket } from './battleSocket';
 import type { Board, CellState } from '@/lib/othello-ai';
 
 export interface PlayerInfo {
@@ -56,6 +56,14 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
   const [lastMove, setLastMove] = useState<{ row: number; col: number; player: CellState; flips: [number, number][] } | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
+  // 回線の状態（自分の通信が不安定 / 相手の通信が不安定）
+  const stopWatchRef = useRef<(() => void) | null>(null);
+  const [connectionUnstable, setConnectionUnstable] = useState(false);
+  const [opponentUnstable, setOpponentUnstable] = useState(false);
+  useEffect(() => {
+    setBattleConnection({ selfUnstable: connectionUnstable, opponentUnstable });
+  }, [connectionUnstable, opponentUnstable]);
+  useEffect(() => () => setBattleConnection({ selfUnstable: false, opponentUnstable: false }), []);
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const optionsRef = useRef(options);
@@ -79,6 +87,10 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
   const cleanup = useCallback(() => {
     closeSocket(wsRef.current);
     wsRef.current = null;
+    stopWatchRef.current?.();
+    stopWatchRef.current = null;
+    setConnectionUnstable(false);
+    setOpponentUnstable(false);
     if (reconnectTimeoutRef.current) {
       clearTimeout(reconnectTimeoutRef.current);
       reconnectTimeoutRef.current = null;
@@ -94,6 +106,10 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
       const data = JSON.parse(event.data);
 
       switch (data.type) {
+        case 'player_connection':
+          // サーバーから: 相手の通信が途切れている / 回復した
+          setOpponentUnstable(!!data.unstable);
+          break;
         case 'room_joined':
           setRoomId(data.roomId);
           setRoomCode(data.roomCode || null);
@@ -110,6 +126,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
         }
 
         case 'player_left':
+          setOpponentUnstable(false);
           setPlayers(prev => prev.filter(p => p.id !== (data.playerId || data.id)));
           break;
 
@@ -180,7 +197,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
           break;
 
         case 'error':
-          setError(data.message);
+          setError(battleErrorMessage(data.message));
           optionsRef.current.onError?.(data.message);
           break;
 
@@ -217,6 +234,15 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
       };
 
       ws.onmessage = handleMessage;
+      stopWatchRef.current = watchSocket(ws, {
+        onUnstable: setConnectionUnstable,
+        onDead: () => {
+          // close が届かないまま通信が途絶えた（回線断など）
+          cleanup();
+          setError(CONNECTION_LOST_MESSAGE);
+          setGameStatus('disconnected');
+        },
+      });
 
       ws.onerror = () => {
         setError('接続エラーが発生しました');
@@ -224,6 +250,10 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
       };
 
       ws.onclose = () => {
+        stopWatchRef.current?.();
+        stopWatchRef.current = null;
+        setConnectionUnstable(false);
+        setError((prev) => prev ?? CONNECTION_LOST_MESSAGE);
         if (pingIntervalRef.current) {
           clearInterval(pingIntervalRef.current);
         }
@@ -249,7 +279,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
       if (data.success && data.wsUrl) {
         await connectToRoom(data.wsUrl, nickname, true);
       } else {
-        setError(data.error || 'ルーム作成に失敗しました');
+        setError(battleErrorMessage(data.error || 'ルーム作成に失敗しました'));
       }
     } catch (e) {
       console.error('Create room error:', e);
@@ -272,7 +302,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
       if (data.success && data.wsUrl) {
         await connectToRoom(data.wsUrl, nickname, false);
       } else {
-        setError(data.error || 'ルーム参加に失敗しました');
+        setError(battleErrorMessage(data.error || 'ルーム参加に失敗しました'));
       }
     } catch (e) {
       console.error('Join room error:', e);
@@ -319,7 +349,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
 
         reconnectTimeoutRef.current = setTimeout(pollForMatch, 500);
       } else {
-        setError(data.error || 'マッチメイキングに失敗しました');
+        setError(battleErrorMessage(data.error || 'マッチメイキングに失敗しました'));
         setGameStatus('disconnected');
       }
     } catch (e) {
@@ -382,6 +412,8 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
   }, [cleanup]);
 
   return {
+    connectionUnstable,
+    opponentUnstable,
     gameStatus,
     roomId,
     roomCode,

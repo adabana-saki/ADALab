@@ -5,7 +5,7 @@ import { isShareableRoomCode } from '@/hooks/battleSocket';
 import { AttackType, OpponentState } from '@/hooks/useTetrisBattle';
 import { TetrisOpponentField } from './TetrisOpponentField';
 import { TetrisGarbageMeter } from './TetrisGarbageMeter';
-import { ArrowLeft, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowDown, RotateCw, RotateCcw, ChevronsDown, Square, Volume2, VolumeX } from 'lucide-react';
 
 import {
   FIELD_COL,
@@ -142,6 +142,24 @@ export function TetrisBattle({
   const [nextPieces, setNextPieces] = useState<number[]>([]);
   const [holdPieceDisplay, setHoldPieceDisplay] = useState<number | null>(null);
   const [canHoldDisplay, setCanHoldDisplay] = useState(true);
+
+  // スマホ用レイアウト: 画面サイズから盤面のマスの大きさを決める
+  const [viewport, setViewport] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const update = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
+    update();
+    window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      window.removeEventListener('orientationchange', update);
+    };
+  }, []);
+  const compact = viewport.w > 0 && viewport.w < 768;
+  // 縦: 上部バー 44 + スコア行 28 + 操作ボタン 72 + 余白 / 横: 右カラム 84 + メーター 14 + 余白
+  const blockSize = compact
+    ? Math.max(10, Math.min(32, Math.floor(Math.min((viewport.h - 44 - 28 - 72 - 20) / FIELD_ROW, (viewport.w - 84 - 14 - 24) / FIELD_COL))))
+    : BLOCK_SIZE;
 
   // サーバーからのpendingGarbageを同期
   useEffect(() => {
@@ -448,6 +466,95 @@ export function TetrisBattle({
     forceUpdate({});
   }, [spawnPiece]);
 
+  // タッチ操作（スマホ）: ボタンとキーボードで同じ処理を使う
+  type TouchAction = 'left' | 'right' | 'down' | 'rotate' | 'rotateCcw' | 'hardDrop' | 'hold';
+  const doAction = (action: TouchAction) => {
+    if (!isPlaying || gameStateRef.current.gameOver) return;
+    switch (action) {
+      case 'left':
+        movePiece(-1, 0);
+        break;
+      case 'right':
+        movePiece(1, 0);
+        break;
+      case 'down':
+        if (movePiece(0, 1)) gameStateRef.current.score += 1;
+        break;
+      case 'rotate':
+        rotatePiece(true);
+        break;
+      case 'rotateCcw':
+        rotatePiece(false);
+        break;
+      case 'hardDrop':
+        hardDrop();
+        break;
+      case 'hold':
+        holdPiece();
+        break;
+    }
+    forceUpdate({});
+  };
+  const doActionRef = useRef(doAction);
+  doActionRef.current = doAction;
+
+  // 左右・下は押しっぱなしで連続移動
+  const repeatRef = useRef<{ delay: ReturnType<typeof setTimeout> | null; timer: ReturnType<typeof setInterval> | null }>({ delay: null, timer: null });
+  const stopRepeat = useCallback(() => {
+    if (repeatRef.current.delay) clearTimeout(repeatRef.current.delay);
+    if (repeatRef.current.timer) clearInterval(repeatRef.current.timer);
+    repeatRef.current = { delay: null, timer: null };
+  }, []);
+  const pressAction = (action: TouchAction) => {
+    stopRepeat();
+    doActionRef.current(action);
+    if (action === 'left' || action === 'right' || action === 'down') {
+      repeatRef.current.delay = setTimeout(() => {
+        repeatRef.current.timer = setInterval(() => doActionRef.current(action), action === 'down' ? 50 : 70);
+      }, 170);
+    }
+  };
+  useEffect(() => stopRepeat, [stopRepeat]);
+  useEffect(() => {
+    if (!isPlaying) stopRepeat();
+  }, [isPlaying, stopRepeat]);
+
+  // 盤面のタップ = 回転、下スワイプ = ハードドロップ、左右スワイプ = 移動
+  const touchStartRef = useRef<{ x: number; y: number; t: number } | null>(null);
+  const handleBoardTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    touchStartRef.current = { x: t.clientX, y: t.clientY, t: Date.now() };
+  };
+  const handleBoardTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    const min = 30;
+    if (Date.now() - start.t < 250 && Math.abs(dx) < min && Math.abs(dy) < min) doActionRef.current('rotate');
+    else if (Math.abs(dx) > Math.abs(dy)) {
+      const steps = Math.max(1, Math.round(Math.abs(dx) / Math.max(blockSize, 20)));
+      for (let i = 0; i < steps; i++) doActionRef.current(dx > 0 ? 'right' : 'left');
+    } else if (dy > min * 2) doActionRef.current('hardDrop');
+    else if (dy > min) doActionRef.current('down');
+  };
+
+  // スマホのプレイ中はページのスクロールを止める
+  useEffect(() => {
+    if (!compact) return;
+    const { body, documentElement } = document;
+    const prevOverflow = body.style.overflow;
+    const prevOverscroll = documentElement.style.overscrollBehavior;
+    body.style.overflow = 'hidden';
+    documentElement.style.overscrollBehavior = 'none';
+    return () => {
+      body.style.overflow = prevOverflow;
+      documentElement.style.overscrollBehavior = prevOverscroll;
+    };
+  }, [compact]);
+
   // キー入力（ソロモードと同じe.codeを使用）
   useEffect(() => {
     if (!isPlaying || gameStateRef.current.gameOver) return;
@@ -533,8 +640,8 @@ export function TetrisBattle({
     if (!ctx) return;
 
     const state = gameStateRef.current;
-    canvas.width = FIELD_COL * BLOCK_SIZE;
-    canvas.height = FIELD_ROW * BLOCK_SIZE;
+    canvas.width = FIELD_COL * blockSize;
+    canvas.height = FIELD_ROW * blockSize;
 
     // 背景
     ctx.fillStyle = '#0f0f1a';
@@ -545,14 +652,14 @@ export function TetrisBattle({
     ctx.lineWidth = 1;
     for (let y = 0; y <= FIELD_ROW; y++) {
       ctx.beginPath();
-      ctx.moveTo(0, y * BLOCK_SIZE);
-      ctx.lineTo(FIELD_COL * BLOCK_SIZE, y * BLOCK_SIZE);
+      ctx.moveTo(0, y * blockSize);
+      ctx.lineTo(FIELD_COL * blockSize, y * blockSize);
       ctx.stroke();
     }
     for (let x = 0; x <= FIELD_COL; x++) {
       ctx.beginPath();
-      ctx.moveTo(x * BLOCK_SIZE, 0);
-      ctx.lineTo(x * BLOCK_SIZE, FIELD_ROW * BLOCK_SIZE);
+      ctx.moveTo(x * blockSize, 0);
+      ctx.lineTo(x * blockSize, FIELD_ROW * blockSize);
       ctx.stroke();
     }
 
@@ -562,8 +669,8 @@ export function TetrisBattle({
     ctx.lineWidth = 2;
     ctx.setLineDash([8, 4]);
     ctx.beginPath();
-    ctx.moveTo(0, 2 * BLOCK_SIZE);
-    ctx.lineTo(FIELD_COL * BLOCK_SIZE, 2 * BLOCK_SIZE);
+    ctx.moveTo(0, 2 * blockSize);
+    ctx.lineTo(FIELD_COL * blockSize, 2 * blockSize);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
@@ -616,13 +723,13 @@ export function TetrisBattle({
     function drawBlock(ctx: CanvasRenderingContext2D, x: number, y: number, type: number) {
       const color = COLORS[type] || COLORS[8];
       ctx.fillStyle = color;
-      ctx.fillRect(x * BLOCK_SIZE + 1, y * BLOCK_SIZE + 1, BLOCK_SIZE - 2, BLOCK_SIZE - 2);
+      ctx.fillRect(x * blockSize + 1, y * blockSize + 1, blockSize - 2, blockSize - 2);
       ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-      ctx.fillRect(x * BLOCK_SIZE + 1, y * BLOCK_SIZE + 1, BLOCK_SIZE - 2, 2);
-      ctx.fillRect(x * BLOCK_SIZE + 1, y * BLOCK_SIZE + 1, 2, BLOCK_SIZE - 2);
+      ctx.fillRect(x * blockSize + 1, y * blockSize + 1, blockSize - 2, 2);
+      ctx.fillRect(x * blockSize + 1, y * blockSize + 1, 2, blockSize - 2);
       ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
-      ctx.fillRect(x * BLOCK_SIZE + 1, y * BLOCK_SIZE + BLOCK_SIZE - 3, BLOCK_SIZE - 2, 2);
-      ctx.fillRect(x * BLOCK_SIZE + BLOCK_SIZE - 3, y * BLOCK_SIZE + 1, 2, BLOCK_SIZE - 2);
+      ctx.fillRect(x * blockSize + 1, y * blockSize + blockSize - 3, blockSize - 2, 2);
+      ctx.fillRect(x * blockSize + blockSize - 3, y * blockSize + 1, 2, blockSize - 2);
     }
 
     function checkCollisionAt(x: number, y: number, tetro: TetroType): boolean {
@@ -674,7 +781,7 @@ export function TetrisBattle({
     nextPieces.forEach((piece, index) => {
       drawPreview(`battle-next-canvas-${index}`, piece, 14);
     });
-  }, [holdPieceDisplay, nextPieces, drawPreview]);
+  }, [holdPieceDisplay, nextPieces, drawPreview, compact]);
 
   const handleLeave = () => {
     onLeave();
@@ -697,8 +804,178 @@ export function TetrisBattle({
 
   const isWinner = !!winnerFromServer && (myPlayerId ? winnerFromServer.id === myPlayerId : winnerFromServer.nickname === nickname);
 
+  const state = gameStateRef.current;
+  const opponentField = opponentFromServer?.field ?? EMPTY_OPPONENT_FIELD;
+  const opponentName = opponentFromServer?.nickname || opponentNickname || '相手';
+
+  // 勝敗表示（ニックネームが同じでも判定できるよう ID で比較）
+  const resultOverlay = winnerFromServer && (
+    <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[110] p-4">
+      <div className="text-center space-y-6 w-full max-w-xs">
+        <div className="text-6xl">{isWinner ? '🏆' : '😢'}</div>
+        <h2 className={`text-4xl font-bold ${isWinner ? 'text-yellow-500' : 'text-white'}`}>
+          {isWinner ? 'WIN!' : 'LOSE'}
+        </h2>
+        <p className="text-gray-300 break-all">勝者: {winnerFromServer.nickname}</p>
+        <div className="space-y-3">
+          <button
+            onClick={onRematch}
+            className="w-full px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90"
+          >
+            再戦する
+          </button>
+          <button
+            onClick={handleLeave}
+            className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent"
+          >
+            ロビーに戻る
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const soundButton = (
+    <button
+      onClick={() => setSoundEnabled(!soundEnabled)}
+      className="p-2 hover:bg-accent rounded"
+      aria-label={soundEnabled ? '効果音をオフ' : '効果音をオン'}
+    >
+      {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+    </button>
+  );
+
+  if (compact) {
+    const controlButton = (action: TouchAction, label: string, icon: React.ReactNode, className = 'bg-muted') => (
+      <button
+        type="button"
+        key={action}
+        aria-label={label}
+        onPointerDown={(e) => {
+          e.preventDefault();
+          pressAction(action);
+        }}
+        onPointerUp={stopRepeat}
+        onPointerLeave={stopRepeat}
+        onPointerCancel={stopRepeat}
+        onContextMenu={(e) => e.preventDefault()}
+        className={`flex items-center justify-center w-12 h-12 rounded-xl active:scale-95 transition-transform ${className}`}
+      >
+        {icon}
+      </button>
+    );
+    const boardW = FIELD_COL * blockSize;
+    const boardH = FIELD_ROW * blockSize;
+    const garbageFill = Math.min(100, (localPendingGarbage / 12) * 100);
+
+    return (
+      <div
+        data-testid="tetris-battle-mobile"
+        className="fixed inset-0 z-[100] bg-background flex flex-col touch-none select-none overscroll-none"
+        style={{ height: '100dvh' }}
+      >
+        {resultOverlay}
+        {/* 上部バー */}
+        <div className="flex items-center justify-between px-2 shrink-0" style={{ height: 44 }}>
+          <button onClick={handleLeave} className="flex items-center gap-1 text-sm text-muted-foreground">
+            <ArrowLeft className="w-4 h-4" />
+            退出
+          </button>
+          <div className="text-xs text-muted-foreground font-mono truncate">
+            {isShareableRoomCode(roomCode) ? `ルーム ${roomCode}` : ''}
+          </div>
+          {soundButton}
+        </div>
+
+        {/* 盤面 + 右カラム */}
+        <div className="flex-1 min-h-0 flex items-center justify-center gap-1.5 px-2">
+          {/* おじゃまメーター */}
+          <div
+            className="relative w-2.5 bg-card border border-border rounded overflow-hidden shrink-0"
+            style={{ height: boardH + 4 }}
+            aria-label={`おじゃま ${localPendingGarbage}`}
+          >
+            <div
+              className={`absolute bottom-0 w-full ${localPendingGarbage >= 8 ? 'bg-red-500' : localPendingGarbage >= 4 ? 'bg-orange-500' : 'bg-yellow-500'}`}
+              style={{ height: `${garbageFill}%` }}
+            />
+          </div>
+
+          <div className="flex flex-col items-center shrink-0">
+            <canvas
+              ref={canvasRef}
+              className="border-2 border-primary rounded"
+              style={{ imageRendering: 'pixelated', width: boardW + 4, height: boardH + 4 }}
+              onTouchStart={handleBoardTouchStart}
+              onTouchEnd={handleBoardTouchEnd}
+            />
+            <div className="flex gap-4 text-center leading-tight mt-1" style={{ height: 28 }}>
+              <div>
+                <div className="text-[10px] text-muted-foreground">スコア</div>
+                <div className="text-xs font-bold tabular-nums text-primary">{state.score.toLocaleString()}</div>
+              </div>
+              <div>
+                <div className="text-[10px] text-muted-foreground">ライン</div>
+                <div className="text-xs font-bold tabular-nums">{state.lines}</div>
+              </div>
+              <div>
+                <div className="text-[10px] text-muted-foreground">レベル</div>
+                <div className="text-xs font-bold tabular-nums">{state.level}</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-1.5 shrink-0" style={{ width: 72 }}>
+            <div className="flex flex-col items-center">
+              <span className="text-[10px] text-muted-foreground">ホールド</span>
+              <canvas id="battle-hold-canvas" width={64} height={64} className={`rounded w-9 h-9 ${!canHoldDisplay ? 'opacity-40' : ''}`} />
+            </div>
+            <div className="flex flex-col items-center">
+              <span className="text-[10px] text-muted-foreground">ネクスト</span>
+              <div className="flex flex-col items-center gap-0.5">
+                {[0, 1, 2].map((index) => (
+                  <canvas
+                    key={index}
+                    id={`battle-next-canvas-${index}`}
+                    width={56}
+                    height={56}
+                    className={`rounded ${index === 0 ? 'w-9 h-9' : 'w-6 h-6 opacity-60'}`}
+                  />
+                ))}
+              </div>
+            </div>
+            <TetrisOpponentField
+              field={opponentField}
+              nickname={opponentName}
+              score={opponentFromServer?.score ?? 0}
+              lines={opponentFromServer?.lines ?? 0}
+              level={opponentFromServer?.level ?? 1}
+              isAlive={opponentAliveFromServer}
+              scale={0.22}
+              compact
+            />
+          </div>
+        </div>
+
+        {/* 操作ボタン */}
+        <div
+          data-testid="tetris-battle-controls"
+          className="flex items-center justify-center gap-2 shrink-0 pb-[env(safe-area-inset-bottom)]"
+          style={{ height: 72 }}
+        >
+          {controlButton('hold', 'ホールド', <Square size={20} className="text-purple-500" />, 'bg-purple-500/20')}
+          {controlButton('left', '左へ移動', <ArrowLeft size={22} />)}
+          {controlButton('down', '下へ移動', <ArrowDown size={22} />)}
+          {controlButton('right', '右へ移動', <ArrowRight size={22} />)}
+          {controlButton('rotate', '回転', <RotateCw size={22} className="text-primary" />, 'bg-primary/20')}
+          {controlButton('hardDrop', 'ハードドロップ', <ChevronsDown size={22} className="text-yellow-500" />, 'bg-yellow-500/20')}
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-col items-center min-h-screen bg-background p-4">
+    <div className="flex flex-col items-center bg-background p-4">
       {/* ヘッダー */}
       <div className="w-full max-w-4xl flex items-center justify-between mb-4">
         <button
@@ -711,54 +988,22 @@ export function TetrisBattle({
         <div className="text-sm text-muted-foreground font-mono">
           {isShareableRoomCode(roomCode) ? `ルーム ${roomCode}` : ''}
         </div>
-        <button
-          onClick={() => setSoundEnabled(!soundEnabled)}
-          className="p-2 hover:bg-accent rounded"
-        >
-          {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-        </button>
+        {soundButton}
       </div>
 
-      {/* 勝敗表示（ニックネームが同じでも判定できるよう ID で比較） */}
-      {winnerFromServer && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50">
-          <div className="text-center space-y-6">
-            <div className="text-6xl">
-              {isWinner ? '🏆' : '😢'}
-            </div>
-            <h2 className={`text-4xl font-bold ${isWinner ? 'text-yellow-500' : 'text-foreground'}`}>
-              {isWinner ? 'WIN!' : 'LOSE'}
-            </h2>
-            <p className="text-muted-foreground">勝者: {winnerFromServer.nickname}</p>
-            <div className="space-y-3">
-              <button
-                onClick={onRematch}
-                className="w-full px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90"
-              >
-                再戦する
-              </button>
-              <button
-                onClick={handleLeave}
-                className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent"
-              >
-                ロビーに戻る
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {resultOverlay}
 
       {/* ゲームエリア */}
       <div className="flex items-start gap-4">
-        {/* 左パネル - HOLD */}
+        {/* 左パネル - ホールド */}
         <div className="flex flex-col gap-2">
           <div className="bg-card border border-border rounded-lg p-2">
-            <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">HOLD</div>
+            <div className="text-xs text-muted-foreground tracking-wider mb-1">ホールド</div>
             <canvas
               id="battle-hold-canvas"
               width={64}
               height={64}
-              className={`rounded ${!canHoldDisplay ? 'opacity-40' : ''}`}
+              className={`rounded w-16 h-16 ${!canHoldDisplay ? 'opacity-40' : ''}`}
             />
           </div>
         </div>
@@ -770,7 +1015,7 @@ export function TetrisBattle({
             height={FIELD_ROW * BLOCK_SIZE}
           />
           <div className="flex flex-col items-center gap-2">
-            <div className="text-lg font-bold">{nickname} (あなた)</div>
+            <div className="max-w-[16rem] truncate text-lg font-bold" title={nickname}>{nickname} (あなた)</div>
             <canvas
               ref={canvasRef}
               className="border-4 border-primary rounded-lg"
@@ -778,25 +1023,25 @@ export function TetrisBattle({
             />
             <div className="grid grid-cols-3 gap-4 text-center">
               <div>
-                <div className="text-xs text-muted-foreground">SCORE</div>
-                <div className="font-mono font-bold">{gameStateRef.current.score.toLocaleString()}</div>
+                <div className="text-xs text-muted-foreground">スコア</div>
+                <div className="font-mono font-bold">{state.score.toLocaleString()}</div>
               </div>
               <div>
-                <div className="text-xs text-muted-foreground">LINES</div>
-                <div className="font-mono font-bold">{gameStateRef.current.lines}</div>
+                <div className="text-xs text-muted-foreground">ライン</div>
+                <div className="font-mono font-bold">{state.lines}</div>
               </div>
               <div>
-                <div className="text-xs text-muted-foreground">LEVEL</div>
-                <div className="font-mono font-bold">{gameStateRef.current.level}</div>
+                <div className="text-xs text-muted-foreground">レベル</div>
+                <div className="font-mono font-bold">{state.level}</div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* NEXTパネル */}
+        {/* ネクスト */}
         <div className="flex flex-col gap-2">
           <div className="bg-card border border-border rounded-lg p-2">
-            <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">NEXT</div>
+            <div className="text-xs text-muted-foreground tracking-wider mb-1">ネクスト</div>
             <div className="flex flex-col gap-1">
               {[0, 1, 2].map((index) => (
                 <canvas
@@ -804,7 +1049,7 @@ export function TetrisBattle({
                   id={`battle-next-canvas-${index}`}
                   width={56}
                   height={56}
-                  className={`rounded ${index === 0 ? '' : 'opacity-60'}`}
+                  className={`rounded w-14 h-14 ${index === 0 ? '' : 'opacity-60'}`}
                 />
               ))}
             </div>
@@ -812,34 +1057,21 @@ export function TetrisBattle({
         </div>
 
         {/* VS */}
-        <div className="flex flex-col items-center justify-center h-full">
+        <div className="flex flex-col items-center justify-center self-center">
           <div className="text-4xl font-bold text-primary">VS</div>
         </div>
 
-        {/* 相手のフィールド */}
+        {/* 相手のフィールド（盤面がまだ届いていないときは空の盤面） */}
         <div className="flex flex-col items-center">
-          {opponentFromServer ? (
-            <TetrisOpponentField
-              field={opponentFromServer.field}
-              nickname={opponentFromServer.nickname}
-              score={opponentFromServer.score}
-              lines={opponentFromServer.lines}
-              level={opponentFromServer.level}
-              isAlive={opponentAliveFromServer}
-              scale={0.7}
-            />
-          ) : (
-            // 対戦中で相手の盤面がまだ届いていないときは空の盤面を表示
-            <TetrisOpponentField
-              field={EMPTY_OPPONENT_FIELD}
-              nickname={opponentNickname || '相手'}
-              score={0}
-              lines={0}
-              level={1}
-              isAlive={opponentAliveFromServer}
-              scale={0.7}
-            />
-          )}
+          <TetrisOpponentField
+            field={opponentField}
+            nickname={opponentName}
+            score={opponentFromServer?.score ?? 0}
+            lines={opponentFromServer?.lines ?? 0}
+            level={opponentFromServer?.level ?? 1}
+            isAlive={opponentAliveFromServer}
+            scale={0.7}
+          />
         </div>
       </div>
 

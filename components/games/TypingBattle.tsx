@@ -14,6 +14,8 @@ interface TypingBattleProps {
   seed: number;
   settings: GameSettings;
   opponentProgress: OpponentProgress | null;
+  /** 相手の名前（進捗がまだ届いていなくても表示するため） */
+  opponentNickname?: string;
   opponentInput: OpponentInput | null;
   winner: { id: string; nickname: string } | null;
   myPlayerId: string | null;
@@ -57,6 +59,7 @@ export function TypingBattle({
   seed,
   settings,
   opponentProgress,
+  opponentNickname,
   opponentInput,
   winner,
   myPlayerId,
@@ -442,34 +445,34 @@ export function TypingBattle({
           </div>
         </div>
 
-        {/* Opponent progress */}
-        {opponentProgress && (
-          <div className="space-y-1">
-            <div className="flex justify-between text-sm">
-              <div className="flex items-center gap-2">
-                <span className="font-medium text-orange-500">{opponentProgress.nickname}</span>
-                {opponentProgress.streak && opponentProgress.streak >= 3 && (
-                  <span className="flex items-center gap-1 px-2 py-0.5 bg-orange-500/20 rounded-full text-xs text-orange-500 animate-pulse">
-                    <Flame className="w-3 h-3" />
-                    {opponentProgress.streak}連続
-                  </span>
-                )}
-              </div>
-              <span className="text-muted-foreground">
-                {opponentProgress.wordIndex}/{settings.wordCount}
-                {opponentProgress.isFinished && ' (完了)'}
+        {/* Opponent progress（最初の単語を打つ前から表示する） */}
+        <div className="space-y-1" data-testid="typing-opponent-progress">
+          <div className="flex justify-between text-sm">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-medium text-orange-500 truncate">
+                {opponentProgress?.nickname || opponentNickname || '相手'}
               </span>
+              {!!opponentProgress?.streak && opponentProgress.streak >= 3 && (
+                <span className="flex items-center gap-1 px-2 py-0.5 bg-orange-500/20 rounded-full text-xs text-orange-500 animate-pulse">
+                  <Flame className="w-3 h-3" />
+                  {opponentProgress.streak}連続
+                </span>
+              )}
             </div>
-            <div className="h-4 bg-muted rounded-full overflow-hidden">
-              <div
-                className={`h-full transition-all duration-300 ${
-                  opponentProgress.isFinished ? 'bg-green-500' : 'bg-orange-500'
-                }`}
-                style={{ width: `${opponentProgressPercent}%` }}
-              />
-            </div>
+            <span className="text-muted-foreground tabular-nums">
+              {opponentProgress?.wordIndex ?? 0}/{settings.wordCount}
+              {opponentProgress?.isFinished && ' (完了)'}
+            </span>
           </div>
-        )}
+          <div className="h-4 bg-muted rounded-full overflow-hidden">
+            <div
+              className={`h-full transition-all duration-300 ${
+                opponentProgress?.isFinished ? 'bg-green-500' : 'bg-orange-500'
+              }`}
+              style={{ width: `${opponentProgressPercent}%` }}
+            />
+          </div>
+        </div>
 
         {/* My streak display */}
         {myStreak >= 3 && (

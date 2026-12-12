@@ -19,7 +19,8 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
-import { isShareableRoomCode } from '@/hooks/battleSocket';
+import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
+import { BattleConnectionLost } from './BattleConnectionLost';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -147,6 +148,25 @@ export function TetrisBattleLobby() {
     setGameSeed(0);
   };
 
+
+  // 通信が途切れて切断された（対戦中の画面を残さない）
+  if (gameStatus === 'disconnected' && error === CONNECTION_LOST_MESSAGE && lobbyMode !== 'menu') {
+    const lostCode = roomCode;
+    return (
+      <BattleConnectionLost
+        onBack={handleBack}
+        onRetry={
+          isShareableRoomCode(lostCode)
+            ? () => {
+                handleBack();
+                setLobbyMode('join');
+                joinRoom(lostCode, nickname);
+              }
+            : undefined
+        }
+      />
+    );
+  }
   // メインメニュー
   if (lobbyMode === 'menu') {
     return (

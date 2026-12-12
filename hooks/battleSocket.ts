@@ -31,3 +31,100 @@ export function resolveMyId(data: { yourId?: string; players?: { id: string }[] 
 export function isShareableRoomCode(code: string | null | undefined): code is string {
   return !!code && !code.startsWith('match-');
 }
+
+// 回線断の検出
+// サーバーは ping に pong を返すので、5 秒ごとの ping に対して何かしら届くはず。
+// 6 秒何も届かなければ「通信が不安定」、12 秒で切断とみなす（close が届かない半開きの接続対策）。
+export const BATTLE_UNSTABLE_AFTER_MS = 6000;
+export const BATTLE_DEAD_AFTER_MS = 12000;
+export const CONNECTION_LOST_MESSAGE = '接続が切れました';
+
+export function watchSocket(
+  ws: WebSocket,
+  handlers: { onUnstable: (unstable: boolean) => void; onDead: () => void }
+): () => void {
+  let lastSeen = Date.now();
+  let unstable = false;
+  let stopped = false;
+  const onMessage = () => {
+    lastSeen = Date.now();
+    if (unstable) {
+      unstable = false;
+      handlers.onUnstable(false);
+    }
+  };
+  ws.addEventListener('message', onMessage);
+  const timer = setInterval(() => {
+    if (stopped) return;
+    // 接続中（まだ open していない）は onerror / onclose に任せる
+    if (ws.readyState !== WebSocket.OPEN) {
+      lastSeen = Date.now();
+      return;
+    }
+    const idle = Date.now() - lastSeen;
+    if (idle > BATTLE_DEAD_AFTER_MS) {
+      stop();
+      handlers.onDead();
+    } else if (!unstable && idle > BATTLE_UNSTABLE_AFTER_MS) {
+      unstable = true;
+      handlers.onUnstable(true);
+    }
+  }, 1000);
+  function stop() {
+    if (stopped) return;
+    stopped = true;
+    clearInterval(timer);
+    ws.removeEventListener('message', onMessage);
+  }
+  return stop;
+}
+
+// サーバーや通信のエラーを日本語にする
+const ERROR_MESSAGES: Record<string, string> = {
+  'Room not found': '部屋が見つかりません（コードを確認するか、新しく部屋を作ってください）',
+  'Room is full': 'この部屋は満員です',
+  'Room full': 'この部屋は満員です',
+  'Game already in progress': 'この部屋は対戦中です',
+  'Invalid room code': '部屋コードが正しくありません',
+  'Game already started': 'この部屋は対戦中です',
+  'Connection failed': '接続に失敗しました',
+  'Connection error': '接続に失敗しました',
+  'Failed to connect': '接続に失敗しました',
+  'Failed to create room': '部屋を作れませんでした',
+  'Failed to join room': '部屋に参加できませんでした',
+  'Matchmaking failed': 'マッチングに失敗しました',
+  'Failed to create room, please try again': '部屋を作れませんでした。もう一度お試しください',
+  'Room code required': '部屋コードを入力してください',
+};
+
+export function battleErrorMessage(message: string | null | undefined): string {
+  if (!message) return '接続に失敗しました';
+  return ERROR_MESSAGES[message] ?? message;
+}
+
+// 通信状態を画面上部のバナー（BattleConnectionBanner）に伝えるための小さなストア
+export interface BattleConnectionState {
+  selfUnstable: boolean;
+  opponentUnstable: boolean;
+}
+const DEFAULT_CONNECTION: BattleConnectionState = { selfUnstable: false, opponentUnstable: false };
+let connectionState: BattleConnectionState = DEFAULT_CONNECTION;
+const connectionListeners = new Set<() => void>();
+
+export function setBattleConnection(next: BattleConnectionState): void {
+  if (next.selfUnstable === connectionState.selfUnstable && next.opponentUnstable === connectionState.opponentUnstable) return;
+  connectionState = next;
+  connectionListeners.forEach((l) => l());
+}
+export function subscribeBattleConnection(listener: () => void): () => void {
+  connectionListeners.add(listener);
+  return () => {
+    connectionListeners.delete(listener);
+  };
+}
+export function getBattleConnection(): BattleConnectionState {
+  return connectionState;
+}
+export function getDefaultBattleConnection(): BattleConnectionState {
+  return DEFAULT_CONNECTION;
+}

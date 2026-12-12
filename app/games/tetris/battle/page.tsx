@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { TetrisBattleLobby } from '@/components/games/TetrisBattleLobby';
+import { BattleConnectionBanner } from '@/components/games/BattleConnectionBanner';
 
 export const metadata: Metadata = {
   title: 'Tetris Battle - ADA Lab',
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function TetrisBattlePage() {
   return (
     <main className="min-h-screen bg-background">
+      <BattleConnectionBanner />
       <TetrisBattleLobby />
     </main>
   );

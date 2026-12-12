@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
-import { BATTLE_PING_INTERVAL_MS, closeSocket, resolveMyId } from './battleSocket';
+import { BATTLE_PING_INTERVAL_MS, CONNECTION_LOST_MESSAGE, battleErrorMessage, closeSocket, resolveMyId, setBattleConnection, watchSocket } from './battleSocket';
 
 // Types matching the server
 export interface PlayerInfo {
@@ -56,16 +56,29 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
   const [myPlayerId, setMyPlayerId] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
+  // 回線の状態（自分の通信が不安定 / 相手の通信が不安定）
+  const stopWatchRef = useRef<(() => void) | null>(null);
+  const [connectionUnstable, setConnectionUnstable] = useState(false);
+  const [opponentUnstable, setOpponentUnstable] = useState(false);
+  useEffect(() => {
+    setBattleConnection({ selfUnstable: connectionUnstable, opponentUnstable });
+  }, [connectionUnstable, opponentUnstable]);
+  useEffect(() => () => setBattleConnection({ selfUnstable: false, opponentUnstable: false }), []);
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const optionsRef = useRef(options);
   const gameStatusRef = useRef(gameStatus);
   // handleMessage は接続時の版が使われ続けるので、最新値は ref で参照する
   const playersRef = useRef<PlayerInfo[]>([]);
+  const knownNamesRef = useRef<Record<string, string>>({});
   const myPlayerIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     playersRef.current = players;
+    // 退出したプレイヤーの名前も覚えておく（結果画面で「相手」にならないように）
+    players.forEach((p) => {
+      knownNamesRef.current[p.id] = p.nickname;
+    });
   }, [players]);
 
   useEffect(() => {
@@ -84,6 +97,10 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
   const cleanup = useCallback(() => {
     closeSocket(wsRef.current);
     wsRef.current = null;
+    stopWatchRef.current?.();
+    stopWatchRef.current = null;
+    setConnectionUnstable(false);
+    setOpponentUnstable(false);
     if (reconnectTimeoutRef.current) {
       clearTimeout(reconnectTimeoutRef.current);
       reconnectTimeoutRef.current = null;
@@ -99,6 +116,10 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
       const data = JSON.parse(event.data);
 
       switch (data.type) {
+        case 'player_connection':
+          // サーバーから: 相手の通信が途切れている / 回復した
+          setOpponentUnstable(!!data.unstable);
+          break;
         case 'room_joined':
           setRoomId(data.roomId);
           setRoomCode(data.roomCode || null);
@@ -112,6 +133,7 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
           break;
 
         case 'player_left':
+          setOpponentUnstable(false);
           setPlayers(prev => prev.filter(p => p.id !== data.id));
           // 対戦中に相手が抜けたら残った側の勝ち。
           // 旧サーバーはこの場合 game_end を送らず、対戦が終わらなかったためクライアントでも確定させる。
@@ -152,7 +174,7 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
         case 'opponent_update':
           setOpponent({
             id: data.id,
-            nickname: playersRef.current.find(p => p.id === data.id)?.nickname || '相手',
+            nickname: knownNamesRef.current[data.id] || '相手',
             field: data.field,
             score: data.score,
             lines: data.lines,
@@ -184,7 +206,7 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
           break;
 
         case 'error':
-          setError(data.message);
+          setError(battleErrorMessage(data.message));
           optionsRef.current.onError?.(data.message);
           break;
 
@@ -223,14 +245,27 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
     };
 
     ws.onmessage = handleMessage;
+    stopWatchRef.current = watchSocket(ws, {
+      onUnstable: setConnectionUnstable,
+      onDead: () => {
+        // close が届かないまま通信が途絶えた（回線断など）
+        cleanup();
+        setError(CONNECTION_LOST_MESSAGE);
+        setGameStatus('disconnected');
+      },
+    });
 
     ws.onclose = () => {
+        stopWatchRef.current?.();
+        stopWatchRef.current = null;
+        setConnectionUnstable(false);
+        setError((prev) => prev ?? CONNECTION_LOST_MESSAGE);
       setGameStatus('disconnected');
       cleanup();
     };
 
     ws.onerror = () => {
-      setError('Connection failed');
+      setError(battleErrorMessage('Connection failed'));
       setGameStatus('disconnected');
     };
   }, [cleanup, handleMessage]);
@@ -248,10 +283,10 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
       if (data.success) {
         connect(data.wsUrl, nickname, 'create');
       } else {
-        setError(data.error || 'Failed to create room');
+        setError(battleErrorMessage(data.error || 'Failed to create room'));
       }
     } catch (e) {
-      setError('Failed to create room');
+      setError(battleErrorMessage('Failed to create room'));
     }
   }, [connect]);
 
@@ -268,10 +303,10 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
       if (data.success) {
         connect(data.wsUrl, nickname, 'join', roomCodeInput);
       } else {
-        setError(data.error || 'Failed to join room');
+        setError(battleErrorMessage(data.error || 'Failed to join room'));
       }
     } catch (e) {
-      setError('Failed to join room');
+      setError(battleErrorMessage('Failed to join room'));
     }
   }, [connect]);
 
@@ -299,11 +334,11 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
           pollForMatch(nickname, playerId);
         }
       } else {
-        setError(data.error || 'Matchmaking failed');
+        setError(battleErrorMessage(data.error || 'Matchmaking failed'));
         setGameStatus('disconnected');
       }
     } catch (e) {
-      setError('Matchmaking failed');
+      setError(battleErrorMessage('Matchmaking failed'));
       setGameStatus('disconnected');
     }
   }, [connect]);
@@ -416,6 +451,8 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
   }, [cleanup]);
 
   return {
+    connectionUnstable,
+    opponentUnstable,
     // State
     gameStatus,
     roomId,
