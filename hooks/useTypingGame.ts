@@ -14,6 +14,7 @@ import {
 } from '@/lib/typing-sentences';
 import { getSoundEngine } from '@/lib/sound-engine';
 import { matchPartialRomaji, getFirstRomajiPattern } from '@/lib/romaji-converter';
+import { evaluateTypingInput, isJapaneseTarget, normalizeTypingInput } from '@/lib/typing-engine';
 
 // 新しいゲームモード
 export type GameMode = 'time' | 'sudden_death' | 'word_count';
@@ -67,7 +68,8 @@ interface UseTypingGameOptions {
   onWordComplete?: (correct: boolean) => void;
   onItemComplete?: (correct: boolean) => void;
   onMistake?: () => void;
-  onGameEnd?: (stats: TypingStats) => void;
+  /** ゲーム終了時に 1 ゲームにつき 1 回だけ呼ばれる */
+  onGameEnd?: (stats: TypingStats, elapsedSeconds: number) => void;
 }
 
 const HIGH_SCORE_KEY = 'adalab-typing-v2';
@@ -115,6 +117,13 @@ export function useTypingGame(options: UseTypingGameOptions) {
   const [timeRemaining, setTimeRemaining] = useState(timeLimit);
   const [highScores, setHighScores] = useState<Record<string, { wpm: number; accuracy: number }>>({});
   const timerRef = useRef<number | null>(null);
+  // onGameEnd は毎レンダー新しい関数になり得るので ref で最新を保持する
+  const onGameEndRef = useRef(onGameEnd);
+  useEffect(() => {
+    onGameEndRef.current = onGameEnd;
+  }, [onGameEnd]);
+  // 終了処理を済ませたゲーム（endTime）を記録して二重発火を防ぐ
+  const reportedEndTimeRef = useRef<number | null>(null);
   const soundEngine = useRef(typeof window !== 'undefined' ? getSoundEngine() : null);
 
   // ハイスコアキー生成
@@ -241,59 +250,59 @@ export function useTypingGame(options: UseTypingGameOptions) {
     }
   }, []);
 
-  // ゲーム終了時の処理
+  // ゲーム終了時の処理（1 ゲームにつき 1 回だけ）
   useEffect(() => {
-    if (gameState.isFinished && gameState.endTime) {
-      const stats = calculateStats();
+    if (!gameState.isFinished || !gameState.endTime) return;
+    if (reportedEndTimeRef.current === gameState.endTime) return;
+    reportedEndTimeRef.current = gameState.endTime;
 
-      // ハイスコア保存
-      if (typeof window !== 'undefined') {
-        const key = getHighScoreKey();
-        const currentBest = highScores[key] || { wpm: 0, accuracy: 0 };
+    const stats = calculateStats();
+    const elapsedSeconds = gameState.startTime ? (gameState.endTime - gameState.startTime) / 1000 : 0;
 
-        if (stats.wpm > currentBest.wpm || stats.accuracy > currentBest.accuracy) {
-          const newHighScores = {
-            ...highScores,
-            [key]: {
-              wpm: Math.max(stats.wpm, currentBest.wpm),
-              accuracy: Math.max(stats.accuracy, currentBest.accuracy),
-            },
-          };
-          setHighScores(newHighScores);
-          localStorage.setItem(HIGH_SCORE_KEY, JSON.stringify(newHighScores));
-        }
+    // ハイスコア保存
+    const key = getHighScoreKey();
+    setHighScores((prev) => {
+      const currentBest = prev[key] || { wpm: 0, accuracy: 0 };
+      if (stats.wpm <= currentBest.wpm && stats.accuracy <= currentBest.accuracy) return prev;
+      const next = {
+        ...prev,
+        [key]: {
+          wpm: Math.max(stats.wpm, currentBest.wpm),
+          accuracy: Math.max(stats.accuracy, currentBest.accuracy),
+        },
+      };
+      try {
+        localStorage.setItem(HIGH_SCORE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
       }
+      return next;
+    });
 
-      onGameEnd?.(stats);
-    }
-  }, [gameState.isFinished, gameState.endTime, calculateStats, getHighScoreKey, highScores, onGameEnd]);
+    onGameEndRef.current?.(stats, elapsedSeconds);
+  }, [gameState.isFinished, gameState.endTime, gameState.startTime, calculateStats, getHighScoreKey]);
 
   // 入力処理
-  const handleInput = useCallback((input: string) => {
+  const handleInput = useCallback((rawInput: string) => {
+    // 先頭のスペースは無視（単語が自動確定した直後の Space で次の単語を飛ばさない）
+    const input = normalizeTypingInput(rawInput);
     setGameState((prev) => {
       if (prev.isFinished) return prev;
+      if (input === prev.currentInput) return prev;
 
       const currentItem = prev.items[prev.currentItemIndex];
       if (!currentItem) return prev;
 
-      // 日本語判定（readingまたはhiraganaがあれば日本語）
-      const isJapanese = !!currentItem.reading || !!(currentItem as { hiragana?: string }).hiragana;
-      // ひらがなテキスト（hiraganaフィールド優先、なければtextを使用）
-      const hiraganaText = isJapanese
-        ? ((currentItem as { hiragana?: string }).hiragana || currentItem.text)
-        : '';
-      // 対象テキスト（フォールバック用：日本語はローマ字読み、英語はそのまま）
-      const targetText = currentItem.reading || currentItem.text;
+      const isWordMode = inputType === 'word';
+      const evaluation = evaluateTypingInput(currentItem, input, isWordMode);
+      const { isJapanese, targetText, romajiMatch } = evaluation;
 
       // ゲーム開始
       const isStarted = prev.isStarted || input.length > 0;
       const startTime = prev.startTime || (isStarted ? Date.now() : null);
 
-      // 日本語のローマ字マッチング
-      const romajiMatch = isJapanese ? matchPartialRomaji(hiraganaText, input) : null;
-
       // sudden_death モード：間違えたら即終了
-      if (mode === 'sudden_death' && input.length > 0) {
+      if (mode === 'sudden_death' && input.length > prev.currentInput.length) {
         // 日本語: ローマ字マッチング / 英語: 文字比較
         const isInputValid = isJapanese
           ? (romajiMatch?.isValid ?? false)
@@ -318,30 +327,7 @@ export function useTypingGame(options: UseTypingGameOptions) {
       }
 
       // アイテム完了チェック
-      const isWordMode = inputType === 'word';
-      let shouldComplete = false;
-      let isCorrect = false;
-
-      if (isJapanese) {
-        // 日本語: ローマ字マッチングで完了判定
-        if (romajiMatch?.isComplete) {
-          shouldComplete = true;
-          isCorrect = true;
-        } else if (isWordMode && input.endsWith(' ')) {
-          // スペースで強制次へ（間違い扱い）
-          shouldComplete = true;
-          isCorrect = false;
-        }
-      } else {
-        // 英語: 従来の判定
-        shouldComplete = isWordMode
-          ? (input.endsWith(' ') || input === targetText)
-          : (input === targetText);
-        if (shouldComplete) {
-          const typedText = input.trim();
-          isCorrect = typedText === targetText;
-        }
-      }
+      const { shouldComplete, isCorrect } = evaluation;
 
       if (shouldComplete) {
         const typedText = input.trim();
@@ -419,9 +405,7 @@ export function useTypingGame(options: UseTypingGameOptions) {
 
   // 現在のアイテム
   const currentItem = gameState.items[gameState.currentItemIndex];
-  const isJapanese = currentItem
-    ? (!!currentItem.reading || !!(currentItem as { hiragana?: string }).hiragana)
-    : false;
+  const isJapanese = currentItem ? isJapaneseTarget(currentItem) : false;
   const hiraganaText = isJapanese && currentItem
     ? ((currentItem as { hiragana?: string }).hiragana || currentItem.text)
     : '';
@@ -513,6 +497,7 @@ export function useTypingGame(options: UseTypingGameOptions) {
     highWpm: currentHighScore.wpm,
     bestAccuracy: currentHighScore.accuracy,
     inputType,
+    isJapaneseItem: isJapanese,
 
     // Stats
     stats: gameState.isFinished ? calculateStats() : liveStats(),

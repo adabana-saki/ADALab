@@ -20,6 +20,7 @@ import {
   Hash,
   Award,
 } from 'lucide-react';
+import { useImeSafeInput } from '@/hooks/useImeSafeInput';
 import { useTypingGame, GameMode, TypingLanguage, TypingDifficulty, InputType } from '@/hooks/useTypingGame';
 import { SentenceCategory, CATEGORY_LABELS } from '@/lib/typing-sentences';
 import { useTypingLeaderboard, MODE_LABELS, LANGUAGE_LABELS } from '@/hooks/useTypingLeaderboard';
@@ -140,6 +141,7 @@ export function TypingGame() {
     handleInput,
     resetGame,
     getCharacterStatus,
+    isJapaneseItem,
   } = useTypingGame({
     language,
     difficulty,
@@ -149,12 +151,12 @@ export function TypingGame() {
     wordCount: mode === 'word_count' ? wordCount : 100,
     timeLimit: mode === 'time' ? timeLimit : 0,
     sentenceCategory,
-    onGameEnd: (finalStats) => {
+    onGameEnd: (finalStats, elapsedSeconds) => {
       recordGameOver(
         finalStats.wpm,
         finalStats.accuracy,
         finalStats.correctWords,
-        elapsedTime,
+        elapsedSeconds,
         language,
         mode
       );
@@ -165,11 +167,18 @@ export function TypingGame() {
           wpm: finalStats.wpm,
           accuracy: finalStats.accuracy,
           wordsTyped: finalStats.correctWords,
-          timeSeconds: Math.floor(elapsedTime),
+          timeSeconds: Math.floor(elapsedSeconds),
         });
         setShowNicknameInput(true);
       }
     },
+  });
+
+  // IME（日本語入力）対策
+  const { inputProps: imeInputProps, showImeHint } = useImeSafeInput({
+    value: currentInput,
+    onInput: handleInput,
+    acceptKana: isJapaneseItem,
   });
 
   // Focus input on start
@@ -631,15 +640,24 @@ export function TypingGame() {
             <input
               ref={inputRef}
               type="text"
-              value={currentInput}
-              onChange={(e) => handleInput(e.target.value)}
+              {...imeInputProps}
+              inputMode="text"
+              lang="en"
               className="w-full text-center text-2xl font-mono p-4 rounded-lg bg-muted border border-border focus:border-primary focus:outline-none"
               placeholder={isStarted ? '' : 'タイプを開始...'}
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck={false}
+              aria-describedby="typing-ime-hint"
             />
+            <p
+              id="typing-ime-hint"
+              role="status"
+              className={`mt-2 text-center text-sm text-yellow-500 transition-opacity ${showImeHint ? 'opacity-100' : 'opacity-0'}`}
+            >
+              半角英数で入力してください
+            </p>
           </>
         ) : (
           /* Results */

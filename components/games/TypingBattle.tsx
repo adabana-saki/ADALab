@@ -6,6 +6,8 @@ import { createSeededRandom } from '@/lib/seededRandom';
 import { getWords, TypingWord, Language, Difficulty } from '@/lib/typing-words';
 import { OpponentProgress, OpponentInput, GameSettings, GameResult, StreakAttack, TypingAttackType } from '@/hooks/useTypingBattle';
 import { matchPartialRomaji, getFirstRomajiPattern } from '@/lib/romaji-converter';
+import { evaluateTypingInput, normalizeTypingInput } from '@/lib/typing-engine';
+import { useImeSafeInput } from '@/hooks/useImeSafeInput';
 
 interface TypingBattleProps {
   nickname: string;
@@ -183,53 +185,25 @@ export function TypingBattle({
   }, [forceEndCountdown, gameState.isFinished, gameState.startTime, calculateStats, onGameFinished]);
 
   // Handle input
-  const handleInput = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target.value;
+  const handleInput = useCallback((rawInput: string) => {
+    // 先頭のスペースは無視（単語が自動確定した直後の Space で次の単語を飛ばさない）
+    const input = normalizeTypingInput(rawInput);
 
     setGameState(prev => {
       if (prev.isFinished) return prev;
+      if (input === prev.currentInput) return prev;
 
       const currentWord = prev.words[prev.currentWordIndex];
       if (!currentWord) return prev;
 
       // 日本語判定（readingまたはhiraganaがあれば日本語）
-      const isJapanese = settings.language === 'ja' && (!!currentWord.reading || !!(currentWord as { hiragana?: string }).hiragana);
-      // ひらがなテキスト（hiraganaフィールド優先、なければtextを使用）
-      const hiraganaText = isJapanese
-        ? ((currentWord as { hiragana?: string }).hiragana || currentWord.text)
-        : '';
-      // フォールバック用ターゲットテキスト
-      const targetText = currentWord.reading || currentWord.text;
+      const japanese = settings.language === 'ja' && (!!currentWord.reading || !!(currentWord as { hiragana?: string }).hiragana);
+      const evaluation = evaluateTypingInput(currentWord, input, true, japanese);
+      const { targetText, shouldComplete, isCorrect } = evaluation;
 
       // Start on first input
       const isStarted = prev.isStarted || input.length > 0;
       const startTime = prev.startTime || (isStarted ? Date.now() : null);
-
-      // 日本語のローマ字マッチング
-      const romajiMatch = isJapanese ? matchPartialRomaji(hiraganaText, input) : null;
-
-      // 完了判定
-      let shouldComplete = false;
-      let isCorrect = false;
-
-      if (isJapanese) {
-        // 日本語: ローマ字マッチングで完了判定
-        if (romajiMatch?.isComplete) {
-          shouldComplete = true;
-          isCorrect = true;
-        } else if (input.endsWith(' ')) {
-          // スペースで強制次へ（間違い扱い）
-          shouldComplete = true;
-          isCorrect = false;
-        }
-      } else {
-        // 英語: 従来の判定
-        shouldComplete = input.endsWith(' ') || input === targetText;
-        if (shouldComplete) {
-          const typedWord = input.trim();
-          isCorrect = typedWord === targetText;
-        }
-      }
 
       if (shouldComplete) {
         const typedWord = input.trim();
@@ -339,6 +313,13 @@ export function TypingBattle({
     if (gameState.currentInput[charIndex] === targetText[charIndex]) return 'correct';
     return 'incorrect';
   }, [gameState.currentInput, targetText, isJapanese, currentRomajiMatch]);
+
+  // IME（日本語入力）対策
+  const { inputProps: imeInputProps, showImeHint } = useImeSafeInput({
+    value: gameState.currentInput,
+    onInput: handleInput,
+    acceptKana: !!isJapanese,
+  });
 
   const { wpm, accuracy } = calculateStats();
 
@@ -615,8 +596,8 @@ export function TypingBattle({
             <input
               ref={inputRef}
               type="text"
-              value={gameState.currentInput}
-              onChange={handleInput}
+              {...imeInputProps}
+              lang="en"
               className="w-full px-6 py-4 bg-card border border-border rounded-lg text-center text-2xl font-mono focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder={gameState.isStarted ? '' : 'ここに入力...'}
               autoComplete="off"
@@ -624,6 +605,9 @@ export function TypingBattle({
               autoCorrect="off"
               spellCheck={false}
             />
+            <p role="status" className={`-mt-2 text-center text-sm text-yellow-500 transition-opacity ${showImeHint ? 'opacity-100' : 'opacity-0'}`}>
+              半角英数で入力してください
+            </p>
 
             {/* Stats */}
             <div className="flex justify-center gap-8 text-sm text-muted-foreground">
