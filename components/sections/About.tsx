@@ -12,35 +12,35 @@ const rulesData = {
   ja: [
     {
       icon: WifiOff,
-      title: 'まずオフラインで動かす',
-      description: 'ネットが無くても使えること。サーバーが落ちても手元で完結する作りを優先します。',
+      title: '手元で動く。',
+      description: 'ネットが切れても、サーバーが落ちても止まらない。端末の中で完結する作りを選びます。',
     },
     {
       icon: SlidersHorizontal,
-      title: '設定を増やさない',
-      description: '機能を足すより、迷う画面を減らす。初見で使い方が分かるのを目標にしています。',
+      title: '迷わせない。',
+      description: '機能を足すより、迷う画面を減らす。説明なしで使えることが基準です。',
     },
     {
       icon: Hand,
-      title: '自分が毎日使うものだけ',
-      description: '「たぶん誰か使う」では作りません。自分が困って、自分が毎日開くものだけ作ります。',
+      title: '使うものを作る。',
+      description: '「誰かが使うかも」では作らない。自分たちが毎日開くものだけを形にします。',
     },
   ],
   en: [
     {
       icon: WifiOff,
-      title: 'Offline first',
-      description: 'It has to work without a connection. If the server goes down, the app should still run on your device.',
+      title: 'Runs on your device.',
+      description: 'No connection, no server? It keeps working. We choose designs that run entirely on your device.',
     },
     {
       icon: SlidersHorizontal,
-      title: 'Fewer settings, not more',
-      description: 'Instead of adding features, I remove screens that make you hesitate. It should be obvious on first use.',
+      title: 'No guesswork.',
+      description: 'Fewer confusing screens beat more features. It should work without instructions.',
     },
     {
       icon: Hand,
-      title: 'Only what I use daily',
-      description: 'I don\'t build things because "someone might use it." I build the things I got stuck on and open every day.',
+      title: 'Build what we use.',
+      description: 'Never "someone might use it." We only ship what we open every day ourselves.',
     },
   ],
 };
@@ -50,7 +50,7 @@ const stats = [
   // 公開中: adalab focus / adalab shield / QRaft / PuzzMe / BoolShoot（ゲーム一覧の各ゲームは除く）
   { value: 3, suffix: '', label: 'Live' },
   { value: 2025, suffix: '', label: 'Since' },
-  { value: 1, suffix: '', label: 'Developer' },
+  { value: 7, suffix: '', label: 'Products' },
 ];
 
 export function About() {
@@ -61,18 +61,18 @@ export function About() {
 
   const content = {
     ja: {
-      description: '自分が困ったものを、自分のために作っています。',
+      description: '困りごとから作る。AI で速く、仕上げは丁寧に。',
       missionLabel: 'なぜ作っているか',
-      mission: '大学の勉強と作業を並行していて、タイマー・TODO・学習記録アプリを3つ行き来するのが面倒でした。それなら1つにまとめようと思って作ったのが「adalab focus」です。他のプロダクトも、だいたい「自分が困ったから」という理由から始まっています。',
-      philosophy: '要望はだいたい取り込みます',
-      philosophyDesc: '個人開発なので大企業のような対応速度はありませんが、Discord や X でもらった意見はかなりの割合でそのまま入れています。',
+      mission: 'はじまりは、勉強と作業のあいだでタイマー・TODO・学習記録の3つのアプリを行き来する面倒さでした。それを1つにまとめた「adalab focus」から ADA Lab は始まり、いまはご依頼の開発や、AI × いろいろな分野の研究にも広がっています。',
+      philosophy: '声は、そのまま次の改善に。',
+      philosophyDesc: 'Discord や X でもらった意見の多くは、そのまま製品に入っています。',
     },
     en: {
-      description: 'I build the things I got stuck on, for myself first.',
+      description: 'We start from real problems. Fast with AI, finished with care.',
       missionLabel: 'Why I build this',
-      mission: 'I was juggling three apps — a timer, a to-do list, and a study log — while studying and working at the same time. It was annoying, so I put them into one app. That became adalab focus. Most of my other projects started the same way: I got stuck on something.',
-      philosophy: 'I usually take requests',
-      philosophyDesc: 'As a solo developer I can\'t match a big company\'s response time, but a good chunk of what people ask for on Discord or X ends up shipped as-is.',
+      mission: 'It started with the hassle of juggling three apps — a timer, a to-do list and a study log — between studying and work. Merging them into one became adalab focus, and ADA Lab grew from there into client work and research on many fields × AI.',
+      philosophy: 'Your feedback ships.',
+      philosophyDesc: 'Much of what people tell us on Discord or X goes straight into the products.',
     },
   };
 

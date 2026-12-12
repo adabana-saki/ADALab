@@ -93,10 +93,10 @@ const faqsData = {
 
 const uiContent = {
   ja: {
-    subtitle: 'よくあるご質問にお答えします',
-    moreQuestions: 'その他のご質問がございましたら、お気軽にお問い合わせください',
+    subtitle: 'よく聞かれることを、短く。',
+    moreQuestions: 'ほかに気になることは、お気軽にどうぞ。',
     contactUs: 'お問い合わせ →',
-    viewAll: 'すべてのFAQを見る',
+    viewAll: 'FAQ をすべて見る',
   },
   en: {
     subtitle: 'Answers to commonly asked questions',

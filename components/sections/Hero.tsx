@@ -61,7 +61,7 @@ export function Hero() {
           <motion.div {...rise(0.3)} className="md:col-span-4 md:self-end">
             <p className="text-base md:text-[17px] leading-[1.9] text-foreground/85">
               {ja
-                ? 'ADA Lab は、ご依頼に合わせたサービス開発と、自分たちが作りたいサービスづくりを自由に行っている開発ラボです。AI 駆動開発・AI × SNS 戦略・3D モデリングなど、いろいろな分野 × AI を追いかけています。'
+                ? 'ご依頼の開発も、自分たちのサービスも。AI 駆動開発、AI × SNS 戦略、3D モデリングまで。いろいろな分野 × AI を追いかける開発ラボです。'
                 : 'ADA Lab builds services for clients and the services we want to make ourselves. We explore many fields × AI: AI-driven development, AI-run social media strategy, 3D modeling and more.'}
             </p>
             <div className="mt-8 flex flex-col gap-3">

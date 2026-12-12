@@ -45,14 +45,14 @@ export function GamesHighlight() {
           index="02"
           en="Games"
           label="ゲーム"
-          sub="ブラウザですぐ遊べるミニゲーム。テトリスとリバーシはオンライン対戦も。"
+          sub="ブラウザで、すぐ遊べる。テトリスとリバーシはオンライン対戦にも対応。"
         />
         <div className="-mt-4 mb-8 flex items-center justify-between gap-4">
           <Link
             href="/games"
             className="group inline-flex items-center gap-3 text-sm font-semibold hover:text-primary"
           >
-            全 {GAMES.length} 本を見る
+            すべてのゲームへ
             <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
           <div className="hidden gap-2 md:flex">

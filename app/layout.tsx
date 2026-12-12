@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Noto_Sans_JP } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+// 日本語フォントはビルド時に Google から取得すると不安定なため、npm パッケージで同梱する
+import '@fontsource-variable/noto-sans-jp';
 import './globals.css';
 import { StructuredData } from '@/components/StructuredData';
 import { WebVitals } from '@/components/WebVitals';
@@ -10,25 +13,7 @@ import { ThemeProvider } from '@/contexts/ThemeContext';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { KeyboardShortcutsProvider } from '@/components/KeyboardShortcutsProvider';
 
-// 英字: Geist（すっきりした現代的なサンセリフ）/ 数字・ラベル: Geist Mono / 日本語: Noto Sans JP（読みやすさ優先）
-const geist = Geist({
-  subsets: ['latin'],
-  variable: '--font-geist',
-  display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-  display: 'swap',
-});
-
-const notoSansJp = Noto_Sans_JP({
-  subsets: ['latin'],
-  variable: '--font-noto-jp',
-  weight: ['400', '500', '700'],
-  display: 'swap',
-});
+// 英字: Geist / 数字・ラベル: Geist Mono / 日本語: Noto Sans JP（globals.css の --font-noto-jp）
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -129,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className={`dark scroll-smooth ${geist.variable} ${geistMono.variable} ${notoSansJp.variable}`}>
+    <html lang="ja" className={`dark scroll-smooth ${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="font-sans antialiased">
         <StructuredData />
         <a
