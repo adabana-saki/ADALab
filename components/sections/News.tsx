@@ -2,7 +2,7 @@
 
 import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
-import { Megaphone, Wrench, AlertTriangle, Info, ArrowRight } from 'lucide-react';
+import { Megaphone, Wrench, AlertTriangle, Info, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getLatestNews, type NewsType } from '@/lib/news';
@@ -10,7 +10,7 @@ import { getLatestNews, type NewsType } from '@/lib/news';
 const newsTypeConfig: Record<NewsType, { icon: typeof Megaphone; color: string; bgColor: string; label: Record<'ja' | 'en', string> }> = {
   announcement: {
     icon: Megaphone,
-    color: 'text-neon-cyan',
+    color: 'text-primary',
     bgColor: 'bg-neon-cyan/20',
     label: { ja: 'お知らせ', en: 'Announcement' }
   },
@@ -53,50 +53,34 @@ export function News() {
   const t = content[language];
 
   return (
-    <section id="news" className="py-20 md:py-32 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px]" />
-
+    <section id="news" className="py-20 md:py-28 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <SectionHeading index="05" en="News" label={'お知らせ'} sub={t.subtitle} />
 
         {/* News List */}
-        <div className="max-w-3xl mx-auto space-y-4">
+        <ul className="border-b border-foreground/15">
           {news.map((item, index) => {
             const config = newsTypeConfig[item.type];
-            const Icon = config.icon;
-
             return (
-              <motion.div
+              <motion.li
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.05 * index }}
-                className="glass rounded-lg p-6 hover:bg-muted/30 transition-colors"
+                transition={{ duration: 0.5, delay: 0.05 * index }}
+                className="grid gap-2 border-t border-foreground/15 py-7 md:grid-cols-[8.5rem_8rem_1fr] md:gap-6 md:py-9"
               >
-                <div className="flex items-start gap-4">
-                  <div className={`mt-1 ${config.color}`}>
-                    <Icon size={20} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className={`text-xs font-semibold px-2 py-1 rounded ${config.color} ${config.bgColor}`}>
-                        {config.label[language]}
-                      </span>
-                      <span className="text-xs text-muted-foreground ml-auto">
-                        {item.date}
-                      </span>
-                    </div>
-                    <h3 className="font-semibold mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground">{item.content}</p>
-                  </div>
+                <span className="font-mono text-sm tabular-nums text-muted-foreground">{item.date.replaceAll('-', '.')}</span>
+                <span className={`font-mono text-sm ${config.color}`}>{config.label[language]}</span>
+                <div className="min-w-0">
+                  <h3 className="text-lg md:text-2xl font-bold leading-snug">{item.title}</h3>
+                  <p className="mt-2 max-w-[44em] text-[15px] md:text-base leading-[1.9] text-foreground/75 line-clamp-3">{item.content}</p>
                 </div>
-              </motion.div>
+              </motion.li>
             );
           })}
-        </div>
+        </ul>
 
         {/* View All Link */}
         <motion.div
@@ -104,14 +88,14 @@ export function News() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center mt-8"
+          className="mt-10 flex justify-end"
         >
           <Link
             href="/news"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-semibold transition-colors"
+            className="group inline-flex items-center gap-4 rounded-full border border-foreground/30 px-7 py-4 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
           >
             {t.viewAll}
-            <ArrowRight size={16} />
+            <ArrowUpRight size={18} />
           </Link>
         </motion.div>
       </div>

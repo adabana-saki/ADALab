@@ -28,53 +28,65 @@ const faqsData = {
   ja: [
     {
       id: '1',
-      question: 'ADA Lab とは？',
+      question: 'ADA Lab はどんなことをしていますか？',
       answer:
-        'ADA Lab は、私が自分の困りごとを解決するために作ったアプリを公開している場所です。会社ではなく、一人でやっています。今のメインは集中管理アプリ「adalab focus」です。',
+        'ADA Lab は、お客様のご依頼に沿ったサービス開発と、自分たちが作りたいサービスづくりを自由に行っている開発ラボ（組織）です。\n\nあわせて、AI 駆動開発・AI が自律的に運用する SNS 戦略の研究・3D モデリングなど、幅広い分野 × AI を追求しています。',
     },
     {
       id: '2',
-      question: 'どのプロダクトが今すぐ使えますか？',
+      question: 'adalab focus は無料で使えますか？',
       answer:
-        '今すぐ使えるのは2つです。\n\n- **adalab focus**: ポモドーロ・学習記録・試験カウントダウンをまとめた集中管理アプリ（Web / PWA、無料で公開中）\n- **adalab shield**: フォーカス中に誘惑サイトを自動ブロックするブラウザ拡張（v0.2、GitHub で公開中）\n\nこのほか Rem bot・Navi などを開発中です。動くようになったものから順番に公開します。',
+        'はい、無料で使えます。ブラウザからそのまま使えるアプリ（PWA）で、study.adalabtech.com から始められます。',
     },
     {
       id: '3',
-      question: '無料で使えますか？',
+      question: 'PC とスマホでデータは同期できますか？',
       answer:
-        '公開しているものはすべて無料で使えます。\n\n将来もし有料プランを作ることがあっても、今ある機能を後から有料に閉じ込めることはしません。',
+        'はい。Google ログインをすると、TODO・ポモドーロ・学習記録などが PC とスマホで自動同期します。',
     },
     {
       id: '4',
-      question: 'バグ報告・要望・サポートはどこに送ればいい？',
+      question: 'アカウントやデータを削除したいときは？',
       answer:
-        '個人開発なので、私一人で対応しています。\n\n- **Discord / X (@ADA_Lab_tech)**: 一番早いです。だいたい2〜3日以内に返します\n- **メール**: info.adalabtech@gmail.com\n\n即レスや24時間対応はできませんが、もらった要望はかなりの割合でそのまま取り込んでいます。',
+        'アプリ内の設定から削除できます。うまくいかないときは info.adalabtech@gmail.com までご連絡ください。',
+    },
+    {
+      id: '5',
+      question: '開発の依頼はできますか？',
+      answer:
+        '可能です。遠慮なくご相談ください。このページ下のお問い合わせフォーム、メール（info.adalabtech@gmail.com）、X（@ADA_Lab_tech）から受け付けています。',
     },
   ],
   en: [
     {
       id: '1',
-      question: 'What is ADA Lab?',
+      question: 'What does ADA Lab do?',
       answer:
-        'ADA Lab is where I publish the apps I build to solve my own problems. It\'s not a company — it\'s just me. Right now the main one is adalab focus, a study-focus app.',
+        'ADA Lab is a development lab that builds services to match our clients\' requests, and freely builds the services we want to make ourselves.\n\nWe also explore many fields × AI: AI-driven development, research into AI-run social media strategy, 3D modeling and more.',
     },
     {
       id: '2',
-      question: 'Which products can I use right now?',
+      question: 'Is adalab focus free to use?',
       answer:
-        'Two of them are live today:\n\n- **adalab focus**: a focus app that combines Pomodoro, a study log, and an exam countdown (Web / PWA, free)\n- **adalab shield**: a browser extension that blocks distracting sites while you\'re in a focus session (v0.2, on GitHub)\n\nRem bot, Navi and a few others are still in development. I ship them one by one as they actually start working.',
+        'Yes, it\'s free. It\'s a web app (PWA) that runs right in your browser. Get started at study.adalabtech.com.',
     },
     {
       id: '3',
-      question: 'Are they free?',
+      question: 'Can I sync data between my PC and phone?',
       answer:
-        'Everything I\'ve published is free to use.\n\nIf I ever add a paid plan, I won\'t take today\'s features and lock them behind it later.',
+        'Yes. Sign in with Google and your to-dos, Pomodoro sessions and study logs sync automatically between PC and phone.',
     },
     {
       id: '4',
-      question: 'Where do I report a bug or request a feature?',
+      question: 'How do I delete my account or data?',
       answer:
-        'It\'s a one-person project, so I handle everything myself.\n\n- **Discord / X (@ADA_Lab_tech)**: fastest — I usually reply within 2–3 days\n- **Email**: info.adalabtech@gmail.com\n\nI can\'t do instant or 24/7 support, but a good chunk of the requests I get end up shipped as-is.',
+        'You can delete it from the in-app settings. If anything goes wrong, email info.adalabtech@gmail.com.',
+    },
+    {
+      id: '5',
+      question: 'Can I commission development work?',
+      answer:
+        'Yes. Feel free to get in touch through the contact form below, by email (info.adalabtech@gmail.com) or on X (@ADA_Lab_tech).',
     },
   ],
 };
@@ -108,14 +120,15 @@ function FAQItem({ faq, index }: FAQItemProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.05 * index }}
-      className="glass rounded-lg overflow-hidden"
+      className="border-t border-foreground/15 last:border-b"
     >
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-muted/30 transition-colors"
+        className="group w-full py-6 md:py-7 flex items-center gap-5 text-left"
         aria-expanded={isOpen}
       >
-        <span className="font-semibold pr-4">{faq.question}</span>
+        <span className="font-mono text-sm text-primary w-8 shrink-0">Q{index + 1}</span>
+        <span className="flex-1 text-lg md:text-xl font-bold leading-snug transition-colors group-hover:text-primary">{faq.question}</span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3 }}
@@ -133,9 +146,9 @@ function FAQItem({ faq, index }: FAQItemProps) {
             transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <div className="px-6 pb-5">
+            <div className="pb-7 pl-[3.25rem] pr-8">
               <div
-                className="text-muted-foreground leading-relaxed whitespace-pre-line [&_strong]:text-foreground [&_strong]:font-semibold [&_li]:ml-4 [&_li]:list-disc"
+                className="max-w-3xl text-base md:text-[17px] text-foreground/80 leading-[1.9] whitespace-pre-line [&_strong]:text-foreground [&_strong]:font-semibold [&_li]:ml-4 [&_li]:list-disc"
                 dangerouslySetInnerHTML={{ __html: parseMarkdown(faq.answer) }}
               />
             </div>
@@ -152,56 +165,39 @@ export function FAQ() {
   const content = uiContent[language];
 
   return (
-    <section id="faq" className="py-20 md:py-32 bg-muted/20 relative overflow-hidden">
+    <section id="faq" className="py-20 md:py-28 relative overflow-hidden">
       {/* Background decoration */}
-      <div className="hidden md:block absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px]" />
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <SectionHeading index="06" en="FAQ" label={'よくある質問'} sub={content.subtitle} />
 
         {/* FAQ List */}
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div className="max-w-5xl">
           {faqs.map((faq, index) => (
             <FAQItem key={faq.id} faq={faq} index={index} />
           ))}
         </div>
 
-        {/* View All FAQs Link */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-center mt-12"
-        >
-          <Link
-            href="/faq"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary/10 hover:bg-primary/20 text-primary font-semibold rounded-lg transition-colors"
-          >
-            {content.viewAll}
-            <ArrowRight size={18} />
-          </Link>
-        </motion.div>
-
-        {/* Additional Help */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center mt-8"
-        >
-          <p className="text-lg text-muted-foreground mb-4">
-            {content.moreQuestions}
-          </p>
-          <a
-            href="#contact"
-            className="text-primary hover:text-primary/80 font-semibold text-lg underline underline-offset-4"
-          >
-            {content.contactUs}
-          </a>
-        </motion.div>
+        <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <p className="text-base text-foreground/80">{content.moreQuestions}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/faq"
+              className="inline-flex items-center gap-3 rounded-full border border-foreground/30 px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
+            >
+              {content.viewAll}
+              <ArrowRight size={16} />
+            </Link>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              {content.contactUs.replace(' →', '')}
+              <ArrowRight size={16} />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

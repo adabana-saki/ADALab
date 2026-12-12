@@ -39,7 +39,7 @@ export function GamesHighlight() {
   };
 
   return (
-    <section id="games" className="relative overflow-hidden py-24 md:py-36">
+    <section id="games" className="relative overflow-hidden py-20 md:py-28">
       <div className="container mx-auto px-4">
         <SectionHeading
           index="02"
@@ -50,7 +50,7 @@ export function GamesHighlight() {
         <div className="-mt-4 mb-8 flex items-center justify-between gap-4">
           <Link
             href="/games"
-            className="group inline-flex items-center gap-3 font-grotesk text-sm font-medium uppercase tracking-[0.18em] hover:text-primary"
+            className="group inline-flex items-center gap-3 font-mono text-sm  uppercase tracking-[0.06em] hover:text-primary"
           >
             全 {GAMES.length} 本を見る
             <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -92,7 +92,7 @@ export function GamesHighlight() {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
-                <div className="absolute left-4 right-4 top-4 flex items-center justify-between font-grotesk text-xs font-medium uppercase tracking-[0.18em] text-white/90">
+                <div className="absolute left-4 right-4 top-4 flex items-center justify-between font-mono text-xs  uppercase tracking-[0.06em] text-white/90">
                   <span>{String(i + 1).padStart(2, '0')}</span>
                   <span className="flex gap-2">
                     {g.isNew && <span className="rounded-full bg-primary px-2.5 py-1 text-primary-foreground">New</span>}

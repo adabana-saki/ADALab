@@ -123,12 +123,12 @@ export function BlogFilterBar({
             onClick={() => onSortClick('date')}
             className={`flex items-center gap-2 px-4 py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
               sortType === 'date'
-                ? 'border-primary bg-primary/10 text-primary'
+                ? 'border-foreground bg-foreground/10 text-foreground'
                 : 'border-border bg-background/50 hover:border-primary/50'
             }`}
           >
             <Calendar className="w-4 h-4" />
-            <span className="hidden sm:inline">日付</span>
+            <span>日付</span>
             {sortType === 'date' && (
               sortDirection === 'desc' ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />
             )}
@@ -137,12 +137,12 @@ export function BlogFilterBar({
             onClick={() => onSortClick('popular')}
             className={`flex items-center gap-2 px-4 py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
               sortType === 'popular'
-                ? 'border-primary bg-primary/10 text-primary'
+                ? 'border-foreground bg-foreground/10 text-foreground'
                 : 'border-border bg-background/50 hover:border-primary/50'
             }`}
           >
             <TrendingUp className="w-4 h-4" />
-            <span className="hidden sm:inline">人気</span>
+            <span>人気</span>
             {sortType === 'popular' && (
               sortDirection === 'desc' ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />
             )}
@@ -154,7 +154,7 @@ export function BlogFilterBar({
               onClick={() => onViewModeChange('list')}
               className={`p-3 transition-colors cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-primary text-primary-foreground'
+                  ? 'bg-foreground text-background'
                   : 'bg-background/50 text-muted-foreground hover:text-foreground hover:bg-muted'
               }`}
               aria-label="リスト表示"
@@ -165,7 +165,7 @@ export function BlogFilterBar({
               onClick={() => onViewModeChange('grid')}
               className={`p-3 transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-primary text-primary-foreground'
+                  ? 'bg-foreground text-background'
                   : 'bg-background/50 text-muted-foreground hover:text-foreground hover:bg-muted'
               }`}
               aria-label="グリッド表示"
@@ -193,7 +193,7 @@ export function BlogFilterBar({
             className="lg:hidden flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-border bg-background/50 hover:border-primary/50 transition-all duration-200 cursor-pointer"
           >
             <Filter className="w-4 h-4" />
-            <span className="hidden xs:inline">フィルター</span>
+            <span>絞り込み</span>
             {hasActiveFilters && (
               <span className="w-2 h-2 rounded-full bg-primary" />
             )}
@@ -209,7 +209,7 @@ export function BlogFilterBar({
             onClick={() => onCategoryChange(null)}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
               !selectedCategory
-                ? 'bg-primary text-primary-foreground shadow-md'
+                ? 'bg-foreground text-background'
                 : 'bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -221,7 +221,7 @@ export function BlogFilterBar({
               onClick={() => onCategoryChange(cat.name === selectedCategory ? null : cat.name)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
                 selectedCategory === cat.name
-                  ? 'bg-primary text-primary-foreground shadow-md'
+                  ? 'bg-foreground text-background'
                   : 'bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -238,7 +238,7 @@ export function BlogFilterBar({
               onClick={() => setIsTagPanelOpen(!isTagPanelOpen)}
               className={`flex items-center justify-between gap-2 px-4 py-2 rounded-xl border transition-all duration-200 cursor-pointer ${
                 selectedTags.length > 0
-                  ? 'border-primary bg-primary/10 text-primary'
+                  ? 'border-foreground bg-foreground/10 text-foreground'
                   : 'border-border bg-background/50 hover:border-primary/50'
               }`}
             >
@@ -259,7 +259,7 @@ export function BlogFilterBar({
                 onClick={() => setShowTagCloud(!showTagCloud)}
                 className={`px-3 py-2 rounded-xl border text-xs font-medium transition-all duration-200 cursor-pointer ${
                   showTagCloud
-                    ? 'border-primary bg-primary/10 text-primary'
+                    ? 'border-foreground bg-foreground/10 text-foreground'
                     : 'border-border bg-background/50 hover:border-primary/50 text-muted-foreground'
                 }`}
               >
@@ -290,7 +290,7 @@ export function BlogFilterBar({
                   onClick={() => onTagFilterModeChange('OR')}
                   className={`px-3 py-1 text-xs rounded-md transition-all cursor-pointer ${
                     tagFilterMode === 'OR'
-                      ? 'bg-primary text-primary-foreground'
+                      ? 'bg-foreground text-background'
                       : 'hover:bg-muted'
                   }`}
                 >
@@ -300,7 +300,7 @@ export function BlogFilterBar({
                   onClick={() => onTagFilterModeChange('AND')}
                   className={`px-3 py-1 text-xs rounded-md transition-all cursor-pointer ${
                     tagFilterMode === 'AND'
-                      ? 'bg-primary text-primary-foreground'
+                      ? 'bg-foreground text-background'
                       : 'hover:bg-muted'
                   }`}
                 >
@@ -370,7 +370,7 @@ export function BlogFilterBar({
               onClick={() => onTagToggle(tag.name)}
               className={`px-3 py-1.5 rounded-lg transition-all duration-200 cursor-pointer ${getTagCloudSize(tag.count)} ${
                 selectedTags.includes(tag.name)
-                  ? 'bg-primary text-primary-foreground'
+                  ? 'bg-foreground text-background'
                   : 'bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted'
               }`}
             >

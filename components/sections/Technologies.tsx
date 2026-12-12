@@ -107,7 +107,7 @@ export function Technologies() {
   const [activeCategory, setActiveCategory] = useState<Category>('frontend');
 
   return (
-    <section id="technologies" className="py-20 md:py-32 bg-background relative">
+    <section id="technologies" className="py-20 md:py-28 bg-background relative">
       {/* Background decoration (hidden on mobile) */}
       <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[150px]" />
 

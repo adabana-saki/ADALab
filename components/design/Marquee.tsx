@@ -17,7 +17,7 @@ export function Marquee({ items, className = '' }: MarqueeProps) {
   );
   return (
     <div
-      className={`overflow-hidden border-y border-foreground/15 py-3 md:py-4 font-grotesk text-sm md:text-base font-medium uppercase tracking-[0.18em] ${className}`}
+      className={`overflow-hidden border-y border-foreground/15 py-3 md:py-4 font-grotesk text-sm md:text-base font-mono uppercase tracking-[0.06em] ${className}`}
       aria-label={items.join(' / ')}
       role="marquee"
     >

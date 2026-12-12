@@ -1,9 +1,8 @@
 'use client';
 
-import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { Mail, Github, Twitter, Send, AlertCircle } from 'lucide-react';
+import { Mail, Github, Twitter, Send, AlertCircle, ArrowUpRight } from 'lucide-react';
 import { FaDiscord } from 'react-icons/fa';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -261,30 +260,42 @@ export function Contact() {
 
   if (!isConfigured) {
     return (
-      <section id="contact" className="py-20 md:py-32 bg-muted/20 relative overflow-hidden">
+      <section id="contact" className="py-20 md:py-28 border-t border-foreground/15 relative overflow-hidden">
         <div className="container mx-auto px-4">
-          <SectionHeading
-            index="07"
-            en="Contact"
-            label={'お問い合わせ'}
-            sub={
-              <>
-                {content[language].formUnavailable}
-                <br />
-                {content[language].contactByEmail}
-                <a href="mailto:info.adalabtech@gmail.com" className="text-primary hover:underline">
-                  info.adalabtech@gmail.com
-                </a>
-              </>
-            }
-          />
+          {/* 締めの大きな呼びかけ */}
+          <div className="mb-16 md:mb-20">
+            <div className="flex items-center gap-3 font-mono text-xs md:text-[13px] text-muted-foreground">
+              <span className="text-primary">07</span>
+              <span aria-hidden="true" className="h-px w-8 bg-foreground/25" />
+              <span className="uppercase tracking-[0.06em]">Contact</span>
+            </div>
+            <h2 className="mt-5 font-grotesk font-semibold leading-[0.92] tracking-[-0.05em] text-[clamp(3.25rem,11vw,10rem)]">
+              <span aria-hidden="true">
+                Let&apos;s build<span className="text-primary">.</span>
+              </span>
+              <span className="sr-only">お問い合わせ</span>
+            </h2>
+            <p className="mt-6 max-w-2xl text-base md:text-lg leading-[1.9] text-foreground/85">
+              {language === 'ja'
+                ? '開発のご依頼・ご相談、プロダクトへのご意見など、お気軽にどうぞ。'
+                : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
+            </p>
+            <a
+              href="mailto:info.adalabtech@gmail.com"
+              className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-foreground/30 pb-2 font-grotesk text-xl md:text-4xl font-medium tracking-[-0.02em] transition-colors hover:border-primary hover:text-primary"
+            >
+              info.adalabtech@gmail.com
+              <ArrowUpRight className="h-6 w-6 shrink-0 md:h-9 md:w-9 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+            </a>
+          </div>
+
         </div>
       </section>
     );
   }
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-muted/20 relative overflow-hidden">
+    <section id="contact" className="py-20 md:py-28 border-t border-foreground/15 relative overflow-hidden">
       {/* Toast Notification */}
       <Toast
         message={toast.message}
@@ -293,12 +304,35 @@ export function Contact() {
         onClose={() => setToast(prev => ({ ...prev, isVisible: false }))}
       />
 
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-[120px]" />
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
-        <SectionHeading index="07" en="Contact" label={'お問い合わせ'} sub={content[language].subtitle} />
+        {/* 締めの大きな呼びかけ */}
+        <div className="mb-16 md:mb-20">
+          <div className="flex items-center gap-3 font-mono text-xs md:text-[13px] text-muted-foreground">
+            <span className="text-primary">07</span>
+            <span aria-hidden="true" className="h-px w-8 bg-foreground/25" />
+            <span className="uppercase tracking-[0.06em]">Contact</span>
+          </div>
+          <h2 className="mt-5 font-grotesk font-semibold leading-[0.92] tracking-[-0.05em] text-[clamp(3.25rem,11vw,10rem)]">
+            <span aria-hidden="true">
+              Let&apos;s build<span className="text-primary">.</span>
+            </span>
+            <span className="sr-only">お問い合わせ</span>
+          </h2>
+          <p className="mt-6 max-w-2xl text-base md:text-lg leading-[1.9] text-foreground/85">
+            {language === 'ja'
+              ? '開発のご依頼・ご相談、プロダクトへのご意見など、お気軽にどうぞ。'
+              : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
+          </p>
+          <a
+            href="mailto:info.adalabtech@gmail.com"
+            className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-foreground/30 pb-2 font-grotesk text-xl md:text-4xl font-medium tracking-[-0.02em] transition-colors hover:border-primary hover:text-primary"
+          >
+            info.adalabtech@gmail.com
+            <ArrowUpRight className="h-6 w-6 shrink-0 md:h-9 md:w-9 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+          </a>
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Info */}
@@ -308,7 +342,7 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="glass p-8 rounded-2xl">
+            <div className="rounded-2xl border border-foreground/15 bg-card p-8">
               <h3 className="text-2xl font-bold mb-6">{content[language].contactUs}</h3>
 
               <div className="space-y-6 mb-8">
@@ -369,7 +403,7 @@ export function Contact() {
             transition={{ duration: 0.6 }}
           >
             {isSubmitted ? (
-              <div className="glass p-8 rounded-2xl">
+              <div className="rounded-2xl border border-foreground/15 bg-card p-8">
                 {/* ピーク・エンドの法則: 印象的な成功体験 */}
                 <SuccessCelebration
                   isVisible={isSubmitted}
@@ -388,7 +422,7 @@ export function Contact() {
                 </div>
               </div>
             ) : (
-            <form onSubmit={handleSubmit} className="glass p-8 rounded-2xl" noValidate>
+            <form onSubmit={handleSubmit} className="rounded-2xl border border-foreground/15 bg-card p-8" noValidate>
               <div className="space-y-6">
                 {/* Name */}
                 <div>

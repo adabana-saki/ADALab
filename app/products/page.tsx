@@ -180,7 +180,7 @@ export default function ProductsPage() {
       <>
         <span className="font-grotesk text-sm text-muted-foreground md:col-span-1 md:pt-3">{String(n).padStart(2, '0')}</span>
         <div className="min-w-0 md:col-span-5">
-          <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em]">
+          <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.06em]">
             <span className={`inline-block h-2 w-2 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
             <span className="text-muted-foreground">{isLive ? t.live : t.dev}</span>
           </div>
@@ -196,7 +196,7 @@ export default function ProductsPage() {
               <li key={f} className="text-foreground/80">— {f}</li>
             ))}
           </ul>
-          <span className="mt-6 inline-flex items-center gap-2 font-grotesk text-sm font-medium uppercase tracking-[0.16em] group-hover:text-primary">
+          <span className="mt-6 inline-flex items-center gap-2 font-mono text-sm  uppercase tracking-[0.06em] group-hover:text-primary">
             {product.externalUrl ? t.open : t.details}
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
@@ -217,7 +217,7 @@ export default function ProductsPage() {
 
   const Group = ({ title, items, start }: { title: string; items: typeof products; start: number }) => (
     <section className="mt-16 md:mt-24 first:mt-12">
-      <h2 className="mb-2 flex items-baseline justify-between text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+      <h2 className="mb-2 flex items-baseline justify-between text-xs md:text-sm font-mono uppercase tracking-[0.06em] text-muted-foreground">
         <span>{title}</span>
         <span>{String(items.length).padStart(2, '0')}</span>
       </h2>

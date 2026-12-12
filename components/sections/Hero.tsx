@@ -6,7 +6,7 @@ import { scrollToSection } from '@/hooks/useKeyboardShortcuts';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Marquee } from '../design/Marquee';
 
-const MARQUEE = ['Offline first', 'No ads', 'No tracking', 'Built solo', 'Free to use', 'Made in Japan'];
+const MARQUEE = ['AI-driven development', 'Web apps', 'Browser extensions', 'AI × Social media', '3D modeling', 'Made in Japan'];
 
 export function Hero() {
   const { language } = useLanguage();
@@ -34,11 +34,11 @@ export function Hero() {
         {/* 上段のメタ情報 */}
         <motion.div
           {...rise(0.05)}
-          className="flex items-start justify-between gap-6 border-b border-foreground/15 pb-4 pt-6 text-xs md:text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground"
+          className="flex items-start justify-between gap-6 border-b border-foreground/15 pb-4 pt-6 text-xs md:text-sm font-mono uppercase tracking-[0.06em] text-muted-foreground"
         >
-          <span>{ja ? '個人開発ラボ' : 'Independent software lab'}</span>
+          <span>Software &amp; AI Lab</span>
           <span className="hidden sm:inline">Since 2025</span>
-          <span>{ja ? '学習・集中・道具' : 'Study / Focus / Tools'}</span>
+          <span>Web / AI / 3D</span>
         </motion.div>
 
         {/* 主張（H1） */}
@@ -49,38 +49,37 @@ export function Hero() {
           >
             {ja ? (
               <>
-                集中できない人のための、
+                作りたいものを、
                 <br className="hidden sm:block" />
-                集中アプリ。
+                AI と一緒に、ちゃんと形に。
               </>
             ) : (
-              <>A focus app for people who can’t focus.</>
+              <>Building what we want — with AI, and with care.</>
             )}
           </motion.h1>
 
           <motion.div {...rise(0.3)} className="md:col-span-4 md:self-end">
-            <p className="text-base md:text-lg leading-relaxed text-muted-foreground">
+            <p className="text-base md:text-[17px] leading-[1.9] text-foreground/85">
               {ja
-                ? 'adalab focus — ポモドーロ・TODO・学習記録・誘惑サイトブロックを1つに。無料で今日から使えます。'
-                : 'adalab focus — Pomodoro, to-dos, a study log and a site blocker in one. Free, and usable today.'}
+                ? 'ADA Lab は、ご依頼に合わせたサービス開発と、自分たちが作りたいサービスづくりを自由に行っている開発ラボです。AI 駆動開発・AI × SNS 戦略・3D モデリングなど、いろいろな分野 × AI を追いかけています。'
+                : 'ADA Lab builds services for clients and the services we want to make ourselves. We explore many fields × AI: AI-driven development, AI-run social media strategy, 3D modeling and more.'}
             </p>
             <div className="mt-8 flex flex-col gap-3">
-              <a
-                href="https://study.adalabtech.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-between gap-6 whitespace-nowrap rounded-full bg-foreground px-6 py-4 font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
-              >
-                {ja ? '今すぐ使う（無料）' : 'Use it now (free)'}
-                <ArrowUpRight size={20} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
               <button
                 type="button"
                 onClick={() => scrollToSection('projects')}
+                className="group inline-flex items-center justify-between gap-6 whitespace-nowrap rounded-full bg-foreground px-6 py-4 font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+              >
+                {ja ? 'つくったものを見る' : 'See our work'}
+                <ArrowDown size={20} className="transition-transform group-hover:translate-y-0.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
                 className="group inline-flex items-center justify-between gap-6 whitespace-nowrap rounded-full border border-foreground/30 px-6 py-4 font-semibold transition-colors hover:border-foreground"
               >
-                {ja ? 'つくったもの' : 'Our work'}
-                <ArrowDown size={20} className="transition-transform group-hover:translate-y-0.5" />
+                {ja ? '開発を相談する' : 'Talk to us'}
+                <ArrowUpRight size={20} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
             </div>
           </motion.div>
@@ -96,9 +95,9 @@ export function Hero() {
                 animate: { opacity: 1, y: 0 },
                 transition: { duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] as const },
               })}
-          className="select-none whitespace-nowrap text-center font-grotesk font-bold uppercase leading-[0.78] tracking-[-0.06em] text-[clamp(4.5rem,23.5vw,24rem)]"
+          className="select-none whitespace-nowrap text-center font-grotesk font-semibold uppercase leading-[0.8] tracking-[-0.055em] text-[clamp(4.5rem,23.5vw,24rem)]"
         >
-          ADA<span className="text-primary">.</span>LAB
+          ADA<span className="caret-blink text-primary">.</span>LAB
         </motion.p>
       </div>
 

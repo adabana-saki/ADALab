@@ -175,9 +175,9 @@ export function CodeBlock({
   const isDiff = language === 'diff';
 
   return (
-    <div className="group relative my-6 rounded-xl overflow-hidden border border-border/50 bg-muted dark:bg-[#22272e]">
+    <div className="group relative my-8 rounded-xl overflow-hidden border border-foreground/10 bg-[#f6f7f9] dark:bg-[#0b0d10]">
       {/* ヘッダー */}
-      <div className="flex items-center justify-between px-4 py-2 bg-muted/80 dark:bg-[#2d333b] border-b border-border/30">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-foreground/10">
         <div className="flex items-center gap-3">
           {/* 言語バッジ */}
           <div className="flex items-center gap-2">
@@ -185,7 +185,7 @@ export function CodeBlock({
               className="w-3 h-3 rounded-full"
               style={{ backgroundColor: languageColor }}
             />
-            <span className="text-xs font-medium text-gray-400">
+            <span className="font-mono text-xs text-muted-foreground">
               {displayLanguage}
             </span>
           </div>
@@ -220,12 +220,12 @@ export function CodeBlock({
       {/* コード本体 */}
       <div className="relative overflow-x-auto">
         {showLineNumbers && (
-          <div className="absolute left-0 top-0 bottom-0 w-12 bg-muted/50 dark:bg-[#1c2128] border-r border-border/20 pointer-events-none">
+          <div className="absolute left-0 top-0 bottom-0 w-12 bg-muted/50 dark:bg-[#0b0d10] border-r border-foreground/10 pointer-events-none">
             <div className="py-4 text-right pr-3">
               {code.split('\n').map((_, i) => (
                 <div
                   key={i}
-                  className={`text-xs leading-6 font-mono ${
+                  className={`text-[0.84rem] leading-[1.65] font-mono ${
                     highlightLines.includes(i + 1)
                       ? 'text-primary'
                       : 'text-gray-600'

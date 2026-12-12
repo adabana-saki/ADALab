@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
             className="pointer-events-none absolute inset-0 bg-[size:calc(100%/6)_100%] md:bg-[size:calc(100%/12)_100%] bg-[linear-gradient(to_right,hsl(var(--foreground)/0.05)_1px,transparent_1px)]"
           />
           <div className="container relative mx-auto px-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-foreground/15 pb-4 text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-foreground/15 pb-4 text-xs md:text-sm font-mono uppercase tracking-[0.06em] text-muted-foreground">
               <Link href="/blog" className="inline-flex items-center gap-2 hover:text-primary transition-colors">
                 <ArrowLeft size={14} />
                 Journal
@@ -119,18 +119,18 @@ export default async function BlogPostPage({ params }: Props) {
               <p className="md:col-span-7 text-base md:text-lg leading-relaxed text-muted-foreground">
                 {post.description}
               </p>
-              <dl className="md:col-span-5 grid grid-cols-3 gap-4 self-end">
+              <dl className="md:col-span-5 grid grid-cols-[auto_auto_1fr] gap-x-6 gap-y-4 self-end">
                 <div className="border-l border-foreground/15 pl-4">
-                  <dt className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">Date</dt>
-                  <dd className="mt-1 font-grotesk text-sm md:text-base font-semibold"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date}</dd>
+                  <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Date</dt>
+                  <dd className="mt-1 whitespace-nowrap font-grotesk text-sm md:text-base font-semibold"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date.replaceAll('-', '.')}</dd>
                 </div>
                 <div className="border-l border-foreground/15 pl-4">
-                  <dt className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">Read</dt>
-                  <dd className="mt-1 font-grotesk text-sm md:text-base font-semibold"><Clock size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.readingTime}</dd>
+                  <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Read</dt>
+                  <dd className="mt-1 whitespace-nowrap font-grotesk text-sm md:text-base font-semibold"><Clock size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.readingTime}</dd>
                 </div>
                 <div className="border-l border-foreground/15 pl-4">
-                  <dt className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">Author</dt>
-                  <dd className="mt-1 font-grotesk text-sm md:text-base font-semibold truncate"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.author || 'Adabana Saki'}</dd>
+                  <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Author</dt>
+                  <dd className="mt-1 font-grotesk text-sm md:text-base font-semibold"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.author || 'Adabana Saki'}</dd>
                 </div>
               </dl>
             </div>

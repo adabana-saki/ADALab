@@ -16,7 +16,8 @@ interface TableOfContentsProps {
 
 export function TableOfContents({ content, variant = 'inline' }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>('');
-  const [isOpen, setIsOpen] = useState(true);
+  // インライン版（スマホ）は本文を先に読めるよう閉じた状態から始める
+  const [isOpen, setIsOpen] = useState(variant !== 'inline');
   const [readProgress, setReadProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const tocRef = useRef<HTMLDivElement>(null);

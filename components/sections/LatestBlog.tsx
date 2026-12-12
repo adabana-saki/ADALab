@@ -16,7 +16,7 @@ export function LatestBlog({ posts }: LatestBlogProps) {
   }
 
   return (
-    <section id="blog" className="py-20 md:py-32 relative overflow-hidden">
+    <section id="blog" className="py-20 md:py-28 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <SectionHeading index="04" en="Journal" label={'ブログ'} sub={'作りながら考えたことや、技術の話。'} />
@@ -57,7 +57,7 @@ export function LatestBlog({ posts }: LatestBlogProps) {
         <div className="mt-10 flex justify-end">
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-4 rounded-full border border-foreground/30 px-7 py-4 font-grotesk text-sm font-medium uppercase tracking-[0.18em] transition-colors hover:bg-foreground hover:text-background"
+            className="group inline-flex items-center gap-4 rounded-full border border-foreground/30 px-7 py-4 font-mono text-sm  uppercase tracking-[0.06em] transition-colors hover:bg-foreground hover:text-background"
           >
             すべての記事を見る
             <ArrowUpRight size={18} />

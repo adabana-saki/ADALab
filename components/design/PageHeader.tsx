@@ -26,20 +26,22 @@ export function PageHeader({ eyebrow = 'Index', en, label, sub, meta, children, 
         className="pointer-events-none absolute inset-0 bg-[size:calc(100%/6)_100%] md:bg-[size:calc(100%/12)_100%] bg-[linear-gradient(to_right,hsl(var(--foreground)/0.05)_1px,transparent_1px)]"
       />
       <div className="container relative mx-auto px-4">
-        <div
-          aria-hidden="true"
-          className="flex items-baseline justify-between gap-4 border-b border-foreground/15 pb-4 text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground"
-        >
-          <span>({eyebrow})</span>
-          <span className="tracking-[0.12em]">{label}</span>
+        <div className="flex items-center gap-3 border-b border-foreground/15 pb-4 font-mono text-xs md:text-[13px] text-muted-foreground">
+          <span className="text-primary">●</span>
+          <span className="uppercase tracking-[0.06em]">{eyebrow}</span>
+          <span aria-hidden="true" className="h-px w-8 bg-foreground/25" />
+          <span>{label}</span>
         </div>
-        <h1 className="mt-6 md:mt-8 font-grotesk font-bold uppercase leading-[0.82] tracking-[-0.05em] text-[clamp(3.5rem,14vw,13rem)] break-words">
-          <span aria-hidden="true">{en}</span>
+        <h1 className="mt-8 md:mt-10 font-grotesk font-semibold leading-[0.9] tracking-[-0.05em] text-[clamp(3.25rem,10vw,9rem)] break-words">
+          <span aria-hidden="true">
+            {en}
+            <span className="text-primary">.</span>
+          </span>
           <span className="sr-only">{label}</span>
         </h1>
         <div className="mt-8 md:mt-12 grid gap-8 border-b border-foreground/15 pb-10 md:grid-cols-12 md:pb-14">
           {sub ? (
-            <p className="md:col-span-6 text-base md:text-lg leading-relaxed text-muted-foreground">{sub}</p>
+            <p className="md:col-span-6 text-base md:text-lg leading-[1.9] text-foreground/85">{sub}</p>
           ) : (
             <span className="md:col-span-6" />
           )}
@@ -47,8 +49,8 @@ export function PageHeader({ eyebrow = 'Index', en, label, sub, meta, children, 
             <dl className="md:col-span-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
               {meta.map((m) => (
                 <div key={m.label} className="border-l border-foreground/15 pl-4">
-                  <dd className="font-grotesk text-3xl md:text-4xl font-bold tracking-tight">{m.value}</dd>
-                  <dt className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">{m.label}</dt>
+                  <dd className="font-grotesk text-3xl md:text-4xl font-semibold tracking-[-0.03em] tabular-nums">{m.value}</dd>
+                  <dt className="mt-1 font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground">{m.label}</dt>
                 </div>
               ))}
             </dl>

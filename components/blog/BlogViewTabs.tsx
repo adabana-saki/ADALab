@@ -38,7 +38,7 @@ export function BlogViewTabs({ activeTab, onTabChange }: BlogViewTabsProps) {
             )}
             <span className="relative z-10 flex items-center gap-2">
               <Icon className="w-4 h-4" />
-              <span className="hidden sm:inline">{tab.label}</span>
+              <span>{tab.label}</span>
             </span>
           </button>
         );

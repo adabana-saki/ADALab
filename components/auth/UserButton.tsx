@@ -40,7 +40,7 @@ export function UserButton() {
       <>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
+          className="flex items-center gap-2 px-4 py-2 rounded-full border border-foreground/25 text-sm font-medium hover:border-foreground transition-colors"
         >
           <User size={18} />
           <span className="hidden sm:inline">ログイン</span>
