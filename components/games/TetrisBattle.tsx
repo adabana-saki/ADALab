@@ -6,28 +6,24 @@ import { TetrisOpponentField } from './TetrisOpponentField';
 import { TetrisGarbageMeter } from './TetrisGarbageMeter';
 import { ArrowLeft, Volume2, VolumeX } from 'lucide-react';
 
+import {
+  FIELD_COL,
+  FIELD_ROW,
+  TETRO_SIZE,
+  TETRO_TYPES,
+  SPAWN_X,
+  getPieceMatrix,
+  tryRotatePiece,
+  isTSpinPosition,
+} from '@/lib/tetris-engine';
+
 // ゲーム設定
-const FIELD_COL = 10;
-const FIELD_ROW = 20;
 const BLOCK_SIZE = 24; // 対戦用に少し小さく
-const TETRO_SIZE = 4;
 const LOCK_DELAY = 500;
 const PREVIEW_BLOCK_SIZE = 14;
 
 // レベル速度
 const LEVEL_SPEEDS = [800, 720, 640, 560, 480, 400, 320, 240, 160, 100, 80, 60, 50, 40, 30];
-
-// テトロミノ定義
-const TETRO_TYPES = [
-  [],
-  [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]], // I
-  [[0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 1, 0], [0, 0, 0, 0]], // L
-  [[0, 0, 1, 0], [0, 0, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]], // J
-  [[0, 1, 0, 0], [0, 1, 1, 0], [0, 1, 0, 0], [0, 0, 0, 0]], // T
-  [[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]], // O
-  [[0, 0, 0, 0], [1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 0, 0]], // Z
-  [[0, 0, 0, 0], [0, 1, 1, 0], [1, 1, 0, 0], [0, 0, 0, 0]], // S
-];
 
 // カラー
 const COLORS = [
@@ -109,7 +105,9 @@ export function TetrisBattle({
     field: Array(FIELD_ROW).fill(null).map(() => Array(FIELD_COL).fill(0)),
     tetro: TETRO_TYPES[1] as TetroType,
     tetroType: 1,
-    tetroX: 3,
+    rotation: 0,
+    lastRotation: false,
+    tetroX: SPAWN_X,
     tetroY: 0,
     score: 0,
     lines: 0,
@@ -194,8 +192,10 @@ export function TetrisBattle({
     const nextType = state.nextQueue.shift()!;
 
     state.tetroType = nextType;
-    state.tetro = TETRO_TYPES[nextType].map((row) => [...row]);
-    state.tetroX = 3;
+    state.rotation = 0;
+    state.lastRotation = false;
+    state.tetro = getPieceMatrix(nextType, 0);
+    state.tetroX = SPAWN_X;
     state.tetroY = 0;
     state.canHold = true;
     state.lockMoves = 0;
@@ -234,6 +234,7 @@ export function TetrisBattle({
     if (!checkCollision(dx, dy)) {
       gameStateRef.current.tetroX += dx;
       gameStateRef.current.tetroY += dy;
+      gameStateRef.current.lastRotation = false;
       gameStateRef.current.lockMoves++;
       forceUpdate({});
       return true;
@@ -244,32 +245,18 @@ export function TetrisBattle({
   // 回転
   const rotatePiece = useCallback((clockwise: boolean) => {
     const state = gameStateRef.current;
-    const newTetro: TetroType = Array(TETRO_SIZE).fill(null).map(() => Array(TETRO_SIZE).fill(0));
-
-    for (let y = 0; y < TETRO_SIZE; y++) {
-      for (let x = 0; x < TETRO_SIZE; x++) {
-        if (clockwise) {
-          newTetro[x][TETRO_SIZE - 1 - y] = state.tetro[y][x];
-        } else {
-          newTetro[TETRO_SIZE - 1 - x][y] = state.tetro[y][x];
-        }
-      }
-    }
-
-    // 壁蹴り
-    const kicks = [[0, 0], [-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1]];
-    for (const [kx, ky] of kicks) {
-      if (!checkCollision(kx, ky, newTetro)) {
-        state.tetro = newTetro;
-        state.tetroX += kx;
-        state.tetroY += ky;
-        state.lockMoves++;
-        forceUpdate({});
-        return true;
-      }
-    }
-    return false;
-  }, [checkCollision]);
+    // ソロと同じ SRS 回転（O ミノは回転しない）
+    const result = tryRotatePiece(state.field, state.tetroType, state.rotation, state.tetroX, state.tetroY, clockwise ? 1 : -1);
+    if (!result) return false;
+    state.tetro = result.matrix;
+    state.rotation = result.rotation;
+    state.tetroX = result.x;
+    state.tetroY = result.y;
+    state.lastRotation = true;
+    state.lockMoves++;
+    forceUpdate({});
+    return true;
+  }, []);
 
   // ハードドロップ
   const hardDrop = useCallback(() => {
@@ -302,6 +289,10 @@ export function TetrisBattle({
       }
     }
 
+    // T スピン判定（3 コーナールール。最後の操作が回転のときのみ）
+    const isTSpinPlacement =
+      state.tetroType === 4 && state.lastRotation && isTSpinPosition(state.field, state.tetroX, state.tetroY);
+
     // ライン消去チェック（昇順で収集 - splice/unshiftが正しく動作するため）
     const clearedLines: number[] = [];
     for (let y = 0; y < FIELD_ROW; y++) {
@@ -322,7 +313,7 @@ export function TetrisBattle({
       let points = lineScores[clearedLines.length] || 0;
 
       // Tスピン判定（簡易版）
-      const isTSpin = state.tetroType === 4 && state.lockMoves > 0;
+      const isTSpin = isTSpinPlacement;
       let attackType: AttackType = 'single';
 
       if (clearedLines.length === 1) attackType = isTSpin ? 'tspinSingle' : 'single';
@@ -434,8 +425,10 @@ export function TetrisBattle({
       const holdType = state.holdPiece;
       state.holdPiece = currentType;
       state.tetroType = holdType;
-      state.tetro = TETRO_TYPES[holdType].map((row) => [...row]);
-      state.tetroX = 3;
+      state.rotation = 0;
+      state.lastRotation = false;
+      state.tetro = getPieceMatrix(holdType, 0);
+      state.tetroX = SPAWN_X;
       state.tetroY = 0;
     }
     state.canHold = false;
