@@ -72,7 +72,7 @@ export function Contact() {
       contactByEmail: 'メールにてお問い合わせください: ',
       followUs: 'フォローする',
       checkInput: '入力内容を確認してください',
-      sendFailed: '送信に失敗しました。もう一度お試しください。',
+      sendFailed: '送信できませんでした。お手数ですが info.adalabtech@gmail.com へ直接メールしてください。',
       nameRequired: 'お名前を入力してください',
       nameMinLength: 'お名前は2文字以上で入力してください',
       emailRequired: 'メールアドレスを入力してください',
@@ -104,7 +104,7 @@ export function Contact() {
       contactByEmail: 'Please email me: ',
       followUs: 'Follow Us',
       checkInput: 'Please check your input',
-      sendFailed: 'Failed to send. Please try again.',
+      sendFailed: 'Could not send. Please email info.adalabtech@gmail.com directly.',
       nameRequired: 'Please enter your name',
       nameMinLength: 'Name must be at least 2 characters',
       emailRequired: 'Please enter your email',
@@ -195,34 +195,24 @@ export function Contact() {
         throw new Error('EmailJS is not configured');
       }
 
-      // 管理者への通知メール
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: formData.name,
-          email: formData.email,
-          inquiry_type: formData.inquiryType || '未選択',
-          message: formData.message,
-          time: new Date().toLocaleString('ja-JP'),
-        },
-        publicKey
+      const params = {
+        name: formData.name,
+        email: formData.email,
+        inquiry_type: formData.inquiryType || '未選択',
+        message: formData.message,
+        time: new Date().toLocaleString('ja-JP'),
+      };
+      // 通知メールと自動返信は独立して送る（片方が失敗しても、もう片方は届くように）
+      const templateIds = [templateId, process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID].filter(
+        (id): id is string => !!id
       );
-
-      // 自動返信テンプレートがあれば送信
-      const autoReplyTemplateId = process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID;
-      if (autoReplyTemplateId) {
-        await emailjs.send(
-          serviceId,
-          autoReplyTemplateId,
-          {
-            name: formData.name,
-            email: formData.email,
-            inquiry_type: formData.inquiryType || '未選択',
-            message: formData.message,
-          },
-          publicKey
-        );
+      const results = await Promise.allSettled(
+        templateIds.map((id) => emailjs.send(serviceId, id, params, publicKey))
+      );
+      const failed = results.filter((r): r is PromiseRejectedResult => r.status === 'rejected');
+      failed.forEach((r) => console.error('EmailJS error:', r.reason));
+      if (failed.length === results.length) {
+        throw failed[0].reason;
       }
 
       setIsSubmitted(true);
@@ -238,7 +228,8 @@ export function Contact() {
       });
     } finally {
       setIsSubmitting(false);
-      setTimeout(() => setToast(prev => ({ ...prev, isVisible: false })), 4000);
+      // 失敗時はメールアドレスを書き写せるよう長めに表示
+      setTimeout(() => setToast(prev => ({ ...prev, isVisible: false })), 10000);
     }
   };
 
