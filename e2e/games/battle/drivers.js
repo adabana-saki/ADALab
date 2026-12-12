@@ -24,13 +24,13 @@ async function spamUntilResult(p, keys, { delay = 40, timeout = 90000, other } =
 const drivers = {
   tetris: {
     deterministic: true,
-    playing: /HOLD[\s\S]*NEXT/,
-    fresh: (t) => /\(あなた\)\s*SCORE\s*0\s*LINES\s*0/.test(t),
+    playing: /ホールド[\s\S]*ネクスト/,
+    fresh: (t) => /\(あなた\)\s*スコア\s*0\s*ライン\s*0/.test(t),
     async play(W, L) {
       // W drops two pieces so L sees an opponent update; L hard-drops until it tops out.
       for (let i = 0; i < 2; i++) { await W.keyboard.press('Space'); await sleep(300); }
       await sleep(800);
-      const sync = /VS[\s\S]*SCORE\s*[1-9]/.test(await text(L));
+      const sync = /VS[\s\S]*スコア\s*[1-9]/.test(await text(L));
       const ended = await spamUntilResult(L, ['Space'], { delay: 120, other: W });
       return { ended, sync };
     },
