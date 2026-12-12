@@ -59,15 +59,15 @@ export default function PrivacyPolicyPage() {
       naviSections: [
         {
           title: '基本方針',
-          content: 'Naviはユーザーのプライバシーを最優先に設計されたAndroidアプリです。\n\n• アカウント登録不要\n• すべての設定はお客様の端末にローカル保存（Android DataStore使用）\n• 個人データの外部送信なし\n• トラッキング、Cookie、分析なし',
+          content: 'Naviはユーザーのプライバシーを最優先に設計されたAndroidアプリです。\n\n• アカウント登録不要\n• すべての設定はお客様の端末にローカル保存（Android DataStore使用）\n• Navi 自身は個人データを収集・外部送信しません\n• 無料版の広告配信（Google AdMob）では、下記「広告について」のデータが Google により収集されます',
         },
         {
           title: 'ユーザー補助サービス（アクセシビリティサービス）の使用',
-          content: 'Naviは、トラックパッドでのカーソル操作・タップ・スクロールを実現するためにAndroidユーザー補助サービスを使用します。\n\n【使用する内容】\n• トラックパッド領域内のタッチ座標とジェスチャーの検出\n• カーソル位置でのタップ・スクロールのジェスチャー注入（dispatchGesture）\n• 戻る・ホーム・通知などのシステムアクション実行（performGlobalAction）\n\n【アクセスしない内容】\n• 画面に表示されているコンテンツ\n• 他のアプリで入力されたテキストやパスワード\n• ブラウジング履歴やアプリ使用状況\n• 個人を特定できる情報\n\nすべてのジェスチャー処理は完全に端末上で行われ、外部に送信されることはありません。',
+          content: 'Naviは、トラックパッドでのカーソル操作・タップ・スクロールを実現するためにAndroidユーザー補助サービスを使用します。\n\n【使用する内容】\n• トラックパッド領域内のタッチ座標とジェスチャーの検出\n• カーソル位置でのタップ・スクロールのジェスチャー注入（dispatchGesture）\n• 戻る・ホーム・通知などのシステムアクション実行（performGlobalAction）\n• いま前面にあるアプリのパッケージ名の取得（アプリ別プロファイルの自動切り替えのため。保存・外部送信はしません）\n\n【アクセスしない内容】\n• 画面に表示されているコンテンツ\n• 他のアプリで入力されたテキストやパスワード\n• ブラウジング履歴、アプリの使用時間などの使用状況\n• 個人を特定できる情報\n\nすべてのジェスチャー処理は完全に端末上で行われ、外部に送信されることはありません。',
         },
         {
           title: '広告について',
-          content: 'Naviの無料版ではGoogle AdMobによるバナー広告およびリワード広告を表示します。\n\n• AdMobは広告配信のために広告IDを使用します\n• 広告のパーソナライズはGoogleの設定に従います\n• プレミアム版（¥490・買い切り）では広告は完全に非表示になります\n\nGoogle AdMobのプライバシーポリシー:\nhttps://policies.google.com/privacy',
+          content: 'Naviの無料版ではGoogle AdMobによるバナー広告およびリワード広告を表示します。広告配信のため、Google AdMob SDK が次の情報を収集し、Google と共有します。\n\n• 広告ID などの端末識別子\n• おおよその位置情報（IPアドレスから推定）\n• クラッシュログ・診断情報（広告の表示状況など）\n• 広告の表示・クリックなどの操作回数\n\n• これらは広告の配信・効果測定・不正防止に使われます\n• 欧州経済領域・英国などでは、広告を表示する前に同意を確認します\n• 広告のパーソナライズは端末の Google 設定（広告IDの削除など）で変更できます\n• プレミアム版（買い切り）では広告は表示されず、上記の収集も行われません\n\nGoogle AdMobのプライバシーポリシー:\nhttps://policies.google.com/privacy',
         },
         {
           title: '購入情報',
@@ -139,15 +139,15 @@ export default function PrivacyPolicyPage() {
       naviSections: [
         {
           title: 'Core Principles',
-          content: 'Navi is an Android app designed with user privacy as the top priority.\n\n• No account registration required\n• All settings stored locally on your device (Android DataStore)\n• No personal data transmitted externally\n• No tracking, cookies, or analytics',
+          content: 'Navi is an Android app designed with user privacy as the top priority.\n\n• No account registration required\n• All settings stored locally on your device (Android DataStore)\n• Navi itself does not collect or transmit personal data\n• In the free version, Google AdMob collects the data described under "Advertising" to serve ads',
         },
         {
           title: 'Accessibility Service Usage',
-          content: 'Navi uses the Android Accessibility Service to enable cursor control, tapping, and scrolling via the trackpad.\n\n[What we use]\n• Touch coordinate detection within the trackpad area\n• Gesture injection at cursor position (dispatchGesture)\n• System actions like Back, Home, Notifications (performGlobalAction)\n\n[What we do NOT access]\n• Screen content displayed by other apps\n• Text or passwords entered in other apps\n• Browsing history or app usage data\n• Personally identifiable information\n\nAll gesture processing is performed entirely on your device and is never transmitted externally.',
+          content: 'Navi uses the Android Accessibility Service to enable cursor control, tapping, and scrolling via the trackpad.\n\n[What we use]\n• Touch coordinate detection within the trackpad area\n• Gesture injection at cursor position (dispatchGesture)\n• System actions like Back, Home, Notifications (performGlobalAction)\n• The package name of the app in front (to switch per-app profiles automatically; never stored or sent)\n\n[What we do NOT access]\n• Screen content displayed by other apps\n• Text or passwords entered in other apps\n• Browsing history or app usage data such as screen time\n• Personally identifiable information\n\nAll gesture processing is performed entirely on your device and is never transmitted externally.',
         },
         {
           title: 'Advertising',
-          content: 'The free version of Navi displays banner and rewarded ads via Google AdMob.\n\n• AdMob uses the advertising ID for ad delivery\n• Ad personalization follows Google\'s settings\n• Premium (¥490, one-time purchase) removes all ads\n\nGoogle AdMob Privacy Policy:\nhttps://policies.google.com/privacy',
+          content: 'The free version of Navi displays banner and rewarded ads via Google AdMob. To serve ads, the Google AdMob SDK collects the following and shares it with Google:\n\n• Device identifiers such as the advertising ID\n• Approximate location (estimated from IP address)\n• Crash logs and diagnostics (e.g. ad display status)\n• Interaction counts such as ad impressions and clicks\n\n• This is used for ad delivery, measurement, and fraud prevention\n• In the EEA, UK and similar regions, we ask for consent before showing ads\n• You can change ad personalization in your device\'s Google settings (e.g. delete your advertising ID)\n• Premium (one-time purchase) shows no ads and none of the above is collected\n\nGoogle AdMob Privacy Policy:\nhttps://policies.google.com/privacy',
         },
         {
           title: 'Purchase Information',
