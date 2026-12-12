@@ -104,7 +104,7 @@ const onCompositionStart = () => { composingRef.current = true; };
 
 const onCompositionEnd = (e: React.CompositionEvent<HTMLInputElement>) => {
   composingRef.current = false;
-  commit(e.data); // 確定した文字列だけを判定に回す
+  commit(value + (e.data ?? '')); // それまでの入力 + 確定した文字列を判定に回す
 };
 
 const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -114,7 +114,7 @@ const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 };
 ```
 
-ここでも Safari の順番の違いが効いてきます。Safari では `compositionend` の**直後に `onChange` がもう一度来る**ことがあり、同じ文字を 2 回判定してしまいました。ADA Lab では「`compositionend` の直後の change を 1 回だけ無視する」フラグを足して対処しています。
+ここでも Safari の順番の違いが効いてきます。Safari などでは `compositionend` の**直後に `onChange` がもう一度来る**ことがあり、そのままだと同じ文字を 2 回判定してしまいます。ADA Lab では「`compositionend` の直後の change を 1 回だけ無視する」フラグ（次のタスクで自動的に解除）を足して対処しています。
 
 ### 全角英数を半角にする
 

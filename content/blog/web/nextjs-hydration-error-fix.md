@@ -1,5 +1,5 @@
 ---
-title: "Next.jsのHydrationエラーの原因と直し方"
+title: "Next.jsのHydrationエラー（React #418）の原因と直し方"
 date: "2027-01-01"
 publishDate: "2027-01-01"
 description: "Next.js の Hydration エラー（#418）の原因と直し方。Math.random と localStorage で起こした実例から、useEffect と useSyncExternalStore での直し方を解説します。"
@@ -8,7 +8,7 @@ author: "Adabana Saki"
 category: "Web開発"
 ---
 
-# Next.jsのHydrationエラーの原因と直し方
+# Next.jsのHydrationエラー（React #418）の原因と直し方
 
 本番のコンソールに、こんなエラーが出ていました。
 
@@ -104,7 +104,7 @@ useEffect(() => {
 }, [state.bestScore]);
 ```
 
-初回の描画では `bestScore` は 0 です。この effect は初回にも実行されるので、**保存してあった記録を 0 で上書き**します。読み込みの effect と同じタイミングで動くため、順番次第では記録が消えます。
+初回の描画では `bestScore` は 0 です。この effect は初回にも実行されるので、**保存してあった記録を 0 で上書き**します。effect は書いた順に同じタイミングで実行されるので、保存の effect が読み込みより上に書かれていると、読み込む前に 0 で上書きされて記録が消えます。
 
 `isReady` で読み込みが終わるまで保存しないようにします。
 
@@ -157,7 +157,7 @@ React は Hydration のときにまず `getServerSnapshot` の値で描画し、
 | HTML の入れ子の誤り | `<p>` の中に `<div>` | 正しい入れ子に直す。開発版のエラーに場所が出る |
 | ブラウザ拡張 | 翻訳・パスワード管理の拡張が DOM を書き換える | シークレットウィンドウで再現するか確認する |
 
-`suppressHydrationWarning` は、**その要素 1 つの、テキストの不一致だけ**を黙らせる機能です。原因がわかっていて、ずれても問題がない場合（時刻表示など）にだけ使いましょう。根本的な不一致を隠すために使うと、本当のバグが見えなくなります。
+`suppressHydrationWarning` は、**その要素 1 つ（1 階層だけ）の、テキストや属性の不一致**を黙らせる機能です。子要素の中身までは効きません。原因がわかっていて、ずれても問題がない場合（時刻表示など）に限って使います。根本的な不一致を隠すために使うと、本当のバグが見えなくなります。
 
 ### ブラウザ拡張が原因か切り分ける
 

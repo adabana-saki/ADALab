@@ -163,7 +163,7 @@ DPR 2 の画面では 1 CSS ピクセル＝2 物理ピクセルなので、こ�
 ctx.imageSmoothingEnabled = false;
 ```
 
-`canvas.width` を設定し直すとこの設定もリセットされるので、`setupCanvas` の中で毎回設定しましょう。
+`canvas.width` を設定し直すとこの設定もリセットされるので、`setupCanvas` の中で毎回設定します。
 
 ### マウス座標がずれる
 
