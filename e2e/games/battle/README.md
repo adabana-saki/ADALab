@@ -51,6 +51,18 @@ snake runs into the wall while the winner loops, typing types the seeded words (
 minesweeper clicks random cells, reversi plays the first legal move for both sides.
 The winner is fixed for tetris, snake and typing; for the others only the consistency of the result is checked.
 
+## Phone layout and dropped connections
+
+```bash
+BASE=http://127.0.0.1:4173 node e2e/games/battle/mobile-disconnect.js tetris
+```
+
+Two phone-sized users (390x844). For tetris it checks that the board fits the screen and the touch buttons play.
+Then one user goes offline (`context.setOffline`) mid-match. The other should see 「相手の通信が不安定です」 (about 8 s),
+the offline one 「接続が切れました」 (about 12 s), the remaining player wins (about 20 s), and 「もう一度接続」 puts both back
+in the room. This needs the worker with idle detection in `workers/tetris-battle/src/socket.ts`;
+against an older worker only the client-side checks pass.
+
 ## Worker protocol checks
 
 ```bash

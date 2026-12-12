@@ -178,13 +178,16 @@ async function typing(b, c, errs) {
   for (const mode of ['文字数モード', '即終了モード']) for (const lang of ['English', '日本語', '両方']) for (const kind of ['単語', '文章']) combos.push({ mode, lang, kind });
   combos.push({ mode: 'タイムモード', lang: 'English', kind: '単語', time: '30秒' });
   combos.push({ mode: 'タイムモード', lang: '日本語', kind: '文章', time: '30秒' });
+  combos.push({ mode: '文字数モード', lang: 'English', kind: '単語', cat: 'プログラミング用語' });
+  combos.push({ mode: '即終了モード', lang: '日本語', kind: '単語', cat: 'プログラミング用語' });
   for (const k of combos) {
-    const tag = `typing ${k.mode}/${k.lang}/${k.kind}`;
+    const tag = `typing ${k.mode}/${k.lang}/${k.kind}${k.cat ? '/' + k.cat : ''}`;
     await page.goto(BASE + '/games/typing', { waitUntil: 'networkidle' });
     // kind before mode: the 文字数モード description also contains 単語
     await page.getByRole('button', { name: new RegExp(k.lang) }).first().click();
     await page.getByRole('button', { name: new RegExp(k.kind) }).first().click();
     await page.getByRole('button', { name: new RegExp(k.mode) }).first().click();
+    if (k.cat) await page.getByRole('button', { name: k.cat }).click();
     if (k.time) await page.getByRole('button', { name: k.time }).first().click().catch(() => {});
     await page.getByRole('button', { name: 'スタート' }).click();
     await sleep(300);
