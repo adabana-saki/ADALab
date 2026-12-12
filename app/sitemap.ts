@@ -30,6 +30,7 @@ const STATIC_PAGES = [
   { path: '/security', changeFrequency: 'monthly' as const, priority: 0.5 },
   { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.4 },
   { path: '/terms', changeFrequency: 'yearly' as const, priority: 0.4 },
+  { path: '/tokushoho', changeFrequency: 'yearly' as const, priority: 0.3 },
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
