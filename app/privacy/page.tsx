@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: '要約の方法とデータの流れ',
-          content: '1. 端末内AI（初期設定）: Chrome に内蔵された AI（Gemini Nano）がパソコンの中で要約・質問への回答・クイズ作成を行います。\n2. 簡易要約: 端末内AIが使えないパソコンでは、文章から大事な文を抜き出す方式でパソコンの中だけで要約します。\n3. 自分の API キー（任意）: OpenAI / Google Gemini / Anthropic Claude の API キーを設定した場合に限り、要約・質問するページの本文と質問文が、ブラウザからそのサービスへ直接送られます。その場合は各サービスのプライバシーポリシーが適用されます。',
+          content: '1. 端末内AI（初期設定）: Chrome に内蔵された AI（Gemini Nano）がパソコンの中で要約・質問への回答・クイズ作成を行います。\n2. 簡易要約: 端末内AIが使えないパソコンでは、文章から大事な文を抜き出す方式でパソコンの中だけで要約します。\n3. 自分の API キー（任意）: OpenAI / Google Gemini / Anthropic Claude の API キーを設定した場合に限り、要約・質問・クイズ・Ankiカード作成・判例の整理をするページの本文と質問文が、ブラウザからそのサービスへ直接送られます。その場合は各サービスのプライバシーポリシーが適用されます。',
         },
         {
           title: '端末に保存されるもの',
@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'How Summaries Are Made',
-          content: '1. On-device AI (default): Chrome\'s built-in AI (Gemini Nano) runs on your computer for summaries, answers and quizzes.\n2. Basic summary: on computers that cannot run the on-device AI, Sumio picks the most important sentences locally.\n3. Your own API key (optional): only if you add an OpenAI / Google Gemini / Anthropic Claude API key, the page text and your question are sent directly from your browser to that provider, under its privacy policy.',
+          content: '1. On-device AI (default): Chrome\'s built-in AI (Gemini Nano) runs on your computer for summaries, answers and quizzes.\n2. Basic summary: on computers that cannot run the on-device AI, Sumio picks the most important sentences locally.\n3. Your own API key (optional): only if you add an OpenAI / Google Gemini / Anthropic Claude API key, the page text (for summaries, questions, quizzes, Anki cards and case-law outlines) and your question are sent directly from your browser to that provider, under its privacy policy.',
         },
         {
           title: 'Stored on Your Device',
