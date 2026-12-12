@@ -5,7 +5,7 @@ import { isShareableRoomCode } from '@/hooks/battleSocket';
 import { AttackType, OpponentState } from '@/hooks/useTetrisBattle';
 import { TetrisOpponentField } from './TetrisOpponentField';
 import { TetrisGarbageMeter } from './TetrisGarbageMeter';
-import { ArrowLeft, ArrowRight, ArrowDown, RotateCw, RotateCcw, ChevronsDown, Square, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowDown, RotateCw, ChevronsDown, Square, Volume2, VolumeX } from 'lucide-react';
 
 import {
   FIELD_COL,
