@@ -379,7 +379,7 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
   };
 
   return (
-    <div className="flex flex-col items-center gap-4 p-2 sm:p-4">
+    <div className="flex flex-col items-center gap-4 p-2 sm:p-4 w-full min-w-0">
       {/* ヘッダー */}
       <div className="flex items-center justify-between w-full max-w-md bg-gray-800 rounded-lg p-2 sm:p-3">
         {/* 残り地雷数 */}

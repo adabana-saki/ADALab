@@ -86,6 +86,11 @@ const state = async (pg) => {
       const o = await overflow(m);
       check(`${name} ${d}: cells at least 22px`, cb.width >= 22 && cb.height >= 22, `${Math.round(cb.width)}x${Math.round(cb.height)}`);
       check(`${name} ${d}: no page overflow (board scrolls in its container)`, o.ok, o.offenders.join(' | '));
+      const hdr = await m.evaluate(() => {
+        const r = document.querySelector('[data-testid=minesweeper-board-scroll]').getBoundingClientRect();
+        return { left: r.left, right: r.right, w: innerWidth };
+      });
+      check(`${name} ${d}: board viewport stays on screen`, hdr.left >= 0 && hdr.right <= hdr.w, JSON.stringify(hdr));
       await shot(m, `ms-${name}-${d === '上級' ? 'expert' : 'intermediate'}`);
     }
     await mctx.close();
