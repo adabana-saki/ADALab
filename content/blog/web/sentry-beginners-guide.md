@@ -260,4 +260,4 @@ Sentryを導入すると：
 
 ---
 
-質問があれば[X（@ADA_Lab_tech）](https://x.com/ADA_Lab_tech)までどうぞ！
+質問があれば[X（@adasaki_159tech）](https://x.com/adasaki_159tech)までどうぞ！
