@@ -344,3 +344,94 @@ export function getRandomWordsMixed(
   const shuffled = [...words].sort(() => Math.random() - 0.5);
   return shuffled.slice(0, count);
 }
+
+// ===== プログラミング用語 =====
+const PROGRAMMING_EN_TEXTS = [
+  'code', 'bug', 'loop', 'array', 'class', 'const', 'debug', 'fetch', 'float', 'merge',
+  'props', 'query', 'react', 'regex', 'route', 'scope', 'state', 'stack', 'queue', 'token',
+  'async', 'await', 'build', 'cache', 'clone', 'commit', 'deploy', 'docker', 'export', 'import',
+  'lambda', 'method', 'module', 'object', 'package', 'pointer', 'promise', 'return', 'schema', 'server',
+  'string', 'switch', 'syntax', 'thread', 'branch', 'cursor', 'socket', 'vector', 'boolean', 'integer',
+  'function', 'variable', 'constant', 'callback', 'closure', 'compiler', 'database', 'endpoint', 'frontend', 'backend',
+  'iterator', 'pipeline', 'protocol', 'recursion', 'interface', 'parameter', 'prototype', 'algorithm', 'component', 'container',
+  'dependency', 'middleware', 'framework', 'repository', 'kubernetes', 'typescript', 'javascript', 'inheritance', 'polymorphism', 'encapsulation',
+];
+
+const PROGRAMMING_JA: Array<[string, string]> = [
+  ['バグ', 'bagu'],
+  ['コード', 'ko-do'],
+  ['クラス', 'kurasu'],
+  ['ループ', 'ru-pu'],
+  ['サーバー', 'sa-ba-'],
+  ['デバッグ', 'debaggu'],
+  ['コミット', 'komitto'],
+  ['マージ', 'ma-ji'],
+  ['ブランチ', 'buranchi'],
+  ['メソッド', 'mesoddo'],
+  ['エラー', 'era-'],
+  ['テスト', 'tesuto'],
+  ['デプロイ', 'depuroi'],
+  ['キャッシュ', 'kyasshu'],
+  ['クエリ', 'kueri'],
+  ['スタック', 'sutakku'],
+  ['キュー', 'kyu-'],
+  ['ポインタ', 'pointa'],
+  ['コンパイラ', 'konpaira'],
+  ['ライブラリ', 'raiburari'],
+  ['モジュール', 'moju-ru'],
+  ['パッケージ', 'pakke-ji'],
+  ['データベース', 'de-tabe-su'],
+  ['アルゴリズム', 'arugorizumu'],
+  ['フレームワーク', 'fure-muwa-ku'],
+  ['コンポーネント', 'konpo-nento'],
+  ['インターフェース', 'inta-fe-su'],
+  ['リファクタリング', 'rifakutaringu'],
+  ['リポジトリ', 'ripojitori'],
+  ['プルリクエスト', 'pururikuesuto'],
+  ['タイプスクリプト', 'taipusukuriputo'],
+  ['ジャバスクリプト', 'jabasukuriputo'],
+  ['オブジェクト', 'obujekuto'],
+  ['コールバック', 'ko-rubakku'],
+  ['パラメーター', 'parame-ta-'],
+  ['エンドポイント', 'endopointo'],
+];
+
+function difficultyByLength(length: number, easyMax: number, normalMax: number): TypingDifficulty {
+  if (length <= easyMax) return 'easy';
+  if (length <= normalMax) return 'normal';
+  return 'hard';
+}
+
+export const PROGRAMMING_ENGLISH_WORDS: TypingWord[] = PROGRAMMING_EN_TEXTS.map((text) => ({
+  text,
+  language: 'en',
+  difficulty: difficultyByLength(text.length, 5, 8),
+}));
+
+export const PROGRAMMING_JAPANESE_WORDS: TypingWord[] = PROGRAMMING_JA.map(([text, reading]) => ({
+  text,
+  reading,
+  language: 'ja',
+  difficulty: difficultyByLength(reading.length, 5, 9),
+}));
+
+// プログラミング用語モード: 難易度の単語が足りなければ他の難易度からも補う
+export function getRandomProgrammingWords(
+  language: 'en' | 'ja' | 'mixed',
+  difficulty: TypingDifficulty,
+  count: number
+): TypingWord[] {
+  const all =
+    language === 'en'
+      ? PROGRAMMING_ENGLISH_WORDS
+      : language === 'ja'
+        ? PROGRAMMING_JAPANESE_WORDS
+        : [...PROGRAMMING_ENGLISH_WORDS, ...PROGRAMMING_JAPANESE_WORDS];
+  const shuffle = (list: TypingWord[]) => [...list].sort(() => Math.random() - 0.5);
+  const primary = shuffle(all.filter((w) => w.difficulty === difficulty));
+  const rest = shuffle(all.filter((w) => w.difficulty !== difficulty));
+  const result = [...primary, ...rest];
+  // それでも足りなければ繰り返す（時間モードなど）
+  while (result.length < count && all.length > 0) result.push(...shuffle(all));
+  return result.slice(0, count);
+}

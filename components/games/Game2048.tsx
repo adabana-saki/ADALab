@@ -109,17 +109,25 @@ function GridComponent({ grid }: GridComponentProps) {
   const [cellSize, setCellSize] = useState(80);
 
   useEffect(() => {
+    // 盤面自身ではなく親要素の幅に合わせる（自分の幅を測ると初期の 360px のままで、
+    // 幅の狭いスマホで盤面がはみ出していた）
+    const parent = containerRef.current?.parentElement;
+    if (!parent) return;
     const updateSize = () => {
-      if (containerRef.current) {
-        const containerWidth = containerRef.current.offsetWidth;
-        const newCellSize = Math.floor((containerWidth - 40) / 4);
-        setCellSize(Math.min(newCellSize, 100));
-      }
+      const available = parent.clientWidth;
+      if (!available) return;
+      const newCellSize = Math.floor((available - 8 * 5) / 4);
+      setCellSize(Math.max(40, Math.min(newCellSize, 100)));
     };
 
     updateSize();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateSize) : null;
+    ro?.observe(parent);
     window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateSize);
+    };
   }, []);
 
   const gridSize = cellSize * 4 + 8 * 5;
@@ -171,16 +179,16 @@ interface ScoreBoardProps {
 function ScoreBoard({ label, value, isHighlight }: ScoreBoardProps) {
   return (
     <div
-      className={`flex flex-col items-center px-4 py-2 rounded-lg ${
+      className={`flex flex-col items-center px-3 sm:px-4 py-2 rounded-lg min-w-[4.5rem] shrink-0 ${
         isHighlight ? 'bg-primary text-primary-foreground' : 'bg-muted'
       }`}
     >
-      <span className="text-xs uppercase tracking-wide opacity-80">{label}</span>
+      <span className="text-xs uppercase tracking-wide opacity-80 whitespace-nowrap">{label}</span>
       <motion.span
         key={value}
         initial={{ scale: 1.2 }}
         animate={{ scale: 1 }}
-        className="text-xl sm:text-2xl font-bold"
+        className="text-lg sm:text-2xl font-bold tabular-nums whitespace-nowrap"
       >
         {value.toLocaleString()}
       </motion.span>
@@ -394,9 +402,9 @@ export function Game2048() {
 
       {/* ヘッダー */}
       <div className="w-full flex items-center justify-between">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-3xl sm:text-4xl font-bold text-primary">2048</h1>
-          <p className="text-sm text-muted-foreground">矢印キーまたはスワイプで操作</p>
+          <p className="text-xs sm:text-sm text-muted-foreground">矢印キーまたはスワイプで操作</p>
         </div>
         <div className="flex gap-2">
           <ScoreBoard label="スコア" value={score} isHighlight />

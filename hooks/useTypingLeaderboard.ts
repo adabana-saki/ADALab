@@ -214,11 +214,13 @@ export function useTypingLeaderboard(initialMode: TypingMode = 'time', initialLa
   // ランキング入り判定
   const isRankingScore = useCallback(
     (wpm: number): boolean => {
+      // 0 点・読み込み中・ランキングに接続できないときは「ランキング入り」を出さない
+      if (wpm <= 0 || isLoading || error) return false;
       if (leaderboard.length < 10) return true;
       const minWpm = leaderboard[leaderboard.length - 1]?.wpm || 0;
       return wpm > minWpm;
     },
-    [leaderboard]
+    [leaderboard, isLoading, error]
   );
 
   return {

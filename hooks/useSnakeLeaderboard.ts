@@ -185,11 +185,13 @@ export function useSnakeLeaderboard() {
   // ランキング入り判定
   const isRankingScore = useCallback(
     (score: number): boolean => {
+      // 0 点・読み込み中・ランキングに接続できないときは「ランキング入り」を出さない
+      if (score <= 0 || isLoading || error) return false;
       if (leaderboard.length < 10) return true;
       const minScore = leaderboard[leaderboard.length - 1]?.score || 0;
       return score > minScore;
     },
-    [leaderboard]
+    [leaderboard, isLoading, error]
   );
 
   return {

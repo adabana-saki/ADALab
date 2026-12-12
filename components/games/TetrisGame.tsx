@@ -896,7 +896,8 @@ export function TetrisGame() {
     });
 
     const finalScore = finalStats.score;
-    if (isRankingScore(finalScore)) {
+    // ライン 0 のゲーム（ハードドロップ点だけ）はランキング入りにしない
+    if (finalStats.lines > 0 && isRankingScore(finalScore)) {
       setPendingScore({
         score: finalScore,
         lines: finalStats.lines,
@@ -1157,7 +1158,15 @@ export function TetrisGame() {
 
   // キー入力
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (countdown !== null) return;
+    // 入力欄（設定のキー割り当て・ニックネーム）ではゲーム操作をしない
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+    // カウントダウン中も Space / 矢印でページがスクロールしないようにする
+    const isGameKey = e.code === 'Space' || e.code.startsWith('Arrow');
+    if (countdown !== null) {
+      if (isGameKey) e.preventDefault();
+      return;
+    }
 
     if (!isStarted) {
       if (e.code === 'Space') {
@@ -1247,7 +1256,18 @@ export function TetrisGame() {
   }, [isStarted, gameOver, countdown, setPausedState]);
 
   // ゲーム開始（カウントダウン付き）
+  // startGame は BGM 設定などに依存して作り直されるので ref で最新を呼ぶ。
+  // タイマーは保持して、再開始やアンマウント時に解除する。
+  const startGameRef = useRef<() => void>(() => {});
+  const countdownTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const clearCountdownTimers = useCallback(() => {
+    countdownTimersRef.current.forEach(clearTimeout);
+    countdownTimersRef.current = [];
+  }, []);
+  useEffect(() => clearCountdownTimers, [clearCountdownTimers]);
+
   const startGameWithCountdown = useCallback((mode: GameMode) => {
+    clearCountdownTimers();
     setShowModeSelect(false);
     setGameMode(mode);
     gameState.current.mode = mode;
@@ -1257,17 +1277,20 @@ export function TetrisGame() {
     setCountdown(3);
     soundEngine.countdown();
 
-    setTimeout(() => { setCountdown(2); soundEngine.countdown(); }, 1000);
-    setTimeout(() => { setCountdown(1); soundEngine.countdown(); }, 2000);
-    setTimeout(() => {
+    const later = (fn: () => void, ms: number) => {
+      countdownTimersRef.current.push(setTimeout(fn, ms));
+    };
+    later(() => { setCountdown(2); soundEngine.countdown(); }, 1000);
+    later(() => { setCountdown(1); soundEngine.countdown(); }, 2000);
+    later(() => {
       setCountdown(0);
       soundEngine.countdownGo();
-      setTimeout(() => {
-        setCountdown(null);
-        startGame();
-      }, 500);
     }, 3000);
-  }, []);
+    later(() => {
+      setCountdown(null);
+      startGameRef.current();
+    }, 3500);
+  }, [clearCountdownTimers]);
 
   const startGame = useCallback(() => {
     gameState.current.field = initField();
@@ -1304,6 +1327,9 @@ export function TetrisGame() {
 
     if (bgmEnabled && bgmTrack !== 'none') soundEngine.startBgm();
   }, [initField, refillQueue, spawnTetro, draw, bgmEnabled, bgmTrack]);
+  useEffect(() => {
+    startGameRef.current = startGame;
+  }, [startGame]);
 
   // Canvas初期化（タイトル表示）
   useEffect(() => {
@@ -1602,12 +1628,12 @@ export function TetrisGame() {
   return (
     <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6">
       {/* 左サイドパネル */}
-      <div className={`${mobilePlay ? 'hidden' : 'flex'} flex-wrap justify-center lg:flex-col gap-4 order-2 lg:order-1`}>
+      <div className={`${mobilePlay ? 'hidden' : 'flex'} flex-wrap justify-center lg:flex-col gap-4 [&>*]:shrink-0 order-2 lg:order-1`}>
         <div className="bg-card border border-border rounded-lg p-3">
           <div className="text-xs text-muted-foreground tracking-wider mb-2 flex items-center gap-1">
             <Square size={12} />ホールド
           </div>
-          <canvas id="hold-canvas" width={72} height={72} className={`rounded ${!canHold ? 'opacity-40' : ''}`} />
+          <canvas id="hold-canvas" width={72} height={72} className={`rounded w-[72px] h-[72px] ${!canHold ? 'opacity-40' : ''}`} />
         </div>
 
         <div className="bg-card border border-border rounded-lg p-3">
@@ -1858,12 +1884,12 @@ export function TetrisGame() {
       </div>
 
       {/* 右サイドパネル */}
-      <div className={`${mobilePlay ? 'hidden' : 'flex'} flex-wrap justify-center lg:flex-col gap-4 order-3`}>
+      <div className={`${mobilePlay ? 'hidden' : 'flex'} flex-wrap justify-center lg:flex-col gap-4 [&>*]:shrink-0 order-3`}>
         <div className="bg-card border border-border rounded-lg p-3">
           <div className="text-xs text-muted-foreground tracking-wider mb-2">ネクスト</div>
           <div className="flex lg:flex-col gap-2">
             {nextPieces.map((_, index) => (
-              <canvas key={index} id={`next-canvas-${index}`} width={56} height={56} className={`rounded ${index === 0 ? '' : 'opacity-60'}`} />
+              <canvas key={index} id={`next-canvas-${index}`} width={56} height={56} className={`rounded w-14 h-14 ${index === 0 ? '' : 'opacity-60'}`} />
             ))}
           </div>
         </div>

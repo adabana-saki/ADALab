@@ -5,6 +5,7 @@ import {
   TypingWord,
   TypingDifficulty as WordDifficulty,
   getRandomWords,
+  getRandomProgrammingWords,
 } from '@/lib/typing-words-extended';
 import {
   TypingSentence,
@@ -65,6 +66,7 @@ interface UseTypingGameOptions {
   wordCount?: number; // 後方互換性のため残す
   timeLimit?: number; // time モード用（秒）
   sentenceCategory?: SentenceCategory; // 文章モード用カテゴリ
+  wordCategory?: 'general' | 'programming'; // 単語モード用カテゴリ
   onWordComplete?: (correct: boolean) => void;
   onItemComplete?: (correct: boolean) => void;
   onMistake?: () => void;
@@ -91,6 +93,7 @@ export function useTypingGame(options: UseTypingGameOptions) {
     wordCount = MODE_DEFAULTS[mode].wordCount,
     timeLimit = MODE_DEFAULTS[mode].timeLimit,
     sentenceCategory,
+    wordCategory = 'general',
     onWordComplete,
     onItemComplete,
     onMistake,
@@ -128,8 +131,8 @@ export function useTypingGame(options: UseTypingGameOptions) {
 
   // ハイスコアキー生成
   const getHighScoreKey = useCallback(() => {
-    return `${language}-${difficulty}-${mode}-${inputType}`;
-  }, [language, difficulty, mode, inputType]);
+    return `${language}-${difficulty}-${mode}-${inputType}${inputType === 'word' && wordCategory === 'programming' ? '-programming' : ''}`;
+  }, [language, difficulty, mode, inputType, wordCategory]);
 
   // ハイスコア読み込み
   useEffect(() => {
@@ -159,8 +162,11 @@ export function useTypingGame(options: UseTypingGameOptions) {
         difficulty: difficulty as SentenceDifficulty,
       });
     } else {
-      // 単語モード（従来の動作）
-      itemList = getRandomWords(language, difficulty, count);
+      // 単語モード（一般の単語 / プログラミング用語）
+      itemList =
+        wordCategory === 'programming'
+          ? getRandomProgrammingWords(language, difficulty, count)
+          : getRandomWords(language, difficulty, count);
     }
 
     setGameState({
@@ -177,7 +183,7 @@ export function useTypingGame(options: UseTypingGameOptions) {
       mistakes: 0,
     });
     setTimeRemaining(timeLimit);
-  }, [language, difficulty, count, timeLimit, inputType, sentenceCategory]);
+  }, [language, difficulty, count, timeLimit, inputType, sentenceCategory, wordCategory]);
 
   // 初期化
   useEffect(() => {

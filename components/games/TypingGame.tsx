@@ -73,6 +73,7 @@ export function TypingGame() {
   const [mode, setMode] = useState<GameMode>('time');
   const [inputType, setInputType] = useState<InputType>('word');
   const [sentenceCategory, setSentenceCategory] = useState<SentenceCategory | undefined>(undefined);
+  const [wordCategory, setWordCategory] = useState<'general' | 'programming'>('general');
   const [wordCount, setWordCount] = useState(30);
   const [itemCount, setItemCount] = useState(10); // 文章モード用
   const [timeLimit, setTimeLimit] = useState(60);
@@ -151,6 +152,7 @@ export function TypingGame() {
     wordCount: mode === 'word_count' ? wordCount : 100,
     timeLimit: mode === 'time' ? timeLimit : 0,
     sentenceCategory,
+    wordCategory,
     onGameEnd: (finalStats, elapsedSeconds) => {
       recordGameOver(
         finalStats.wpm,
@@ -181,12 +183,20 @@ export function TypingGame() {
     acceptKana: isJapaneseItem,
   });
 
-  // Focus input on start
+  // 開始時: プレイ画面を固定ヘッダーの下に表示し、入力欄はスクロールさせずにフォーカス
+  const playAreaRef = useRef<HTMLDivElement>(null);
+  const focusInput = useCallback(() => {
+    inputRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    if (showSettings) return;
+    playAreaRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [showSettings]);
   useEffect(() => {
     if (!showSettings && inputRef.current && !isFinished) {
-      inputRef.current.focus();
+      focusInput();
     }
-  }, [showSettings, isFinished]);
+  }, [showSettings, isFinished, focusInput]);
 
   // Format time
   const formatTime = (seconds: number) => {
@@ -223,7 +233,7 @@ export function TypingGame() {
     setShowSettings(false);
     resetGame();
     recordGameStart();
-    setTimeout(() => inputRef.current?.focus(), 100);
+    setTimeout(focusInput, 100);
   };
 
   // Reset to settings
@@ -382,6 +392,31 @@ export function TypingGame() {
             </div>
           </div>
 
+          {/* Word Category (単語モード時のみ) */}
+          {inputType === 'word' && (
+            <div>
+              <label className="block text-sm font-medium mb-2">単語の種類</label>
+              <div className="grid grid-cols-2 gap-2">
+                {([
+                  ['general', '一般の単語'],
+                  ['programming', 'プログラミング用語'],
+                ] as const).map(([cat, label]) => (
+                  <button
+                    key={cat}
+                    onClick={() => setWordCategory(cat)}
+                    className={`px-4 py-2 rounded-lg border transition-colors ${
+                      wordCategory === cat
+                        ? 'border-primary bg-primary/10 text-primary'
+                        : 'border-border hover:border-primary/50'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Sentence Category (文章モード時のみ) */}
           {inputType === 'sentence' && (
             <div>
@@ -517,13 +552,14 @@ export function TypingGame() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full max-w-2xl mx-auto p-4">
+    <div ref={playAreaRef} className="flex flex-col items-center gap-4 w-full max-w-2xl mx-auto p-4 scroll-mt-20">
       {/* Header */}
       <div className="w-full flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-primary">Typing</h1>
           <p className="text-sm text-muted-foreground">
             {MODE_INFO[mode].name} / {LANGUAGE_INFO[language].name}
+            {inputType === 'word' && wordCategory === 'programming' && ' / プログラミング用語'}
           </p>
         </div>
         <div className="flex gap-2">
@@ -716,7 +752,7 @@ export function TypingGame() {
                 onClick={() => {
                   resetGame();
                   setShowNicknameInput(false);
-                  setTimeout(() => inputRef.current?.focus(), 100);
+                  setTimeout(focusInput, 100);
                 }}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium"
               >

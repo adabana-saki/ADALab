@@ -129,10 +129,21 @@ export function SnakeGame() {
   }, [gameOver, score, snake.length, achievements, leaderboard, getPlayTimeSeconds]);
 
   // ゲーム開始
+  // 盤面を画面内に表示する（スマホで下端が画面外になるのを防ぐ）
+  const scrollBoardIntoView = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < 64 || rect.bottom > window.innerHeight) {
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }, []);
+
   const startGame = useCallback(() => {
     achievements.recordGameStart();
     originalStartGame();
-  }, [achievements, originalStartGame]);
+    scrollBoardIntoView();
+  }, [achievements, originalStartGame, scrollBoardIntoView]);
 
   // 新しいゲーム
   const newGame = useCallback(() => {
@@ -166,8 +177,10 @@ export function SnakeGame() {
     const updateSize = () => {
       if (containerRef.current) {
         const containerWidth = containerRef.current.offsetWidth;
-        const maxCellSize = Math.floor((containerWidth - 20) / gridSize);
-        setCellSize(Math.min(maxCellSize, 25));
+        // スマホでは盤面全体が画面に収まるよう高さにも合わせる（ヘッダー分を引く）
+        const availableHeight = window.innerHeight - 140;
+        const maxCellSize = Math.floor((Math.min(containerWidth - 20, availableHeight) ) / gridSize);
+        setCellSize(Math.max(10, Math.min(maxCellSize, 25)));
       }
     };
 
@@ -350,18 +363,18 @@ export function SnakeGame() {
 
       {/* ヘッダー */}
       <div className="w-full flex items-center justify-between">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-3xl font-bold text-primary">Snake</h1>
-          <p className="text-sm text-muted-foreground">矢印キーまたはスワイプで操作</p>
+          <p className="text-xs sm:text-sm text-muted-foreground">矢印キーまたはスワイプで操作</p>
         </div>
         <div className="flex gap-2">
-          <div className="flex flex-col items-center px-4 py-2 rounded-lg bg-primary text-primary-foreground">
-            <span className="text-xs uppercase opacity-80">スコア</span>
-            <span className="text-2xl font-bold">{score}</span>
+          <div className="flex flex-col items-center px-3 sm:px-4 py-2 rounded-lg min-w-[4.5rem] shrink-0 bg-primary text-primary-foreground">
+            <span className="text-xs uppercase opacity-80 whitespace-nowrap">スコア</span>
+            <span className="text-xl sm:text-2xl font-bold tabular-nums">{score}</span>
           </div>
-          <div className="flex flex-col items-center px-4 py-2 rounded-lg bg-muted">
-            <span className="text-xs uppercase opacity-80">ベスト</span>
-            <span className="text-2xl font-bold">{highScore}</span>
+          <div className="flex flex-col items-center px-3 sm:px-4 py-2 rounded-lg min-w-[4.5rem] shrink-0 bg-muted">
+            <span className="text-xs uppercase opacity-80 whitespace-nowrap">ベスト</span>
+            <span className="text-xl sm:text-2xl font-bold tabular-nums">{highScore}</span>
           </div>
         </div>
       </div>

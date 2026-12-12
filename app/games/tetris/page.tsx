@@ -45,7 +45,7 @@ export default function TetrisPage() {
       <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 py-4">
         {/* ナビゲーション */}
-        <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
+        <div className="flex items-center justify-between flex-wrap gap-4 mb-3">
           <Link
             href="/games"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -57,22 +57,23 @@ export default function TetrisPage() {
         </div>
 
         {/* ヘッダー */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 text-primary mb-4">
-            <Gamepad2 size={24} />
-            <span className="text-sm font-medium uppercase tracking-wider">ADA Lab Games</span>
-          </div>
-          <h1 className="text-4xl font-bold mb-4">Tetris</h1>
-          <p className="text-muted-foreground max-w-md mx-auto">
+        {/* 盤面が 1 画面に収まるよう見出しはコンパクトに */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-4 text-center">
+          <span className="inline-flex items-center gap-1.5 text-primary text-xs font-medium uppercase tracking-wider">
+            <Gamepad2 size={16} />
+            ADA Lab Games
+          </span>
+          <h1 className="text-3xl font-bold">Tetris</h1>
+          <p className="text-sm text-muted-foreground">
             クラシックなテトリスをブラウザで。ブロックを回転させてラインを消そう！
           </p>
 
           {/* 対戦モードへのリンク */}
           <Link
             href="/games/tetris/battle"
-            className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
           >
-            <Swords className="w-5 h-5" />
+            <Swords className="w-4 h-4" />
             オンライン対戦
           </Link>
         </div>
