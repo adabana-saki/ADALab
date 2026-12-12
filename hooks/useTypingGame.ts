@@ -214,7 +214,7 @@ export function useTypingGame(options: UseTypingGameOptions) {
 
     // WPM = (characters / 5) / minutes
     const wpm = minutes > 0 ? Math.round((correctChars / 5) / minutes) : 0;
-    const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+    const accuracy = totalChars > 0 ? Math.min(100, Math.round((correctChars / totalChars) * 100)) : 100;
 
     return {
       wpm,
@@ -331,7 +331,9 @@ export function useTypingGame(options: UseTypingGameOptions) {
 
       if (shouldComplete) {
         const typedText = input.trim();
-        const newCorrectChars = prev.correctChars + (isCorrect ? targetText.length : 0);
+        // 正解時は実際に打った文字数を数える（日本語はローマ字の綴り方で長さが変わり、
+        // 見本の長さで数えると正確率が 100% を超えていた）
+        const newCorrectChars = prev.correctChars + (isCorrect ? typedText.length : 0);
         const newTotalChars = prev.totalChars + typedText.length;
         const newCorrectItems = prev.correctItems + (isCorrect ? 1 : 0);
         const newMistakes = prev.mistakes + (isCorrect ? 0 : 1);
@@ -462,7 +464,7 @@ export function useTypingGame(options: UseTypingGameOptions) {
     const { correctChars, totalChars, correctItems, mistakes, items, currentItemIndex } = gameState;
 
     const wpm = minutes > 0 ? Math.round((correctChars / 5) / minutes) : 0;
-    const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+    const accuracy = totalChars > 0 ? Math.min(100, Math.round((correctChars / totalChars) * 100)) : 100;
 
     return {
       wpm,
