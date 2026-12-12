@@ -1,5 +1,7 @@
 'use client';
 
+import { EmailLink } from '@/components/ui/EmailLink';
+
 import { PageHeader } from '@/components/design/PageHeader';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
@@ -145,12 +147,9 @@ export default function SecurityPage() {
               <p className="text-sm text-muted-foreground mb-4">
                 {content[language].contactDesc}
               </p>
-              <a
-                href="mailto:info.adalabtech@gmail.com"
-                className="text-neon-cyan hover:text-neon-cyan/80 font-mono"
-              >
+              <EmailLink className="text-neon-cyan hover:text-neon-cyan/80 font-mono">
                 info.adalabtech@gmail.com
-              </a>
+              </EmailLink>
             </motion.div>
           </div>
         </div>
