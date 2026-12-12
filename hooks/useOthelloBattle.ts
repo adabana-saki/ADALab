@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
+import { BATTLE_PING_INTERVAL_MS, closeSocket, resolveMyId } from './battleSocket';
 import type { Board, CellState } from '@/lib/othello-ai';
 
 export interface PlayerInfo {
@@ -76,10 +77,8 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
   }, [gameStatus]);
 
   const cleanup = useCallback(() => {
-    if (wsRef.current) {
-      wsRef.current.close();
-      wsRef.current = null;
-    }
+    closeSocket(wsRef.current);
+    wsRef.current = null;
     if (reconnectTimeoutRef.current) {
       clearTimeout(reconnectTimeoutRef.current);
       reconnectTimeoutRef.current = null;
@@ -100,9 +99,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
           setRoomCode(data.roomCode || null);
           setPlayers(data.players);
           setMyColor(data.yourColor);
-          if (data.players.length > 0) {
-            setMyPlayerId(data.players[data.players.length - 1].id);
-          }
+          setMyPlayerId(resolveMyId(data));
           setGameStatus('waiting');
           break;
 
@@ -171,6 +168,8 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
 
         case 'game_end':
           setGameStatus('finished');
+          // サーバー側では準備状態がリセットされる（通知はない）ので合わせる
+          setPlayers(prev => prev.map(p => ({ ...p, isReady: false })));
           timeSyncRef.current = null;
           setEndReason(typeof data.reason === 'string' ? data.reason : null);
           setWinner({ id: data.winner, nickname: data.winnerNickname });
@@ -214,7 +213,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
           if (ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ type: 'ping' }));
           }
-        }, 30000);
+        }, BATTLE_PING_INTERVAL_MS);
       };
 
       ws.onmessage = handleMessage;

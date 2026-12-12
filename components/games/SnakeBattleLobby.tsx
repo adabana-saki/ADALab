@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
+import { isShareableRoomCode } from '@/hooks/battleSocket';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -376,7 +377,7 @@ export function SnakeBattleLobby() {
 
   // Waiting room
   if (gameStatus === 'waiting') {
-    const otherPlayer = players.find(p => p.nickname !== nickname);
+    const otherPlayer = players.find((p) => p.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
@@ -391,7 +392,7 @@ export function SnakeBattleLobby() {
 
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">対戦部屋</h2>
-            {roomCode && (
+            {isShareableRoomCode(roomCode) && (
               <div className="space-y-2">
                 <p className="text-muted-foreground text-sm">ルームコードを共有してください</p>
                 <div className="flex items-center justify-center gap-2">
@@ -431,9 +432,9 @@ export function SnakeBattleLobby() {
               <h3 className="text-sm font-medium text-muted-foreground">スネークの色を選択</h3>
               <div className="flex flex-wrap gap-2 justify-center">
                 {availableColors.map((color) => {
-                  const myPlayer = players.find(p => p.nickname === nickname);
+                  const myPlayer = players.find((p) => p.id === myPlayerId);
                   const isMyColor = myPlayer?.color === color.hex;
-                  const isOtherPlayerColor = players.some(p => p.nickname !== nickname && p.color === color.hex);
+                  const isOtherPlayerColor = players.some((p) => p.id !== myPlayerId && p.color === color.hex);
 
                   return (
                     <button
@@ -463,7 +464,7 @@ export function SnakeBattleLobby() {
 
             <div className="space-y-2">
               {(() => {
-                const myPlayer = players.find(p => p.nickname === nickname);
+                const myPlayer = players.find((p) => p.id === myPlayerId);
                 return (
                   <div className={`flex items-center justify-between p-3 rounded-lg border ${isReady ? 'bg-green-500/10 border-green-500/30' : 'bg-card border-border'}`}>
                     <div className="flex items-center gap-3">
@@ -576,9 +577,9 @@ export function SnakeBattleLobby() {
 
   // Game finished
   if (gameStatus === 'finished' && winner) {
-    const isWinner = winner.nickname === nickname;
-    const myResult = finalResults.find(r => r.nickname === nickname);
-    const opponentResult = finalResults.find(r => r.nickname !== nickname);
+    const isWinner = winner.id === myPlayerId;
+    const myResult = finalResults.find((r) => r.id === myPlayerId);
+    const opponentResult = finalResults.find((r) => r.id !== myPlayerId);
 
     const reasonText = {
       'opponent_died': '相手がゲームオーバー',

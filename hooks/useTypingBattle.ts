@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
+import { BATTLE_PING_INTERVAL_MS, closeSocket, resolveMyId } from './battleSocket';
 
 // Streak attack types
 export type TypingAttackType = 'blurWord' | 'scrambleWord' | 'addExtraWord' | 'speedUpTimer' | 'hideLetters';
@@ -94,16 +95,19 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const optionsRef = useRef(options);
+  // handleMessage は接続時の版が使われ続けるので、最新のプレイヤー一覧は ref で参照する
+  const playersRef = useRef<PlayerInfo[]>([]);
+  useEffect(() => {
+    playersRef.current = players;
+  }, [players]);
 
   useEffect(() => {
     optionsRef.current = options;
   }, [options]);
 
   const cleanup = useCallback(() => {
-    if (wsRef.current) {
-      wsRef.current.close();
-      wsRef.current = null;
-    }
+    closeSocket(wsRef.current);
+    wsRef.current = null;
     if (reconnectTimeoutRef.current) {
       clearTimeout(reconnectTimeoutRef.current);
       reconnectTimeoutRef.current = null;
@@ -126,10 +130,7 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
           if (data.settings) {
             setSettings(data.settings);
           }
-          // First player in list that matches our ws is us
-          if (data.players.length > 0) {
-            setMyPlayerId(data.players[data.players.length - 1].id);
-          }
+          setMyPlayerId(resolveMyId(data));
           setGameStatus('waiting');
           break;
 
@@ -183,7 +184,7 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
         case 'opponent_progress':
           setOpponent(prev => ({
             id: data.id,
-            nickname: prev?.nickname || players.find(p => p.id === data.id)?.nickname || 'Opponent',
+            nickname: prev?.nickname || playersRef.current.find(p => p.id === data.id)?.nickname || 'Opponent',
             wordIndex: data.wordIndex,
             wpm: data.wpm,
             accuracy: data.accuracy,
@@ -192,7 +193,7 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
           }));
           optionsRef.current.onOpponentProgress?.({
             id: data.id,
-            nickname: players.find(p => p.id === data.id)?.nickname || 'Opponent',
+            nickname: playersRef.current.find(p => p.id === data.id)?.nickname || 'Opponent',
             wordIndex: data.wordIndex,
             wpm: data.wpm,
             accuracy: data.accuracy,
@@ -236,6 +237,8 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
 
         case 'game_end':
           setGameStatus('finished');
+          // サーバー側では準備状態がリセットされる（通知はない）ので合わせる
+          setPlayers(prev => prev.map(p => ({ ...p, isReady: false })));
           setWinner({ id: data.winner, nickname: data.winnerNickname });
           setResults(data.results);
           setActiveAttacks([]);
@@ -255,7 +258,7 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
     } catch (e) {
       console.error('Failed to parse message:', e);
     }
-  }, [players]);
+  }, []);
 
   const connectToRoom = useCallback(async (wsUrl: string, nickname: string, isCreate: boolean, createSettings?: Partial<GameSettings>) => {
     cleanup();
@@ -288,7 +291,7 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
           if (ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ type: 'ping' }));
           }
-        }, 30000);
+        }, BATTLE_PING_INTERVAL_MS);
       };
 
       ws.onmessage = handleMessage;

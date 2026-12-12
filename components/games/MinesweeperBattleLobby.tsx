@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
+import { isShareableRoomCode } from '@/hooks/battleSocket';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -426,7 +427,7 @@ export function MinesweeperBattleLobby() {
 
   // Waiting room
   if (gameStatus === 'waiting') {
-    const otherPlayer = players.find((p) => p.nickname !== nickname);
+    const otherPlayer = players.find((p) => p.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
@@ -441,7 +442,7 @@ export function MinesweeperBattleLobby() {
 
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">対戦部屋</h2>
-            {roomCode && (
+            {isShareableRoomCode(roomCode) && (
               <div className="space-y-2">
                 <p className="text-muted-foreground text-sm">ルームコードを共有してください</p>
                 <div className="flex items-center justify-center gap-2">
@@ -586,7 +587,7 @@ export function MinesweeperBattleLobby() {
 
   // Game finished (in case MinesweeperBattle doesn't handle it)
   if (gameStatus === 'finished' && winner) {
-    const isWinner = winner.nickname === nickname;
+    const isWinner = winner.id === myPlayerId;
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">

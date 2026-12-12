@@ -59,7 +59,7 @@ export function TypingBattle({
   opponentProgress,
   opponentInput,
   winner,
-  myPlayerId: _myPlayerId,
+  myPlayerId,
   onInputUpdate,
   onWordComplete,
   onGameFinished,
@@ -94,6 +94,7 @@ export function TypingBattle({
     const wordList = getWords(settings.language as Language, settings.difficulty as Difficulty);
     const shuffledWords = rng.shuffle([...wordList]).slice(0, settings.wordCount);
 
+    setForceEndCountdown(null);
     setGameState({
       words: shuffledWords,
       currentWordIndex: 0,
@@ -140,25 +141,15 @@ export function TypingBattle({
   }, [gameState.correctChars, gameState.totalChars, gameState.startTime]);
 
   // 相手終了後の強制終了カウントダウン
+  // （以前は forceEndCountdown を依存配列に入れていたため、5 にセットした直後の再実行で
+  //  インターバルが解除され「あと 5 秒...」のまま止まり、対戦が終わらなかった）
+  const forceEndActive = !!opponentProgress?.isFinished && !gameState.isFinished;
   useEffect(() => {
-    // 相手が終了し、自分がまだ終了していない場合
-    if (opponentProgress?.isFinished && !gameState.isFinished && forceEndCountdown === null) {
-      setForceEndCountdown(FORCE_END_COUNTDOWN);
-
-      forceEndTimerRef.current = setInterval(() => {
-        setForceEndCountdown(prev => {
-          if (prev === null || prev <= 1) {
-            // カウントダウン終了 - ゲームを強制終了
-            if (forceEndTimerRef.current) {
-              clearInterval(forceEndTimerRef.current);
-              forceEndTimerRef.current = null;
-            }
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
+    if (!forceEndActive) return;
+    setForceEndCountdown(FORCE_END_COUNTDOWN);
+    forceEndTimerRef.current = setInterval(() => {
+      setForceEndCountdown(prev => (prev === null || prev <= 1 ? 0 : prev - 1));
+    }, 1000);
 
     return () => {
       if (forceEndTimerRef.current) {
@@ -166,7 +157,7 @@ export function TypingBattle({
         forceEndTimerRef.current = null;
       }
     };
-  }, [opponentProgress?.isFinished, gameState.isFinished, forceEndCountdown]);
+  }, [forceEndActive]);
 
   // 強制終了カウントダウンが0になったらゲームを終了
   useEffect(() => {
@@ -220,7 +211,9 @@ export function TypingBattle({
           : 100;
 
         // Send progress to server
-        onWordComplete(nextIndex, isCorrect, currentWpm, currentAccuracy, newCorrectChars, newTotalChars);
+        // サーバーは「完了した単語の番号 + 1」を進捗にするので、完了した単語の番号を送る
+        // （nextIndex を送ると相手側で 1 語先に表示され、最後は 21/20 になっていた）
+        onWordComplete(prev.currentWordIndex, isCorrect, currentWpm, currentAccuracy, newCorrectChars, newTotalChars);
 
         // Check if finished
         if (nextIndex >= prev.words.length) {
@@ -330,9 +323,9 @@ export function TypingBattle({
 
   // Show results if winner is declared
   if (winner) {
-    const isWinner = winner.nickname === nickname;
-    const myResult = results.find(r => r.nickname === nickname);
-    const opponentResult = results.find(r => r.nickname !== nickname);
+    const isWinner = winner.id === myPlayerId;
+    const myResult = results.find((r) => r.id === myPlayerId);
+    const opponentResult = results.find((r) => r.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">

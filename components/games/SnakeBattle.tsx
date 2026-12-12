@@ -208,7 +208,9 @@ export function SnakeBattle({
 
   // 結果表示
   if (winner) {
-    const isWinner = winner.id === myPlayerId;
+    // 同時に倒れて同点のとき、サーバーは reason: 'draw'（勝者なし）を返す
+    const isDraw = endReason === 'draw' || !winner.id;
+    const isWinner = !isDraw && winner.id === myPlayerId;
     const myResult = results.find(r => r.id === myPlayerId);
     const opponentResult = results.find(r => r.id !== myPlayerId);
 
@@ -224,13 +226,13 @@ export function SnakeBattle({
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-lg space-y-6 text-center">
           <div className={`text-6xl ${isWinner ? 'text-yellow-500' : 'text-muted-foreground'}`}>
-            {isWinner ? '🏆' : '😢'}
+            {isDraw ? '🤝' : isWinner ? '🏆' : '😢'}
           </div>
           <div>
             <h2 className={`text-3xl font-bold mb-2 ${isWinner ? 'text-yellow-500' : 'text-foreground'}`}>
-              {isWinner ? 'WIN!' : 'LOSE...'}
+              {isDraw ? 'DRAW' : isWinner ? 'WIN!' : 'LOSE...'}
             </h2>
-            <p className="text-muted-foreground">{reasonText[endReason] || endReason} - 勝者: {winner.nickname}</p>
+            <p className="text-muted-foreground">{isDraw ? '同時にゲームオーバー（同点）' : `${reasonText[endReason] || endReason} - 勝者: ${winner.nickname}`}</p>
           </div>
 
           {myResult && opponentResult && (

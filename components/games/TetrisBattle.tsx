@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { isShareableRoomCode } from '@/hooks/battleSocket';
 import { AttackType, OpponentState } from '@/hooks/useTetrisBattle';
 import { TetrisOpponentField } from './TetrisOpponentField';
 import { TetrisGarbageMeter } from './TetrisGarbageMeter';
@@ -52,6 +53,7 @@ export interface TetrisBattleProps {
   /** 対戦相手のニックネーム（相手の盤面データが届く前の表示用） */
   opponentNickname?: string;
   seed: number;
+  myPlayerId: string | null;
   onLeave: () => void;
   onRematch: () => void;
   sendFieldUpdate: (field: number[][], score: number, lines: number, level: number) => void;
@@ -91,6 +93,7 @@ export function TetrisBattle({
   nickname,
   opponentNickname,
   seed,
+  myPlayerId,
   onLeave,
   onRematch,
   sendFieldUpdate,
@@ -692,6 +695,8 @@ export function TetrisBattle({
     }
   }, [winnerFromServer]);
 
+  const isWinner = !!winnerFromServer && (myPlayerId ? winnerFromServer.id === myPlayerId : winnerFromServer.nickname === nickname);
+
   return (
     <div className="flex flex-col items-center min-h-screen bg-background p-4">
       {/* ヘッダー */}
@@ -704,7 +709,7 @@ export function TetrisBattle({
           退出
         </button>
         <div className="text-sm text-muted-foreground font-mono">
-          {roomCode ? `ルーム ${roomCode}` : ''}
+          {isShareableRoomCode(roomCode) ? `ルーム ${roomCode}` : ''}
         </div>
         <button
           onClick={() => setSoundEnabled(!soundEnabled)}
@@ -714,15 +719,15 @@ export function TetrisBattle({
         </button>
       </div>
 
-      {/* 勝敗表示 */}
+      {/* 勝敗表示（ニックネームが同じでも判定できるよう ID で比較） */}
       {winnerFromServer && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50">
           <div className="text-center space-y-6">
             <div className="text-6xl">
-              {winnerFromServer.nickname === nickname ? '🏆' : '😢'}
+              {isWinner ? '🏆' : '😢'}
             </div>
-            <h2 className={`text-4xl font-bold ${winnerFromServer.nickname === nickname ? 'text-yellow-500' : 'text-foreground'}`}>
-              {winnerFromServer.nickname === nickname ? 'WIN!' : 'LOSE'}
+            <h2 className={`text-4xl font-bold ${isWinner ? 'text-yellow-500' : 'text-foreground'}`}>
+              {isWinner ? 'WIN!' : 'LOSE'}
             </h2>
             <p className="text-muted-foreground">勝者: {winnerFromServer.nickname}</p>
             <div className="space-y-3">

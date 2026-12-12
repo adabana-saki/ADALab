@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
+import { BATTLE_PING_INTERVAL_MS, closeSocket, resolveMyId } from './battleSocket';
 import { Difficulty } from './useMinesweeperGame';
 
 export interface PlayerInfo {
@@ -66,10 +67,8 @@ export function useMinesweeperBattle(options: UseMinesweeperBattleOptions = {}) 
   }, [options]);
 
   const cleanup = useCallback(() => {
-    if (wsRef.current) {
-      wsRef.current.close();
-      wsRef.current = null;
-    }
+    closeSocket(wsRef.current);
+    wsRef.current = null;
     if (reconnectTimeoutRef.current) {
       clearTimeout(reconnectTimeoutRef.current);
       reconnectTimeoutRef.current = null;
@@ -92,9 +91,7 @@ export function useMinesweeperBattle(options: UseMinesweeperBattleOptions = {}) 
           if (data.settings?.difficulty) {
             setDifficulty(data.settings.difficulty);
           }
-          if (data.players.length > 0) {
-            setMyPlayerId(data.players[data.players.length - 1].id);
-          }
+          setMyPlayerId(resolveMyId(data));
           setGameStatus('waiting');
           break;
 
@@ -157,6 +154,8 @@ export function useMinesweeperBattle(options: UseMinesweeperBattleOptions = {}) 
 
         case 'game_end':
           setGameStatus('finished');
+          // サーバー側では準備状態がリセットされる（通知はない）ので合わせる
+          setPlayers(prev => prev.map(p => ({ ...p, isReady: false })));
           setWinner({ id: data.winner, nickname: data.winnerNickname });
           setResults(data.results || []);
           optionsRef.current.onGameEnd?.(data.winner, data.winnerNickname, data.results || []);
@@ -175,7 +174,7 @@ export function useMinesweeperBattle(options: UseMinesweeperBattleOptions = {}) 
     }
   }, []);
 
-  const connectToRoom = useCallback(async (wsUrl: string, nickname: string, isCreate: boolean, createDifficulty?: Difficulty) => {
+  const connectToRoom = useCallback(async (wsUrl: string, nickname: string, isCreate: boolean, createDifficulty?: Difficulty, joinCode?: string) => {
     cleanup();
     setGameStatus('connecting');
     setError(null);
@@ -196,7 +195,7 @@ export function useMinesweeperBattle(options: UseMinesweeperBattleOptions = {}) 
           ws.send(JSON.stringify({
             type: 'join',
             nickname,
-            roomCode: roomCode,
+            roomCode: joinCode ?? roomCode,
           }));
         }
 
@@ -204,7 +203,7 @@ export function useMinesweeperBattle(options: UseMinesweeperBattleOptions = {}) 
           if (ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ type: 'ping' }));
           }
-        }, 30000);
+        }, BATTLE_PING_INTERVAL_MS);
       };
 
       ws.onmessage = handleMessage;
@@ -262,8 +261,13 @@ export function useMinesweeperBattle(options: UseMinesweeperBattleOptions = {}) 
 
       const data = await response.json();
 
+      const upperCode = code.toUpperCase().trim();
       if (data.success && data.wsUrl) {
-        await connectToRoom(data.wsUrl, nickname, false);
+        await connectToRoom(data.wsUrl, nickname, false, undefined, upperCode);
+      } else if (data.error === 'Game already in progress') {
+        // 旧ワーカーは部屋情報に gameStatus を返さず、待機中の部屋でも常にこのエラーになる。
+        // 部屋は存在し空きもあるので直接接続し、可否は部屋側（コード・満員・対戦中の判定）に任せる。
+        await connectToRoom(`/ws/minesweeper/${upperCode}`, nickname, false, undefined, upperCode);
       } else {
         setError(data.error || 'ルーム参加に失敗しました');
       }

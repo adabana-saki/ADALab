@@ -256,7 +256,7 @@ export function MinesweeperBattle({
 
   // Result screen
   if (winner) {
-    const isWinner = winner.nickname === nickname;
+    const isWinner = winner.id === myPlayerId;
     const myResult = results.find((r) => r.id === myPlayerId);
     const opponentResult = results.find((r) => r.id !== myPlayerId);
 
