@@ -124,7 +124,7 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
         case 'opponent_update':
           setOpponent({
             id: data.id,
-            nickname: players.find(p => p.id === data.id)?.nickname || 'Opponent',
+            nickname: players.find(p => p.id === data.id)?.nickname || '相手',
             field: data.field,
             score: data.score,
             lines: data.lines,

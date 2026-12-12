@@ -45,6 +45,9 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
   const [whiteCount, setWhiteCount] = useState(2);
   const [validMoves, setValidMoves] = useState<[number, number][]>([]);
   const [timeRemaining, setTimeRemaining] = useState<number>(600);
+  // サーバーの残り時間（time_update は 30 秒ごと）を基準に、手元で 1 秒ずつ減らす
+  const timeSyncRef = useRef<{ remaining: number; at: number } | null>(null);
+  const [endReason, setEndReason] = useState<string | null>(null);
   const [winner, setWinner] = useState<{ id: string | null; nickname: string | null } | null>(null);
   const [results, setResults] = useState<GameResult[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +62,18 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
   useEffect(() => {
     optionsRef.current = options;
   }, [options]);
+
+  // 対局中の残り時間を手元で更新
+  useEffect(() => {
+    if (gameStatus !== 'playing') return;
+    const timer = setInterval(() => {
+      const sync = timeSyncRef.current;
+      if (!sync) return;
+      const elapsed = Math.floor((Date.now() - sync.at) / 1000);
+      setTimeRemaining(Math.max(0, sync.remaining - elapsed));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [gameStatus]);
 
   const cleanup = useCallback(() => {
     if (wsRef.current) {
@@ -115,6 +130,12 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
         case 'game_start':
           setCountdown(null);
           setGameStatus('playing');
+          setEndReason(null);
+          timeSyncRef.current = {
+            remaining: typeof data.timeRemaining === 'number' ? data.timeRemaining : 600,
+            at: Date.now(),
+          };
+          setTimeRemaining(timeSyncRef.current.remaining);
           setBoard(data.board);
           setMyColor(data.yourColor);
           setCurrentPlayer(data.currentPlayer);
@@ -143,12 +164,15 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
           break;
 
         case 'time_update':
+          timeSyncRef.current = { remaining: data.remaining, at: Date.now() };
           setTimeRemaining(data.remaining);
           optionsRef.current.onTimeUpdate?.(data.remaining);
           break;
 
         case 'game_end':
           setGameStatus('finished');
+          timeSyncRef.current = null;
+          setEndReason(typeof data.reason === 'string' ? data.reason : null);
           setWinner({ id: data.winner, nickname: data.winnerNickname });
           setResults(data.results || []);
           setBlackCount(data.blackCount);
@@ -371,6 +395,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
     whiteCount,
     validMoves,
     timeRemaining,
+    endReason,
     winner,
     results,
     error,

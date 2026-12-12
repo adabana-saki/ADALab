@@ -25,6 +25,8 @@ const PREVIEW_BLOCK_SIZE = 14;
 // レベル速度
 const LEVEL_SPEEDS = [800, 720, 640, 560, 480, 400, 320, 240, 160, 100, 80, 60, 50, 40, 30];
 
+const EMPTY_OPPONENT_FIELD: number[][] = Array.from({ length: FIELD_ROW }, () => Array(FIELD_COL).fill(0));
+
 // カラー
 const COLORS = [
   '#1a1a2e', '#06b6d4', '#f97316', '#3b82f6', '#a855f7', '#eab308', '#ef4444', '#22c55e', '#6b7280'
@@ -44,7 +46,11 @@ const ATTACK_TABLE: Record<string, number> = {
 
 export interface TetrisBattleProps {
   roomId: string;
+  /** 表示用のルームコード（6 桁） */
+  roomCode?: string | null;
   nickname: string;
+  /** 対戦相手のニックネーム（相手の盤面データが届く前の表示用） */
+  opponentNickname?: string;
   seed: number;
   onLeave: () => void;
   onRematch: () => void;
@@ -80,8 +86,10 @@ function generateBag(random: () => number): number[] {
 }
 
 export function TetrisBattle({
-  roomId,
+  roomId: _roomId,
+  roomCode,
   nickname,
+  opponentNickname,
   seed,
   onLeave,
   onRematch,
@@ -695,8 +703,8 @@ export function TetrisBattle({
           <ArrowLeft className="w-4 h-4" />
           退出
         </button>
-        <div className="text-sm text-muted-foreground">
-          Room: {roomId.slice(0, 8)}...
+        <div className="text-sm text-muted-foreground font-mono">
+          {roomCode ? `ルーム ${roomCode}` : ''}
         </div>
         <button
           onClick={() => setSoundEnabled(!soundEnabled)}
@@ -816,9 +824,16 @@ export function TetrisBattle({
               scale={0.7}
             />
           ) : (
-            <div className="flex items-center justify-center w-48 h-80 border-2 border-dashed border-border rounded-lg">
-              <span className="text-muted-foreground">相手を待っています...</span>
-            </div>
+            // 対戦中で相手の盤面がまだ届いていないときは空の盤面を表示
+            <TetrisOpponentField
+              field={EMPTY_OPPONENT_FIELD}
+              nickname={opponentNickname || '相手'}
+              score={0}
+              lines={0}
+              level={1}
+              isAlive={opponentAliveFromServer}
+              scale={0.7}
+            />
           )}
         </div>
       </div>

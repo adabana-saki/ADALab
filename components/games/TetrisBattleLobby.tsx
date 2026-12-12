@@ -556,7 +556,9 @@ export function TetrisBattleLobby() {
     return (
       <TetrisBattle
         roomId={roomId || 'unknown'}
+        roomCode={roomCode}
         nickname={nickname}
+        opponentNickname={players.find((p) => p.nickname !== nickname)?.nickname}
         seed={gameSeed}
         onLeave={handleBack}
         onRematch={handleRematch}

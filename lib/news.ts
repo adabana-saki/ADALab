@@ -47,7 +47,7 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
       date: '2026-03-03',
       type: 'announcement',
       title: 'ミニゲーム「リバーシ」を公開しました',
-      content: 'AIと対戦できるリバーシ（オセロ）ゲームを公開しました。かんたん・ふつう・むずかしいの3つの難易度に加え、実績システムやオンライン対戦機能も搭載しています。',
+      content: 'AIと対戦できるリバーシゲームを公開しました。かんたん・ふつう・むずかしいの3つの難易度に加え、実績システムやオンライン対戦機能も搭載しています。',
     },
     {
       date: '2026-01-18',
@@ -139,7 +139,7 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
       date: '2026-03-03',
       type: 'announcement',
       title: 'Mini Game "Reversi" Released',
-      content: 'We have released a Reversi (Othello) game where you can play against AI. Features 3 difficulty levels (Easy, Normal, Hard), achievement system, and online battle mode.',
+      content: 'We have released a Reversi game where you can play against AI. Features 3 difficulty levels (Easy, Normal, Hard), achievement system, and online battle mode.',
     },
     {
       date: '2026-01-18',

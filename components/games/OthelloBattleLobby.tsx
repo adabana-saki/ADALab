@@ -46,6 +46,7 @@ export function OthelloBattleLobby() {
     whiteCount,
     validMoves,
     timeRemaining,
+    endReason,
     winner,
     error,
     myPlayerId,
@@ -156,7 +157,7 @@ export function OthelloBattleLobby() {
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-foreground mb-2">Othello Battle</h1>
+            <h1 className="text-3xl font-bold text-foreground mb-2">リバーシ対戦</h1>
             <p className="text-muted-foreground">オンライン対戦モード</p>
           </div>
 
@@ -500,6 +501,7 @@ export function OthelloBattleLobby() {
         whiteCount={whiteCount}
         validMoves={validMoves}
         timeRemaining={timeRemaining}
+        endReason={endReason}
         lastMove={lastMove}
         winner={winner}
         myPlayerId={myPlayerId}
