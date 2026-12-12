@@ -335,6 +335,18 @@ class SoundEngine {
 
 const soundEngine = new SoundEngine();
 
+// ハイスコアを保存（ライン消去時だけでなく、ハードドロップ等の得点で終わった場合も）
+function saveHighScore(stats: { score: number; highScore: number }): void {
+  if (stats.score > stats.highScore) {
+    stats.highScore = stats.score;
+    try {
+      localStorage.setItem('tetris-highscore-v2', stats.score.toString());
+    } catch {
+      // ignore
+    }
+  }
+}
+
 export function TetrisGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [stats, setStats] = useState<GameStats>({
@@ -810,6 +822,7 @@ export function TetrisGame() {
 
       // スプリントモードクリア判定
       if (mode === 'sprint' && stats.lines >= SPRINT_LINES) {
+        saveHighScore(stats);
         gameState.current.gameOver = true;
         setGameOver(true);
         setGameComplete(true);
@@ -855,6 +868,8 @@ export function TetrisGame() {
     soundEngine.stopBgm();
 
     const finalStats = gameState.current.stats;
+    saveHighScore(finalStats);
+    setStats({ ...finalStats });
 
     // ゲーム統計を更新
     updateStats({
@@ -1371,6 +1386,8 @@ export function TetrisGame() {
       if (gameState.current.mode === 'timeAttack') {
         const elapsedSeconds = Math.floor(elapsed / 1000);
         if (elapsedSeconds >= TIME_ATTACK_DURATION) {
+          saveHighScore(gameState.current.stats);
+          setStats({ ...gameState.current.stats });
           gameState.current.gameOver = true;
           setGameOver(true);
           setGameComplete(true);
