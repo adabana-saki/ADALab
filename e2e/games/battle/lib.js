@@ -28,7 +28,9 @@ async function fillName(page) {
     await sleep(300);
     if ((await input.inputValue()) === page.qaName && (await page.locator('button', { hasText: /部屋を作る/ }).first().isEnabled())) return;
   }
-  throw new Error('nickname could not be filled');
+  const btnState = await page.locator('button', { hasText: /部屋を作る/ }).first().isEnabled().catch((e) => 'missing: ' + e.message.split('\n')[0]);
+  const body = (await page.evaluate(() => (document.querySelector('main') || document.body).innerText).catch(() => '')).slice(0, 300).replace(/\s+/g, ' ');
+  throw new Error(`nickname could not be filled (value=${JSON.stringify(await input.inputValue().catch(() => null))}, create button enabled=${btnState}): ${body}`);
 }
 
 const text = (p) => p.evaluate(() => (document.querySelector('main') || document.body).innerText);
