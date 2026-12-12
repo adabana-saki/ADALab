@@ -10,7 +10,7 @@ import { getLatestNews, type NewsType } from '@/lib/news';
 const newsTypeConfig: Record<NewsType, { icon: typeof Megaphone; color: string; bgColor: string; label: Record<'ja' | 'en', string> }> = {
   announcement: {
     icon: Megaphone,
-    color: 'text-primary',
+    color: 'text-muted-foreground',
     bgColor: 'bg-neon-cyan/20',
     label: { ja: 'お知らせ', en: 'Announcement' }
   },

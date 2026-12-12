@@ -50,7 +50,7 @@ export function GamesHighlight() {
         <div className="-mt-4 mb-8 flex items-center justify-between gap-4">
           <Link
             href="/games"
-            className="group inline-flex items-center gap-3 font-mono text-sm  uppercase tracking-[0.06em] hover:text-primary"
+            className="group inline-flex items-center gap-3 text-sm font-semibold hover:text-primary"
           >
             全 {GAMES.length} 本を見る
             <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

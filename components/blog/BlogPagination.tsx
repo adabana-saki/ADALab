@@ -84,12 +84,12 @@ export function BlogPagination({
       aria-label="ページネーション"
     >
       {/* メインページネーション */}
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
         {/* 最初へ */}
         <button
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+          className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
           aria-label="最初のページへ"
         >
           <ChevronsLeft className="w-4 h-4" />
@@ -149,7 +149,7 @@ export function BlogPagination({
         <button
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+          className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
           aria-label="最後のページへ"
         >
           <ChevronsRight className="w-4 h-4" />

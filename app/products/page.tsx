@@ -134,14 +134,22 @@ const productsData = {
 };
 
 // 公開状況（トップの「ステータスは正直に書いています」と一致させる）
-const productStatus: Record<string, 'live' | 'dev'> = {
+// 公開状況（トップの一覧・会社概要と同じ表記にそろえる）
+type Status = 'live' | 'beta' | 'review' | 'dev';
+const productStatus: Record<string, Status> = {
   adalabstudy: 'live',
-  'adalab-shield': 'dev',
-  sumio: 'dev',
+  'adalab-shield': 'beta',
+  sumio: 'review',
   rem: 'dev',
   navi: 'dev',
   qraft: 'live',
   puzzme: 'live',
+};
+const statusDot: Record<Status, string> = {
+  live: 'bg-emerald-400',
+  beta: 'bg-sky-400',
+  review: 'bg-amber-400',
+  dev: 'bg-foreground/40',
 };
 
 export default function ProductsPage() {
@@ -150,47 +158,57 @@ export default function ProductsPage() {
 
   const content = {
     ja: {
-      subtitle: '自分が困ったから作ったものたち。今すぐ使えるものと、開発中のものを正直に分けています。',
+      subtitle: 'ADA Lab が自分たちで開発・公開しているサービスです。今すぐ使えるものと、開発中のものを正直に分けています。',
       live: '公開中',
+      beta: 'GitHub で公開中（v0.2）',
+      review: 'ストア審査中',
       dev: '開発中',
       liveHead: '今すぐ使える',
-      devHead: '開発中',
+      devHead: '準備中・開発中',
       open: 'サイトを開く',
       details: '詳細を見る',
     },
     en: {
-      subtitle: 'Things built because I needed them. Honestly split into what you can use today and what is still in progress.',
+      subtitle: 'Services ADA Lab builds and runs itself. Honestly split into what you can use today and what is still in progress.',
       live: 'Live',
+      beta: 'On GitHub (v0.2)',
+      review: 'In store review',
       dev: 'In development',
       liveHead: 'Available now',
-      devHead: 'In development',
+      devHead: 'Coming soon',
       open: 'Open site',
       details: 'View details',
     },
   };
   const t = content[language];
-  const live = products.filter((p) => productStatus[p.slug] === 'live');
-  const dev = products.filter((p) => productStatus[p.slug] !== 'live');
+  const live = products.filter((p) => productStatus[p.slug] === 'live' || productStatus[p.slug] === 'beta');
+  const dev = products.filter((p) => productStatus[p.slug] === 'review' || productStatus[p.slug] === 'dev');
 
   const Row = ({ product, n }: { product: (typeof products)[number]; n: number }) => {
-    const isLive = productStatus[product.slug] === 'live';
+    const status = productStatus[product.slug];
     const cls =
-      'group grid grid-cols-[auto_1fr] gap-x-5 gap-y-5 border-t border-foreground/15 py-8 md:grid-cols-12 md:gap-x-8 md:py-12 focus-visible:outline-none focus-visible:bg-foreground/5';
+      'group grid grid-cols-1 gap-y-5 border-t border-foreground/15 py-8 md:grid-cols-12 md:gap-x-8 md:py-12 focus-visible:outline-none focus-visible:bg-foreground/5';
     const inner = (
       <>
-        <span className="font-grotesk text-sm text-muted-foreground md:col-span-1 md:pt-3">{String(n).padStart(2, '0')}</span>
+        <span className="hidden font-mono text-sm text-muted-foreground md:block md:col-span-1 md:pt-3">{String(n).padStart(2, '0')}</span>
         <div className="min-w-0 md:col-span-5">
           <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.06em]">
-            <span className={`inline-block h-2 w-2 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
-            <span className="text-muted-foreground">{isLive ? t.live : t.dev}</span>
+            <span className={`inline-block h-2 w-2 rounded-full ${statusDot[status]}`} />
+            <span className="text-foreground/80">{t[status]}</span>
+            <span className="font-mono text-muted-foreground md:hidden">/ {String(n).padStart(2, '0')}</span>
           </div>
+          <div className="flex items-start justify-between gap-4">
           <h2 className="mt-3 font-grotesk text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] transition-[color,transform] duration-500 md:group-hover:translate-x-3 group-hover:text-primary">
             {product.name}
           </h2>
+            <span className="relative mt-3 h-14 w-14 shrink-0 overflow-hidden rounded-xl md:hidden">
+              <Image src={product.image} alt="" fill sizes="56px" className="object-cover" />
+            </span>
+          </div>
           <p className="mt-3 text-base md:text-lg font-medium">{product.tagline}</p>
         </div>
-        <div className="col-span-2 md:col-span-4 md:pt-3">
-          <p className="leading-relaxed text-muted-foreground">{product.description}</p>
+        <div className="md:col-span-4 md:pt-3">
+          <p className="leading-[1.9] text-foreground/80">{product.description}</p>
           <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
             {product.features.map((f) => (
               <li key={f} className="text-foreground/80">— {f}</li>
@@ -201,7 +219,7 @@ export default function ProductsPage() {
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
         </div>
-        <div className="col-span-2 md:col-span-2 md:pt-2">
+        <div className="hidden md:block md:col-span-2 md:pt-2">
           <div className="relative aspect-square w-24 overflow-hidden rounded-2xl md:w-full transition-transform duration-500 group-hover:scale-[1.04]">
             <Image src={product.image} alt="" fill sizes="(min-width: 768px) 15vw, 96px" className="object-cover" />
           </div>
@@ -240,8 +258,8 @@ export default function ProductsPage() {
           sub={t.subtitle}
           meta={[
             { value: products.length, label: language === 'ja' ? 'Total' : 'Total' },
-            { value: live.length, label: 'Live' },
-            { value: dev.length, label: 'In dev' },
+            { value: products.filter((p) => productStatus[p.slug] === 'live').length, label: 'Live' },
+            { value: products.filter((p) => productStatus[p.slug] !== 'live').length, label: 'Coming' },
           ]}
         />
         <div className="container mx-auto px-4">

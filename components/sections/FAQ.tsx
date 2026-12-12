@@ -128,7 +128,7 @@ function FAQItem({ faq, index }: FAQItemProps) {
         aria-expanded={isOpen}
       >
         <span className="font-mono text-sm text-primary w-8 shrink-0">Q{index + 1}</span>
-        <span className="flex-1 text-lg md:text-xl font-bold leading-snug transition-colors group-hover:text-primary">{faq.question}</span>
+        <span className="flex-1 text-lg md:text-xl font-bold leading-snug [word-break:auto-phrase] transition-colors group-hover:text-primary">{faq.question}</span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3 }}
@@ -173,7 +173,7 @@ export function FAQ() {
         <SectionHeading index="06" en="FAQ" label={'よくある質問'} sub={content.subtitle} />
 
         {/* FAQ List */}
-        <div className="max-w-5xl">
+        <div>
           {faqs.map((faq, index) => (
             <FAQItem key={faq.id} faq={faq} index={index} />
           ))}

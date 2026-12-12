@@ -30,7 +30,8 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
     // ```で囲まれた部分を一時的に削除
     const contentWithoutCodeBlocks = content.replace(/```[\s\S]*?```/g, '');
 
-    const headingRegex = /^(#{1,3})\s+(.+)$/gm;
+    // H1 は記事タイトルと重複するので目次には入れない
+    const headingRegex = /^(#{2,3})\s+(.+)$/gm;
     let match;
 
     while ((match = headingRegex.exec(contentWithoutCodeBlocks)) !== null) {

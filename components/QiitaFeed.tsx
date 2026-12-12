@@ -153,7 +153,7 @@ export function QiitaFeed() {
         href="https://qiita.com/adabana-saki"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-5 inline-flex items-center gap-2 self-start text-sm font-semibold hover:text-primary transition-colors"
+        className="mt-6 inline-flex items-center gap-3 self-start rounded-full border border-foreground/30 px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
       >
         {content[language].viewAll} →
       </a>

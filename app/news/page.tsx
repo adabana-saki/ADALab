@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 import { getAllNews, type NewsType } from '@/lib/news';
 
 const typeText: Record<NewsType, string> = {
-  announcement: 'text-primary',
+  announcement: 'text-muted-foreground',
   maintenance: 'text-yellow-400',
   important: 'text-red-400',
   info: 'text-sky-400',

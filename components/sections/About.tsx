@@ -48,7 +48,7 @@ const rulesData = {
 // サイトに嘘の数字を置かないため、実際に稼働している事実だけを表示
 const stats = [
   // 公開中: adalab focus / adalab shield / QRaft / PuzzMe / BoolShoot（ゲーム一覧の各ゲームは除く）
-  { value: 5, suffix: '', label: 'Live' },
+  { value: 3, suffix: '', label: 'Live' },
   { value: 2025, suffix: '', label: 'Since' },
   { value: 1, suffix: '', label: 'Developer' },
 ];

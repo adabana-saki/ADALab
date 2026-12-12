@@ -82,7 +82,7 @@ const games: GameCard[] = [
 ];
 
 const cardClassName =
-  'group relative bg-card border border-foreground/10 rounded-2xl overflow-hidden hover:border-foreground/40 transition-all duration-500 hover:-translate-y-1';
+  'group relative flex h-full flex-col bg-card border border-foreground/10 rounded-2xl overflow-hidden hover:border-foreground/40 transition-all duration-500 hover:-translate-y-1';
 
 export default function GamesPage() {
   return (
@@ -111,14 +111,14 @@ export default function GamesPage() {
                 </div>
 
                 {/* コンテンツ */}
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-5">
                   <h2 className="mb-2 font-grotesk text-2xl font-bold tracking-tight transition-colors group-hover:text-primary">
                     {game.title}
                   </h2>
-                  <p className="mb-4 text-sm text-muted-foreground">
+                  <p className="mb-4 text-[15px] leading-[1.8] text-foreground/75">
                     {game.description}
                   </p>
-                  <div className="flex items-center gap-2 text-sm font-medium text-primary">
+                  <div className="mt-auto flex items-center gap-2 pt-2 text-sm font-semibold text-foreground transition-colors group-hover:text-primary">
                     <Play size={16} />
                     プレイする
                     {game.externalUrl && (

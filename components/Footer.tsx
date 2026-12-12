@@ -13,6 +13,8 @@ const footerLinksData = {
       { name: 'adalab focus', href: 'https://study.adalabtech.com' },
       { name: 'adalab shield', href: '/products/adalab-shield' },
       { name: 'QRaft', href: '/products/qraft' },
+      { name: 'Sumio', href: '/products/sumio' },
+      { name: 'PuzzMe', href: 'https://puzzme.adalabtech.com' },
       { name: 'ゲーム', href: '/games' },
     ],
     en: [
@@ -20,6 +22,8 @@ const footerLinksData = {
       { name: 'adalab focus', href: 'https://study.adalabtech.com' },
       { name: 'adalab shield', href: '/products/adalab-shield' },
       { name: 'QRaft', href: '/products/qraft' },
+      { name: 'Sumio', href: '/products/sumio' },
+      { name: 'PuzzMe', href: 'https://puzzme.adalabtech.com' },
       { name: 'Games', href: '/games' },
     ],
   },
@@ -97,7 +101,7 @@ export function Footer() {
             transition={{ duration: 0.6 }}
             className="col-span-2 md:col-span-1"
           >
-            <h3 className="text-2xl font-bold gradient-text mb-4">ADA Lab</h3>
+            <p className="logo-text text-2xl mb-4">ADA<span className="text-primary">.</span>LAB</p>
             <p className="text-muted-foreground text-sm mb-4">
               {content[language].description}
             </p>
@@ -175,16 +179,17 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
+            className="col-span-2 md:col-span-1"
           >
             <h4 className="font-semibold mb-4">{content[language].connect}</h4>
-            <div className="flex flex-wrap gap-3 mb-4">
+            <div className="flex gap-2 mb-4">
               {footerLinksData.social.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
                   target={social.href.startsWith('http') ? '_blank' : undefined}
                   rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="w-11 h-11 rounded-full border border-foreground/20 hover:border-foreground flex items-center justify-center transition-colors group"
+                  className="w-10 h-10 shrink-0 rounded-full border border-foreground/20 hover:border-foreground flex items-center justify-center transition-colors group"
                   aria-label={social.name}
                 >
                   <social.icon
@@ -194,7 +199,7 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <p className="text-muted-foreground text-sm mb-3 break-all">
+            <p className="text-muted-foreground text-sm mb-3 whitespace-nowrap">
               info.adalabtech@gmail.com
             </p>
             <a

@@ -83,7 +83,7 @@ export default function FAQPage() {
       <div className="min-h-screen bg-background">
         <PageHeader eyebrow="Help" en="FAQ" label={t.title} sub={t.subtitle} />
 
-        <div className="container mx-auto px-4 pt-12 pb-16 max-w-4xl">
+        <div className="container mx-auto px-4 pt-12 pb-24">
 
 
         {/* FAQ Accordion */}
@@ -99,7 +99,7 @@ export default function FAQPage() {
                 className="group w-full py-6 md:py-7 flex items-center gap-5 text-left"
               >
                 <span className="font-mono text-sm text-primary w-8 shrink-0">Q{index + 1}</span>
-                <span className="flex-1 text-lg md:text-xl font-bold leading-snug transition-colors group-hover:text-primary">{faq.question}</span>
+                <span className="flex-1 text-lg md:text-xl font-bold leading-snug [word-break:auto-phrase] transition-colors group-hover:text-primary">{faq.question}</span>
                 <motion.div
                   animate={{ rotate: openIndex === index ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
@@ -128,18 +128,20 @@ export default function FAQPage() {
         </div>
 
         {/* CTA Section */}
-        <div className="mt-16 rounded-2xl border border-foreground/15 bg-card p-8 md:p-10">
+        <div className="mt-16 flex flex-col gap-6 border-t border-foreground/15 pt-8 md:flex-row md:items-end md:justify-between">
+          <div>
           <h2 className="text-2xl md:text-3xl font-bold mb-3">
             {language === 'ja' ? 'その他のご質問はこちら' : 'Have More Questions?'}
           </h2>
-          <p className="text-muted-foreground mb-6">
+          <p className="text-foreground/80">
             {language === 'ja'
               ? 'お気軽にお問い合わせください。返信までに数日いただくことがあります。'
               : 'Feel free to reach out. Replies may take a few days.'}
           </p>
+          </div>
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-foreground px-7 py-3.5 font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             {language === 'ja' ? 'お問い合わせ' : 'Contact Us'}
           </Link>

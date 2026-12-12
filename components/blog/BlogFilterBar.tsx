@@ -98,7 +98,7 @@ export function BlogFilterBar({
       <div className="flex flex-col lg:flex-row gap-3">
         {/* 検索入力 */}
         <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
           <input
             type="text"
             placeholder="記事を検索..."

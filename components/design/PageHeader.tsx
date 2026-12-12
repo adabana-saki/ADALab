@@ -46,7 +46,7 @@ export function PageHeader({ eyebrow = 'Index', en, label, sub, meta, children, 
             <span className="md:col-span-6" />
           )}
           {meta && meta.length > 0 ? (
-            <dl className="md:col-span-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
+            <dl className="md:col-span-6 grid grid-cols-3 gap-4 sm:gap-6 sm:grid-cols-4">
               {meta.map((m) => (
                 <div key={m.label} className="border-l border-foreground/15 pl-4">
                   <dd className="font-grotesk text-3xl md:text-4xl font-semibold tracking-[-0.03em] tabular-nums">{m.value}</dd>

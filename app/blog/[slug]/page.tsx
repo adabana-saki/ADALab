@@ -1,5 +1,6 @@
 import { getPostBySlug, getAllSlugs, getAllPosts, getSeriesForPost } from '@/lib/blog';
 import { MDXContent } from '@/components/blog/MDXContent';
+import { JaPhrase } from '@/components/design/JaPhrase';
 import { TableOfContents } from '@/components/blog/TableOfContents';
 import { ShareButtons } from '@/components/blog/ShareButtons';
 import { RelatedPosts } from '@/components/blog/RelatedPosts';
@@ -112,14 +113,14 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             <h1 className="mt-8 md:mt-12 max-w-6xl text-[clamp(2rem,5.2vw,4.75rem)] font-bold leading-[1.12] tracking-[-0.025em]">
-              {post.title}
+              <JaPhrase text={post.title} />
             </h1>
 
             <div className="mt-10 grid gap-8 border-b border-foreground/15 pb-8 md:grid-cols-12 md:pb-10">
               <p className="md:col-span-7 text-base md:text-lg leading-relaxed text-muted-foreground">
                 {post.description}
               </p>
-              <dl className="md:col-span-5 grid grid-cols-[auto_auto_1fr] gap-x-6 gap-y-4 self-end">
+              <dl className="md:col-span-5 grid grid-cols-2 sm:grid-cols-[auto_auto_1fr] gap-x-6 gap-y-4 self-end">
                 <div className="border-l border-foreground/15 pl-4">
                   <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Date</dt>
                   <dd className="mt-1 whitespace-nowrap font-grotesk text-sm md:text-base font-semibold"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date.replaceAll('-', '.')}</dd>
@@ -128,9 +129,9 @@ export default async function BlogPostPage({ params }: Props) {
                   <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Read</dt>
                   <dd className="mt-1 whitespace-nowrap font-grotesk text-sm md:text-base font-semibold"><Clock size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.readingTime}</dd>
                 </div>
-                <div className="border-l border-foreground/15 pl-4">
+                <div className="col-span-2 sm:col-span-1 border-l border-foreground/15 pl-4">
                   <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Author</dt>
-                  <dd className="mt-1 font-grotesk text-sm md:text-base font-semibold"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.author || 'Adabana Saki'}</dd>
+                  <dd className="mt-1 whitespace-nowrap font-grotesk text-sm md:text-base font-semibold"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.author || 'Adabana Saki'}</dd>
                 </div>
               </dl>
             </div>

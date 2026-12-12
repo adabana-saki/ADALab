@@ -90,8 +90,8 @@ export default function CompanyInfoPage() {
         <dl className="mb-16 border-b border-foreground/15">
           {t.info.map((item) => (
             <div key={item.label} className="grid gap-1 border-t border-foreground/15 py-5 md:grid-cols-12 md:gap-8">
-              <dt className="font-mono text-sm text-muted-foreground md:col-span-3">{item.label}</dt>
-              <dd className="text-lg font-semibold break-all md:col-span-9">{item.value}</dd>
+              <dt className="font-mono text-sm text-muted-foreground md:col-span-4">{item.label}</dt>
+              <dd className="text-lg font-semibold break-all md:col-span-8">{item.value}</dd>
             </div>
           ))}
         </dl>
