@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { acceptSocket } from './socket';
 
 // Streak attack types
 export type TypingAttackType = 'blurWord' | 'scrambleWord' | 'addExtraWord' | 'speedUpTimer' | 'hideLetters';
@@ -63,7 +64,7 @@ export type TypingClientMessage =
 
 // Server -> Client messages
 export type TypingServerMessage =
-  | { type: 'room_joined'; roomId: string; roomCode?: string; players: { id: string; nickname: string; isReady: boolean }[]; settings: { wordCount: number; language: string; difficulty: string } }
+  | { type: 'room_joined'; roomId: string; roomCode?: string; yourId?: string; players: { id: string; nickname: string; isReady: boolean }[]; settings: { wordCount: number; language: string; difficulty: string } }
   | { type: 'player_joined'; id: string; nickname: string }
   | { type: 'player_left'; id: string; nickname: string }
   | { type: 'player_ready'; id: string; isReady: boolean }
@@ -183,7 +184,7 @@ export class TypingRoom extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
 
-    this.ctx.acceptWebSocket(server);
+    acceptSocket(server, this);
 
     const playerId = crypto.randomUUID();
     this.sessions.set(server, { ws: server, playerId, nickname: '' });
@@ -309,6 +310,7 @@ export class TypingRoom extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: session.playerId,
       players: [{ id: session.playerId, nickname: session.nickname, isReady: false }],
       settings: {
         wordCount: this.roomState.wordCount,
@@ -369,6 +371,7 @@ export class TypingRoom extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: session.playerId,
       players: existingPlayers,
       settings: {
         wordCount: this.roomState.wordCount,
@@ -686,6 +689,8 @@ export class TypingRoom extends DurableObject<Env> {
           remaining.isFinished = true;
           remaining.finishTime = Date.now() - (this.roomState.startTime || Date.now());
           this.endGame();
+        } else {
+          this.roomState.gameStatus = 'waiting';
         }
       }
 

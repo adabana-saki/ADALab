@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { acceptSocket } from './socket';
 
 // Snake Battle Types
 export interface Position {
@@ -84,7 +85,7 @@ export type SnakeClientMessage =
 
 // Server -> Client messages
 export type SnakeServerMessage =
-  | { type: 'room_joined'; roomId: string; roomCode?: string; players: { id: string; nickname: string; isReady: boolean; color: string }[]; settings: { gridSize: number; timeLimit: number }; availableColors: { id: string; hex: string; name: string }[] }
+  | { type: 'room_joined'; roomId: string; roomCode?: string; yourId?: string; players: { id: string; nickname: string; isReady: boolean; color: string }[]; settings: { gridSize: number; timeLimit: number }; availableColors: { id: string; hex: string; name: string }[] }
   | { type: 'player_joined'; id: string; nickname: string; color: string }
   | { type: 'player_left'; id: string; nickname: string }
   | { type: 'player_ready'; id: string; isReady: boolean }
@@ -94,7 +95,7 @@ export type SnakeServerMessage =
   | { type: 'game_state'; players: { id: string; nickname: string; snake: Position[]; direction: Direction; score: number; isAlive: boolean; color: string }[]; food: Position } // 新: 全状態配信
   | { type: 'player_died'; id: string; nickname: string; killedBy: 'wall' | 'self' | 'opponent' | 'opponent_body' }
   | { type: 'time_update'; remaining: number }
-  | { type: 'game_end'; winner: string; winnerNickname: string; reason: 'opponent_died' | 'time_up' | 'opponent_quit'; results: { id: string; nickname: string; score: number; length: number }[] }
+  | { type: 'game_end'; winner: string; winnerNickname: string; reason: 'opponent_died' | 'time_up' | 'opponent_quit' | 'draw'; results: { id: string; nickname: string; score: number; length: number }[] }
   | { type: 'error'; message: string }
   | { type: 'pong' };
 
@@ -245,7 +246,13 @@ export class SnakeRoom extends DurableObject<Env> {
           if (a.score !== b.score) return b.score - a.score;
           return b.snake.length - a.snake.length;
         });
-        this.endGame(sorted[0].id, 'opponent_died');
+        const [first, second] = sorted;
+        if (second && first.score === second.score && first.snake.length === second.snake.length) {
+          // 完全に同点なら引き分け（以前は部屋に先に入った側が勝ちになっていた）
+          this.endGame('', 'draw');
+        } else {
+          this.endGame(first.id, 'opponent_died');
+        }
       }
       return;
     }
@@ -325,7 +332,7 @@ export class SnakeRoom extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
 
-    this.ctx.acceptWebSocket(server);
+    acceptSocket(server, this);
 
     const playerId = crypto.randomUUID();
     this.sessions.set(server, { ws: server, playerId, nickname: '' });
@@ -475,6 +482,7 @@ export class SnakeRoom extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: session.playerId,
       players: [{ id: session.playerId, nickname: session.nickname, isReady: false, color: player.color }],
       settings: {
         gridSize: this.roomState.gridSize,
@@ -530,6 +538,7 @@ export class SnakeRoom extends DurableObject<Env> {
       type: 'room_joined',
       roomId: this.roomState.roomId,
       roomCode: this.roomState.roomCode,
+      yourId: session.playerId,
       players: existingPlayers,
       settings: {
         gridSize: this.roomState.gridSize,
@@ -666,11 +675,15 @@ export class SnakeRoom extends DurableObject<Env> {
       if (a.score !== b.score) return b.score - a.score;
       return b.snake.length - a.snake.length;
     });
-    const winner = players[0];
+    const [winner, second] = players;
+    if (second && winner.score === second.score && winner.snake.length === second.snake.length) {
+      this.endGame('', 'draw');
+      return;
+    }
     this.endGame(winner.id, 'time_up');
   }
 
-  private endGame(winnerId: string, reason: 'opponent_died' | 'time_up' | 'opponent_quit'): void {
+  private endGame(winnerId: string, reason: 'opponent_died' | 'time_up' | 'opponent_quit' | 'draw'): void {
     if (this.roomState.gameStatus === 'finished') return;
 
     this.roomState.gameStatus = 'finished';
@@ -736,6 +749,13 @@ export class SnakeRoom extends DurableObject<Env> {
         const remaining = Array.from(this.roomState.players.values())[0];
         if (remaining) {
           this.endGame(remaining.id, 'opponent_quit');
+        } else {
+          // 全員いなくなった: タイマーを止めて部屋を待機状態に戻す
+          if (this.gameTimer) {
+            clearInterval(this.gameTimer);
+            this.gameTimer = undefined;
+          }
+          this.roomState.gameStatus = 'waiting';
         }
       }
 
