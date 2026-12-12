@@ -122,7 +122,7 @@ export function StructuredData() {
     logo: 'https://adalabtech.com/logo.png',
     sameAs: [
       'https://github.com/adabana-saki',
-      'https://x.com/ADA_Lab_tech',
+      'https://x.com/adasaki_159tech',
     ],
   };
 
@@ -444,4 +444,4 @@ Next.jsでのSEO対策は、一度設定すれば自動で効果を発揮しま�
 
 ---
 
-質問や感想があれば、[X（@ADA_Lab_tech）](https://x.com/ADA_Lab_tech)までお気軽にどうぞ！
+質問や感想があれば、[X（@adasaki_159tech）](https://x.com/adasaki_159tech)までお気軽にどうぞ！

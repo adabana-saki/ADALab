@@ -383,4 +383,4 @@ Core Web Vitalsの改善は、一度やれば継続的に効果を発揮しま�
 
 ---
 
-質問があれば[X（@ADA_Lab_tech）](https://x.com/ADA_Lab_tech)までお気軽にどうぞ！
+質問があれば[X（@adasaki_159tech）](https://x.com/adasaki_159tech)までお気軽にどうぞ！
