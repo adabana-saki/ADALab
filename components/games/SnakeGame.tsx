@@ -83,6 +83,7 @@ export function SnakeGame() {
     togglePause,
     newGame: originalNewGame,
     changeDirection,
+    getPlayTimeSeconds,
   } = useSnakeGame();
 
   // スコア変更時の効果音
@@ -107,14 +108,14 @@ export function SnakeGame() {
 
   // ゲームオーバー時の処理（1回だけ実行）
   useEffect(() => {
-    if (gameOver && score > 0 && !gameOverHandledRef.current) {
+    if (gameOver && !gameOverHandledRef.current) {
       gameOverHandledRef.current = true;
       soundEngineRef.current?.snakeCrash();
-      // recordGameOver(score, length, survivalTime, foodEaten)
-      achievements.recordGameOver(score, snake.length, 0, score);
+      // recordGameOver(score, length, survivalTime, foodEaten)。スコア 0 でもプレイとして記録する
+      achievements.recordGameOver(score, snake.length, getPlayTimeSeconds(), Math.floor(score / 10));
 
       // ランキング入りチェック
-      if (leaderboard.isRankingScore(score)) {
+      if (score > 0 && leaderboard.isRankingScore(score)) {
         setPendingScore({ score, length: snake.length });
         setShowNicknameInput(true);
       }
@@ -123,7 +124,7 @@ export function SnakeGame() {
     if (!gameOver) {
       gameOverHandledRef.current = false;
     }
-  }, [gameOver, score, snake.length, achievements, leaderboard]);
+  }, [gameOver, score, snake.length, achievements, leaderboard, getPlayTimeSeconds]);
 
   // ゲーム開始
   const startGame = useCallback(() => {
@@ -427,7 +428,7 @@ export function SnakeGame() {
       {/* ゲームエリア */}
       <div
         ref={containerRef}
-        className="relative w-full select-none"
+        className="relative w-full select-none touch-none"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >

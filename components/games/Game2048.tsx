@@ -472,7 +472,7 @@ export function Game2048() {
       {/* ゲームエリア */}
       <div
         ref={gameAreaRef}
-        className="relative w-full select-none"
+        className="relative w-full select-none touch-none"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -533,14 +533,26 @@ export function Game2048() {
                 <h2 className="text-3xl font-bold mb-2">ゲームオーバー</h2>
                 <p className="text-xl mb-1">スコア: {score.toLocaleString()}</p>
                 <p className="text-sm text-white/70 mb-4">最大タイル: {maxTile}</p>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={newGame}
-                  className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium"
-                >
-                  もう一度プレイ
-                </motion.button>
+                <div className="flex gap-2 justify-center flex-wrap">
+                  {canUndo && (
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={undo}
+                      className="px-4 py-3 rounded-lg bg-white/15 text-white font-medium"
+                    >
+                      1手戻す（残り{undosRemaining}）
+                    </motion.button>
+                  )}
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={newGame}
+                    className="px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium"
+                  >
+                    もう一度プレイ
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
           )}
