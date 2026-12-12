@@ -35,6 +35,7 @@ import {
 import { AchievementToast } from './AchievementToast';
 import { AchievementPanel } from './AchievementPanel';
 import { StatsPanel } from './StatsPanel';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { ShareButton } from './ShareButton';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
@@ -497,6 +498,10 @@ export function TetrisGame() {
       }
     }
 
+    // 効果音 ON/OFF（以前は保存しておらず、再読み込みすると常に ON に戻っていた）
+    const savedSoundEnabled = localStorage.getItem('tetris-sound-enabled');
+    if (savedSoundEnabled !== null) setSoundEnabled(savedSoundEnabled === 'true');
+
     const savedSeVolume = localStorage.getItem('tetris-se-volume');
     if (savedSeVolume !== null) {
       const vol = parseFloat(savedSeVolume);
@@ -546,6 +551,19 @@ export function TetrisGame() {
   useEffect(() => {
     soundEngine.setEnabled(soundEnabled);
   }, [soundEnabled]);
+
+  // モーダルは Escape で閉じる（ゲームのポーズより優先）
+  useEscapeKey(showSettings, () => setShowSettings(false));
+  useEscapeKey(showModeSelect, () => setShowModeSelect(false));
+  useEscapeKey(showLeaderboard, () => setShowLeaderboard(false));
+
+  const toggleSound = useCallback(() => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('tetris-sound-enabled', String(next));
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     soundEngine.setSeVolume(seVolume);
@@ -1799,7 +1817,7 @@ export function TetrisGame() {
               mode={gameMode === 'sprint' ? 'sprint' : gameMode === 'timeAttack' ? 'timeAttack' : 'marathon'}
             />
           )}
-          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setSoundEnabled(!soundEnabled)} className="p-2 bg-muted rounded-lg" title={soundEnabled ? '効果音をオフ' : '効果音をオン'} aria-label={soundEnabled ? '効果音をオフ' : '効果音をオン'}>
+          <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={toggleSound} className="p-2 bg-muted rounded-lg" title={soundEnabled ? '効果音をオフ' : '効果音をオン'} aria-label={soundEnabled ? '効果音をオフ' : '効果音をオン'}>
             {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </motion.button>
           <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => {
@@ -1942,7 +1960,7 @@ export function TetrisGame() {
                   <Volume2 size={16} />
                   <span className="font-medium">効果音</span>
                   <button
-                    onClick={() => setSoundEnabled(!soundEnabled)}
+                    onClick={toggleSound}
                     className={`ml-auto px-2 py-0.5 rounded text-xs font-medium transition-colors ${
                       soundEnabled
                         ? 'bg-green-500/20 text-green-400'

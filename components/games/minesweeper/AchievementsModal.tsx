@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, X, Check } from 'lucide-react';
 import type { GameAchievement } from '@/lib/game-achievements';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface AchievementsModalProps {
   show: boolean;
@@ -17,6 +18,7 @@ export function AchievementsModal({
   achievementProgress,
   achievements,
 }: AchievementsModalProps) {
+  useEscapeKey(show, onClose);
   return (
     <AnimatePresence>
       {show && (

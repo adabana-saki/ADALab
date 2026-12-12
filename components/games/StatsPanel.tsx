@@ -16,6 +16,7 @@ import {
   BarChart3,
 } from 'lucide-react';
 import type { GameStats } from '@/lib/game-achievements';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface StatsPanelProps {
   stats: GameStats;
@@ -47,6 +48,7 @@ function StatItem({ icon, label, value, subValue, color = 'text-primary' }: Stat
 }
 
 export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
+  useEscapeKey(isOpen, onClose);
   // 派生統計を計算
   const derivedStats = useMemo(() => {
     const winRate = stats.battleWins + stats.battleLosses > 0

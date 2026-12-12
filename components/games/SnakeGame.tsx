@@ -30,6 +30,7 @@ import { getSoundEngine } from '@/lib/sound-engine';
 import type { GameAchievement } from '@/lib/game-achievements';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 // 色定義
 const COLORS = {
@@ -48,6 +49,7 @@ export function SnakeGame() {
   const [cellSize, setCellSize] = useState(20);
   const [showShare, setShowShare] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
+  useEscapeKey(showLeaderboard, () => setShowLeaderboard(false));
   const [showNicknameInput, setShowNicknameInput] = useState(false);
   const [copied, setCopied] = useState(false);
   const [achievementQueue, setAchievementQueue] = useState<GameAchievement[]>([]);

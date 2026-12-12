@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { HelpCircle, X } from 'lucide-react';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface HelpModalProps {
   show: boolean;
@@ -9,6 +10,7 @@ interface HelpModalProps {
 }
 
 export function HelpModal({ show, onClose }: HelpModalProps) {
+  useEscapeKey(show, onClose);
   return (
     <AnimatePresence>
       {show && (

@@ -29,6 +29,7 @@ import type { GameAchievement } from '@/lib/game-achievements';
 import { getSoundEngine } from '@/lib/sound-engine';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 // タイルの色
 const TILE_COLORS: Record<number, { bg: string; text: string }> = {
@@ -190,6 +191,7 @@ function ScoreBoard({ label, value, isHighlight }: ScoreBoardProps) {
 // メインコンポーネント
 export function Game2048() {
   const [showLeaderboard, setShowLeaderboard] = useState(false);
+  useEscapeKey(showLeaderboard, () => setShowLeaderboard(false));
   const [showNicknameInput, setShowNicknameInput] = useState(false);
   const [pendingScore, setPendingScore] = useState<{ score: number; maxTile: number; moves: number } | null>(null);
   const [showShare, setShowShare] = useState(false);

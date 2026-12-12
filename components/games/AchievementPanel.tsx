@@ -20,6 +20,7 @@ import {
   GAME_RARITY_STYLES,
   GAME_CATEGORY_LABELS,
 } from '@/lib/game-achievements';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface AchievementPanelProps {
   achievements: (GameAchievement & { unlocked: boolean; unlockedAt?: number })[];
@@ -47,6 +48,7 @@ export function AchievementPanel({
   isOpen,
   onClose,
 }: AchievementPanelProps) {
+  useEscapeKey(isOpen, onClose);
   const [filter, setFilter] = useState<FilterType>('all');
   const [showUnlockedOnly, setShowUnlockedOnly] = useState(false);
 

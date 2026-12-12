@@ -5,6 +5,7 @@ import { Medal, X, AlertTriangle } from 'lucide-react';
 import type { GameMode, TypingLanguage } from '@/hooks/useTypingGame';
 import type { LeaderboardPeriod, TypingLeaderboardEntry } from '@/hooks/useTypingLeaderboard';
 import { MODE_LABELS, LANGUAGE_LABELS, LEADERBOARD_PERIOD_LABELS } from '@/hooks/useTypingLeaderboard';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface TypingLeaderboardModalProps {
   isOpen: boolean;
@@ -33,6 +34,7 @@ export function TypingLeaderboardModal({
   isLoading,
   isOnline,
 }: TypingLeaderboardModalProps) {
+  useEscapeKey(isOpen, onClose);
   if (!isOpen) return null;
 
   return (
