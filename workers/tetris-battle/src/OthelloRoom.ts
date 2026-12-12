@@ -172,7 +172,7 @@ export class OthelloRoom extends DurableObject<Env> {
     if (request.headers.get('Upgrade') === 'websocket') {
       const pair = new WebSocketPair();
       const [client, server] = Object.values(pair);
-      acceptSocket(server, this);
+      acceptSocket(server, this, this.sessions);
       return new Response(null, { status: 101, webSocket: client });
     }
 

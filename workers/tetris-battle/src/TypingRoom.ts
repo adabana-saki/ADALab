@@ -184,7 +184,7 @@ export class TypingRoom extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
 
-    acceptSocket(server, this);
+    acceptSocket(server, this, this.sessions);
 
     const playerId = crypto.randomUUID();
     this.sessions.set(server, { ws: server, playerId, nickname: '' });

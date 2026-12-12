@@ -87,7 +87,7 @@ export class TetrisRoom extends DurableObject<Env> {
     const [client, server] = Object.values(pair);
 
     // Accept the WebSocket (no hibernation: room state is in memory)
-    acceptSocket(server, this);
+    acceptSocket(server, this, this.sessions);
 
     const playerId = crypto.randomUUID();
     this.sessions.set(server, { ws: server, playerId, nickname: '' });
