@@ -52,9 +52,23 @@ const drivers = {
     playing: /長さ:/,
     fresh: (t) => (t.match(/長さ: 3/g) || []).length >= 2,
     // Both idle snakes start symmetric and hit the wall on the same tick (~2.5 s) = a legitimate draw.
-    // Before a mid-match reload, turn the remaining player so the draw cannot beat the disconnect.
+    // Before a mid-match reload, steer the remaining player so it outlives the idle one.
+    // Turning down alone is not enough: from (5,5) the bottom wall is also 25 cells away, so a
+    // turn on the first tick still dies on the same tick as the opponent. Go down, then right
+    // (row ~13-16, clear of the opponent's row 24): the wall is then ~35 ticks away.
+    // Each key is pressed twice: a press right after the board appears can come before its keydown
+    // listener is attached and be lost. The right turn runs in the background so the reload still
+    // happens while the match is running.
     async keepAlive(p) {
       await p.keyboard.press('ArrowDown');
+      await sleep(300);
+      await p.keyboard.press('ArrowDown');
+      (async () => {
+        await sleep(700);
+        await p.keyboard.press('ArrowRight');
+        await sleep(200);
+        await p.keyboard.press('ArrowRight');
+      })().catch(() => {});
     },
     async play(W, L) {
       // L goes straight into the wall; W loops in a small square.
