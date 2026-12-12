@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Typing: Space after a completed word must not skip the next word; IME composition is ignored;
 // committed kana is converted to romaji; the game-end report fires once.
 const { chromium, BASE, attach, shot, checker, DESKTOP } = require('./common');
@@ -20,7 +21,7 @@ const { chromium, BASE, attach, shot, checker, DESKTOP } = require('./common');
   // 1. English word mode: type word, then Space (as the instructions say)
   await page.goto(BASE + '/games/typing', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /English/ }).first().click();
-  await page.getByRole('button', { name: /文字数モード/ }).click();
+  await page.getByRole('button', { name: /単語数モード/ }).click();
   await page.getByRole('button', { name: 'スタート' }).click();
   await page.waitForTimeout(300);
   const p0 = await progress();

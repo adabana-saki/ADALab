@@ -54,10 +54,14 @@ The winner is fixed for tetris, snake and typing; for the others only the consis
 ## Phone layout and dropped connections
 
 ```bash
-BASE=http://127.0.0.1:4173 node e2e/games/battle/mobile-disconnect.js tetris
+BASE=http://127.0.0.1:4173 node e2e/games/battle/mobile-disconnect.js tetris            # phone 390x844
+BASE=http://127.0.0.1:4173 node e2e/games/battle/mobile-disconnect.js tetris ipad       # tablet 820x1180
+BASE=http://127.0.0.1:4173 node e2e/games/battle/mobile-disconnect.js tetris landscape  # phone sideways 844x390
 ```
 
-Two phone-sized users (390x844). For tetris it checks that the board fits the screen and the touch buttons play.
+Two touch users of the given device. For tetris it checks that the touch layout is used (also on a tablet),
+the board fits the screen (in landscape the controls sit at both sides of the board), it is drawn at the
+device pixel ratio, both rotate buttons exist, the buttons play, and dragging on the board moves the piece before release.
 Then one user goes offline (`context.setOffline`) mid-match. The other should see 「相手の通信が不安定です」 (about 8 s),
 the offline one 「接続が切れました」 (about 12 s), the remaining player wins (about 20 s), and 「もう一度接続」 puts both back
 in the room. This needs the worker with idle detection in `workers/tetris-battle/src/socket.ts`;
@@ -75,3 +79,12 @@ timer race, a fresh minesweeper board per match, reversi colours after the black
 snake draw, room full, and `yourId` in `room_joined`.
 
 `explore.js <game>` prints the page text at each stage (debug aid).
+
+## Page layout checks (single player)
+
+```bash
+BASE=http://127.0.0.1:4173 node e2e/games/85-layout.js
+```
+
+At 360x640 the 2048 and Snake boards are fully on screen once play starts; the site header does not overlap or wrap
+at 768 / 820 / 1024 / 1280 px; typing leaderboards are requested per word set and difficulty.

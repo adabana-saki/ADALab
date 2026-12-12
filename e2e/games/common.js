@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Shared helpers for the mini-game QA scripts (not wired into CI).
 // Playwright is resolved from PLAYWRIGHT_PATH if set, otherwise from node_modules.
 const path = require('path');

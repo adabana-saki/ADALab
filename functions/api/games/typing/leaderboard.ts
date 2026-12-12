@@ -5,11 +5,15 @@ interface Env {
   ALLOWED_ORIGIN?: string;
 }
 
+// ランキングの区分: 基本モード + 任意で「出題の種類-難易度」（例: time.sentence-hard）
+const MODE_KEY_RE = /^(time|sudden_death|word_count)(\.(word|sentence|programming)-(easy|normal|hard))?$/;
+
 interface LeaderboardEntry {
   nickname: string;
   wpm: number;
   accuracy: number;
-  mode: 'time' | 'sudden_death' | 'word_count';
+  // 基本モード、または 'time.programming-hard' のように出題の種類・難易度を付けたキー
+  mode: string;
   language: 'en' | 'ja' | 'mixed';
   words_typed: number;
   time_seconds?: number;
@@ -25,6 +29,9 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   try {
     const url = new URL(request.url);
     const mode = url.searchParams.get('mode') || 'time';
+    if (!MODE_KEY_RE.test(mode)) {
+      return errorResponse('Invalid mode', 400, corsHeaders);
+    }
     const language = url.searchParams.get('language') || 'en';
     const limit = Math.min(parseInt(url.searchParams.get('limit') || '10'), 100);
 
@@ -70,7 +77,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return errorResponse('Invalid wpm', 400, corsHeaders);
     }
 
-    if (!['time', 'sudden_death', 'word_count'].includes(body.mode)) {
+    if (typeof body.mode !== 'string' || !MODE_KEY_RE.test(body.mode)) {
       return errorResponse('Invalid mode', 400, corsHeaders);
     }
 

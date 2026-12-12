@@ -45,7 +45,7 @@ const MODE_INFO: Record<GameMode, { icon: React.ReactNode; name: string; descrip
   },
   word_count: {
     icon: <Hash size={20} />,
-    name: '文字数モード',
+    name: '単語数モード',
     description: '指定数の単語を最速でタイプ',
   },
 };
@@ -98,6 +98,14 @@ export function TypingGame() {
   const userNickname = profile?.displayName || profile?.email?.split('@')[0] || 'ゲスト';
 
   // Hooks
+  // ランキングは出題の種類（単語 / 文章 / プログラミング用語）と難易度ごとに分ける。
+  // 従来どおりの「単語・普通」は既存のランキングをそのまま使う
+  const wordSet = inputType === 'sentence' ? 'sentence' : wordCategory === 'programming' ? 'programming' : 'word';
+  const leaderboardVariant = wordSet === 'word' && difficulty === 'normal' ? '' : `${wordSet}-${difficulty}`;
+  const leaderboardVariantLabel = `${wordSet === 'sentence' ? '文章' : wordSet === 'programming' ? 'プログラミング用語' : '単語'}・${
+    difficulty === 'easy' ? '易しい' : difficulty === 'hard' ? '難しい' : '普通'
+  }`;
+
   const {
     leaderboard,
     mode: leaderboardMode,
@@ -111,7 +119,7 @@ export function TypingGame() {
     isOnline,
     submitScore,
     isRankingScore,
-  } = useTypingLeaderboard(mode, language);
+  } = useTypingLeaderboard(mode, language, leaderboardVariant);
 
   const {
     stats: _typingStats,
@@ -520,20 +528,10 @@ export function TypingGame() {
           スタート
         </motion.button>
 
-        {/* Instructions */}
-        <div className="w-full p-4 rounded-lg bg-muted/50 text-sm">
-          <h3 className="font-bold mb-2">遊び方</h3>
-          <ul className="space-y-1 text-muted-foreground">
-            <li><strong>操作:</strong> 表示された単語をタイプしてスペースで次へ</li>
-            <li><strong>日本語モード:</strong> ローマ字で入力</li>
-            <li><strong>WPM:</strong> Words Per Minute（1分あたりの単語数）</li>
-            <li><strong>目標:</strong> 速く正確にタイプしよう！</li>
-          </ul>
-        </div>
-
         {/* Leaderboard Modal */}
         <AnimatePresence>
           <TypingLeaderboardModal
+            variantLabel={leaderboardVariantLabel}
             isOpen={showLeaderboard}
             onClose={() => setShowLeaderboard(false)}
             leaderboard={leaderboard}
@@ -927,6 +925,7 @@ export function TypingGame() {
       {/* Leaderboard Modal */}
       <AnimatePresence>
         <TypingLeaderboardModal
+            variantLabel={leaderboardVariantLabel}
           isOpen={showLeaderboard}
           onClose={() => setShowLeaderboard(false)}
           leaderboard={leaderboard}

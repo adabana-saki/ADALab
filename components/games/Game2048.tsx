@@ -311,6 +311,14 @@ export function Game2048() {
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     const touch = e.touches[0];
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    // 盤面は touch-none でページをスクロールできないので、盤面が画面からはみ出していたら全体が見える位置へ動かす
+    const el = gameAreaRef.current;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      if (r.top < 56 || r.bottom > window.innerHeight) {
+        el.scrollIntoView({ block: r.height + 56 > window.innerHeight ? 'end' : 'center', behavior: 'smooth' });
+      }
+    }
   }, []);
 
   const handleTouchEnd = useCallback(

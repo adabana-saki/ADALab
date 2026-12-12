@@ -45,7 +45,7 @@ export default function Game2048Page() {
       <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
         <div className="container mx-auto px-4 py-4">
           {/* ナビゲーション */}
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
+          <div className="flex items-center justify-between flex-wrap gap-4 mb-3 sm:mb-6">
             <Link
               href="/games"
               className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -57,22 +57,23 @@ export default function Game2048Page() {
           </div>
 
           {/* ヘッダー */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 text-primary mb-4">
-              <Gamepad2 size={24} />
-              <span className="text-sm font-medium uppercase tracking-wider">ADA Lab Games</span>
-            </div>
-            <h1 className="text-4xl font-bold mb-4">2048</h1>
-            <p className="text-muted-foreground max-w-md mx-auto">
+          {/* 盤面が 1 画面に収まるよう見出しはコンパクトに */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-y-2 mb-3 sm:mb-4 text-center">
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-primary text-xs font-medium uppercase tracking-wider">
+              <Gamepad2 size={16} />
+              ADA Lab Games
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold">2048</h1>
+            <p className="hidden sm:block text-sm text-muted-foreground">
               数字タイルをスライドして合体させ、2048タイルを作ろう！
             </p>
 
             {/* 対戦モードへのリンク */}
             <Link
               href="/games/2048/battle"
-              className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
             >
-              <Swords className="w-5 h-5" />
+              <Swords className="w-4 h-4" />
               オンライン対戦
             </Link>
           </div>

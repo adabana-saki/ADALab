@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Loads every game page on desktop / mobile / small mobile: no page errors, no horizontal overflow,
 // and no hydration errors across repeated loads with saved scores.
 const { chromium, BASE, attach, overflow, shot, checker, DESKTOP, MOBILE, SMALL } = require('./common');

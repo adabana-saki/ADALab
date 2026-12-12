@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Snake: no instant U-turn, quick turns are buffered, moving into the vacating tail is legal,
 // score-0 games are recorded, auto-pause on blur.
 const { chromium, BASE, attach, shot, overflow, checker, DESKTOP, MOBILE, findHookSrc, hideDocument } = require('./common');

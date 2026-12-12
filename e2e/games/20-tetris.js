@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Tetris desktop: synchronous line clear, pause stops the clock, hold once per piece,
 // SRS wall kicks / O piece, auto-pause on blur.
 const { chromium, BASE, attach, shot, checker, DESKTOP, hideDocument } = require('./common');

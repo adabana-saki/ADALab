@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Minesweeper: first click is safe, chord on a satisfied number opens neighbours, long-press flags
 // without opening, flag mode, mobile board fits / scrolls inside its own container.
 const { chromium, BASE, attach, shot, overflow, checker, DESKTOP, MOBILE, SMALL, findHookSrc } = require('./common');

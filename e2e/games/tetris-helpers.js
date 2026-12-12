@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Finds TetrisGame's gameState ref via the React fiber of the main canvas (test-only introspection).
 const findState = `(() => {
   const c = document.querySelector('canvas.border-4');

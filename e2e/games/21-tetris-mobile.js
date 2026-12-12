@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Tetris mobile: the whole board and the control bar fit on screen without scrolling,
 // controls work, swipes do not scroll the page, landscape fits too.
 const { chromium, BASE, attach, shot, overflow, checker, MOBILE, SMALL, swipe } = require('./common');

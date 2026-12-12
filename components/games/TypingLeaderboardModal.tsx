@@ -9,6 +9,8 @@ import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface TypingLeaderboardModalProps {
   isOpen: boolean;
+  /** 今の設定の出題の種類・難易度（ランキングはこれごとに分かれる） */
+  variantLabel?: string;
   onClose: () => void;
   leaderboard: TypingLeaderboardEntry[];
   leaderboardMode: GameMode;
@@ -23,6 +25,7 @@ interface TypingLeaderboardModalProps {
 
 export function TypingLeaderboardModal({
   isOpen,
+  variantLabel,
   onClose,
   leaderboard,
   leaderboardMode,
@@ -55,7 +58,10 @@ export function TypingLeaderboardModal({
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Medal className="w-6 h-6 text-yellow-500" />
-            <h3 className="text-xl font-bold">ランキング</h3>
+            <div>
+              <h3 className="text-xl font-bold">ランキング</h3>
+              {variantLabel && <p className="text-xs text-muted-foreground">{variantLabel}</p>}
+            </div>
           </div>
           <button
             onClick={onClose}

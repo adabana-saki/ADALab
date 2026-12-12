@@ -13,7 +13,8 @@ export interface TypingLeaderboardEntry {
   nickname: string;
   wpm: number;
   accuracy: number;
-  mode: TypingMode;
+  // 'time' のような基本モード、または 'time.word-programming.hard' のように出題の種類・難易度を含むキー
+  mode: TypingMode | string;
   language: TypingLanguage;
   words_typed: number;
   time_seconds?: number;
@@ -33,7 +34,7 @@ export const LEADERBOARD_PERIOD_LABELS: Record<LeaderboardPeriod, string> = {
 export const MODE_LABELS: Record<TypingMode, string> = {
   time: 'タイムモード',
   sudden_death: '即終了モード',
-  word_count: '文字数モード',
+  word_count: '単語数モード',
 };
 
 export const LANGUAGE_LABELS: Record<TypingLanguage, string> = {
@@ -45,7 +46,12 @@ export const LANGUAGE_LABELS: Record<TypingLanguage, string> = {
 const API_BASE = '/api/games/typing/leaderboard';
 const LOCAL_STORAGE_KEY = 'typing-leaderboard-v1';
 
-export function useTypingLeaderboard(initialMode: TypingMode = 'time', initialLanguage: TypingLanguage = 'en') {
+// variant: 出題の種類・難易度ごとにランキングを分けるためのキー（'' は従来の基本ランキング）
+export function useTypingLeaderboard(
+  initialMode: TypingMode = 'time',
+  initialLanguage: TypingLanguage = 'en',
+  variant: string = ''
+) {
   const { user, getIdToken } = useAuth();
   const [leaderboard, setLeaderboard] = useState<TypingLeaderboardEntry[]>([]);
   const [mode, setMode] = useState<TypingMode>(initialMode);
@@ -55,11 +61,12 @@ export function useTypingLeaderboard(initialMode: TypingMode = 'time', initialLa
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isOnline, setIsOnline] = useState(true);
+  const modeKey = variant ? `${mode}.${variant}` : mode;
 
   // ローカルストレージキー
   const getStorageKey = useCallback(() => {
-    return `${LOCAL_STORAGE_KEY}-${mode}-${language}`;
-  }, [mode, language]);
+    return `${LOCAL_STORAGE_KEY}-${modeKey}-${language}`;
+  }, [modeKey, language]);
 
   // ローカルストレージからリーダーボード取得
   const getLocalLeaderboard = useCallback((): TypingLeaderboardEntry[] => {
@@ -115,7 +122,7 @@ export function useTypingLeaderboard(initialMode: TypingMode = 'time', initialLa
     setError(null);
 
     try {
-      const response = await fetch(`${API_BASE}?mode=${mode}&language=${language}&limit=100`);
+      const response = await fetch(`${API_BASE}?mode=${encodeURIComponent(modeKey)}&language=${language}&limit=100`);
       if (response.ok) {
         const data = await response.json();
         const entries = data.leaderboard as TypingLeaderboardEntry[];
@@ -133,7 +140,7 @@ export function useTypingLeaderboard(initialMode: TypingMode = 'time', initialLa
     } finally {
       setIsLoading(false);
     }
-  }, [mode, language, period, filterByPeriod, getLocalLeaderboard, saveLocalLeaderboard]);
+  }, [modeKey, language, period, filterByPeriod, getLocalLeaderboard, saveLocalLeaderboard]);
 
   // モード/言語変更時にリロード
   useEffect(() => {
@@ -150,7 +157,7 @@ export function useTypingLeaderboard(initialMode: TypingMode = 'time', initialLa
       const deviceId = getDeviceId();
       const entryWithDevice: TypingLeaderboardEntry = {
         ...entry,
-        mode,
+        mode: modeKey,
         language,
         device_id: deviceId,
       };
@@ -208,7 +215,7 @@ export function useTypingLeaderboard(initialMode: TypingMode = 'time', initialLa
         setIsSubmitting(false);
       }
     },
-    [mode, language, isOnline, isSubmitting, period, filterByPeriod, getLocalLeaderboard, saveLocalLeaderboard, user, getIdToken]
+    [modeKey, language, isOnline, isSubmitting, period, filterByPeriod, getLocalLeaderboard, saveLocalLeaderboard, user, getIdToken]
   );
 
   // ランキング入り判定

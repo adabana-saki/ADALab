@@ -53,6 +53,8 @@ import {
 
 // ゲーム設定
 const BLOCK_SIZE = 28;
+const BOARD_W = FIELD_COL * BLOCK_SIZE;
+const BOARD_H = FIELD_ROW * BLOCK_SIZE;
 const PREVIEW_BLOCK_SIZE = 16;
 const NEXT_COUNT = 3;
 
@@ -932,11 +934,23 @@ export function TetrisGame() {
   }, []);
 
   // 描画
+  // 高解像度の画面や拡大表示でもくっきり描く: 内部解像度 = 表示倍率 × devicePixelRatio
+  const renderScaleRef = useRef(1);
+  const prepareCanvas = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
+    const sc = renderScaleRef.current;
+    const pw = Math.round(BOARD_W * sc);
+    const ph = Math.round(BOARD_H * sc);
+    if (canvas.width !== pw) canvas.width = pw;
+    if (canvas.height !== ph) canvas.height = ph;
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
+  };
+
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    prepareCanvas(canvas, ctx);
 
     const colors = getColors();
     const { field, tetro, tetroType, tetroX, tetroY, gameOver: isGameOver } = gameState.current;
@@ -944,21 +958,21 @@ export function TetrisGame() {
     // フィールドが初期化されていない場合はカウントダウンのみ描画
     if (!field || field.length === 0) {
       ctx.fillStyle = THEMES[theme].bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, BOARD_W, BOARD_H);
       if (countdown !== null) {
         ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillRect(0, 0, BOARD_W, BOARD_H);
         ctx.font = 'bold 72px sans-serif';
         ctx.fillStyle = countdown === 0 ? '#22c55e' : '#06b6d4';
         ctx.textAlign = 'center';
-        ctx.fillText(countdown === 0 ? 'GO!' : countdown.toString(), canvas.width / 2, canvas.height / 2 + 20);
+        ctx.fillText(countdown === 0 ? 'GO!' : countdown.toString(), BOARD_W / 2, BOARD_H / 2 + 20);
       }
       return;
     }
 
     // 背景
     ctx.fillStyle = THEMES[theme].bg;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, BOARD_W, BOARD_H);
 
     // グリッド
     ctx.strokeStyle = THEMES[theme].grid;
@@ -1034,27 +1048,27 @@ export function TetrisGame() {
     // ゲームオーバー/クリア
     if (isGameOver) {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, BOARD_W, BOARD_H);
       ctx.font = 'bold 28px sans-serif';
       ctx.fillStyle = gameComplete ? '#22c55e' : '#ef4444';
       ctx.textAlign = 'center';
-      ctx.fillText(gameComplete ? 'クリア！' : 'ゲームオーバー', canvas.width / 2, canvas.height / 2 - 30);
+      ctx.fillText(gameComplete ? 'クリア！' : 'ゲームオーバー', BOARD_W / 2, BOARD_H / 2 - 30);
       ctx.font = '18px sans-serif';
       ctx.fillStyle = '#eab308';
-      ctx.fillText(`スコア ${gameState.current.stats.score.toLocaleString()}`, canvas.width / 2, canvas.height / 2 + 10);
+      ctx.fillText(`スコア ${gameState.current.stats.score.toLocaleString()}`, BOARD_W / 2, BOARD_H / 2 + 10);
       ctx.font = '14px sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText(isTouch ? '「もう一度」で再挑戦' : 'SPACE キーでもう一度', canvas.width / 2, canvas.height / 2 + 45);
+      ctx.fillText(isTouch ? '「もう一度」で再挑戦' : 'SPACE キーでもう一度', BOARD_W / 2, BOARD_H / 2 + 45);
     }
 
     // カウントダウン
     if (countdown !== null) {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, BOARD_W, BOARD_H);
       ctx.font = 'bold 72px sans-serif';
       ctx.fillStyle = countdown === 0 ? '#22c55e' : '#06b6d4';
       ctx.textAlign = 'center';
-      ctx.fillText(countdown === 0 ? 'GO!' : countdown.toString(), canvas.width / 2, canvas.height / 2 + 20);
+      ctx.fillText(countdown === 0 ? 'GO!' : countdown.toString(), BOARD_W / 2, BOARD_H / 2 + 20);
     }
   }, [getGhostY, ghostEnabled, theme, getColors, lineClearAnim, countdown, gameComplete, isTouch]);
 
@@ -1339,19 +1353,18 @@ export function TetrisGame() {
       draw();
       return;
     }
-    canvas.width = FIELD_COL * BLOCK_SIZE;
-    canvas.height = FIELD_ROW * BLOCK_SIZE;
     const ctx = canvas.getContext('2d');
     if (ctx) {
+      prepareCanvas(canvas, ctx);
       ctx.fillStyle = THEMES[theme].bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, BOARD_W, BOARD_H);
       ctx.font = 'bold 24px sans-serif';
       ctx.fillStyle = '#06b6d4';
       ctx.textAlign = 'center';
-      ctx.fillText('TETRIS', canvas.width / 2, canvas.height / 2 - 30);
+      ctx.fillText('TETRIS', BOARD_W / 2, BOARD_H / 2 - 30);
       ctx.font = '14px sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText(isTouch ? 'スタートを押して開始' : 'SPACE キーでスタート', canvas.width / 2, canvas.height / 2 + 10);
+      ctx.fillText(isTouch ? 'スタートを押して開始' : 'SPACE キーでスタート', BOARD_W / 2, BOARD_H / 2 + 10);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme, isTouch]);
@@ -1536,6 +1549,12 @@ export function TetrisGame() {
       : Math.min((viewport.h - 168) / FIELD_ROW, (viewport.w - 16) / FIELD_COL);
     return Math.max(12, Math.min(40, Math.floor(raw)));
   })();
+
+  useEffect(() => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    renderScaleRef.current = dpr * (mobilePlay ? Math.max(1, cellSize / BLOCK_SIZE) : 1);
+    draw();
+  }, [mobilePlay, cellSize, draw]);
 
   // 全画面プレイ中はページのスクロールを止める
   useEffect(() => {
@@ -1756,7 +1775,11 @@ export function TetrisGame() {
           <canvas
             ref={canvasRef}
             className="border-4 border-border rounded-lg shadow-2xl block max-w-full h-auto"
-            style={mobilePlay ? { width: cellSize * FIELD_COL + 8, height: cellSize * FIELD_ROW + 8 } : undefined}
+            style={
+              mobilePlay
+                ? { width: cellSize * FIELD_COL + 8, height: cellSize * FIELD_ROW + 8 }
+                : { width: BOARD_W + 8, aspectRatio: `${BOARD_W + 8} / ${BOARD_H + 8}` }
+            }
           />
           {mobilePlay && (lastAction || stats.combo > 1) && (
             <div className="pointer-events-none absolute top-2 inset-x-0 flex flex-col items-center gap-0.5">

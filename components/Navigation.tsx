@@ -97,7 +97,7 @@ export function Navigation() {
             </Link>
 
             {/* Desktop Navigation - シンプルに */}
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-4 xl:gap-8">
               <ul className="flex items-center gap-1">
                 {navItems.map((item) => (
                   <li key={item.name}>
@@ -107,7 +107,7 @@ export function Navigation() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          "px-4 py-2 rounded-lg text-sm font-medium transition-all inline-flex items-center gap-1",
+                          "px-3 xl:px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all inline-flex items-center gap-1",
                           "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                         )}
                       >
@@ -119,7 +119,7 @@ export function Navigation() {
                         href={item.href}
                         onClick={(e) => handleNavClick(e, item.href)}
                         className={cn(
-                          "px-4 py-2 rounded-lg text-sm font-medium transition-all",
+                          "px-3 xl:px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all",
                           isActiveLink(item.href)
                             ? "bg-primary/10 text-primary"
                             : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -149,7 +149,7 @@ export function Navigation() {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden text-foreground p-2 rounded-lg hover:bg-muted/50 transition-all"
+              className="lg:hidden text-foreground p-2 rounded-lg hover:bg-muted/50 transition-all"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -167,7 +167,7 @@ export function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[72px] z-40 bg-background/95 backdrop-blur-xl border-b border-border/50 md:hidden"
+            className="fixed inset-x-0 top-[72px] z-40 bg-background/95 backdrop-blur-xl border-b border-border/50 lg:hidden"
           >
             <div className="container mx-auto px-4 py-4 space-y-2">
               {navItems.map((item) =>

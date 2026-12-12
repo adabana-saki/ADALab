@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // 2048: fast key presses are queued (not dropped), undo is available at game over, no hydration issues.
 const { chromium, BASE, attach, shot, overflow, checker, DESKTOP, MOBILE, findHookSrc, swipe } = require('./common');
 const P = `s => s && s.grid && 'bestScore' in s`;
@@ -22,19 +23,29 @@ const P = `s => s && s.grid && 'bestScore' in s`;
 
   // 1. Input queue: Right then Down pressed within the animation lock both apply
   await setGrid([[2, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], { moves: 0 });
+  // 手数は画面の表示から読む（DOM から辿ったフックは古いコピーのことがあり、2 手目の反映前の値を返していた）
+  const shownMoves = async () => Number(((await page.locator('text=/手数/').first().innerText()).match(/\d+/) || [-1])[0]);
+  for (let i = 0; i < 20 && (await shownMoves()) !== 0; i++) await page.waitForTimeout(100);
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowDown');
-  await page.waitForTimeout(500);
-  const q = await gs();
-  check('two quick moves are both applied', q.moves === 2, `moves=${q.moves}`);
+  let qm = await shownMoves();
+  for (let i = 0; i < 20 && qm !== 2; i++) {
+    await page.waitForTimeout(150);
+    qm = await shownMoves();
+  }
+  check('two quick moves are both applied', qm === 2, `moves=${qm}`);
 
   // 2. Undo at game over
+  await page.waitForTimeout(400); // let the step-1 animation lock clear
   await setGrid([[2, 4, 2, 4], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 8, 8]], { score: 500 });
+  // 差し替えた盤面が画面に出てから押す（スコア 500 の表示で確認）
+  await page.getByText('500', { exact: true }).first().waitFor({ timeout: 3000 }).catch(() => {});
   await page.keyboard.press('ArrowLeft');
-  await page.waitForTimeout(700);
-  check('game over reached', (await gs()).gameOver);
-  await page.getByRole('button', { name: '閉じる' }).first().click({ timeout: 1500 }).catch(() => {});
   const undo = page.getByRole('button', { name: /1手戻す/ });
+  // ゲームオーバーは画面の表示（1手戻すボタン）で判定する。DOM から辿ったフックは古いコピーのことがある
+  const reached = await undo.waitFor({ timeout: 3000 }).then(() => true).catch(() => false);
+  check('game over reached', reached);
+  await page.getByRole('button', { name: '閉じる' }).first().click({ timeout: 1500 }).catch(() => {});
   check('undo offered on the game-over screen', await undo.isVisible());
   await undo.click();
   await page.waitForTimeout(300);

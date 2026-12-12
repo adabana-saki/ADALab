@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Reversi vs AI: board fits, label says タップで開始 on touch, a full game finishes, no "Othello" text.
 const { chromium, BASE, attach, shot, overflow, checker, DESKTOP, MOBILE } = require('./common');
 

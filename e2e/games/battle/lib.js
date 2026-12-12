@@ -9,7 +9,7 @@ const RESULT_RE = /WIN!|LOSE|引き分け|DRAW/;
 const tag = () => Math.random().toString(36).slice(2, 6).toUpperCase();
 
 async function newPlayer(browser, game, name, errs, opts = {}) {
-  const ctx = await browser.newContext(opts.mobile ? MOBILE : DESKTOP);
+  const ctx = await browser.newContext(opts.context || (opts.mobile ? MOBILE : DESKTOP));
   const page = await ctx.newPage();
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
   attach(page, name, errs);
