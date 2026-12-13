@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { Hand, Zap, Layout, Settings, ArrowLeft, ExternalLink, Smartphone, CreditCard } from 'lucide-react';
+import { Hand, Zap, Layout, Settings, ArrowLeft, Smartphone, CreditCard } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const featuresData = {
@@ -94,7 +94,7 @@ export default function NaviPage() {
     ja: {
       backToProducts: '製品一覧に戻る',
       tagline: '片手操作トラックパッド',
-      googlePlay: 'Google Play',
+      googlePlay: 'Google Play で公開準備中',
       privacyPolicy: 'プライバシーポリシー',
       featuresTitle: '機能',
       infoTitle: '製品情報',
@@ -107,7 +107,7 @@ export default function NaviPage() {
     en: {
       backToProducts: 'Back to Products',
       tagline: 'One-handed Trackpad',
-      googlePlay: 'Google Play',
+      googlePlay: 'Coming soon to Google Play',
       privacyPolicy: 'Privacy Policy',
       featuresTitle: 'Features',
       infoTitle: 'Product Info',
@@ -149,14 +149,10 @@ export default function NaviPage() {
                 {content[language].tagline}
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                {/* TODO: Play Store公開後にURLを設定 */}
-                <a
-                  href="#"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
-                >
+                {/* TODO: Play Store公開後に Google Play へのリンクに戻す */}
+                <span className="inline-flex items-center gap-2 px-6 py-3 bg-muted text-muted-foreground rounded-lg">
                   {content[language].googlePlay}
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                </span>
                 <a
                   href="/privacy#navi"
                   className="inline-flex items-center gap-2 px-6 py-3 border border-input rounded-lg hover:bg-accent transition-colors"

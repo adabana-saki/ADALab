@@ -8,7 +8,7 @@ export function StructuredData() {
         '@type': 'Organization',
         name: 'ADA Lab',
         description:
-          'ADA Labは、自分が困ったものを自分のために作っている個人開発です。集中管理アプリ「adalab focus」や連携拡張「adalab shield」など、実際に使うツールを公開しています。',
+          'ADA Labは、自分が困ったものを自分のために作っている開発ラボです。集中管理アプリ「adalab focus」や連携拡張「adalab shield」など、実際に使うツールを公開しています。',
         url: 'https://adalabtech.com',
         logo: 'https://adalabtech.com/logo.png',
         foundingDate: '2025',
@@ -27,10 +27,10 @@ export function StructuredData() {
       {
         '@type': 'WebSite',
         name: 'ADA Lab',
-        alternateName: 'ADA Lab - 個人開発',
+        alternateName: 'ADA Lab - 開発ラボ',
         url: 'https://adalabtech.com',
         description:
-          '自分が困ったものを自分のために作っている個人開発 ADA Lab。集中管理アプリ「adalab focus」を中心にツールを公開しています。',
+          '自分が困ったものを自分のために作っている開発ラボ ADA Lab。集中管理アプリ「adalab focus」を中心にツールを公開しています。',
         inLanguage: 'ja-JP',
         publisher: {
           '@type': 'Organization',
@@ -69,7 +69,7 @@ export function StructuredData() {
         name: 'adalab shield',
         applicationCategory: 'UtilitiesApplication',
         applicationSubCategory: 'Browser Extension',
-        operatingSystem: 'Chrome, Firefox',
+        operatingSystem: 'Chrome, Firefox, Edge',
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -86,6 +86,28 @@ export function StructuredData() {
           'ブロック統計',
         ],
         url: 'https://adalabtech.com/products/adalab-shield',
+        author: {
+          '@type': 'Organization',
+          name: 'ADA Lab',
+        },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: 'Sumio',
+        applicationCategory: 'UtilitiesApplication',
+        applicationSubCategory: 'Browser Extension',
+        operatingSystem: 'Chrome',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'JPY',
+          availability: 'https://schema.org/InStock',
+        },
+        description:
+          '閲覧中のWebページをChrome内蔵AIで要約するChrome拡張機能。ページの内容は外に送られず無料。判例・法律モードとAnkiカード書き出しに対応。',
+        featureList: ['端末内AIで要約', 'ページへの質問', '判例・法律モード', 'クイズ・Ankiカード'],
+        url: 'https://adalabtech.com/products/sumio',
+        sameAs: 'https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc',
         author: {
           '@type': 'Organization',
           name: 'ADA Lab',
