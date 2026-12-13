@@ -9,7 +9,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'TickTick / Todoist 系のタスク管理に、ポモドーロタイマー・学習記録・統計・試験カウントダウンを統合した個人向け集中管理 PWA。Cyberpunk Neon デザインで、PC とスマホで自動同期、完全オフライン対応。Cloudflare D1 + Google OAuth で稼働。',
     category: 'web',
-    image: '/images/products/Adalabstudy.png',
+    image: '/images/products/adalab-focus-v2.png',
     technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Cloudflare Pages', 'D1', 'PWA'],
     features: [
       'TODO 管理',
