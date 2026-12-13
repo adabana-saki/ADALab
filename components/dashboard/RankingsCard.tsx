@@ -22,7 +22,7 @@ export function RankingsCard({ rankings }: RankingsCardProps) {
       return <span className="text-muted-foreground">-</span>;
     }
     if (rank <= 3) {
-      const colors = ['text-accent', 'text-muted-foreground', 'text-accent'];
+      const colors = ['text-accent', 'text-foreground', 'text-muted-foreground'];
       return <span className={`font-semibold ${colors[rank - 1]}`}>#{rank}</span>;
     }
     return <span className="font-medium">#{rank}</span>;

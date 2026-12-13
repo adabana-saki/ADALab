@@ -192,13 +192,13 @@ export default function SettingsPage() {
                         prev ? { ...prev, soundEnabled: !prev.soundEnabled } : prev
                       )
                     }
-                    className={`relative w-12 h-6 rounded-full transition-colors ${
-                      localSettings?.soundEnabled ? 'bg-primary' : 'bg-muted'
+                    className={`relative w-[34px] h-5 shrink-0 rounded-full transition-colors duration-150 ${
+                      localSettings?.soundEnabled ? 'bg-accent' : 'bg-line-strong'
                     }`}
                   >
                     <span
-                      className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-transform ${
-                        localSettings?.soundEnabled ? 'left-7' : 'left-1'
+                      className={`absolute top-0.5 w-4 h-4 rounded-full transition-[left,background-color] duration-150 ${
+                        localSettings?.soundEnabled ? 'left-4 bg-accent-foreground' : 'left-0.5 bg-subtle'
                       }`}
                     />
                   </button>

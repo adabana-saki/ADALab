@@ -95,7 +95,7 @@ export function QiitaFeed() {
             <motion.div
               className="inline-block w-5 h-5 border-2 border-primary border-t-transparent rounded-full"
               animate={{ rotate: 360 }}
-              transition={{ duration: 0.2, repeat: Infinity, ease: 'linear' }}
+              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
             />
             <p className="text-sm text-muted-foreground mt-2">{content[language].loading}</p>
           </div>

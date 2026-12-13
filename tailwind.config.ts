@@ -17,6 +17,12 @@ const config: Config = {
         grotesk: ['var(--font-sans)'],
         jp: ['var(--font-sans)'],
       },
+      // 読み込むのは 400/500/600 だけ。700 以上を指定しても 600 を使い、太字の合成を防ぐ
+      fontWeight: {
+        bold: '600',
+        extrabold: '600',
+        black: '600',
+      },
       fontSize: {
         // 11 · 13 · 14 · 16 · 20 · 24 · 40 · 64
         '2xs': ['11px', { lineHeight: '1.5' }],

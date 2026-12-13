@@ -528,7 +528,7 @@ export function Contact() {
                     <span className="flex items-center gap-2">
                       <motion.span
                         animate={{ rotate: 360 }}
-                        transition={{ duration: 0.2, repeat: Infinity, ease: 'linear' }}
+                        transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                         className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
                       />
                       {content[language].submitting}

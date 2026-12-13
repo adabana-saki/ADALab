@@ -139,6 +139,13 @@
     outline: none;
   }
 
+  /* 太字は 600 まで（700 を読み込んでいないので、ブラウザに太字を合成させない） */
+  b,
+  strong,
+  th {
+    font-weight: 600;
+  }
+
   ::selection {
     background-color: hsl(var(--accent) / 0.3);
     color: hsl(var(--foreground));

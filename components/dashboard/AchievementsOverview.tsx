@@ -35,7 +35,7 @@ const gameInfo: GameAchievementInfo[] = [
     key: 'tetris',
     name: 'Tetris',
     icon: <Gamepad2 size={18} />,
-    color: 'bg-surface-2',
+    color: 'bg-foreground/70',
     bgColor: 'bg-surface-2',
     achievements: GAME_ACHIEVEMENTS,
   },
@@ -59,7 +59,7 @@ const gameInfo: GameAchievementInfo[] = [
     key: 'typing',
     name: 'Typing',
     icon: <Medal size={18} />,
-    color: 'bg-surface-2',
+    color: 'bg-muted-foreground',
     bgColor: 'bg-surface-2',
     achievements: TYPING_ACHIEVEMENTS,
   },
@@ -163,7 +163,7 @@ export function AchievementsOverview({
             <div key={game.key}>
               <div className="flex items-center justify-between text-sm mb-1">
                 <div className="flex items-center gap-2">
-                  <div className={`p-1 rounded ${game.color} text-white`}>
+                  <div className={`p-1 rounded ${game.color} text-background`}>
                     {game.icon}
                   </div>
                   <span>{game.name}</span>
