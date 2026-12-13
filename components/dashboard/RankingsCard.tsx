@@ -8,12 +8,12 @@ interface RankingsCardProps {
 }
 
 const gameInfo = [
-  { key: 'tetris', name: 'Tetris', icon: <Trophy size={16} className="text-yellow-500" /> },
-  { key: '2048', name: '2048', icon: <Target size={16} className="text-orange-500" /> },
-  { key: 'snake', name: 'Snake', icon: <Medal size={16} className="text-green-500" /> },
-  { key: 'typing', name: 'Typing', icon: <Award size={16} className="text-blue-500" /> },
-  { key: 'minesweeper', name: 'Minesweeper', icon: <Bomb size={16} className="text-red-500" /> },
-  { key: 'othello', name: 'Reversi', icon: <Circle size={16} className="text-emerald-500" /> },
+  { key: 'tetris', name: 'Tetris', icon: <Trophy size={16} className="text-accent" /> },
+  { key: '2048', name: '2048', icon: <Target size={16} className="text-accent" /> },
+  { key: 'snake', name: 'Snake', icon: <Medal size={16} className="text-ok" /> },
+  { key: 'typing', name: 'Typing', icon: <Award size={16} className="text-muted-foreground" /> },
+  { key: 'minesweeper', name: 'Minesweeper', icon: <Bomb size={16} className="text-danger" /> },
+  { key: 'othello', name: 'Reversi', icon: <Circle size={16} className="text-ok" /> },
 ];
 
 export function RankingsCard({ rankings }: RankingsCardProps) {
@@ -22,22 +22,22 @@ export function RankingsCard({ rankings }: RankingsCardProps) {
       return <span className="text-muted-foreground">-</span>;
     }
     if (rank <= 3) {
-      const colors = ['text-yellow-500', 'text-gray-400', 'text-orange-500'];
-      return <span className={`font-bold ${colors[rank - 1]}`}>#{rank}</span>;
+      const colors = ['text-accent', 'text-muted-foreground', 'text-accent'];
+      return <span className={`font-semibold ${colors[rank - 1]}`}>#{rank}</span>;
     }
     return <span className="font-medium">#{rank}</span>;
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 }}
-      className="bg-card border border-border rounded-xl p-6"
+      className="bg-card border border-border rounded-panel p-6"
     >
       <div className="flex items-center gap-2 mb-4">
-        <Trophy size={20} className="text-yellow-500" />
-        <h3 className="font-bold">ランキング順位</h3>
+        <Trophy size={20} className="text-accent" />
+        <h3 className="font-semibold">ランキング順位</h3>
       </div>
 
       <div className="space-y-3">

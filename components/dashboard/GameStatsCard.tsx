@@ -160,17 +160,17 @@ export function GameStatsCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-card border border-border rounded-xl p-4 hover:border-primary/50 transition-colors"
+      className="bg-card border border-border rounded-panel p-4 hover:border-primary/50 transition-colors"
     >
       {/* ヘッダー */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-lg bg-primary/10 text-primary">{icon}</div>
-          <h3 className="font-bold">{title}</h3>
+          <h3 className="font-semibold">{title}</h3>
         </div>
-        <div className="flex items-center gap-1 text-yellow-500">
+        <div className="flex items-center gap-1 text-accent">
           <Award size={16} />
           <span className="text-sm font-medium">{achievementCount}</span>
         </div>

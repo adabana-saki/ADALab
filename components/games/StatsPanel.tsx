@@ -34,13 +34,13 @@ interface StatItemProps {
 
 function StatItem({ icon, label, value, subValue, color = 'text-primary' }: StatItemProps) {
   return (
-    <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors">
+    <div className="flex items-center gap-3 p-3 rounded-panel bg-muted/30 hover:bg-muted/50 transition-colors">
       <div className={`w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center ${color}`}>
         {icon}
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm text-muted-foreground truncate">{label}</p>
-        <p className="text-lg font-bold">{typeof value === 'number' ? value.toLocaleString() : value}</p>
+        <p className="text-lg font-semibold">{typeof value === 'number' ? value.toLocaleString() : value}</p>
       </div>
       {subValue && <span className="text-xs text-muted-foreground">{subValue}</span>}
     </div>
@@ -95,16 +95,16 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed inset-4 md:inset-10 lg:inset-20 z-50 bg-card border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="fixed inset-4 md:inset-10 lg:inset-20 z-50 bg-card border border-border rounded-card overflow-hidden flex flex-col"
           >
             {/* ヘッダー */}
             <div className="flex items-center justify-between p-4 md:p-6 border-b border-border bg-muted/30">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-panel bg-primary/20 flex items-center justify-center">
                   <BarChart3 className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-xl md:text-2xl font-bold">プレイ統計</h2>
+                  <h2 className="text-xl md:text-2xl font-semibold">プレイ統計</h2>
                   <p className="text-sm text-muted-foreground">
                     最終プレイ: {stats.lastPlayed
                       ? new Date(stats.lastPlayed).toLocaleDateString('ja-JP')
@@ -129,44 +129,44 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 }}
-                  className="p-6 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-orange-500/20 border border-yellow-500/30"
+                  className="p-6 rounded-card border border-accent/40"
                 >
-                  <Trophy className="w-8 h-8 text-yellow-500 mb-3" />
+                  <Trophy className="w-8 h-8 text-accent mb-3" />
                   <p className="text-sm text-muted-foreground">ハイスコア</p>
-                  <p className="text-3xl font-bold text-yellow-500">{stats.highScore.toLocaleString()}</p>
+                  <p className="text-3xl font-semibold text-accent">{stats.highScore.toLocaleString()}</p>
                 </motion.div>
 
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15 }}
-                  className="p-6 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30"
+                  className="p-6 rounded-card border border-border"
                 >
-                  <Gamepad2 className="w-8 h-8 text-blue-500 mb-3" />
+                  <Gamepad2 className="w-8 h-8 text-muted-foreground mb-3" />
                   <p className="text-sm text-muted-foreground">総ゲーム数</p>
-                  <p className="text-3xl font-bold text-blue-500">{stats.totalGames.toLocaleString()}</p>
+                  <p className="text-3xl font-semibold text-muted-foreground">{stats.totalGames.toLocaleString()}</p>
                 </motion.div>
 
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="p-6 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 border border-green-500/30"
+                  className="p-6 rounded-card border border-ok/40"
                 >
-                  <Target className="w-8 h-8 text-green-500 mb-3" />
+                  <Target className="w-8 h-8 text-ok mb-3" />
                   <p className="text-sm text-muted-foreground">総ライン消去</p>
-                  <p className="text-3xl font-bold text-green-500">{stats.totalLines.toLocaleString()}</p>
+                  <p className="text-3xl font-semibold text-ok">{stats.totalLines.toLocaleString()}</p>
                 </motion.div>
 
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25 }}
-                  className="p-6 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30"
+                  className="p-6 rounded-card border border-border"
                 >
-                  <Clock className="w-8 h-8 text-purple-500 mb-3" />
+                  <Clock className="w-8 h-8 text-muted-foreground mb-3" />
                   <p className="text-sm text-muted-foreground">総プレイ時間</p>
-                  <p className="text-3xl font-bold text-purple-500">{derivedStats.playTimeStr}</p>
+                  <p className="text-3xl font-semibold text-muted-foreground">{derivedStats.playTimeStr}</p>
                 </motion.div>
               </div>
 
@@ -177,9 +177,9 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="p-4 rounded-xl bg-muted/20 border border-border"
+                  className="p-4 rounded-panel bg-muted/20 border border-border"
                 >
-                  <h3 className="font-bold mb-4 flex items-center gap-2">
+                  <h3 className="font-semibold mb-4 flex items-center gap-2">
                     <TrendingUp size={18} className="text-primary" />
                     ゲームプレイ統計
                   </h3>
@@ -205,7 +205,7 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                       icon={<Flame size={18} />}
                       label="最大コンボ"
                       value={stats.maxCombo}
-                      color="text-orange-500"
+                      color="text-accent"
                     />
                   </div>
                 </motion.div>
@@ -215,10 +215,10 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.35 }}
-                  className="p-4 rounded-xl bg-muted/20 border border-border"
+                  className="p-4 rounded-panel bg-muted/20 border border-border"
                 >
-                  <h3 className="font-bold mb-4 flex items-center gap-2">
-                    <Zap size={18} className="text-yellow-500" />
+                  <h3 className="font-semibold mb-4 flex items-center gap-2">
+                    <Zap size={18} className="text-accent" />
                     スペシャル達成
                   </h3>
                   <div className="space-y-3">
@@ -226,19 +226,19 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                       icon={<span className="text-lg">🎉</span>}
                       label="テトリス (4ライン消し)"
                       value={stats.totalTetris}
-                      color="text-cyan-500"
+                      color="text-muted-foreground"
                     />
                     <StatItem
                       icon={<span className="text-lg">🌀</span>}
                       label="T-Spin"
                       value={stats.totalTSpins}
-                      color="text-purple-500"
+                      color="text-muted-foreground"
                     />
                     <StatItem
                       icon={<span className="text-lg">🔥</span>}
                       label="総コンボ数"
                       value={stats.totalCombo}
-                      color="text-orange-500"
+                      color="text-accent"
                     />
                   </div>
                 </motion.div>
@@ -248,10 +248,10 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 }}
-                  className="p-4 rounded-xl bg-muted/20 border border-border md:col-span-2"
+                  className="p-4 rounded-panel bg-muted/20 border border-border md:col-span-2"
                 >
-                  <h3 className="font-bold mb-4 flex items-center gap-2">
-                    <Swords size={18} className="text-red-500" />
+                  <h3 className="font-semibold mb-4 flex items-center gap-2">
+                    <Swords size={18} className="text-danger" />
                     オンラインバトル
                   </h3>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -259,25 +259,25 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                       icon={<Medal size={18} />}
                       label="勝利"
                       value={stats.battleWins}
-                      color="text-green-500"
+                      color="text-ok"
                     />
                     <StatItem
                       icon={<X size={18} />}
                       label="敗北"
                       value={stats.battleLosses}
-                      color="text-red-500"
+                      color="text-danger"
                     />
                     <StatItem
                       icon={<TrendingUp size={18} />}
                       label="勝率"
                       value={`${derivedStats.winRate}%`}
-                      color="text-blue-500"
+                      color="text-muted-foreground"
                     />
                     <StatItem
                       icon={<Flame size={18} />}
                       label="最大連勝"
                       value={stats.maxWinStreak}
-                      color="text-orange-500"
+                      color="text-accent"
                     />
                   </div>
 
@@ -288,9 +288,9 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                         <span>勝利: {stats.battleWins}</span>
                         <span>敗北: {stats.battleLosses}</span>
                       </div>
-                      <div className="h-2 bg-red-500/30 rounded-full overflow-hidden">
+                      <div className="h-2 bg-danger/10 rounded-full overflow-hidden">
                         <motion.div
-                          className="h-full bg-green-500"
+                          className="h-full bg-ok"
                           initial={{ width: 0 }}
                           animate={{ width: `${derivedStats.winRate}%` }}
                           transition={{ duration: 1, ease: 'easeOut', delay: 0.5 }}
@@ -306,7 +306,7 @@ export function StatsPanel({ stats, isOpen, onClose }: StatsPanelProps) {
                       label="送信したお邪魔ブロック"
                       value={stats.garbageSent}
                       subValue="ライン"
-                      color="text-yellow-500"
+                      color="text-accent"
                     />
                   </div>
                 </motion.div>

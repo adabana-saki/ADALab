@@ -187,8 +187,8 @@ export default function PrivacyPolicyPage() {
         {/* Content */}
         <div className="space-y-10">
           {t.sections.map((section, index) => (
-            <section key={index} className="border-t border-foreground/15 pt-6">
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4">
+            <section key={index} className="border-t border-border pt-6">
+              <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-4">
                 {section.title}
               </h2>
               <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
@@ -200,13 +200,13 @@ export default function PrivacyPolicyPage() {
 
         {/* Sumio Privacy Policy */}
         <div id="sumio" className="mt-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 holographic-text">
+          <h2 className="text-2xl font-semibold mb-6">
             {t.sumioTitle}
           </h2>
           <div className="space-y-10">
             {t.sumioSections.map((section, index) => (
-              <section key={index} className="border-t border-foreground/15 pt-6">
-                <h3 className="text-xl md:text-2xl font-bold tracking-tight mb-4">
+              <section key={index} className="border-t border-border pt-6">
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-4">
                   {section.title}
                 </h3>
                 <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
@@ -219,13 +219,13 @@ export default function PrivacyPolicyPage() {
 
         {/* Navi Privacy Policy */}
         <div id="navi" className="mt-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 holographic-text">
+          <h2 className="text-2xl font-semibold mb-6">
             {t.naviTitle}
           </h2>
           <div className="space-y-10">
             {t.naviSections.map((section, index) => (
-              <section key={index} className="border-t border-foreground/15 pt-6">
-                <h3 className="text-xl md:text-2xl font-bold tracking-tight mb-4">
+              <section key={index} className="border-t border-border pt-6">
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-4">
                   {section.title}
                 </h3>
                 <p className="text-muted-foreground whitespace-pre-line leading-relaxed">

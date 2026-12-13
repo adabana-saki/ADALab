@@ -15,7 +15,7 @@ export function BattleConnectionLost({ onRetry, onBack }: BattleConnectionLostPr
       <div className="w-full max-w-sm text-center space-y-5">
         <WifiOff className="w-12 h-12 mx-auto text-muted-foreground" />
         <div>
-          <h2 className="text-2xl font-bold mb-2">接続が切れました</h2>
+          <h2 className="text-2xl font-semibold mb-2">接続が切れました</h2>
           <p className="text-sm text-muted-foreground">
             通信が途切れたため、対戦から切断されました。
             {onRetry ? '同じ部屋にもう一度入れます。' : ''}

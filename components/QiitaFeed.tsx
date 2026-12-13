@@ -79,14 +79,14 @@ export function QiitaFeed() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="border-t border-foreground/15 pt-6 h-full flex flex-col"
+      transition={{ duration: 0.2 }}
+      className="border-t border-border pt-6 h-full flex flex-col"
     >
       <div className="flex items-center gap-3 mb-4">
         <BookOpen className="w-5 h-5 text-primary" />
-        <h3 className="text-lg font-bold">{content[language].title}</h3>
+        <h3 className="text-lg font-semibold">{content[language].title}</h3>
       </div>
 
       <div className="flex-1">
@@ -95,7 +95,7 @@ export function QiitaFeed() {
             <motion.div
               className="inline-block w-5 h-5 border-2 border-primary border-t-transparent rounded-full"
               animate={{ rotate: 360 }}
-              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+              transition={{ duration: 0.2, repeat: Infinity, ease: 'linear' }}
             />
             <p className="text-sm text-muted-foreground mt-2">{content[language].loading}</p>
           </div>
@@ -116,8 +116,8 @@ export function QiitaFeed() {
               rel="noopener noreferrer"
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
-              className="block border-b border-foreground/10 py-4 transition-colors group"
+              transition={{ duration: 0.2, delay: index * 0.1 }}
+              className="block border-b border-border py-4 transition-colors group"
             >
               <div className="flex items-start justify-between gap-2 mb-2">
                 <h4 className="font-semibold text-base group-hover:text-primary transition-colors line-clamp-2">
@@ -135,7 +135,7 @@ export function QiitaFeed() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
-                    <Heart size={12} className="text-red-400" />
+                    <Heart size={12} className="text-danger" />
                     {article.likes_count}
                   </span>
                   <span className="flex items-center gap-1">
@@ -153,7 +153,7 @@ export function QiitaFeed() {
         href="https://qiita.com/adabana-saki"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-6 inline-flex items-center gap-3 self-start rounded-full border border-foreground/30 px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
+        className="mt-6 inline-flex items-center gap-3 self-start rounded-full border border-line-strong px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
       >
         {content[language].viewAll} →
       </a>

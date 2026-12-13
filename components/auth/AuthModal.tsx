@@ -114,7 +114,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80"
           onClick={onClose}
         >
           <motion.div
@@ -123,18 +123,18 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-card border border-border rounded-2xl p-6 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto"
+            className="bg-popover border border-border rounded-panel shadow-menu p-6 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto"
           >
             {/* ヘッダー */}
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold">
+              <h2 className="text-xl font-semibold">
                 {mode === 'login' && 'ログイン'}
                 {mode === 'signup' && 'アカウント作成'}
                 {mode === 'reset' && 'パスワードリセット'}
               </h2>
               <button
                 onClick={onClose}
-                className="p-2 rounded-lg hover:bg-muted transition-colors"
+                className="p-2 rounded-btn hover:bg-muted transition-colors"
               >
                 <X size={20} />
               </button>
@@ -142,14 +142,14 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
 
             {/* リセット完了メッセージ */}
             {resetSent && mode === 'reset' && (
-              <div className="mb-4 p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-green-600">
+              <div className="mb-4 p-4 rounded-btn bg-ok/10 border border-ok/40 text-ok">
                 パスワードリセットメールを送信しました。メールをご確認ください。
               </div>
             )}
 
             {/* エラーメッセージ */}
             {error && (
-              <div className="mb-4 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-500">
+              <div className="mb-4 p-4 rounded-btn bg-danger/10 border border-danger/40 text-danger">
                 {error}
               </div>
             )}
@@ -160,7 +160,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
                 <button
                   onClick={handleGoogleSignIn}
                   disabled={isLoading}
-                  className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-border hover:bg-muted transition-colors disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-btn border border-border hover:bg-muted transition-colors disabled:opacity-50"
                 >
                   <svg className="w-5 h-5" viewBox="0 0 24 24">
                     <path
@@ -186,7 +186,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
                 <button
                   onClick={handleGithubSignIn}
                   disabled={isLoading}
-                  className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-border hover:bg-muted transition-colors disabled:opacity-50 mt-3"
+                  className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-btn border border-border hover:bg-muted transition-colors disabled:opacity-50 mt-3"
                 >
                   <svg className="w-5 h-5" viewBox="0 0 24 24">
                     <path
@@ -222,7 +222,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
                       placeholder="ニックネーム"
                       required
                       maxLength={20}
-                      className="w-full pl-10 pr-4 py-2 rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                      className="w-full pl-10 pr-4 py-2 rounded-btn border border-border bg-background focus:ring-2 focus:ring-ring focus:border-transparent outline-none"
                     />
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="email@example.com"
                     required
-                    className="w-full pl-10 pr-4 py-2 rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                    className="w-full pl-10 pr-4 py-2 rounded-btn border border-border bg-background focus:ring-2 focus:ring-ring focus:border-transparent outline-none"
                   />
                 </div>
               </div>
@@ -261,7 +261,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
                       placeholder="••••••••"
                       required
                       minLength={6}
-                      className="w-full pl-10 pr-12 py-2 rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                      className="w-full pl-10 pr-12 py-2 rounded-btn border border-border bg-background focus:ring-2 focus:ring-ring focus:border-transparent outline-none"
                     />
                     <button
                       type="button"
@@ -277,7 +277,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-btn bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
               >
                 {isLoading && <Loader2 size={18} className="animate-spin" />}
                 {mode === 'login' && 'ログイン'}

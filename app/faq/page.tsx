@@ -91,7 +91,7 @@ export default function FAQPage() {
           {t.faqs.map((faq, index) => (
             <div
               key={index}
-              className="border-t border-foreground/15 last:border-b"
+              className="border-t border-border last:border-b"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
@@ -99,7 +99,7 @@ export default function FAQPage() {
                 className="group w-full py-6 md:py-7 flex items-center gap-5 text-left"
               >
                 <span className="font-mono text-sm text-primary w-8 shrink-0">Q{index + 1}</span>
-                <span className="flex-1 text-lg md:text-xl font-bold leading-snug [word-break:auto-phrase] transition-colors group-hover:text-primary">{faq.question}</span>
+                <span className="flex-1 text-lg md:text-xl font-semibold leading-snug [word-break:auto-phrase] transition-colors group-hover:text-primary">{faq.question}</span>
                 <motion.div
                   animate={{ rotate: openIndex === index ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
@@ -118,7 +118,7 @@ export default function FAQPage() {
                     className="overflow-hidden"
                   >
                     <div className="pb-7 pl-[3.25rem] pr-8">
-                      <div className="max-w-3xl whitespace-pre-line text-base md:text-[17px] text-foreground/80 leading-[1.9]">{faq.answer}</div>
+                      <div className="max-w-3xl whitespace-pre-line text-base md:text-[17px] text-muted-foreground leading-[1.9]">{faq.answer}</div>
                     </div>
                   </motion.div>
                 )}
@@ -128,12 +128,12 @@ export default function FAQPage() {
         </div>
 
         {/* CTA Section */}
-        <div className="mt-16 flex flex-col gap-6 border-t border-foreground/15 pt-8 md:flex-row md:items-end md:justify-between">
+        <div className="mt-16 flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-end md:justify-between">
           <div>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">
+          <h2 className="text-2xl font-semibold mb-3">
             {language === 'ja' ? 'その他のご質問はこちら' : 'Have More Questions?'}
           </h2>
-          <p className="text-foreground/80">
+          <p className="text-muted-foreground">
             {language === 'ja'
               ? 'お気軽にお問い合わせください。返信までに数日いただくことがあります。'
               : 'Feel free to reach out. Replies may take a few days.'}

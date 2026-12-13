@@ -18,11 +18,11 @@ export default function Error({
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="text-center max-w-md">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/10 mb-6">
-          <AlertTriangle className="w-8 h-8 text-red-500" />
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-danger/10 mb-6">
+          <AlertTriangle className="w-8 h-8 text-danger" />
         </div>
 
-        <h1 className="text-2xl font-bold mb-4">エラーが発生しました</h1>
+        <h1 className="text-2xl font-semibold mb-4">エラーが発生しました</h1>
 
         <p className="text-muted-foreground mb-8">
           申し訳ございません。予期しないエラーが発生しました。

@@ -6,14 +6,14 @@ import type { BlogMeta } from '@/lib/blog';
 
 // カテゴリーごとの色定義
 const categoryColors: Record<string, string> = {
-  tech: 'bg-blue-500/10 text-blue-500',
-  development: 'bg-green-500/10 text-green-500',
-  design: 'bg-purple-500/10 text-purple-500',
-  business: 'bg-orange-500/10 text-orange-500',
-  ai: 'bg-pink-500/10 text-pink-500',
-  tutorial: 'bg-cyan-500/10 text-cyan-500',
-  news: 'bg-red-500/10 text-red-500',
-  default: 'bg-gray-500/10 text-gray-500',
+  tech: 'bg-surface-2 text-muted-foreground',
+  development: 'bg-ok/10 text-ok',
+  design: 'bg-surface-2 text-muted-foreground',
+  business: 'bg-accent/10 text-accent',
+  ai: 'bg-surface-2 text-muted-foreground',
+  tutorial: 'bg-surface-2 text-muted-foreground',
+  news: 'bg-danger/10 text-danger',
+  default: 'bg-surface-2 text-muted-foreground',
 };
 
 interface BlogTrendingStripProps {
@@ -40,9 +40,9 @@ export function BlogTrendingStrip({ posts, engagement }: BlogTrendingStripProps)
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="flex-shrink-0 snap-start group flex items-center gap-3 px-4 py-3 rounded-xl border border-border bg-card hover:border-primary/30 hover:shadow-md transition-all duration-200 min-w-[280px] max-w-[340px]"
+              className="flex-shrink-0 snap-start group flex items-center gap-3 px-4 py-3 rounded-panel border border-border bg-card hover:border-primary/30 transition-all duration-200 min-w-[280px] max-w-[340px]"
             >
-              <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-sm font-bold text-primary">
+              <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-sm font-semibold text-primary">
                 {index + 1}
               </span>
               <div className="flex-1 min-w-0">

@@ -201,7 +201,7 @@ export function SnakeBattleLobby() {
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-foreground mb-2">Snake Battle</h1>
+            <h1 className="text-3xl font-semibold text-foreground mb-2">Snake Battle</h1>
             <p className="text-muted-foreground">オンライン対戦モード</p>
           </div>
 
@@ -274,14 +274,14 @@ export function SnakeBattleLobby() {
             <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
               <div className="bg-card border border-border rounded-lg max-w-md w-full max-h-[80vh] overflow-y-auto">
                 <div className="flex items-center justify-between p-4 border-b border-border">
-                  <h3 className="text-lg font-bold">バトルルール</h3>
+                  <h3 className="text-lg font-semibold">バトルルール</h3>
                   <button onClick={() => setShowRules(false)} className="p-1 hover:bg-accent rounded">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
                 <div className="p-4 space-y-4 text-sm">
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">🎮 同一フィールドバトル</h4>
+                    <h4 className="font-semibold text-foreground mb-2">🎮 同一フィールドバトル</h4>
                     <ul className="text-muted-foreground space-y-1">
                       <li>・2人のプレイヤーが<span className="text-primary font-medium">同じフィールド</span>で対戦</li>
                       <li>・エサを食べるとスネークが成長</li>
@@ -290,17 +290,17 @@ export function SnakeBattleLobby() {
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">💀 ゲームオーバー条件</h4>
+                    <h4 className="font-semibold text-foreground mb-2">💀 ゲームオーバー条件</h4>
                     <ul className="text-muted-foreground space-y-1">
                       <li>・壁に衝突</li>
                       <li>・自分の体に衝突</li>
-                      <li>・<span className="text-red-500 font-medium">相手の体に衝突</span></li>
+                      <li>・<span className="text-danger font-medium">相手の体に衝突</span></li>
                       <li>・相手と正面衝突（両者ゲームオーバー）</li>
                     </ul>
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">🏆 勝利条件</h4>
+                    <h4 className="font-semibold text-foreground mb-2">🏆 勝利条件</h4>
                     <ul className="text-muted-foreground space-y-1">
                       <li>・相手がゲームオーバーになる</li>
                       <li>・制限時間終了時: 高スコアのプレイヤーが勝利</li>
@@ -308,7 +308,7 @@ export function SnakeBattleLobby() {
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">⚙️ ゲーム設定</h4>
+                    <h4 className="font-semibold text-foreground mb-2">⚙️ ゲーム設定</h4>
                     <div className="bg-muted/50 rounded-lg p-3 space-y-1">
                       <div className="flex justify-between">
                         <span className="flex items-center gap-2"><Grid3X3 className="w-4 h-4" /> グリッドサイズ</span>
@@ -343,7 +343,7 @@ export function SnakeBattleLobby() {
           </button>
 
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-2">部屋に参加</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">部屋に参加</h2>
             <p className="text-muted-foreground">ルームコードを入力してください</p>
           </div>
 
@@ -387,7 +387,7 @@ export function SnakeBattleLobby() {
         <div className="w-full max-w-md space-y-6 text-center">
           <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto" />
           <div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">
+            <h2 className="text-2xl font-semibold text-foreground mb-2">
               {lobbyMode === 'quickmatch' ? '対戦相手を探しています...' : '接続中...'}
             </h2>
             <p className="text-muted-foreground">しばらくお待ちください</p>
@@ -420,12 +420,12 @@ export function SnakeBattleLobby() {
           </button>
 
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-2">対戦部屋</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">対戦部屋</h2>
             {isShareableRoomCode(roomCode) && (
               <div className="space-y-2">
                 <p className="text-muted-foreground text-sm">ルームコードを共有してください</p>
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-3xl font-mono font-bold text-primary tracking-widest">
+                  <span className="text-3xl font-mono font-semibold text-primary tracking-widest">
                     {roomCode}
                   </span>
                   <button
@@ -434,7 +434,7 @@ export function SnakeBattleLobby() {
                     title="コピー"
                   >
                     {copied ? (
-                      <Check className="w-5 h-5 text-green-500" />
+                      <Check className="w-5 h-5 text-ok" />
                     ) : (
                       <Copy className="w-5 h-5 text-muted-foreground" />
                     )}
@@ -473,13 +473,13 @@ export function SnakeBattleLobby() {
                       className={`relative w-10 h-10 rounded-lg transition-all ${
                         isMyColor
                           ? 'ring-2 ring-primary ring-offset-2 ring-offset-background scale-110'
-                          : 'hover:scale-105'
+                          : ''
                       } ${isOtherPlayerColor ? 'opacity-50' : ''}`}
                       style={{ backgroundColor: color.hex }}
                       title={`${color.name}${isOtherPlayerColor ? ' (相手が使用中)' : ''}`}
                     >
                       {isMyColor && (
-                        <Check className="absolute inset-0 m-auto w-5 h-5 text-white drop-shadow-md" />
+                        <Check className="absolute inset-0 m-auto w-5 h-5 text-white " />
                       )}
                     </button>
                   );
@@ -495,20 +495,20 @@ export function SnakeBattleLobby() {
               {(() => {
                 const myPlayer = players.find((p) => p.id === myPlayerId);
                 return (
-                  <div className={`flex items-center justify-between p-3 rounded-lg border ${isReady ? 'bg-green-500/10 border-green-500/30' : 'bg-card border-border'}`}>
+                  <div className={`flex items-center justify-between p-3 rounded-lg border ${isReady ? 'bg-ok/10 border-ok/40' : 'bg-card border-border'}`}>
                     <div className="flex items-center gap-3">
                       <div
-                        className="w-4 h-4 rounded-full border-2 border-white shadow-sm"
+                        className="w-4 h-4 rounded-full border-2 border-white "
                         style={{ backgroundColor: myPlayer?.color || '#22c55e' }}
                       />
                       {isReady ? (
-                        <UserCheck className="w-5 h-5 text-green-500" />
+                        <UserCheck className="w-5 h-5 text-ok" />
                       ) : (
                         <UserX className="w-5 h-5 text-muted-foreground" />
                       )}
                       <span className="font-medium">{nickname} (あなた)</span>
                     </div>
-                    <span className={`text-sm ${isReady ? 'text-green-500' : 'text-muted-foreground'}`}>
+                    <span className={`text-sm ${isReady ? 'text-ok' : 'text-muted-foreground'}`}>
                       {isReady ? '準備完了' : '待機中'}
                     </span>
                   </div>
@@ -516,20 +516,20 @@ export function SnakeBattleLobby() {
               })()}
 
               {otherPlayer ? (
-                <div className={`flex items-center justify-between p-3 rounded-lg border ${otherPlayer.isReady ? 'bg-green-500/10 border-green-500/30' : 'bg-card border-border'}`}>
+                <div className={`flex items-center justify-between p-3 rounded-lg border ${otherPlayer.isReady ? 'bg-ok/10 border-ok/40' : 'bg-card border-border'}`}>
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-4 h-4 rounded-full border-2 border-white shadow-sm"
+                      className="w-4 h-4 rounded-full border-2 border-white "
                       style={{ backgroundColor: otherPlayer.color || '#f97316' }}
                     />
                     {otherPlayer.isReady ? (
-                      <UserCheck className="w-5 h-5 text-green-500" />
+                      <UserCheck className="w-5 h-5 text-ok" />
                     ) : (
                       <UserX className="w-5 h-5 text-muted-foreground" />
                     )}
                     <span className="font-medium">{otherPlayer.nickname}</span>
                   </div>
-                  <span className={`text-sm ${otherPlayer.isReady ? 'text-green-500' : 'text-muted-foreground'}`}>
+                  <span className={`text-sm ${otherPlayer.isReady ? 'text-ok' : 'text-muted-foreground'}`}>
                     {otherPlayer.isReady ? '準備完了' : '待機中'}
                   </span>
                 </div>
@@ -546,8 +546,8 @@ export function SnakeBattleLobby() {
             disabled={players.length < 2}
             className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
               isReady
-                ? 'bg-yellow-500 text-yellow-950 hover:bg-yellow-400'
-                : 'bg-green-500 text-white hover:bg-green-400'
+                ? 'bg-accent text-accent hover:bg-accent'
+                : 'bg-ok text-background hover:bg-ok/90'
             }`}
           >
             <Play className="w-5 h-5" />
@@ -569,7 +569,7 @@ export function SnakeBattleLobby() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="text-center">
-          <div className="text-9xl font-bold text-primary animate-pulse">
+          <div className="text-9xl font-semibold text-primary ">
             {countdown > 0 ? countdown : 'GO!'}
           </div>
           <p className="text-muted-foreground mt-4">ゲーム開始まで...</p>
@@ -619,11 +619,11 @@ export function SnakeBattleLobby() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-md space-y-6 text-center">
-          <div className={`text-6xl ${isWinner ? 'text-yellow-500' : 'text-muted-foreground'}`}>
+          <div className={`text-6xl ${isWinner ? 'text-accent' : 'text-muted-foreground'}`}>
             {isWinner ? '🏆' : '😢'}
           </div>
           <div>
-            <h2 className={`text-3xl font-bold mb-2 ${isWinner ? 'text-yellow-500' : 'text-foreground'}`}>
+            <h2 className={`text-3xl font-semibold mb-2 ${isWinner ? 'text-accent' : 'text-foreground'}`}>
               {isWinner ? 'WIN!' : 'LOSE...'}
             </h2>
             <p className="text-muted-foreground">
@@ -640,7 +640,7 @@ export function SnakeBattleLobby() {
                 <div className="text-center font-medium">長さ</div>
 
                 <div className="text-left">{myResult.nickname}</div>
-                <div className="text-center text-primary font-bold">{myResult.score}</div>
+                <div className="text-center text-primary font-semibold">{myResult.score}</div>
                 <div className="text-center">{myResult.length}</div>
 
                 <div className="text-left text-muted-foreground">{opponentResult.nickname}</div>

@@ -91,18 +91,14 @@ export default async function BlogPostPage({ params }: Props) {
       <main className="min-h-screen bg-background pb-16">
         {/* 記事ヘッダー（全幅） */}
         <header className="relative overflow-hidden pt-28 md:pt-36">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[size:calc(100%/6)_100%] md:bg-[size:calc(100%/12)_100%] bg-[linear-gradient(to_right,hsl(var(--foreground)/0.05)_1px,transparent_1px)]"
-          />
           <div className="container relative mx-auto px-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-foreground/15 pb-4 text-xs md:text-sm font-mono uppercase tracking-[0.06em] text-muted-foreground">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-4 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
               <Link href="/blog" className="inline-flex items-center gap-2 hover:text-primary transition-colors">
                 <ArrowLeft size={14} />
                 Journal
               </Link>
               <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                {post.category && <span className="text-primary">{post.category}</span>}
+                {post.category && <span className="chip">{post.category}</span>}
                 {seriesInfo && (
                   <span className="inline-flex items-center gap-1.5">
                     <BookOpen size={13} />
@@ -112,36 +108,36 @@ export default async function BlogPostPage({ params }: Props) {
               </span>
             </div>
 
-            <h1 className="mt-8 md:mt-12 max-w-6xl text-[clamp(2rem,5.2vw,4.75rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+            <h1 className="mt-8 md:mt-10 max-w-4xl text-[28px] md:text-[40px] font-semibold leading-[1.25] tracking-[-0.02em]">
               <JaPhrase text={post.title} />
             </h1>
 
-            <div className="mt-10 grid gap-8 border-b border-foreground/15 pb-8 md:grid-cols-12 md:pb-10">
-              <p className="md:col-span-7 text-base md:text-lg leading-relaxed text-muted-foreground">
+            <div className="mt-10 grid gap-8 border-b border-border pb-8 md:grid-cols-12 md:pb-10">
+              <p className="md:col-span-7 text-base leading-[1.85] text-muted-foreground">
                 {post.description}
               </p>
               <dl className="md:col-span-5 grid grid-cols-2 sm:grid-cols-[auto_auto_1fr] gap-x-6 gap-y-4 self-end">
-                <div className="border-l border-foreground/15 pl-4">
-                  <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Date</dt>
-                  <dd className="mt-1 whitespace-nowrap font-grotesk text-sm md:text-base font-semibold"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date.replaceAll('-', '.')}</dd>
+                <div className="border-l border-border pl-4">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">Date</dt>
+                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date.replaceAll('-', '.')}</dd>
                 </div>
-                <div className="border-l border-foreground/15 pl-4">
-                  <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Read</dt>
-                  <dd className="mt-1 whitespace-nowrap font-grotesk text-sm md:text-base font-semibold"><Clock size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.readingTime}</dd>
+                <div className="border-l border-border pl-4">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">Read</dt>
+                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><Clock size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.readingTime}</dd>
                 </div>
-                <div className="col-span-2 sm:col-span-1 border-l border-foreground/15 pl-4">
-                  <dt className="text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">Author</dt>
-                  <dd className="mt-1 whitespace-nowrap font-grotesk text-sm md:text-base font-semibold"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.author || 'Adabana Saki'}</dd>
+                <div className="col-span-2 sm:col-span-1 border-l border-border pl-4">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">Author</dt>
+                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.author || 'Adabana Saki'}</dd>
                 </div>
               </dl>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 py-5">
               {post.tags.length > 0 ? (
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                <div className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
-                    <span key={tag} className="inline-flex items-center gap-1">
-                      <Tag size={12} className="opacity-60" />
+                    <span key={tag} className="chip">
+                      <Tag size={11} className="opacity-60" />
                       {tag}
                     </span>
                   ))}
@@ -161,7 +157,7 @@ export default async function BlogPostPage({ params }: Props) {
             <aside className="hidden xl:block">
               <div className="sticky top-24 space-y-6">
                 {/* 著者カード */}
-                <div className="bg-card border border-border/50 rounded-xl p-5">
+                <div className="bg-card border border-border rounded-panel p-5">
                   <div className="flex items-center gap-3 mb-3">
                     <Image
                       src="/images/adabanasaki.png"
@@ -178,7 +174,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
 
                 {/* シェアボタン */}
-                <div className="bg-card border border-border/50 rounded-xl p-5">
+                <div className="bg-card border border-border rounded-panel p-5">
                   <p className="text-xs text-muted-foreground mb-3">この記事をシェア</p>
                   <ShareButtons title={post.title} slug={post.slug} variant="vertical" />
                 </div>
@@ -216,7 +212,7 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
 
               {/* 記事フッター */}
-              <footer className="mt-12 pt-8 border-t border-border/50">
+              <footer className="mt-12 pt-8 border-t border-border">
                 {/* いいねセクション */}
                 <ArticleWithEngagement slug={post.slug} position="footer">
                   <ArticleLikeSection />
@@ -254,7 +250,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <div className="mt-8 text-center">
                   <Link
                     href="/blog"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-card border border-border/50 rounded-xl text-sm hover:border-primary/50 transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-card border border-border rounded-panel text-sm hover:border-primary/50 transition-colors"
                   >
                     <ArrowLeft size={16} />
                     記事一覧に戻る

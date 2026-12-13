@@ -181,7 +181,7 @@ export function TetrisBattleLobby() {
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-foreground mb-2">Tetris Battle</h1>
+            <h1 className="text-3xl font-semibold text-foreground mb-2">Tetris Battle</h1>
             <p className="text-muted-foreground">オンライン対戦モード</p>
           </div>
 
@@ -259,7 +259,7 @@ export function TetrisBattleLobby() {
             <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
               <div className="bg-card border border-border rounded-lg max-w-md w-full max-h-[80vh] overflow-y-auto">
                 <div className="flex items-center justify-between p-4 border-b border-border">
-                  <h3 className="text-lg font-bold">バトルルール</h3>
+                  <h3 className="text-lg font-semibold">バトルルール</h3>
                   <button
                     onClick={() => setShowRules(false)}
                     className="p-1 hover:bg-accent rounded"
@@ -270,7 +270,7 @@ export function TetrisBattleLobby() {
                 <div className="p-4 space-y-4 text-sm">
                   {/* 基本ルール */}
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">基本ルール</h4>
+                    <h4 className="font-semibold text-foreground mb-2">基本ルール</h4>
                     <p className="text-muted-foreground">
                       ラインを消すと相手にお邪魔ブロック（灰色）を送れます。
                       先に積み上がった方が負けです。
@@ -279,7 +279,7 @@ export function TetrisBattleLobby() {
 
                   {/* 攻撃ライン数 */}
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">攻撃ライン数</h4>
+                    <h4 className="font-semibold text-foreground mb-2">攻撃ライン数</h4>
                     <div className="bg-muted/50 rounded-lg p-3 space-y-1">
                       <div className="flex justify-between">
                         <span>1ライン消し</span>
@@ -287,48 +287,48 @@ export function TetrisBattleLobby() {
                       </div>
                       <div className="flex justify-between">
                         <span>2ライン消し</span>
-                        <span className="text-yellow-500">1ライン</span>
+                        <span className="text-accent">1ライン</span>
                       </div>
                       <div className="flex justify-between">
                         <span>3ライン消し</span>
-                        <span className="text-yellow-500">2ライン</span>
+                        <span className="text-accent">2ライン</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-cyan-400">テトリス (4ライン)</span>
-                        <span className="text-cyan-400 font-bold">4ライン</span>
+                        <span className="text-muted-foreground">テトリス (4ライン)</span>
+                        <span className="text-muted-foreground font-semibold">4ライン</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Tスピン */}
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">Tスピン攻撃</h4>
+                    <h4 className="font-semibold text-foreground mb-2">Tスピン攻撃</h4>
                     <p className="text-muted-foreground text-xs mb-2">
                       T字ミノを回転で入れてライン消しすると強力な攻撃に！
                     </p>
                     <div className="bg-muted/50 rounded-lg p-3 space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-purple-400">Tスピン Single</span>
-                        <span className="text-purple-400 font-bold">2ライン</span>
+                        <span className="text-muted-foreground">Tスピン Single</span>
+                        <span className="text-muted-foreground font-semibold">2ライン</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-purple-400">Tスピン Double</span>
-                        <span className="text-purple-400 font-bold">4ライン</span>
+                        <span className="text-muted-foreground">Tスピン Double</span>
+                        <span className="text-muted-foreground font-semibold">4ライン</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-purple-400">Tスピン Triple</span>
-                        <span className="text-purple-400 font-bold">6ライン</span>
+                        <span className="text-muted-foreground">Tスピン Triple</span>
+                        <span className="text-muted-foreground font-semibold">6ライン</span>
                       </div>
                     </div>
                   </div>
 
                   {/* 特殊攻撃 */}
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">特殊攻撃</h4>
+                    <h4 className="font-semibold text-foreground mb-2">特殊攻撃</h4>
                     <div className="bg-muted/50 rounded-lg p-3 space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-amber-400">パーフェクトクリア</span>
-                        <span className="text-amber-400 font-bold">10ライン</span>
+                        <span className="text-accent">パーフェクトクリア</span>
+                        <span className="text-accent font-semibold">10ライン</span>
                       </div>
                     </div>
                     <p className="text-muted-foreground text-xs mt-2">
@@ -338,12 +338,12 @@ export function TetrisBattleLobby() {
 
                   {/* ボーナス */}
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">ボーナス</h4>
+                    <h4 className="font-semibold text-foreground mb-2">ボーナス</h4>
                     <div className="bg-muted/50 rounded-lg p-3 space-y-2">
                       <div>
                         <div className="flex justify-between">
-                          <span className="text-orange-400">コンボ</span>
-                          <span className="text-orange-400">+連続数</span>
+                          <span className="text-accent">コンボ</span>
+                          <span className="text-accent">+連続数</span>
                         </div>
                         <p className="text-xs text-muted-foreground">
                           連続でライン消しすると追加攻撃
@@ -351,8 +351,8 @@ export function TetrisBattleLobby() {
                       </div>
                       <div>
                         <div className="flex justify-between">
-                          <span className="text-pink-400">Back-to-Back</span>
-                          <span className="text-pink-400">+1ライン</span>
+                          <span className="text-muted-foreground">Back-to-Back</span>
+                          <span className="text-muted-foreground">+1ライン</span>
                         </div>
                         <p className="text-xs text-muted-foreground">
                           テトリスやTスピンを連続で決めると追加攻撃
@@ -363,7 +363,7 @@ export function TetrisBattleLobby() {
 
                   {/* お邪魔ブロック */}
                   <div>
-                    <h4 className="font-bold text-foreground mb-2">お邪魔ブロック</h4>
+                    <h4 className="font-semibold text-foreground mb-2">お邪魔ブロック</h4>
                     <ul className="text-muted-foreground space-y-1 text-xs">
                       <li>• 相手の攻撃を受けると下から灰色ブロックが積み上がる</li>
                       <li>• お邪魔ブロックには1箇所穴がある</li>
@@ -394,7 +394,7 @@ export function TetrisBattleLobby() {
           </button>
 
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-2">部屋に参加</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">部屋に参加</h2>
             <p className="text-muted-foreground">ルームコードを入力してください</p>
           </div>
 
@@ -438,7 +438,7 @@ export function TetrisBattleLobby() {
         <div className="w-full max-w-md space-y-6 text-center">
           <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto" />
           <div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">
+            <h2 className="text-2xl font-semibold text-foreground mb-2">
               {lobbyMode === 'quickmatch' ? '対戦相手を探しています...' : '接続中...'}
             </h2>
             <p className="text-muted-foreground">しばらくお待ちください</p>
@@ -471,12 +471,12 @@ export function TetrisBattleLobby() {
           </button>
 
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-2">対戦部屋</h2>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">対戦部屋</h2>
             {isShareableRoomCode(roomCode) && (
               <div className="space-y-2">
                 <p className="text-muted-foreground text-sm">ルームコードを共有してください</p>
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-3xl font-mono font-bold text-primary tracking-widest">
+                  <span className="text-3xl font-mono font-semibold text-primary tracking-widest">
                     {roomCode}
                   </span>
                   <button
@@ -485,7 +485,7 @@ export function TetrisBattleLobby() {
                     title="コピー"
                   >
                     {copied ? (
-                      <Check className="w-5 h-5 text-green-500" />
+                      <Check className="w-5 h-5 text-ok" />
                     ) : (
                       <Copy className="w-5 h-5 text-muted-foreground" />
                     )}
@@ -501,32 +501,32 @@ export function TetrisBattleLobby() {
 
             <div className="space-y-2">
               {/* 自分 */}
-              <div className={`flex items-center justify-between p-3 rounded-lg border ${isReady ? 'bg-green-500/10 border-green-500/30' : 'bg-card border-border'}`}>
+              <div className={`flex items-center justify-between p-3 rounded-lg border ${isReady ? 'bg-ok/10 border-ok/40' : 'bg-card border-border'}`}>
                 <div className="flex items-center gap-3">
                   {isReady ? (
-                    <UserCheck className="w-5 h-5 text-green-500" />
+                    <UserCheck className="w-5 h-5 text-ok" />
                   ) : (
                     <UserX className="w-5 h-5 text-muted-foreground" />
                   )}
                   <span className="font-medium">{nickname} (あなた)</span>
                 </div>
-                <span className={`text-sm ${isReady ? 'text-green-500' : 'text-muted-foreground'}`}>
+                <span className={`text-sm ${isReady ? 'text-ok' : 'text-muted-foreground'}`}>
                   {isReady ? '準備完了' : '待機中'}
                 </span>
               </div>
 
               {/* 相手 */}
               {otherPlayer ? (
-                <div className={`flex items-center justify-between p-3 rounded-lg border ${otherPlayer.isReady ? 'bg-green-500/10 border-green-500/30' : 'bg-card border-border'}`}>
+                <div className={`flex items-center justify-between p-3 rounded-lg border ${otherPlayer.isReady ? 'bg-ok/10 border-ok/40' : 'bg-card border-border'}`}>
                   <div className="flex items-center gap-3">
                     {otherPlayer.isReady ? (
-                      <UserCheck className="w-5 h-5 text-green-500" />
+                      <UserCheck className="w-5 h-5 text-ok" />
                     ) : (
                       <UserX className="w-5 h-5 text-muted-foreground" />
                     )}
                     <span className="font-medium">{otherPlayer.nickname}</span>
                   </div>
-                  <span className={`text-sm ${otherPlayer.isReady ? 'text-green-500' : 'text-muted-foreground'}`}>
+                  <span className={`text-sm ${otherPlayer.isReady ? 'text-ok' : 'text-muted-foreground'}`}>
                     {otherPlayer.isReady ? '準備完了' : '待機中'}
                   </span>
                 </div>
@@ -544,8 +544,8 @@ export function TetrisBattleLobby() {
             disabled={players.length < 2}
             className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
               isReady
-                ? 'bg-yellow-500 text-yellow-950 hover:bg-yellow-400'
-                : 'bg-green-500 text-white hover:bg-green-400'
+                ? 'bg-accent text-accent hover:bg-accent'
+                : 'bg-ok text-background hover:bg-ok/90'
             }`}
           >
             <Play className="w-5 h-5" />
@@ -573,7 +573,7 @@ export function TetrisBattleLobby() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="text-center">
-          <div className="text-9xl font-bold text-primary animate-pulse">
+          <div className="text-9xl font-semibold text-primary ">
             {countdown > 0 ? countdown : 'GO!'}
           </div>
           <p className="text-muted-foreground mt-4">ゲーム開始まで...</p>
@@ -613,11 +613,11 @@ export function TetrisBattleLobby() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-md space-y-6 text-center">
-          <div className={`text-6xl ${isWinner ? 'text-yellow-500' : 'text-muted-foreground'}`}>
+          <div className={`text-6xl ${isWinner ? 'text-accent' : 'text-muted-foreground'}`}>
             {isWinner ? '🏆' : '😢'}
           </div>
           <div>
-            <h2 className={`text-3xl font-bold mb-2 ${isWinner ? 'text-yellow-500' : 'text-foreground'}`}>
+            <h2 className={`text-3xl font-semibold mb-2 ${isWinner ? 'text-accent' : 'text-foreground'}`}>
               {isWinner ? 'WIN!' : 'LOSE...'}
             </h2>
             <p className="text-muted-foreground">

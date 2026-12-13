@@ -104,7 +104,7 @@ export function BlogFilterBar({
             placeholder="記事を検索..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-12 pr-10 py-3 rounded-xl border border-border bg-background/50 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200"
+            className="w-full pl-12 pr-10 py-3 rounded-panel border border-border bg-background/50 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200"
           />
           {searchQuery && (
             <button
@@ -121,7 +121,7 @@ export function BlogFilterBar({
         <div className="flex gap-2">
           <button
             onClick={() => onSortClick('date')}
-            className={`flex items-center gap-2 px-4 py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-3 rounded-panel border transition-all duration-200 cursor-pointer ${
               sortType === 'date'
                 ? 'border-foreground bg-foreground/10 text-foreground'
                 : 'border-border bg-background/50 hover:border-primary/50'
@@ -135,7 +135,7 @@ export function BlogFilterBar({
           </button>
           <button
             onClick={() => onSortClick('popular')}
-            className={`flex items-center gap-2 px-4 py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-3 rounded-panel border transition-all duration-200 cursor-pointer ${
               sortType === 'popular'
                 ? 'border-foreground bg-foreground/10 text-foreground'
                 : 'border-border bg-background/50 hover:border-primary/50'
@@ -149,7 +149,7 @@ export function BlogFilterBar({
           </button>
 
           {/* 表示モード切替 */}
-          <div className="hidden md:flex border border-border rounded-xl overflow-hidden">
+          <div className="hidden md:flex border border-border rounded-panel overflow-hidden">
             <button
               onClick={() => onViewModeChange('list')}
               className={`p-3 transition-colors cursor-pointer ${
@@ -180,7 +180,7 @@ export function BlogFilterBar({
               href="/feed.xml"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-xl border border-border bg-background/50 hover:border-orange-500/50 hover:text-orange-500 transition-all text-muted-foreground"
+              className="p-3 rounded-panel border border-border bg-background/50 hover:border-accent/40 hover:text-accent transition-all text-muted-foreground"
               aria-label="RSS Feed"
             >
               <Rss className="w-4 h-4" />
@@ -190,7 +190,7 @@ export function BlogFilterBar({
           {/* モバイルフィルターボタン */}
           <button
             onClick={() => setIsMobileFilterOpen(!isMobileFilterOpen)}
-            className="lg:hidden flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-border bg-background/50 hover:border-primary/50 transition-all duration-200 cursor-pointer"
+            className="lg:hidden flex items-center justify-center gap-2 px-4 py-3 rounded-panel border border-border bg-background/50 hover:border-primary/50 transition-all duration-200 cursor-pointer"
           >
             <Filter className="w-4 h-4" />
             <span>絞り込み</span>
@@ -236,7 +236,7 @@ export function BlogFilterBar({
           <div className="flex gap-2">
             <button
               onClick={() => setIsTagPanelOpen(!isTagPanelOpen)}
-              className={`flex items-center justify-between gap-2 px-4 py-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+              className={`flex items-center justify-between gap-2 px-4 py-2 rounded-panel border transition-all duration-200 cursor-pointer ${
                 selectedTags.length > 0
                   ? 'border-foreground bg-foreground/10 text-foreground'
                   : 'border-border bg-background/50 hover:border-primary/50'
@@ -257,7 +257,7 @@ export function BlogFilterBar({
             {tagCloudTags.length > 0 && (
               <button
                 onClick={() => setShowTagCloud(!showTagCloud)}
-                className={`px-3 py-2 rounded-xl border text-xs font-medium transition-all duration-200 cursor-pointer ${
+                className={`px-3 py-2 rounded-panel border text-xs font-medium transition-all duration-200 cursor-pointer ${
                   showTagCloud
                     ? 'border-foreground bg-foreground/10 text-foreground'
                     : 'border-border bg-background/50 hover:border-primary/50 text-muted-foreground'
@@ -270,7 +270,7 @@ export function BlogFilterBar({
 
           {/* タグ選択ドロップダウン */}
           {isTagPanelOpen && (
-            <div className="absolute z-50 top-full left-0 right-0 lg:right-auto lg:min-w-[400px] mt-2 p-4 rounded-xl border border-border bg-background shadow-xl">
+            <div className="absolute z-50 top-full left-0 right-0 lg:right-auto lg:min-w-[400px] mt-2 p-4 rounded-panel border border-border bg-background ">
               {/* タグ検索 */}
               <div className="relative mb-3">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -363,7 +363,7 @@ export function BlogFilterBar({
 
       {/* タグクラウド */}
       {showTagCloud && tagCloudTags.length > 0 && (
-        <div className="flex flex-wrap gap-2 p-4 rounded-xl border border-border bg-card/50">
+        <div className="flex flex-wrap gap-2 p-4 rounded-panel border border-border bg-card/50">
           {tagCloudTags.map((tag) => (
             <button
               key={tag.name}

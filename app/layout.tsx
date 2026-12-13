@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
-// 日本語フォントはビルド時に Google から取得すると不安定なため、npm パッケージで同梱する
-import '@fontsource-variable/noto-sans-jp';
+// フォントはビルド時に Google から取得すると不安定なため、npm パッケージで同梱する。
+// どちらも unicode-range で分割済み・font-display: swap なので、使う文字の分だけ読み込まれる。
+import '@fontsource/ibm-plex-sans-jp/400.css';
+import '@fontsource/ibm-plex-sans-jp/500.css';
+import '@fontsource/ibm-plex-sans-jp/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import './globals.css';
 import { StructuredData } from '@/components/StructuredData';
 import { WebVitals } from '@/components/WebVitals';
@@ -13,13 +16,13 @@ import { ThemeProvider } from '@/contexts/ThemeContext';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { KeyboardShortcutsProvider } from '@/components/KeyboardShortcutsProvider';
 
-// 英字: Geist / 数字・ラベル: Geist Mono / 日本語: Noto Sans JP（globals.css の --font-noto-jp）
+// 和文・欧文: IBM Plex Sans JP / 数字・ラベル・キー: IBM Plex Mono（globals.css の --font-sans / --font-mono）
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#06b6d4',
+  themeColor: '#0D0E10',
 };
 
 export const metadata: Metadata = {
@@ -114,7 +117,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja" className={`dark scroll-smooth ${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="ja" className="dark scroll-smooth">
       <body className="font-sans antialiased">
         <StructuredData />
         <a

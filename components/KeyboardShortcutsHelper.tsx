@@ -73,7 +73,7 @@ export function KeyboardShortcutsHelper() {
       {/* Floating help button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 left-6 z-[100] w-10 h-10 rounded-full bg-muted/80 backdrop-blur-sm border border-border hover:bg-muted hover:scale-105 transition-all shadow-lg flex items-center justify-center group"
+        className="fixed bottom-6 left-6 z-[100] w-9 h-9 rounded-btn bg-card border border-line-strong hover:bg-surface-2 transition-colors hidden md:flex items-center justify-center group"
         aria-label={content.ariaLabel}
       >
         <Keyboard
@@ -82,7 +82,7 @@ export function KeyboardShortcutsHelper() {
         />
 
         {/* Tooltip */}
-        <div className="absolute bottom-full mb-2 left-0 px-2 py-1 bg-popover border border-border rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-md">
+        <div className="absolute bottom-full mb-2 left-0 px-2 py-1 bg-popover border border-border rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap ">
           <span className="text-xs text-muted-foreground">
             {content.tooltip}
           </span>
@@ -104,17 +104,17 @@ export function KeyboardShortcutsHelper() {
 
             {/* Modal content */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.98, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              exit={{ opacity: 0, scale: 0.98, y: 8 }}
               className="fixed bottom-20 left-6 z-[201] w-full max-w-sm"
             >
-              <div className="glass rounded-xl p-6 shadow-2xl border border-border">
+              <div className="bg-popover border border-border rounded-panel p-5 shadow-menu">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <Keyboard className="text-primary" size={24} />
-                    <h2 className="text-2xl font-bold">
+                    <Keyboard className="text-muted-foreground" size={18} strokeWidth={1.6} />
+                    <h2 className="text-base font-semibold">
                       {content.title}
                     </h2>
                   </div>
@@ -132,10 +132,10 @@ export function KeyboardShortcutsHelper() {
                   {shortcuts.map((shortcut, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      className="flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.15 }}
+                      className="flex items-center justify-between px-2 py-1.5 rounded-btn text-sm"
                     >
                       <span className="text-muted-foreground">
                         {shortcut.description}
@@ -144,7 +144,7 @@ export function KeyboardShortcutsHelper() {
                         {shortcut.keys.map((key, i) => (
                           <kbd
                             key={i}
-                            className="px-3 py-1 bg-background border border-border rounded-md text-sm font-mono shadow-sm"
+                            className="kbd"
                           >
                             {key}
                           </kbd>
@@ -156,7 +156,7 @@ export function KeyboardShortcutsHelper() {
 
                 {/* Footer */}
                 <div className="mt-6 pt-4 border-t border-border text-center text-sm text-muted-foreground">
-                  Press <kbd className="px-2 py-1 bg-muted rounded text-xs">?</kbd>{' '}
+                  Press <kbd className="kbd">?</kbd>{' '}
                   {content.footer}
                 </div>
               </div>

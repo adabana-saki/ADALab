@@ -7,7 +7,7 @@ import { OnlineIndicator } from '@/components/OnlineIndicator';
 
 export function TypingPageClient() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+    <main className="min-h-screen  ">
       <div className="container mx-auto px-4 py-4">
         {/* ナビゲーション */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -29,7 +29,7 @@ export function TypingPageClient() {
               ADA Lab Games
             </span>
           </div>
-          <h1 className="mb-4 text-4xl font-bold">Typing</h1>
+          <h1 className="mb-4 text-4xl font-semibold">Typing</h1>
           <p className="mx-auto max-w-md text-muted-foreground">
             タイピングスキルを磨こう！速さと正確さを競おう。
           </p>
@@ -51,7 +51,7 @@ export function TypingPageClient() {
 
         {/* ゲーム情報 */}
         <div className="mx-auto mt-12 grid max-w-2xl gap-6 md:grid-cols-2">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-panel border border-border bg-card p-6">
             <h2 className="mb-3 font-semibold">遊び方</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>• 表示された単語をタイプし、スペースで次へ</li>
@@ -60,7 +60,7 @@ export function TypingPageClient() {
               <li>• ランキングはモード・出題の種類・難易度ごと</li>
             </ul>
           </div>
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-panel border border-border bg-card p-6">
             <h2 className="mb-3 font-semibold">ヒント</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>• ホームポジションを意識する</li>

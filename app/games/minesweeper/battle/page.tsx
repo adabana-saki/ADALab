@@ -5,7 +5,7 @@ import { BattleConnectionBanner } from '@/components/games/BattleConnectionBanne
 
 export default function MinesweeperBattlePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+    <div className="min-h-screen  ">
       <BattleConnectionBanner />
       <MinesweeperBattleLobby />
     </div>

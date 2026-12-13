@@ -65,7 +65,7 @@ export default function SettingsPage() {
 
   if (authLoading || settingsLoading) {
     return (
-      <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+      <main className="min-h-screen  ">
         <div className="container mx-auto px-4 py-8">
           <div className="flex items-center justify-center min-h-[60vh]">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
@@ -81,7 +81,7 @@ export default function SettingsPage() {
 
   if (error) {
     return (
-      <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+      <main className="min-h-screen  ">
         <div className="container mx-auto px-4 py-8">
           <div className="max-w-2xl mx-auto">
             <div className="bg-destructive/10 border border-destructive text-destructive px-4 py-3 rounded-lg">
@@ -95,7 +95,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+    <main className="min-h-screen  ">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
           {/* Header */}
@@ -111,7 +111,7 @@ export default function SettingsPage() {
               <ArrowLeft size={20} />
               <span>ダッシュボードに戻る</span>
             </Link>
-            <h1 className="text-3xl font-bold">設定</h1>
+            <h1 className="text-3xl font-semibold">設定</h1>
             <p className="text-muted-foreground mt-2">
               アカウントとゲームの設定を管理します
             </p>
@@ -121,10 +121,10 @@ export default function SettingsPage() {
           <div className="space-y-6">
             {/* Profile Section */}
             <motion.section
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-card rounded-xl border border-border p-6"
+              className="bg-card rounded-panel border border-border p-6"
             >
               <div className="flex items-center gap-3 mb-4">
                 <User className="text-primary" size={24} />
@@ -167,10 +167,10 @@ export default function SettingsPage() {
 
             {/* Sound Section */}
             <motion.section
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-card rounded-xl border border-border p-6"
+              className="bg-card rounded-panel border border-border p-6"
             >
               <div className="flex items-center gap-3 mb-4">
                 {localSettings?.soundEnabled ? (
@@ -230,10 +230,10 @@ export default function SettingsPage() {
 
             {/* Appearance Section */}
             <motion.section
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="bg-card rounded-xl border border-border p-6"
+              className="bg-card rounded-panel border border-border p-6"
             >
               <div className="flex items-center gap-3 mb-4">
                 <Palette className="text-primary" size={24} />
@@ -269,10 +269,10 @@ export default function SettingsPage() {
 
             {/* Language Section */}
             <motion.section
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="bg-card rounded-xl border border-border p-6"
+              className="bg-card rounded-panel border border-border p-6"
             >
               <div className="flex items-center gap-3 mb-4">
                 <Globe className="text-primary" size={24} />
@@ -301,14 +301,14 @@ export default function SettingsPage() {
 
             {/* Save Button */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
             >
               <button
                 onClick={handleSave}
                 disabled={isSaving}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-panel font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSaving ? (
                   <>

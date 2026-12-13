@@ -83,7 +83,7 @@ export function BlogListClient({ posts, categories = [] }: BlogListClientProps) 
   return (
     <div>
       {/* 検索とカテゴリ（1行にまとめる） */}
-      <div className="flex flex-col gap-4 border-b border-foreground/15 pb-6 md:flex-row md:items-center md:gap-8">
+      <div className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-center md:gap-8">
         <label className="relative block md:w-80 md:shrink-0">
           <span className="sr-only">記事を検索</span>
           <Search className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -92,7 +92,7 @@ export function BlogListClient({ posts, categories = [] }: BlogListClientProps) 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="記事を検索"
-            className="w-full border-b border-foreground/25 bg-transparent py-2.5 pl-7 pr-8 text-base placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+            className="w-full border-b border-line-strong bg-transparent py-2.5 pl-7 pr-8 text-base placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -118,7 +118,7 @@ export function BlogListClient({ posts, categories = [] }: BlogListClientProps) 
                 className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition-colors ${
                   active
                     ? 'border-foreground bg-foreground text-background'
-                    : 'border-foreground/20 text-foreground/80 hover:border-foreground/60 hover:text-foreground'
+                    : 'border-border text-muted-foreground hover:border-foreground/60 hover:text-foreground'
                 }`}
               >
                 {c.label}
@@ -137,7 +137,7 @@ export function BlogListClient({ posts, categories = [] }: BlogListClientProps) 
             key={tag}
             type="button"
             onClick={() => handleTagToggle(tag)}
-            className="inline-flex items-center gap-1 rounded-full border border-foreground/25 px-3 py-1 text-foreground hover:border-foreground"
+            className="inline-flex items-center gap-1 rounded-full border border-line-strong px-3 py-1 text-foreground hover:border-foreground"
           >
             #{tag} <X className="h-3 w-3" />
           </button>
@@ -150,8 +150,8 @@ export function BlogListClient({ posts, categories = [] }: BlogListClientProps) 
       </div>
 
       {filteredPosts.length === 0 ? (
-        <div className="border-y border-foreground/15 py-20 text-center">
-          <p className="text-foreground/80">条件に合う記事はありませんでした。</p>
+        <div className="border-y border-border py-20 text-center">
+          <p className="text-muted-foreground">条件に合う記事はありませんでした。</p>
           {hasActiveFilters && (
             <button type="button" onClick={clearFilters} className="mt-3 text-sm underline underline-offset-4 hover:text-primary">
               すべての記事を表示
@@ -163,7 +163,7 @@ export function BlogListClient({ posts, categories = [] }: BlogListClientProps) 
           {featuredPost && (
             <BlogCard post={featuredPost} engagement={engagement[featuredPost.slug]} variant="featured" />
           )}
-          <div className="border-b border-foreground/15">
+          <div className="border-b border-border">
             {regularPosts.map((post) => (
               <BlogCard key={post.slug} post={post} engagement={engagement[post.slug]} variant="compact" />
             ))}

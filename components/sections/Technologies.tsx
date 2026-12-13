@@ -107,20 +107,19 @@ export function Technologies() {
   const [activeCategory, setActiveCategory] = useState<Category>('frontend');
 
   return (
-    <section id="technologies" className="py-20 md:py-28 bg-background relative">
+    <section id="technologies" className="py-16 md:py-20 bg-background relative">
       {/* Background decoration (hidden on mobile) */}
-      <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[150px]" />
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.2 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="text-4xl md:text-5xl font-semibold mb-4">
             Tech <span className="gradient-text">Stack</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -130,10 +129,10 @@ export function Technologies() {
 
         {/* Category Filter */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.2, delay: 0.2 }}
           className="flex flex-wrap justify-center gap-3 mb-12"
         >
           {categories.map((category) => (
@@ -142,7 +141,7 @@ export function Technologies() {
               onClick={() => setActiveCategory(category.id)}
               className={`px-5 py-2.5 rounded-full font-medium text-sm transition-all ${
                 activeCategory === category.id
-                  ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/25 scale-105'
+                  ? ' bg-foreground text-background'
                   : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
@@ -154,9 +153,9 @@ export function Technologies() {
         {/* Technologies Grid */}
         <motion.div
           key={activeCategory}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.2 }}
           className="max-w-4xl mx-auto"
         >
           <div className="flex flex-wrap justify-center gap-3">
@@ -167,10 +166,10 @@ export function Technologies() {
                   key={tech}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                  transition={{ duration: 0.2, delay: index * 0.05 }}
                   className="group relative"
                 >
-                  <div className="px-5 py-3 rounded-xl bg-gradient-to-br from-muted/80 to-muted/40 border border-border/50 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all cursor-default flex items-center gap-2">
+                  <div className="px-5 py-3 rounded-panel border border-border hover:border-primary/50 hover:shadow-primary/10 transition-all cursor-default flex items-center gap-2">
                     <Icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                     <span className="font-medium text-foreground group-hover:text-primary transition-colors">
                       {tech}

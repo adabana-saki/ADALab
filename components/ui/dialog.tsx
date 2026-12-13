@@ -33,7 +33,7 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => onOpenChange(false)}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-background/80"
           />
           {/* Content */}
           {children}
@@ -56,16 +56,16 @@ export function DialogContent({
 }: DialogContentProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 20 }}
+      initial={{ opacity: 0, scale: 0.95, y: 8 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95, y: 20 }}
-      transition={{ type: 'spring', duration: 0.5 }}
+      transition={{ type: 'spring', duration: 0.2 }}
       className={cn(
         'fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6',
         className
       )}
     >
-      <div className="glass rounded-2xl border border-border/50 shadow-2xl max-h-[90vh] max-w-4xl w-full overflow-y-auto">
+      <div className="bg-popover border border-border rounded-panel shadow-menu max-h-[90vh] max-w-4xl w-full overflow-y-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-10 rounded-full bg-background/50 p-2 hover:bg-background/80 transition-colors"
@@ -97,7 +97,7 @@ export function DialogTitle({
   className?: string;
 }) {
   return (
-    <h2 className={cn('text-3xl font-bold mb-2', className)}>{children}</h2>
+    <h2 className={cn('text-3xl font-semibold mb-2', className)}>{children}</h2>
   );
 }
 

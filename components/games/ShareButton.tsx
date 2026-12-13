@@ -144,7 +144,7 @@ export function ShareButton({
               initial={{ opacity: 0, scale: 0.9, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 10 }}
-              className="absolute right-0 bottom-full mb-2 w-64 p-3 rounded-xl bg-card border border-border shadow-xl z-50"
+              className="absolute right-0 bottom-full mb-2 w-64 p-3 rounded-panel bg-card border border-border z-50"
             >
               {/* ヘッダー */}
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-border">
@@ -212,7 +212,7 @@ export function ShareButton({
                 >
                   <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center">
                     {copied ? (
-                      <Check size={16} className="text-green-500" />
+                      <Check size={16} className="text-ok" />
                     ) : (
                       <LinkIcon size={16} />
                     )}
@@ -257,7 +257,7 @@ export function ShareCard({
   isNewHighScore,
 }: ShareCardProps) {
   return (
-    <div className="relative p-6 rounded-2xl bg-gradient-to-br from-card to-muted/50 border border-border overflow-hidden">
+    <div className="relative p-6 rounded-card border border-border overflow-hidden">
       {/* 背景装飾 */}
       <div className="absolute inset-0 bg-grid-pattern opacity-5" />
 
@@ -266,7 +266,7 @@ export function ShareCard({
         <motion.div
           initial={{ scale: 0, rotate: -45 }}
           animate={{ scale: 1, rotate: 0 }}
-          className="absolute -top-2 -right-2 px-4 py-1 bg-yellow-500 text-black text-xs font-bold rounded-full shadow-lg"
+          className="absolute -top-2 -right-2 px-4 py-1 bg-accent text-accent-foreground text-xs font-semibold rounded-full "
         >
           NEW RECORD!
         </motion.div>
@@ -274,7 +274,7 @@ export function ShareCard({
 
       {/* モードラベル */}
       <div className="flex items-center gap-2 mb-4">
-        <span className="px-3 py-1 text-xs font-bold rounded-full bg-primary/20 text-primary">
+        <span className="px-3 py-1 text-xs font-semibold rounded-full bg-primary/20 text-primary">
           {mode === 'marathon' && 'マラソン'}
           {mode === 'sprint' && 'スプリント'}
           {mode === 'battle' && 'オンラインバトル'}
@@ -282,8 +282,8 @@ export function ShareCard({
         </span>
         {mode === 'battle' && (
           <span
-            className={`px-3 py-1 text-xs font-bold rounded-full ${
-              isWin ? 'bg-green-500/20 text-green-500' : 'bg-red-500/20 text-red-500'
+            className={`px-3 py-1 text-xs font-semibold rounded-full ${
+              isWin ? 'bg-ok/10 text-ok' : 'bg-danger/10 text-danger'
             }`}
           >
             {isWin ? 'WIN' : 'LOSE'}
@@ -294,7 +294,7 @@ export function ShareCard({
       {/* スコア */}
       <div className="text-center mb-6">
         <p className="text-sm text-muted-foreground mb-1">スコア</p>
-        <p className="text-4xl font-bold text-primary">{score.toLocaleString()}</p>
+        <p className="text-4xl font-semibold text-primary">{score.toLocaleString()}</p>
         {highScore && !isNewHighScore && (
           <p className="text-xs text-muted-foreground mt-1">
             ハイスコア: {highScore.toLocaleString()}
@@ -305,11 +305,11 @@ export function ShareCard({
       {/* 統計 */}
       <div className="grid grid-cols-2 gap-4 mb-6">
         <div className="text-center p-3 rounded-lg bg-muted/30">
-          <p className="text-2xl font-bold">{lines}</p>
+          <p className="text-2xl font-semibold">{lines}</p>
           <p className="text-xs text-muted-foreground">ライン</p>
         </div>
         <div className="text-center p-3 rounded-lg bg-muted/30">
-          <p className="text-2xl font-bold">{level}</p>
+          <p className="text-2xl font-semibold">{level}</p>
           <p className="text-xs text-muted-foreground">レベル</p>
         </div>
       </div>

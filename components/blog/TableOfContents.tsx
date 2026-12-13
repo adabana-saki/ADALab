@@ -163,7 +163,7 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
           {/* プログレスバー */}
           <div className="h-1 bg-muted/30 rounded-full mb-4 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-primary/80 to-primary rounded-full transition-all duration-300 ease-out"
+              className="h-full rounded-full bg-accent transition-all duration-200 ease-out"
               style={{ width: `${readProgress}%` }}
             />
           </div>
@@ -234,7 +234,7 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
 
   // インライン版（モバイル用）
   return (
-    <nav className="bg-card border border-border/50 rounded-xl overflow-hidden mb-8 xl:hidden">
+    <nav className="bg-card border border-border rounded-panel overflow-hidden mb-8 xl:hidden">
       {/* ヘッダー */}
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -254,18 +254,18 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
       {/* プログレスバー */}
       <div className="h-0.5 bg-muted/30">
         <div
-          className="h-full bg-primary transition-all duration-300 ease-out"
+          className="h-full bg-primary transition-all duration-200 ease-out"
           style={{ width: `${readProgress}%` }}
         />
       </div>
 
       {/* 目次リスト */}
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`overflow-hidden transition-all duration-200 ease-in-out ${
           isOpen ? 'max-h-[60vh] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <ul className="p-4 pt-2 space-y-0.5 text-sm border-l-2 border-border/50 ml-4 max-h-[50vh] overflow-y-auto">
+        <ul className="p-4 pt-2 space-y-0.5 text-sm border-l-2 border-border ml-4 max-h-[50vh] overflow-y-auto">
           {headings.map((heading, index) => {
             const isActive = activeId === heading.id;
             const isPast = activeIndex >= 0 && index < activeIndex;

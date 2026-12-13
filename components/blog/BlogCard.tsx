@@ -14,14 +14,14 @@ interface BlogCardProps {
 
 // カテゴリーごとの色定義
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
-  tech: { bg: 'bg-blue-500/10', text: 'text-blue-500', border: 'border-blue-500/20' },
-  development: { bg: 'bg-green-500/10', text: 'text-green-500', border: 'border-green-500/20' },
-  design: { bg: 'bg-purple-500/10', text: 'text-purple-500', border: 'border-purple-500/20' },
-  business: { bg: 'bg-orange-500/10', text: 'text-orange-500', border: 'border-orange-500/20' },
-  ai: { bg: 'bg-pink-500/10', text: 'text-pink-500', border: 'border-pink-500/20' },
-  tutorial: { bg: 'bg-cyan-500/10', text: 'text-cyan-500', border: 'border-cyan-500/20' },
-  news: { bg: 'bg-red-500/10', text: 'text-red-500', border: 'border-red-500/20' },
-  default: { bg: 'bg-gray-500/10', text: 'text-gray-500', border: 'border-gray-500/20' },
+  tech: { bg: 'bg-surface-2', text: 'text-muted-foreground', border: 'border-border' },
+  development: { bg: 'bg-ok/10', text: 'text-ok', border: 'border-ok/40' },
+  design: { bg: 'bg-surface-2', text: 'text-muted-foreground', border: 'border-border' },
+  business: { bg: 'bg-accent/10', text: 'text-accent', border: 'border-accent/40' },
+  ai: { bg: 'bg-surface-2', text: 'text-muted-foreground', border: 'border-border' },
+  tutorial: { bg: 'bg-surface-2', text: 'text-muted-foreground', border: 'border-border' },
+  news: { bg: 'bg-danger/10', text: 'text-danger', border: 'border-danger/40' },
+  default: { bg: 'bg-surface-2', text: 'text-muted-foreground', border: 'border-border' },
 };
 
 // 日付フォーマット
@@ -74,9 +74,9 @@ function parseReadingMinutes(readingTime?: string): number {
 
 // リーディングタイムに応じたバーの色
 function getReadingTimeBarColor(minutes: number): string {
-  if (minutes <= 5) return 'bg-green-500';
-  if (minutes <= 10) return 'bg-yellow-500';
-  return 'bg-purple-500';
+  if (minutes <= 5) return 'bg-ok';
+  if (minutes <= 10) return 'bg-accent';
+  return 'bg-surface-2';
 }
 
 export function BlogCard({
@@ -92,11 +92,11 @@ export function BlogCard({
     return (
       <Link href={`/blog/${post.slug}`} className="group block">
         <motion.article
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative border-y border-foreground/15 py-10 md:py-14"
+          transition={{ duration: 0.2 }}
+          className="relative border-y border-border py-10 md:py-14"
         >
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">
             <span className="text-primary">{isNewPost ? 'New — Latest' : 'Latest'}</span>
@@ -106,12 +106,12 @@ export function BlogCard({
             {post.series && <span>Series — {post.series}</span>}
           </div>
           <div className="mt-6 grid gap-8 md:grid-cols-12 md:items-end">
-            <h2 className="md:col-span-9 text-[clamp(1.9rem,4.2vw,3.75rem)] font-bold leading-[1.15] tracking-[-0.02em] transition-colors group-hover:text-primary">
+            <h2 className="md:col-span-9 text-2xl md:text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] transition-colors group-hover:text-primary">
               {post.title}
             </h2>
             <span className="hidden md:flex md:col-span-3 justify-end">
-              <span className="flex h-20 w-20 items-center justify-center rounded-full border border-foreground/30 transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-                <ArrowUpRight className="h-8 w-8 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span className="flex h-20 w-20 items-center justify-center rounded-full border border-line-strong transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                <ArrowUpRight className="h-8 w-8 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
             </span>
           </div>
@@ -137,23 +137,23 @@ export function BlogCard({
   // コンパクト（一覧）: 罫線で区切った行。日付・カテゴリ・タイトル
   if (variant === 'compact') {
     return (
-      <Link href={`/blog/${post.slug}`} className="group block border-t border-foreground/15 focus-visible:outline-none focus-visible:bg-foreground/5">
+      <Link href={`/blog/${post.slug}`} className="group block border-t border-border focus-visible:outline-none focus-visible:bg-foreground/5">
         <article className="grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-2 py-6 md:grid-cols-[8.5rem_9rem_1fr_auto] md:py-7">
-          <span className="col-span-2 flex items-center gap-3 font-mono text-xs  uppercase tracking-[0.06em] text-muted-foreground md:col-span-1 md:pt-1.5 md:text-sm">
+          <span className="col-span-2 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground md:col-span-1 md:pt-1.5 md:text-sm">
             {formatDotDate(post.date)}
             {isNewPost && <span className="text-primary md:hidden">New</span>}
           </span>
-          <span className="hidden md:block pt-1.5 font-mono text-xs  uppercase tracking-[0.06em] text-muted-foreground">
+          <span className="hidden md:block pt-1.5 font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground">
             {post.category || '—'}
             {isNewPost && <span className="mt-1 block text-primary">New</span>}
           </span>
           <span className="min-w-0">
-            <h3 className="text-lg md:text-2xl font-bold leading-snug tracking-[-0.01em] transition-[color,transform] duration-300 group-hover:text-primary md:group-hover:translate-x-2">
+            <h3 className="text-lg md:text-2xl font-semibold leading-snug tracking-[-0.01em] transition-[color,transform] duration-200 group-hover:text-primary md:group-hover:translate-x-2">
               {post.title}
             </h3>
             <p className="mt-2 text-sm md:text-base text-muted-foreground line-clamp-2">{post.description}</p>
           </span>
-          <ArrowUpRight className="mt-1 h-6 w-6 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+          <ArrowUpRight className="mt-1 h-6 w-6 shrink-0 text-muted-foreground transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
         </article>
       </Link>
     );
@@ -167,18 +167,18 @@ export function BlogCard({
   return (
     <Link href={`/blog/${post.slug}`} className="group block h-full">
       <motion.article
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.4 }}
-        className="relative h-full overflow-hidden rounded-2xl border border-border bg-card shadow-md transition-all duration-300 hover:shadow-xl hover:border-primary/30 dark:hover:shadow-primary/5 flex flex-col"
+        transition={{ duration: 0.2 }}
+        className="relative h-full overflow-hidden rounded-card border border-border bg-card transition-all duration-200 hover:border-primary/30 dark:hover:shadow-primary/5 flex flex-col"
       >
         {/* コンテンツ */}
         <div className="flex-1 p-5 flex flex-col">
           {/* バッジ */}
           <div className="flex items-center gap-2 mb-2">
             {isNewPost && (
-              <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-primary text-primary-foreground animate-pulse">
+              <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-primary text-primary-foreground ">
                 NEW
               </span>
             )}
@@ -199,7 +199,7 @@ export function BlogCard({
           )}
 
           {/* タイトル */}
-          <h3 className="text-lg font-bold mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+          <h3 className="text-lg font-semibold mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {post.title}
           </h3>
 

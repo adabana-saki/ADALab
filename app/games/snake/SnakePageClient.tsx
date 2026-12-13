@@ -7,7 +7,7 @@ import { OnlineIndicator } from '@/components/OnlineIndicator';
 
 export function SnakePageClient() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+    <main className="min-h-screen  ">
       <div className="container mx-auto px-4 py-4">
         {/* ナビゲーション */}
         <div className="mb-3 sm:mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -27,7 +27,7 @@ export function SnakePageClient() {
             <Gamepad2 size={16} />
             ADA Lab Games
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold">Snake</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold">Snake</h1>
           <p className="hidden sm:block text-sm text-muted-foreground">
             クラシックなスネークゲーム。エサを食べて長くなろう！
           </p>
@@ -49,7 +49,7 @@ export function SnakePageClient() {
 
         {/* ゲーム情報 */}
         <div className="mx-auto mt-12 grid max-w-2xl gap-6 md:grid-cols-2">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-panel border border-border bg-card p-6">
             <h2 className="mb-3 font-semibold">遊び方</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>• 矢印キーまたはスワイプでスネークを操作</li>
@@ -58,7 +58,7 @@ export function SnakePageClient() {
               <li>• できるだけ長く生き残ろう</li>
             </ul>
           </div>
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-panel border border-border bg-card p-6">
             <h2 className="mb-3 font-semibold">ヒント</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>• 画面の端に追い詰められないように注意</li>

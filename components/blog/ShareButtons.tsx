@@ -44,7 +44,7 @@ export function ShareButtons({ title, slug, variant = 'horizontal' }: ShareButto
   };
 
   const buttonClass =
-    'flex items-center justify-center w-10 h-10 rounded-full border border-border/50 hover:border-primary/50 hover:bg-primary/10 transition-all duration-300';
+    'flex items-center justify-center w-10 h-10 rounded-full border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-200';
 
   const buttons = (
     <>
@@ -111,7 +111,7 @@ export function ShareButtons({ title, slug, variant = 'horizontal' }: ShareButto
         aria-label="URLをコピー"
       >
         {copied ? (
-          <Check size={18} className="text-green-500" />
+          <Check size={18} className="text-ok" />
         ) : (
           <Link2 size={18} />
         )}

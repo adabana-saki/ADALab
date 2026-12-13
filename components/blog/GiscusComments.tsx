@@ -34,8 +34,8 @@ export function GiscusComments() {
   }, [resolvedTheme]);
 
   return (
-    <section className="mt-12 pt-8 border-t border-border/50">
-      <h2 className="text-xl font-bold mb-6">コメント</h2>
+    <section className="mt-12 pt-8 border-t border-border">
+      <h2 className="text-xl font-semibold mb-6">コメント</h2>
       <div ref={containerRef} className="giscus min-h-[200px]" />
     </section>
   );

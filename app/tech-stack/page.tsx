@@ -246,12 +246,12 @@ export default function TechStackPage() {
               {Object.entries(techStack).map(([category, techs], categoryIndex) => (
                 <motion.div
                   key={category}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
+                  transition={{ duration: 0.2, delay: categoryIndex * 0.1 }}
                 >
-                  <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-neon-cyan" />
+                  <h2 className="text-2xl font-semibold mb-6 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-accent" />
                     {categories[language][category as keyof typeof categories.ja]}
                   </h2>
 
@@ -261,8 +261,8 @@ export default function TechStackPage() {
                         key={tech.name}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.4, delay: index * 0.05 }}
-                        className="glass p-4 rounded-xl hover:border-neon-cyan/30 border border-transparent transition-colors"
+                        transition={{ duration: 0.2, delay: index * 0.05 }}
+                        className="bg-card border border-border p-4 rounded-panel hover:border-line-strong border border-transparent transition-colors"
                       >
                         <div className="flex flex-col md:flex-row md:items-center gap-4">
                           <div className="flex items-center gap-3 md:w-48">
@@ -270,10 +270,10 @@ export default function TechStackPage() {
                               className="w-3 h-3 rounded-full"
                               style={{ backgroundColor: tech.color }}
                             />
-                            <span className="font-bold">{tech.name}</span>
+                            <span className="font-semibold">{tech.name}</span>
                           </div>
                           <div className="md:w-24">
-                            <span className="font-mono text-sm text-neon-cyan">
+                            <span className="font-mono text-sm text-foreground">
                               {tech.version}
                             </span>
                           </div>

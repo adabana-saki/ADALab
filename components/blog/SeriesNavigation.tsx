@@ -16,9 +16,9 @@ export function SeriesNavigation({ series, currentIndex, prev, next }: SeriesNav
   const progress = ((currentIndex + 1) / totalPosts) * 100;
 
   return (
-    <div className="bg-gradient-to-br from-primary/5 via-card to-card border border-primary/20 rounded-xl overflow-hidden mb-8">
+    <div className="border border-primary/20 rounded-panel overflow-hidden mb-8">
       {/* シリーズヘッダー */}
-      <div className="p-5 border-b border-border/50">
+      <div className="p-5 border-b border-border">
         <div className="flex items-start gap-3">
           <div className="p-2 bg-primary/10 rounded-lg">
             <BookOpen size={20} className="text-primary" />
@@ -49,7 +49,7 @@ export function SeriesNavigation({ series, currentIndex, prev, next }: SeriesNav
           </div>
           <div className="h-1.5 bg-muted/50 rounded-full overflow-hidden">
             <div
-              className="h-full bg-primary rounded-full transition-all duration-500"
+              className="h-full bg-primary rounded-full transition-all duration-200"
               style={{ width: `${progress}%` }}
             />
           </div>

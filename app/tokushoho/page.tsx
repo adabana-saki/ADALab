@@ -58,10 +58,10 @@ export default function TokushohoPage() {
 
         <div className="container mx-auto px-4 pt-12 pb-16 max-w-4xl">
           <p className="text-muted-foreground leading-relaxed mb-10">{t.note}</p>
-          <dl className="divide-y divide-foreground/15 border-y border-foreground/15">
+          <dl className="divide-y divide-foreground/15 border-y border-border">
             {t.rows.map((row) => (
               <div key={row.label} className="grid gap-2 py-5 md:grid-cols-[14rem_1fr] md:gap-6">
-                <dt className="font-bold tracking-tight">{row.label}</dt>
+                <dt className="font-semibold tracking-tight">{row.label}</dt>
                 <dd className="text-muted-foreground whitespace-pre-line leading-relaxed">{row.value}</dd>
               </div>
             ))}

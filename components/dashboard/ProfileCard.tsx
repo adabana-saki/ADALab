@@ -75,9 +75,9 @@ export function ProfileCard({ profile, userProfile, totalAchievements }: Profile
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-card border border-border rounded-xl p-6"
+      className="bg-card border border-border rounded-panel p-6"
     >
       <div className="flex flex-col items-center text-center">
         {/* アバター */}
@@ -109,7 +109,7 @@ export function ProfileCard({ profile, userProfile, totalAchievements }: Profile
               <button
                 onClick={handleSave}
                 disabled={isSaving}
-                className="p-1 rounded hover:bg-muted text-green-500"
+                className="p-1 rounded hover:bg-muted text-ok"
               >
                 <Check size={18} />
               </button>
@@ -119,18 +119,18 @@ export function ProfileCard({ profile, userProfile, totalAchievements }: Profile
                   setSaveError(null);
                   setNickname(userProfile?.nickname || profile?.displayName || '');
                 }}
-                className="p-1 rounded hover:bg-muted text-red-500"
+                className="p-1 rounded hover:bg-muted text-danger"
               >
                 <X size={18} />
               </button>
             </div>
             {saveError && (
-              <p className="text-xs text-red-500 mt-1">{saveError}</p>
+              <p className="text-xs text-danger mt-1">{saveError}</p>
             )}
           </div>
         ) : (
           <div className="flex items-center gap-2 mb-2">
-            <h2 className="text-xl font-bold">{displayName}</h2>
+            <h2 className="text-xl font-semibold">{displayName}</h2>
             <button
               onClick={() => setIsEditing(true)}
               className="p-1 rounded hover:bg-muted text-muted-foreground"
@@ -147,16 +147,16 @@ export function ProfileCard({ profile, userProfile, totalAchievements }: Profile
         <div className="w-full space-y-3 pt-4 border-t border-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-muted-foreground">
-              <Award size={16} className="text-yellow-500" />
+              <Award size={16} className="text-accent" />
               <span className="text-sm">実績</span>
             </div>
-            <span className="font-bold">{totalAchievements}</span>
+            <span className="font-semibold">{totalAchievements}</span>
           </div>
 
           {joinDate && (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <Calendar size={16} className="text-blue-500" />
+                <Calendar size={16} className="text-muted-foreground" />
                 <span className="text-sm">登録日</span>
               </div>
               <span className="text-sm">{joinDate}</span>

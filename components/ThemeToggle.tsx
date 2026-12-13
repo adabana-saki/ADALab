@@ -7,33 +7,36 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <div className="flex items-center gap-1 p-1 rounded-lg bg-muted/50">
+    <div role="group" aria-label="テーマ" className="flex items-center gap-0.5 rounded-btn border border-border bg-card p-0.5">
       <button
         onClick={() => setTheme('light')}
-        className={`p-2 rounded-md transition-colors ${
-          theme === 'light' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
+        aria-pressed={theme === 'light'}
+        className={`p-1.5 rounded-[6px] transition-colors ${
+          theme === 'light' ? 'bg-surface-2 text-foreground ring-1 ring-inset ring-line-strong' : 'text-muted-foreground hover:text-foreground'
         }`}
         aria-label="ライトモード"
       >
-        <Sun className="w-4 h-4" />
+        <Sun className="w-3.5 h-3.5" strokeWidth={1.6} />
       </button>
       <button
         onClick={() => setTheme('dark')}
-        className={`p-2 rounded-md transition-colors ${
-          theme === 'dark' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
+        aria-pressed={theme === 'dark'}
+        className={`p-1.5 rounded-[6px] transition-colors ${
+          theme === 'dark' ? 'bg-surface-2 text-foreground ring-1 ring-inset ring-line-strong' : 'text-muted-foreground hover:text-foreground'
         }`}
         aria-label="ダークモード"
       >
-        <Moon className="w-4 h-4" />
+        <Moon className="w-3.5 h-3.5" strokeWidth={1.6} />
       </button>
       <button
         onClick={() => setTheme('system')}
-        className={`p-2 rounded-md transition-colors ${
-          theme === 'system' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
+        aria-pressed={theme === 'system'}
+        className={`p-1.5 rounded-[6px] transition-colors ${
+          theme === 'system' ? 'bg-surface-2 text-foreground ring-1 ring-inset ring-line-strong' : 'text-muted-foreground hover:text-foreground'
         }`}
         aria-label="システム設定"
       >
-        <Monitor className="w-4 h-4" />
+        <Monitor className="w-3.5 h-3.5" strokeWidth={1.6} />
       </button>
     </div>
   );
