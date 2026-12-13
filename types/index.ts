@@ -20,7 +20,7 @@ export interface Project {
   title: string;
   description: string;
   longDescription?: string;
-  category: 'web' | 'mobile' | 'design' | 'ai';
+  category: 'web' | 'mobile' | 'design' | 'ai' | 'game';
   image: string;
   images?: string[];
   technologies: string[];

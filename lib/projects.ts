@@ -9,7 +9,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'TickTick / Todoist 系のタスク管理に、ポモドーロタイマー・学習記録・統計・試験カウントダウンを統合した個人向け集中管理 PWA。Cyberpunk Neon デザインで、PC とスマホで自動同期、完全オフライン対応。Cloudflare D1 + Google OAuth で稼働。',
     category: 'web',
-    image: '/images/products/adalab-focus-v2.png',
+    image: '/images/products/adalab-focus-v3.png',
     technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Cloudflare Pages', 'D1', 'PWA'],
     features: [
       'TODO 管理',
@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'adalab focus (study.adalabtech.com) のポモドーロと連携し、フォーカス中は YouTube・TikTok などの誘惑サイトを自動ブロック、休憩中は自動解除。ブロックはページ読み込み前のネットワーク層で行われ、ブロック画面にはフォーカスの残り時間と取組中のタスクが表示されます。拡張のポップアップからタイマーの開始/停止やタスク完了も操作可能。ショート動画ブロック・時間制限・ストリークなど単体でも使える集中機能を搭載し、9 言語に対応しています。',
     category: 'web',
-    image: '/images/products/adalab-shield-v2.png',
+    image: '/images/products/adalab-shield-v3.png',
     technologies: ['TypeScript', 'React', 'Chrome Extension API (MV3)', 'Firefox WebExtensions', 'declarativeNetRequest'],
     features: [
       'adalab focus 連携 (フォーカス中の自動ブロック・休憩で解除)',
@@ -195,6 +195,70 @@ export const PROJECTS: Project[] = [
       'qraft.adalabtech.com で公開中',
     ],
     detailPath: '/products/qraft',
+  },
+  {
+    id: '6',
+    title: 'PuzzMe',
+    description:
+      '好きな写真がパズルに。スライド・ジグソーなど7種類のパズルを、登録なしでブラウザで遊べます。',
+    longDescription:
+      'ギャラリーの写真か自分の写真を選び、切り抜いて、スライド・ジグソー・入れ替え・回転・神経衰弱・裏返し・ミックスの7種類のパズルで遊べます。難易度は 3×3 から 6×6 までの4段階。ベストタイム・実績・デイリーチャレンジつきで、記録はブラウザに保存されます。ホーム画面に追加するとアプリのように起動できます。',
+    category: 'game',
+    image: '/images/products/puzzme-v3.png',
+    technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Konva', 'Cloudflare Pages', 'PWA'],
+    link: 'https://puzzme.adalabtech.com',
+    features: [
+      '7種類のパズル',
+      '写真の切り抜き',
+      '4段階の難易度',
+      'ベストタイム・実績',
+      'デイリーチャレンジ',
+      'PWA',
+    ],
+    gradient: 'from-teal-500 to-amber-500',
+    duration: '公開中',
+    teamSize: '1名',
+    role: 'フロントエンド開発',
+    challenges: [
+      '写真からジグソーの凸凹ピースを切り出す処理',
+      'スマホでも盤面が画面に収まるレイアウト',
+      '登録なしでも記録が残るローカル保存',
+    ],
+    results: [
+      'puzzme.adalabtech.com で公開中',
+    ],
+  },
+  {
+    id: '7',
+    title: 'BoolShoot',
+    description:
+      '敵の弾幕を吸収してエネルギーに変え、スキルで撃ち返すブラウザ弾幕アクション。',
+    longDescription:
+      '自機は自動で撃ち続け、プレイヤーは避ける・吸収する・スキルを撃つことに集中します。吸収フィールドで周りの弾をエネルギーに変え、最大3つ装備できるスキルで反撃。8発以上ためて離すと追尾弾で撃ち返す吸収カウンターもあります。性能の違う6機の機体、2体のボス、レベルアップごとのカード選択、ミッションと図鑑つき。PC でもスマホでも、インストールなしで遊べます。',
+    category: 'game',
+    image: '/images/products/boolshoot-v2.png',
+    technologies: ['JavaScript', 'Canvas 2D', 'Web Audio API', 'Cloudflare Pages'],
+    link: 'https://boolshoot.adalabtech.com',
+    features: [
+      '弾幕を吸収して反撃',
+      'スキル3枠・Lv5 まで強化',
+      '6機の機体',
+      'ボス2体',
+      'ミッション・図鑑',
+      'PC・スマホ対応',
+    ],
+    gradient: 'from-violet-500 to-amber-500',
+    duration: '公開中',
+    teamSize: '1名',
+    role: 'ゲーム開発',
+    challenges: [
+      '数百発の弾を描いてもスマホで 60fps を保つ描画',
+      '吸収とグレイズで、避けるだけではない弾幕の手触り',
+      '効果音と BGM をファイルなしで合成',
+    ],
+    results: [
+      'boolshoot.adalabtech.com で公開中',
+    ],
   },
 ];
 
