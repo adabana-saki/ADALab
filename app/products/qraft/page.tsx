@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { Infinity as InfinityIcon, Wifi, ShieldCheck, BadgeCheck, ArrowLeft } from 'lucide-react';
+import { Infinity as InfinityIcon, Wifi, ShieldCheck, BadgeCheck, ArrowLeft, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const featuresData = {
@@ -94,14 +94,14 @@ export default function QRaftPage() {
     ja: {
       backToProducts: '製品一覧に戻る',
       tagline: '期限切れしない、だまされないQRコード',
-      comingSoon: 'Coming Soon',
+      openApp: 'QRaft を開く',
       featuresTitle: '機能',
       faqTitle: 'よくある質問',
     },
     en: {
       backToProducts: 'Back to Products',
       tagline: 'QR codes that never expire, and never fool you',
-      comingSoon: 'Coming Soon',
+      openApp: 'Open QRaft',
       featuresTitle: 'Features',
       faqTitle: 'FAQ',
     },
@@ -137,9 +137,15 @@ export default function QRaftPage() {
                 {content[language].tagline}
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-muted text-muted-foreground rounded-lg">
-                  {content[language].comingSoon}
-                </span>
+                <a
+                  href="https://qraft.adalabtech.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+                >
+                  {content[language].openApp}
+                  <ExternalLink className="w-4 h-4" />
+                </a>
               </div>
             </div>
 

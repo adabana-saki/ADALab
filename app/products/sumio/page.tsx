@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { ShieldCheck, MessageCircleQuestion, Scale, Sparkles, ArrowLeft } from 'lucide-react';
+import { ShieldCheck, MessageCircleQuestion, Scale, Sparkles, ArrowLeft, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const featuresData = {
@@ -94,14 +94,14 @@ export default function SumioPage() {
     ja: {
       backToProducts: '製品一覧に戻る',
       tagline: '読んでいるページを、パソコンの中のAIで要約',
-      comingSoon: 'Coming Soon',
+      store: 'Chrome ウェブストア',
       featuresTitle: '機能',
       faqTitle: 'よくある質問',
     },
     en: {
       backToProducts: 'Back to Products',
       tagline: 'Summarize the page you are reading with on-device AI',
-      comingSoon: 'Coming Soon',
+      store: 'Chrome Web Store',
       featuresTitle: 'Features',
       faqTitle: 'FAQ',
     },
@@ -137,9 +137,15 @@ export default function SumioPage() {
                 {content[language].tagline}
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-muted text-muted-foreground rounded-lg">
-                  {content[language].comingSoon}
-                </span>
+                <a
+                  href="https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+                >
+                  {content[language].store}
+                  <ExternalLink className="w-4 h-4" />
+                </a>
               </div>
             </div>
 

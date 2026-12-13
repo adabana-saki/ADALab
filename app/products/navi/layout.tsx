@@ -6,7 +6,7 @@ const baseUrl = 'https://adalabtech.com';
 export const metadata: Metadata = {
   title: 'Navi - 片手操作アプリ',
   description:
-    'Naviは、スマートフォンを片手で快適に操作するためのユーティリティアプリ。カスタムジェスチャー、クイックアクション、ウィジェットで操作効率を向上。',
+    'Naviは、画面下部をトラックパッドにして、片手でカーソル操作・タップ・スクロールができるAndroidアプリ。アプリ別プロファイルやラジアルメニューのアクションで操作効率を向上。',
   keywords: [
     '片手操作',
     'Android アプリ',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Navi - 片手操作アプリ | ADA Lab',
     description:
-      'スマートフォンを片手で快適に操作。カスタムジェスチャー、クイックアクションで操作効率を向上。',
+      '画面下部のトラックパッドで、スマートフォンを片手で快適に操作できるAndroidアプリ。',
     url: `${baseUrl}/products/navi`,
     type: 'website',
     locale: 'ja_JP',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Navi - 片手操作アプリ | ADA Lab',
     description:
-      'スマートフォンを片手で快適に操作。カスタムジェスチャーで操作効率を向上。',
+      '画面下部のトラックパッドで、スマートフォンを片手で快適に操作できるAndroidアプリ。',
   },
 };
 

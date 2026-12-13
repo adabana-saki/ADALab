@@ -14,18 +14,18 @@ const productsData = {
       slug: 'adalabstudy',
       name: 'adalab focus',
       tagline: '集中力を可視化する PWA',
-      description: 'TODO・ポモドーロ・学習記録・統計・カウントダウンを 1 つのダークなネオン画面に統合した集中管理 PWA。PC とスマホで自動同期、オフライン対応。',
+      description: 'TODO・ポモドーロ・学習記録・統計・カウントダウンを 1 つにまとめた集中管理 PWA。みんなで集中できる自習室と Discord 連携つき。PC とスマホで自動同期、オフライン対応。',
       image: '/images/products/adalab-focus-v2.png',
-      features: ['TODO 管理', 'ポモドーロ', '学習統計', 'オフライン PWA'],
+      features: ['TODO 管理', 'ポモドーロ', '自習室', 'Discord 連携'],
       externalUrl: 'https://study.adalabtech.com',
     },
     {
       slug: 'adalab-shield',
       name: 'adalab shield',
       tagline: '集中ガード拡張機能',
-      description: 'adalab focus と連携し、フォーカス中の誘惑サイトを自動ブロック・休憩中は解除するブラウザ拡張機能',
+      description: 'adalab focus と連携し、フォーカス中の誘惑サイトを自動ブロック・休憩中は解除するブラウザ拡張機能。ペアリングすれば adalab focus のタブを開いていなくてもタイマーに追従します',
       image: '/images/products/adalab-shield-v2.png',
-      features: ['adalab focus 連携', '読み込み前ブロック', 'タイマー操作', 'ブロック統計'],
+      features: ['adalab focus 連携', 'タブなしで追従', '読み込み前ブロック', 'ブロック統計'],
     },
     {
       slug: 'sumio',
@@ -39,9 +39,9 @@ const productsData = {
       slug: 'rem',
       name: 'Rem bot',
       tagline: 'Discord多機能Bot',
-      description: 'リマインダー、タスク管理、サーバー管理など、Discordライフを便利にする多機能Bot',
+      description: 'リマインダー、投票、読み上げ、ゲーム、サーバー管理など、Discordライフを便利にする多機能Bot',
       image: '/images/products/Rembot.png',
-      features: ['リマインダー', 'タスク管理', 'ロール管理', '自動応答'],
+      features: ['リマインダー', '投票', '読み上げ（TTS）', 'ロール管理'],
     },
     {
       slug: 'navi',
@@ -75,18 +75,18 @@ const productsData = {
       slug: 'adalabstudy',
       name: 'adalab focus',
       tagline: 'Visualize Your Focus',
-      description: 'An integrated focus management PWA combining TODO, Pomodoro, study records, statistics, and countdowns in a single dark neon interface. Auto-syncs between PC and phone with full offline support.',
+      description: 'A focus management PWA combining TODO, Pomodoro, study records, statistics, and countdowns, with a shared study room and Discord integration. Auto-syncs between PC and phone with full offline support.',
       image: '/images/products/adalab-focus-v2.png',
-      features: ['TODO', 'Pomodoro', 'Stats', 'Offline PWA'],
+      features: ['TODO', 'Pomodoro', 'Study room', 'Discord'],
       externalUrl: 'https://study.adalabtech.com',
     },
     {
       slug: 'adalab-shield',
       name: 'adalab shield',
       tagline: 'Focus Guard Extension',
-      description: 'A browser extension that syncs with adalab focus: distracting sites are blocked during focus sessions and unblocked during breaks',
+      description: 'A browser extension that syncs with adalab focus: distracting sites are blocked during focus sessions and unblocked during breaks. Once paired, it follows the timer even without an adalab focus tab open',
       image: '/images/products/adalab-shield-v2.png',
-      features: ['adalab focus sync', 'Pre-load blocking', 'Timer control', 'Block stats'],
+      features: ['adalab focus sync', 'Works without a tab', 'Pre-load blocking', 'Block stats'],
     },
     {
       slug: 'sumio',
@@ -100,9 +100,9 @@ const productsData = {
       slug: 'rem',
       name: 'Rem bot',
       tagline: 'Multi-functional Discord Bot',
-      description: 'A feature-rich bot for reminders, task management, server management, and more to enhance your Discord experience',
+      description: 'A feature-rich bot for reminders, polls, text-to-speech, games, server management, and more to enhance your Discord experience',
       image: '/images/products/Rembot.png',
-      features: ['Reminders', 'Task Management', 'Role Management', 'Auto Response'],
+      features: ['Reminders', 'Polls', 'Text-to-speech', 'Role Management'],
     },
     {
       slug: 'navi',
@@ -133,13 +133,12 @@ const productsData = {
   ],
 };
 
-// 公開状況（トップの「ステータスは正直に書いています」と一致させる）
 // 公開状況（トップの一覧・会社概要と同じ表記にそろえる）
 type Status = 'live' | 'beta' | 'review' | 'dev';
 const productStatus: Record<string, Status> = {
   adalabstudy: 'live',
   'adalab-shield': 'beta',
-  sumio: 'review',
+  sumio: 'live',
   rem: 'dev',
   navi: 'dev',
   qraft: 'live',
@@ -160,7 +159,7 @@ export default function ProductsPage() {
     ja: {
       subtitle: 'ADA Lab が自分たちで開発・公開しているサービスです。今すぐ使えるものと、開発中のものを正直に分けています。',
       live: '公開中',
-      beta: 'GitHub で公開中（v0.2）',
+      beta: 'GitHub で公開中（v0.3）',
       review: 'ストア審査中',
       dev: '開発中',
       liveHead: '今すぐ使える',
@@ -171,7 +170,7 @@ export default function ProductsPage() {
     en: {
       subtitle: 'Services ADA Lab builds and runs itself. Honestly split into what you can use today and what is still in progress.',
       live: 'Live',
-      beta: 'On GitHub (v0.2)',
+      beta: 'On GitHub (v0.3)',
       review: 'In store review',
       dev: 'In development',
       liveHead: 'Available now',

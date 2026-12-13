@@ -12,12 +12,12 @@ const featuresData = {
     {
       icon: Clock,
       title: 'リマインダー',
-      description: '自然言語で設定できるリマインダー機能。繰り返し設定も可能。',
+      description: '相対・絶対・日付で時間を指定できるリマインダー。毎日・毎週などの繰り返し設定も可能。',
     },
     {
       icon: CheckSquare,
-      title: 'タスク管理',
-      description: 'チームでのタスク管理をサポート。進捗状況を一目で確認。',
+      title: '投票',
+      description: 'カスタム投票を作成・集計。匿名投票や締め切り前のリマインドにも対応。',
     },
     {
       icon: Users,
@@ -34,12 +34,12 @@ const featuresData = {
     {
       icon: Clock,
       title: 'Reminders',
-      description: 'Set reminders with natural language input. Supports recurring reminders.',
+      description: 'Set reminders by relative time, clock time or date. Supports daily, weekly and custom recurrence.',
     },
     {
       icon: CheckSquare,
-      title: 'Task Management',
-      description: 'Support team task management. Check progress at a glance.',
+      title: 'Polls',
+      description: 'Create and tally custom polls, with anonymous voting and deadline reminders.',
     },
     {
       icon: Users,

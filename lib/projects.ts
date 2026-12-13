@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
       '拡張を実機読み込みする Playwright E2E テストの構築',
     ],
     results: [
-      'v0.2.0 (GitHub で公開中・ストア申請準備中)',
+      'v0.3.0 (GitHub で公開中・ストア未公開)',
     ],
     detailPath: '/products/adalab-shield',
   },
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
       '多言語対応',
     ],
     gradient: 'from-emerald-500 to-teal-500',
-    duration: '開発中',
+    duration: '公開中',
     teamSize: '1名',
     role: 'フルスタック開発',
     challenges: [
@@ -94,8 +94,9 @@ export const PROJECTS: Project[] = [
       'プライバシー保護（端末内処理）',
     ],
     results: [
-      'Coming Soon',
+      'Chrome ウェブストアで公開中',
     ],
+    link: 'https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc',
     detailPath: '/products/sumio',
   },
   {
@@ -107,7 +108,7 @@ export const PROJECTS: Project[] = [
       'Discordサーバーの運営に必要な機能をオールインワンで提供する多機能Bot。複数のBotを導入する必要がなく、Rem bot一つで様々なニーズに対応できます。シンプルなコマンドで直感的に操作でき、日本語対応で使いやすさを追求しています。',
     category: 'web',
     image: '/images/products/Rembot.png',
-    technologies: ['Discord.js', 'Node.js', 'TypeScript', 'MongoDB', 'Google Cloud'],
+    technologies: ['Python', 'discord.py', 'PostgreSQL', 'Railway'],
     features: [
       'リマインダー機能',
       '投票作成・集計',
@@ -174,12 +175,12 @@ export const PROJECTS: Project[] = [
     technologies: ['Next.js', 'TypeScript', 'html5-qrcode', 'qr-code-styling', 'PWA'],
     link: 'https://qraft.adalabtech.com',
     features: [
-      '高速読み取り',
-      'Wi-Fi QR生成',
-      '履歴保存',
-      'バッチ処理',
-      'カスタムデザイン',
-      'クリップボード連携',
+      '期限切れしない',
+      'QR詐欺チェック',
+      '読み取り確認',
+      '4か国語Wi-Fiポスター',
+      'CSV一括生成',
+      'PWA',
     ],
     gradient: 'from-violet-500 to-purple-500',
     duration: '公開中',

@@ -69,7 +69,7 @@ export function StructuredData() {
         name: 'adalab shield',
         applicationCategory: 'UtilitiesApplication',
         applicationSubCategory: 'Browser Extension',
-        operatingSystem: 'Chrome, Firefox',
+        operatingSystem: 'Chrome, Firefox, Edge',
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -86,6 +86,28 @@ export function StructuredData() {
           'ブロック統計',
         ],
         url: 'https://adalabtech.com/products/adalab-shield',
+        author: {
+          '@type': 'Organization',
+          name: 'ADA Lab',
+        },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: 'Sumio',
+        applicationCategory: 'UtilitiesApplication',
+        applicationSubCategory: 'Browser Extension',
+        operatingSystem: 'Chrome',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'JPY',
+          availability: 'https://schema.org/InStock',
+        },
+        description:
+          '閲覧中のWebページをChrome内蔵AIで要約するChrome拡張機能。ページの内容は外に送られず無料。判例・法律モードとAnkiカード書き出しに対応。',
+        featureList: ['端末内AIで要約', 'ページへの質問', '判例・法律モード', 'クイズ・Ankiカード'],
+        url: 'https://adalabtech.com/products/sumio',
+        sameAs: 'https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc',
         author: {
           '@type': 'Organization',
           name: 'ADA Lab',

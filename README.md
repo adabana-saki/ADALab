@@ -26,9 +26,13 @@ ADA Lab の公式 Web サイトです。ADA Lab は、自分が困ったもの�
 
 | プロダクト | 種類 | 概要 | 状態 |
 |---|---|---|---|
-| [adalab focus](https://study.adalabtech.com) | PWA | TODO・ポモドーロ・学習記録・統計・カウントダウンをまとめた集中管理アプリ | 公開中 |
-| [adalab shield](https://adalabtech.com/products/adalab-shield) | ブラウザ拡張 | adalab focus と連携し、フォーカス中だけ誘惑サイトをブロック | ストア申請準備中 |
-| [Sumio](https://adalabtech.com/products/sumio) | Chrome 拡張 | Chrome 内蔵 AI で読んでいるページを要約・質問・クイズ（端末内処理） | ストア申請準備中 |
+| [adalab focus](https://study.adalabtech.com) | PWA | TODO・ポモドーロ・学習記録・統計・カウントダウン・自習室・Discord 連携をまとめた集中管理アプリ | 公開中 |
+| [adalab shield](https://adalabtech.com/products/adalab-shield) | ブラウザ拡張 | adalab focus と連携し、フォーカス中だけ誘惑サイトをブロック | GitHub で公開中（v0.3）・ストア未公開 |
+| [Sumio](https://adalabtech.com/products/sumio) | Chrome 拡張 | Chrome 内蔵 AI で読んでいるページを要約・質問・クイズ（端末内処理） | [Chrome ウェブストア](https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc)で公開中 |
+| [QRaft](https://qraft.adalabtech.com) | Web / PWA | 期限切れしない QR コードの読み取り・生成 | 公開中 |
+| [PuzzMe](https://puzzme.adalabtech.com) | Web | 写真をスライド・ジグソーパズルに | 公開中 |
+| [Navi](https://adalabtech.com/products/navi) | Android | 片手操作トラックパッド | Google Play 公開準備中 |
+| [Rem bot](https://adalabtech.com/products/rem) | Discord Bot | リマインダー・投票・読み上げなどの多機能 Bot | 開発中 |
 | [Games](https://adalabtech.com/games) | Web | テトリス・2048・Snake・Typing・マインスイーパー・リバーシ（オンライン対戦対応） | 公開中 |
 
 開発の裏側は [ブログ](https://adalabtech.com/blog) の連載（adalab focus 開発記、Sumio 開発記、リバーシ開発の舞台裏）で書いています。

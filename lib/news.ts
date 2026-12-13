@@ -14,6 +14,12 @@ export interface NewsItem {
 export const newsData: Record<'ja' | 'en', NewsItem[]> = {
   ja: [
     {
+      date: '2026-12-12',
+      type: 'announcement',
+      title: '「Sumio」が Chrome ウェブストアで公開されました',
+      content: 'ページ要約の Chrome 拡張機能「Sumio」の審査が通り、Chrome ウェブストアからインストールできるようになりました。無料で、登録も不要です。インストール方法は製品ページをご覧ください。',
+    },
+    {
       date: '2026-12-11',
       type: 'announcement',
       title: 'Web アプリ「QRaft」「PuzzMe」を公開しました',
@@ -105,6 +111,12 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
     },
   ],
   en: [
+    {
+      date: '2026-12-12',
+      type: 'announcement',
+      title: '"Sumio" Is Now on the Chrome Web Store',
+      content: 'Our page-summary Chrome extension "Sumio" has passed review and can now be installed from the Chrome Web Store. It is free and needs no account. See the product page for the install link.',
+    },
     {
       date: '2026-12-11',
       type: 'announcement',

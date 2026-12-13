@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
-import { Focus, BarChart3, Ban, ArrowLeft, Zap } from 'lucide-react';
+import { Focus, BarChart3, Ban, ArrowLeft, Zap, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const featuresData = {
@@ -12,7 +12,7 @@ const featuresData = {
     {
       icon: Zap,
       title: 'adalab focus 連携',
-      description: 'study.adalabtech.com のポモドーロと同期。フォーカス中は誘惑サイトを自動ブロック、休憩中は自動解除。ポップアップからタイマー操作やタスク完了も可能。',
+      description: 'study.adalabtech.com のポモドーロと同期。フォーカス中は誘惑サイトを自動ブロック、休憩中は自動解除。ポップアップからタイマー操作やタスク完了も可能。adalab focus の設定で出るコードでペアリングすると、タブを開いていなくてもタイマーに追従します。',
     },
     {
       icon: Ban,
@@ -34,7 +34,7 @@ const featuresData = {
     {
       icon: Zap,
       title: 'adalab focus Sync',
-      description: 'Syncs with the study.adalabtech.com pomodoro. Sites are auto-blocked during focus and unblocked during breaks. Control the timer and complete tasks from the popup.',
+      description: 'Syncs with the study.adalabtech.com pomodoro. Sites are auto-blocked during focus and unblocked during breaks. Control the timer and complete tasks from the popup. Pair it with a code from adalab focus settings and it follows the timer even without a tab open.',
     },
     {
       icon: Ban,
@@ -102,14 +102,16 @@ export default function AdalabShieldPage() {
     ja: {
       backToProducts: '製品一覧に戻る',
       tagline: 'フォーカス中の誘惑を、仕組みで断つ',
-      comingSoon: 'Coming Soon',
+      github: 'GitHub で見る',
+      storeSoon: 'ストア版は準備中',
       featuresTitle: '機能',
       faqTitle: 'よくある質問',
     },
     en: {
       backToProducts: 'Back to Products',
       tagline: 'Guard your focus, automatically',
-      comingSoon: 'Coming Soon',
+      github: 'View on GitHub',
+      storeSoon: 'Store version coming soon',
       featuresTitle: 'Features',
       faqTitle: 'FAQ',
     },
@@ -145,8 +147,17 @@ export default function AdalabShieldPage() {
                 {content[language].tagline}
               </p>
               <div className="flex flex-wrap justify-center gap-4">
+                <a
+                  href="https://github.com/adabana-saki/adalab-shield"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+                >
+                  {content[language].github}
+                  <ExternalLink className="w-4 h-4" />
+                </a>
                 <span className="inline-flex items-center gap-2 px-6 py-3 bg-muted text-muted-foreground rounded-lg">
-                  {content[language].comingSoon}
+                  {content[language].storeSoon}
                 </span>
               </div>
             </div>
