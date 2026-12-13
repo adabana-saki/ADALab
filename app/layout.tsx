@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: '%s | ADA Lab',
   },
   description:
-    '勉強に集中できなかったので、集中するためのアプリを作りました。adalab focus はポモドーロ・TODO・学習記録・誘惑サイトブロックを1つにまとめた無料の学習集中アプリ（Web / PWA）。個人開発です。',
+    '勉強に集中できなかったので、集中するためのアプリを作りました。adalab focus はポモドーロ・TODO・学習記録・誘惑サイトブロックを1つにまとめた無料の学習集中アプリ（Web / PWA）。開発ラボです。',
   keywords: [
     'adalab focus',
     '集中アプリ',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     '勉強タイマー',
     'サイトブロック',
     'PWA',
-    '個人開発',
+    '開発ラボ',
     'Next.js',
     'React',
     'TypeScript',
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'ADA Lab | 集中できない人のための集中アプリ adalab focus',
     description:
-      '勉強に集中できなかったので、集中するためのアプリを作りました。ポモドーロ・TODO・学習記録・誘惑サイトブロックを1つに。無料の学習集中アプリ、個人開発です。',
+      '勉強に集中できなかったので、集中するためのアプリを作りました。ポモドーロ・TODO・学習記録・誘惑サイトブロックを1つに。無料の学習集中アプリ、開発ラボです。',
     url: 'https://adalabtech.com',
     siteName: 'ADA Lab',
     type: 'website',
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     creator: '@adasaki_159tech',
     title: 'ADA Lab | 集中できない人のための集中アプリ adalab focus',
     description:
-      '勉強に集中できなかったので、集中するためのアプリを作りました。ポモドーロ・TODO・学習記録・誘惑サイトブロックを1つに。無料・個人開発。',
+      '勉強に集中できなかったので、集中するためのアプリを作りました。ポモドーロ・TODO・学習記録・誘惑サイトブロックを1つに。無料・開発ラボ。',
     images: {
       url: 'https://adalabtech.com/twitter-image.png',
       alt: 'ADA Lab - 集中できない人のための集中アプリ',

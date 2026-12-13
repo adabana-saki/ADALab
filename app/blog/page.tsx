@@ -9,7 +9,7 @@ import { PageHeader } from '@/components/design/PageHeader';
 export const metadata: Metadata = {
   title: 'Blog | ADA Lab',
   description: 'ADA Labのブログ - 技術記事やプロジェクトの進捗を発信しています',
-  keywords: ['ブログ', '技術記事', 'Next.js', 'React', 'TypeScript', 'Discord Bot', '個人開発'],
+  keywords: ['ブログ', '技術記事', 'Next.js', 'React', 'TypeScript', 'Discord Bot', '開発ラボ'],
   alternates: {
     canonical: 'https://adalabtech.com/blog',
     types: {
