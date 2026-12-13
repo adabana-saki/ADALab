@@ -122,16 +122,16 @@ export function AchievementPanel({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed inset-4 md:inset-10 lg:inset-20 z-50 bg-card border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="fixed inset-4 md:inset-10 lg:inset-20 z-50 bg-card border border-border rounded-card overflow-hidden flex flex-col"
           >
             {/* ヘッダー */}
             <div className="flex items-center justify-between p-4 md:p-6 border-b border-border bg-muted/30">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-panel bg-primary/20 flex items-center justify-center">
                   <Trophy className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-xl md:text-2xl font-bold">実績</h2>
+                  <h2 className="text-xl md:text-2xl font-semibold">実績</h2>
                   <p className="text-sm text-muted-foreground">
                     {progress.unlocked} / {progress.total} 解除済み ({progress.percentage}%)
                   </p>
@@ -140,9 +140,9 @@ export function AchievementPanel({
 
               <div className="flex items-center gap-4">
                 {/* 合計XP */}
-                <div className="hidden md:flex items-center gap-2 px-4 py-2 bg-yellow-500/20 rounded-lg">
-                  <Star className="w-5 h-5 text-yellow-500" />
-                  <span className="font-bold text-yellow-500">{totalXp.toLocaleString()} XP</span>
+                <div className="hidden md:flex items-center gap-2 px-4 py-2 bg-accent/10 rounded-lg">
+                  <Star className="w-5 h-5 text-accent" />
+                  <span className="font-semibold text-accent">{totalXp.toLocaleString()} XP</span>
                 </div>
 
                 {/* 閉じるボタン */}
@@ -159,7 +159,7 @@ export function AchievementPanel({
             <div className="px-4 md:px-6 py-3 bg-muted/20">
               <div className="h-2 bg-muted rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-primary to-secondary"
+                  className="h-full  "
                   initial={{ width: 0 }}
                   animate={{ width: `${progress.percentage}%` }}
                   transition={{ duration: 1, ease: 'easeOut' }}
@@ -205,7 +205,7 @@ export function AchievementPanel({
                   onClick={() => setShowUnlockedOnly(!showUnlockedOnly)}
                   className={`ml-auto px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                     showUnlockedOnly
-                      ? 'bg-green-500/20 text-green-500'
+                      ? 'bg-ok/10 text-ok'
                       : 'bg-muted hover:bg-muted/80'
                   }`}
                 >
@@ -233,10 +233,10 @@ export function AchievementPanel({
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.03 }}
                         className={`
-                          relative p-4 rounded-xl border-2 transition-all
+                          relative p-4 rounded-panel border-2 transition-all
                           ${
                             achievement.unlocked
-                              ? `${rarityStyle.bg} ${rarityStyle.border} shadow-lg ${rarityStyle.glow}`
+                              ? `${rarityStyle.bg} ${rarityStyle.border}  ${rarityStyle.glow}`
                               : 'bg-muted/30 border-muted opacity-60'
                           }
                         `}
@@ -265,7 +265,7 @@ export function AchievementPanel({
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
                               <h3
-                                className={`font-bold truncate ${
+                                className={`font-semibold truncate ${
                                   achievement.unlocked ? 'text-foreground' : 'text-muted-foreground'
                                 }`}
                               >

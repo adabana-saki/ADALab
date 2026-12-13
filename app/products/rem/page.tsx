@@ -124,8 +124,8 @@ export default function RemPage() {
             </Link>
 
             {/* Hero */}
-            <div className="text-center mb-16">
-              <div className="relative w-48 h-48 md:w-64 md:h-64 mx-auto mb-6 rounded-3xl overflow-hidden shadow-2xl">
+            <div className="mb-16 border-b border-border pb-12">
+              <div className="icon-frame !w-20 !h-20 md:!w-24 md:!h-24 !rounded-[18px] mb-6">
                 <Image
                   src="/images/products/Rembot.png"
                   alt="Rem bot"
@@ -134,16 +134,16 @@ export default function RemPage() {
                   priority
                 />
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">Rem bot</h1>
-              <p className="text-xl text-muted-foreground mb-8">
+              <h1 className="text-[32px] md:text-[40px] font-semibold leading-[1.2] tracking-[-0.02em] mb-3">Rem bot</h1>
+              <p className="text-base md:text-lg leading-[1.85] text-muted-foreground mb-8">
                 {content[language].tagline}
               </p>
-              <div className="flex flex-wrap justify-center gap-4">
+              <div className="flex flex-wrap gap-3">
                 <a
                   href="https://discord.com/oauth2/authorize?client_id=1288117077237248072"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+                  className="btn btn-primary"
                 >
                   {content[language].inviteBot}
                   <ExternalLink className="w-4 h-4" />
@@ -152,7 +152,7 @@ export default function RemPage() {
                   href="https://discord.gg/qvEHyPJyEN"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 border border-input rounded-lg hover:bg-accent transition-colors"
+                  className="btn"
                 >
                   {content[language].supportServer}
                 </a>
@@ -161,13 +161,13 @@ export default function RemPage() {
 
             {/* Features */}
             <section className="mb-16">
-              <h2 className="text-2xl font-bold mb-8 text-center">{content[language].featuresTitle}</h2>
-              <div className="grid md:grid-cols-2 gap-6">
+              <h2 className="text-xl font-semibold mb-6">{content[language].featuresTitle}</h2>
+              <div className="grid md:grid-cols-2 gap-4">
                 {features.map((feature) => (
-                  <div key={feature.title} className="glass p-6 rounded-2xl">
-                    <feature.icon className="w-8 h-8 text-primary mb-4" />
-                    <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                    <p className="text-muted-foreground">{feature.description}</p>
+                  <div key={feature.title} className="card-i p-6">
+                    <feature.icon className="w-5 h-5 text-muted-foreground mb-4" />
+                    <h3 className="text-base font-semibold mb-2">{feature.title}</h3>
+                    <p className="text-sm leading-[1.8] text-muted-foreground">{feature.description}</p>
                   </div>
                 ))}
               </div>
@@ -175,12 +175,12 @@ export default function RemPage() {
 
             {/* FAQ */}
             <section>
-              <h2 className="text-2xl font-bold mb-8 text-center">{content[language].faqTitle}</h2>
-              <div className="space-y-4">
+              <h2 className="text-xl font-semibold mb-6">{content[language].faqTitle}</h2>
+              <div className="space-y-3">
                 {faqs.map((faq) => (
-                  <div key={faq.q} className="glass p-6 rounded-2xl">
+                  <div key={faq.q} className="card-i p-6">
                     <h3 className="font-semibold mb-2">{faq.q}</h3>
-                    <p className="text-muted-foreground">{faq.a}</p>
+                    <p className="text-sm leading-[1.8] text-muted-foreground">{faq.a}</p>
                   </div>
                 ))}
               </div>

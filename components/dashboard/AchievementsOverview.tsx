@@ -35,48 +35,48 @@ const gameInfo: GameAchievementInfo[] = [
     key: 'tetris',
     name: 'Tetris',
     icon: <Gamepad2 size={18} />,
-    color: 'bg-cyan-500',
-    bgColor: 'bg-cyan-500/10',
+    color: 'bg-foreground/70',
+    bgColor: 'bg-surface-2',
     achievements: GAME_ACHIEVEMENTS,
   },
   {
     key: '2048',
     name: '2048',
     icon: <Target size={18} />,
-    color: 'bg-orange-500',
-    bgColor: 'bg-orange-500/10',
+    color: 'bg-accent',
+    bgColor: 'bg-accent/10',
     achievements: GAME_2048_ACHIEVEMENTS,
   },
   {
     key: 'snake',
     name: 'Snake',
     icon: <TrendingUp size={18} />,
-    color: 'bg-green-500',
-    bgColor: 'bg-green-500/10',
+    color: 'bg-ok',
+    bgColor: 'bg-ok/10',
     achievements: SNAKE_ACHIEVEMENTS,
   },
   {
     key: 'typing',
     name: 'Typing',
     icon: <Medal size={18} />,
-    color: 'bg-blue-500',
-    bgColor: 'bg-blue-500/10',
+    color: 'bg-muted-foreground',
+    bgColor: 'bg-surface-2',
     achievements: TYPING_ACHIEVEMENTS,
   },
   {
     key: 'minesweeper',
     name: 'Minesweeper',
     icon: <Bomb size={18} />,
-    color: 'bg-red-500',
-    bgColor: 'bg-red-500/10',
+    color: 'bg-danger',
+    bgColor: 'bg-danger/10',
     achievements: MINESWEEPER_ACHIEVEMENTS,
   },
   {
     key: 'othello',
     name: 'リバーシ',
     icon: <Circle size={18} />,
-    color: 'bg-emerald-500',
-    bgColor: 'bg-emerald-500/10',
+    color: 'bg-ok',
+    bgColor: 'bg-ok/10',
     achievements: OTHELLO_ACHIEVEMENTS,
   },
 ];
@@ -120,16 +120,16 @@ export function AchievementsOverview({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
-      className="bg-card border border-border rounded-xl p-6"
+      className="bg-card border border-border rounded-panel p-6"
     >
       {/* ヘッダー */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
-          <Award size={20} className="text-yellow-500" />
-          <h3 className="font-bold">実績</h3>
+          <Award size={20} className="text-accent" />
+          <h3 className="font-semibold">実績</h3>
         </div>
         <div className="text-sm text-muted-foreground">
           {totalAchievements} / {totalMax}
@@ -146,8 +146,8 @@ export function AchievementsOverview({
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${overallProgress}%` }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="h-full bg-gradient-to-r from-yellow-500 to-orange-500"
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="h-full bg-accent"
           />
         </div>
       </div>
@@ -163,7 +163,7 @@ export function AchievementsOverview({
             <div key={game.key}>
               <div className="flex items-center justify-between text-sm mb-1">
                 <div className="flex items-center gap-2">
-                  <div className={`p-1 rounded ${game.color} text-white`}>
+                  <div className={`p-1 rounded ${game.color} text-background`}>
                     {game.icon}
                   </div>
                   <span>{game.name}</span>
@@ -176,7 +176,7 @@ export function AchievementsOverview({
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
-                  transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
+                  transition={{ duration: 0.2, ease: 'easeOut', delay: 0.1 }}
                   className={`h-full ${game.color}`}
                 />
               </div>
@@ -206,7 +206,7 @@ export function AchievementsOverview({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
             <div className="mt-4 space-y-2 max-h-[400px] overflow-y-auto pr-2">

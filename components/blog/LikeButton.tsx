@@ -35,11 +35,11 @@ export function LikeButton({
       onClick={onToggle}
       disabled={isLoading}
       className={cn(
-        'flex items-center rounded-full border transition-all duration-300',
+        'flex items-center rounded-full border transition-all duration-200',
         sizeClasses[size],
         hasLiked
-          ? 'bg-pink-500/10 border-pink-500/50 text-pink-500 hover:bg-pink-500/20'
-          : 'bg-muted/50 border-border/50 text-muted-foreground hover:text-pink-500 hover:border-pink-500/50 hover:bg-pink-500/10',
+          ? 'bg-surface-2 border-border text-muted-foreground hover:bg-surface-2'
+          : 'bg-muted/50 border-border text-muted-foreground hover:text-foreground hover:border-border hover:bg-surface-2',
         isLoading && 'opacity-50 cursor-not-allowed'
       )}
       aria-label={hasLiked ? 'いいねを取り消す' : 'いいね'}
@@ -47,7 +47,7 @@ export function LikeButton({
       <Heart
         size={iconSizes[size]}
         className={cn(
-          'transition-all duration-300',
+          'transition-all duration-200',
           hasLiked && 'fill-current scale-110'
         )}
       />

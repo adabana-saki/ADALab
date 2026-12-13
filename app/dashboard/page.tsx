@@ -235,7 +235,7 @@ export default function DashboardPage() {
 
   if (authLoading || loading) {
     return (
-      <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+      <main className="min-h-screen  ">
         <div className="container mx-auto px-4 py-8">
           <div className="flex items-center justify-center min-h-[60vh]">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
@@ -250,17 +250,17 @@ export default function DashboardPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+    <main className="min-h-screen  ">
       <div className="container mx-auto px-4 py-8">
         {/* ヘッダー */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
           <div className="flex items-center gap-3 mb-2">
             <User className="text-primary" size={28} />
-            <h1 className="text-3xl font-bold">ダッシュボード</h1>
+            <h1 className="text-[32px] font-semibold leading-tight">ダッシュボード</h1>
           </div>
           <p className="text-muted-foreground">
             ゲームの統計、実績、ランキングを確認できます
@@ -268,7 +268,7 @@ export default function DashboardPage() {
         </motion.div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-500">
+          <div className="mb-6 p-4 rounded-lg bg-danger/10 border border-danger/40 text-danger">
             {error}
           </div>
         )}

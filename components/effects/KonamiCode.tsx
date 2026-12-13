@@ -199,20 +199,20 @@ export function KonamiCode() {
             exit={{ opacity: 0, scale: 0.5, rotate: 10 }}
             className="fixed inset-0 z-[300] pointer-events-none flex items-center justify-center"
           >
-          <div className="relative bg-black/90 backdrop-blur-md border-2 neon-border-cyan rounded-2xl p-8 shadow-2xl overflow-hidden">
+          <div className="relative bg-black/90 backdrop-blur-md border-2 rounded-card p-8 overflow-hidden">
             {/* Achievement Header */}
             <motion.div
               initial={{ y: -20 }}
               animate={{ y: 0 }}
               className="text-center mb-6"
             >
-              <span className="text-sm text-neon-cyan font-mono mb-2 block">
+              <span className="text-sm text-foreground font-mono mb-2 block">
                 🎮 {content.achievement} 🎮
               </span>
-              <h2 className="text-4xl font-bold holographic-text mb-2">
+              <h2 className="text-4xl font-semibold tnum mb-2">
                 {content.title}
               </h2>
-              <div className="h-1 w-32 mx-auto bg-gradient-to-r from-neon-cyan via-neon-fuchsia to-neon-purple" />
+              <div className="h-px w-32 mx-auto bg-line-strong" />
             </motion.div>
 
             {/* Code Display */}
@@ -223,7 +223,7 @@ export function KonamiCode() {
                   initial={{ scale: 0, rotate: -180 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="w-10 h-10 bg-gradient-to-br from-neon-cyan/20 to-neon-purple/20 border border-neon-cyan/50 rounded-lg flex items-center justify-center text-xs font-mono neon-cyan"
+                  className="w-10 h-10 border border-line-strong rounded-lg flex items-center justify-center text-xs font-mono "
                 >
                   <span>
                     {key === 'ArrowUp' && '↑'}
@@ -244,13 +244,13 @@ export function KonamiCode() {
               transition={{ delay: 1 }}
               className="text-center space-y-2"
             >
-              <p className="text-neon-fuchsia font-medium">
+              <p className="text-foreground font-medium">
                 ✨ {content.activated} ✨
               </p>
               <p className="text-sm text-muted-foreground">
                 {content.description}
               </p>
-              <p className="text-xs text-neon-cyan/70 font-mono">
+              <p className="text-xs text-foreground font-mono">
                 {content.escHint}
               </p>
             </motion.div>
@@ -259,7 +259,7 @@ export function KonamiCode() {
             {[...Array(12)].map((_, i) => (
               <motion.div
                 key={i}
-                className="absolute w-2 h-2 bg-neon-cyan rounded-full pointer-events-none"
+                className="absolute w-2 h-2 bg-accent rounded-full pointer-events-none"
                 style={{ willChange: 'transform, opacity' }}
                 initial={{
                   x: '50%',

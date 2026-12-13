@@ -159,7 +159,7 @@ export function CommandPalette() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
+            className="fixed inset-0 bg-background/80 z-50"
             onClick={() => setIsOpen(false)}
           />
           <motion.div
@@ -169,7 +169,7 @@ export function CommandPalette() {
             transition={{ duration: 0.2 }}
             className="fixed top-[20%] left-1/2 -translate-x-1/2 w-full max-w-lg z-50"
           >
-            <div className="glass rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+            <div className="bg-popover border border-border rounded-panel overflow-hidden shadow-menu">
               <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10">
                 <Search className="w-5 h-5 text-muted-foreground" />
                 <input
@@ -182,7 +182,7 @@ export function CommandPalette() {
                 />
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-1 hover:bg-white/10 rounded"
+                  className="p-1 hover:bg-surface-2 rounded"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -199,12 +199,12 @@ export function CommandPalette() {
                       <button
                         key={cmd.id}
                         onClick={cmd.action}
-                        className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors text-left group"
+                        className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-2 transition-colors text-left group"
                       >
-                        <cmd.icon className="w-4 h-4 text-muted-foreground group-hover:text-neon-cyan" />
+                        <cmd.icon className="w-4 h-4 text-muted-foreground group-hover:text-foreground" />
                         <span className="flex-1 text-sm">{cmd.label}</span>
                         {cmd.shortcut && (
-                          <span className="text-xs text-muted-foreground font-mono bg-white/5 px-2 py-0.5 rounded">
+                          <span className="text-xs text-muted-foreground font-mono bg-surface-2 px-2 py-0.5 rounded">
                             {cmd.shortcut}
                           </span>
                         )}
@@ -215,9 +215,9 @@ export function CommandPalette() {
               </div>
 
               <div className="px-4 py-2 border-t border-white/10 text-xs text-muted-foreground">
-                <kbd className="font-mono bg-white/5 px-1.5 py-0.5 rounded">↑↓</kbd> {content[language].navigate}
-                <kbd className="font-mono bg-white/5 px-1.5 py-0.5 rounded ml-2">↵</kbd> {content[language].select}
-                <kbd className="font-mono bg-white/5 px-1.5 py-0.5 rounded ml-2">esc</kbd> {content[language].close}
+                <kbd className="font-mono bg-surface-2 px-1.5 py-0.5 rounded">↑↓</kbd> {content[language].navigate}
+                <kbd className="font-mono bg-surface-2 px-1.5 py-0.5 rounded ml-2">↵</kbd> {content[language].select}
+                <kbd className="font-mono bg-surface-2 px-1.5 py-0.5 rounded ml-2">esc</kbd> {content[language].close}
               </div>
             </div>
           </motion.div>

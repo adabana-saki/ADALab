@@ -38,7 +38,7 @@ function DaysUntilBadge({ publishDate }: { publishDate: string }) {
   }
 
   return (
-    <span className="rounded-full bg-cyan-500/10 px-2 py-0.5 text-xs text-cyan-300">
+    <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted-foreground">
       {daysUntil <= 0 ? '今日' : daysUntil === 1 ? '明日' : `${daysUntil}日後`}
     </span>
   );
@@ -50,31 +50,31 @@ export function UpcomingPosts({ posts }: UpcomingPostsProps) {
   }
 
   return (
-    <div className="rounded-xl border border-cyan-500/20 bg-gray-900/50 p-6 backdrop-blur-sm">
+    <div className="rounded-panel border border-border bg-surface-2 p-6 backdrop-blur-sm">
       <div className="mb-4 flex items-center gap-2">
-        <Calendar className="h-5 w-5 text-cyan-400" />
-        <h3 className="text-lg font-bold text-gray-900 dark:text-white">公開予定</h3>
+        <Calendar className="h-5 w-5 text-muted-foreground" />
+        <h3 className="text-lg font-semibold text-muted-foreground dark:text-foreground">公開予定</h3>
       </div>
 
       <div className="space-y-3">
         {posts.map((post) => (
           <div
             key={post.slug}
-            className="group rounded-lg border border-gray-700/50 bg-gray-800/30 p-4 transition-colors hover:border-cyan-500/30 hover:bg-gray-800/50"
+            className="group rounded-lg border border-border bg-surface-2 p-4 transition-colors hover:border-border hover:bg-surface-2"
           >
             <div className="mb-2 flex items-center gap-2 text-sm">
-              <Clock className="h-4 w-4 text-cyan-400" />
-              <span className="text-cyan-400">{formatDate(post.publishDate)}</span>
+              <Clock className="h-4 w-4 text-muted-foreground" />
+              <span className="text-muted-foreground">{formatDate(post.publishDate)}</span>
               <DaysUntilBadge publishDate={post.publishDate} />
             </div>
-            <h4 className="line-clamp-2 text-sm font-medium text-gray-800 dark:text-gray-200 transition-colors dark:group-hover:text-white group-hover:text-gray-900">
+            <h4 className="line-clamp-2 text-sm font-medium text-muted-foreground transition-colors dark:group-hover:text-foreground group-hover:text-foreground">
               {post.title}
             </h4>
           </div>
         ))}
       </div>
 
-      <p className="mt-4 text-center text-xs text-gray-500">
+      <p className="mt-4 text-center text-xs text-muted-foreground">
         毎朝 9:00 に自動公開されます
       </p>
     </div>

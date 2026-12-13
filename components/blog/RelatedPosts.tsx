@@ -47,7 +47,7 @@ export function RelatedPosts({
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group block p-4 bg-card border border-border/50 rounded-lg hover:border-primary/50 transition-all duration-300"
+            className="group block p-4 bg-card border border-border rounded-lg hover:border-primary/50 transition-all duration-200"
           >
             <h3 className="font-medium text-sm mb-2 line-clamp-2 group-hover:text-primary transition-colors">
               {post.title}

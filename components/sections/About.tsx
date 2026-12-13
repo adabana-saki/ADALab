@@ -4,7 +4,6 @@ import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import { WifiOff, SlidersHorizontal, Hand, MessageSquare } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useTheme } from '@/contexts/ThemeContext';
 import { QiitaFeed } from '../QiitaFeed';
 
 // 作るときに決めているルール（一人称・言い切り）
@@ -55,8 +54,6 @@ const stats = [
 
 export function About() {
   const { language } = useLanguage();
-  const { resolvedTheme } = useTheme();
-  const isLight = resolvedTheme === 'light';
   const rules = rulesData[language];
 
   const content = {
@@ -77,14 +74,7 @@ export function About() {
   };
 
   return (
-    <section id="about" className="py-20 md:py-28 bg-background relative overflow-hidden">
-      {/* Background decoration */}
-      <div className={`hidden md:block absolute top-0 right-0 w-96 h-96 rounded-full blur-[120px] ${
-        isLight ? 'bg-primary/10' : 'bg-primary/5'
-      }`} />
-      <div className={`hidden md:block absolute bottom-0 left-0 w-96 h-96 rounded-full blur-[120px] ${
-        isLight ? 'bg-secondary/10' : 'bg-secondary/5'
-      }`} />
+    <section id="about" className="py-16 md:py-20 bg-background relative overflow-hidden">
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
@@ -93,16 +83,16 @@ export function About() {
         {/* 物語と数字 */}
         <div className="grid gap-12 md:grid-cols-12 md:gap-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.2 }}
             className="md:col-span-7"
           >
-            <p className="mb-6 text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
               {language === 'ja' ? 'はじまり' : 'The story'}
             </p>
-            <p className="max-w-[34em] text-lg md:text-[1.375rem] font-medium leading-[1.9]">
+            <p className="max-w-[36em] text-base md:text-lg leading-[1.9]">
               {content[language].mission}
             </p>
           </motion.div>
@@ -110,14 +100,14 @@ export function About() {
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 * index }}
-                className="flex items-end justify-between gap-6 border-t border-foreground/15 py-5 last:border-b"
+                transition={{ duration: 0.2, delay: 0.1 * index }}
+                className="flex items-end justify-between gap-6 border-t border-border py-4 last:border-b"
               >
-                <dt className="pb-2 text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">{stat.label}</dt>
-                <dd className="font-grotesk text-6xl md:text-7xl font-bold leading-none tracking-[-0.05em]">
+                <dt className="pb-1 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{stat.label}</dt>
+                <dd className="text-[40px] font-medium leading-none tracking-[-0.02em] tnum">
                   {stat.value < 100 ? String(stat.value).padStart(2, '0') : stat.value}
                   {stat.suffix}
                 </dd>
@@ -127,47 +117,47 @@ export function About() {
         </div>
 
         {/* 作るときに決めていること */}
-        <div className="mt-20 md:mt-28">
-          <p className="mb-2 flex items-baseline justify-between text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">
+        <div className="mt-16 md:mt-20">
+          <p className="mb-3 flex items-baseline justify-between font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
             <span>{language === 'ja' ? '作るときに決めていること' : 'How I decide what to build'}</span>
             <span>Principles</span>
           </p>
-          <ol className="border-b border-foreground/15">
+          <ol className="border-b border-border">
             {rules.map((rule, index) => (
               <motion.li
                 key={rule.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 * index }}
-                className="grid gap-3 border-t border-foreground/15 py-8 md:grid-cols-12 md:gap-8 md:py-10"
+                transition={{ duration: 0.2, delay: 0.1 * index }}
+                className="grid gap-2 border-t border-border py-6 md:grid-cols-12 md:gap-8 md:py-7"
               >
-                <span className="font-grotesk text-sm text-muted-foreground md:col-span-1 md:pt-2">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="text-2xl md:text-4xl font-bold leading-tight tracking-[-0.02em] md:col-span-6">{rule.title}</h3>
-                <p className="leading-relaxed text-muted-foreground md:col-span-5 md:pt-2">{rule.description}</p>
+                <span className="font-mono text-[13px] text-muted-foreground tnum md:col-span-1 md:pt-0.5">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="text-xl font-semibold leading-snug md:col-span-5">{rule.title}</h3>
+                <p className="text-sm leading-[1.8] text-muted-foreground md:col-span-6 md:pt-0.5">{rule.description}</p>
               </motion.li>
             ))}
           </ol>
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mt-14 max-w-4xl text-xl md:text-3xl font-medium leading-relaxed"
+            transition={{ duration: 0.2 }}
+            className="mt-10 max-w-3xl text-lg md:text-xl font-semibold leading-relaxed"
           >
-            <MessageSquare className="mr-3 inline -mt-1 text-primary" size={28} />
+            <MessageSquare className="mr-2 inline -mt-1 text-muted-foreground" size={20} strokeWidth={1.6} />
             {content[language].philosophy}
-            <span className="mt-3 block text-base md:text-lg font-normal text-muted-foreground">{content[language].philosophyDesc}</span>
+            <span className="mt-2 block text-sm font-normal text-muted-foreground">{content[language].philosophyDesc}</span>
           </motion.p>
         </div>
 
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 md:gap-6">
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 md:gap-6">
           {/* 技術ブログ（Qiita） */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.8 }}
+            transition={{ duration: 0.2, delay: 0.8 }}
             className="col-span-1 md:col-span-6 lg:col-span-12"
           >
             <QiitaFeed />

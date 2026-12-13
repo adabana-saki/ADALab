@@ -39,38 +39,39 @@ export function GamesHighlight() {
   };
 
   return (
-    <section id="games" className="relative overflow-hidden py-20 md:py-28">
+    <section id="games" className="relative overflow-hidden pt-20 md:pt-24">
       <div className="container mx-auto px-4">
         <SectionHeading
           index="02"
           en="Games"
           label="ゲーム"
           sub="ブラウザで、すぐ遊べる。6タイトルすべてオンライン対戦に対応。"
+          className="!mb-4"
         />
-        <div className="-mt-4 mb-8 flex items-center justify-between gap-4">
+        <div className="mb-6 flex items-center justify-between gap-4">
           <Link
             href="/games"
-            className="group inline-flex items-center gap-3 text-sm font-semibold hover:text-primary"
+            className="group inline-flex items-center gap-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
           >
             すべてのゲームへ
-            <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowUpRight size={16} strokeWidth={1.6} />
           </Link>
           <div className="hidden gap-2 md:flex">
             <button
               type="button"
               onClick={() => scrollBy(-1)}
               aria-label="前のゲームへ"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-foreground/30 transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              className="flex h-8 w-8 items-center justify-center rounded-btn border border-line-strong bg-card text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
             >
-              <ArrowLeft size={20} />
+              <ArrowLeft size={16} strokeWidth={1.6} />
             </button>
             <button
               type="button"
               onClick={() => scrollBy(1)}
               aria-label="次のゲームへ"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-foreground/30 transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              className="flex h-8 w-8 items-center justify-center rounded-btn border border-line-strong bg-card text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
             >
-              <ArrowRight size={20} />
+              <ArrowRight size={16} strokeWidth={1.6} />
             </button>
           </div>
         </div>
@@ -78,39 +79,34 @@ export function GamesHighlight() {
       {/* 横に流れるフィルム状の一覧（左端は本文にそろえ、右は画面端まで流す） */}
       <ul
         ref={stripRef}
-        className="mr-[calc(50%-50vw)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-6 pr-4 md:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mr-[calc(50%-50vw)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 pr-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {GAMES.map((g, i) => {
+        {GAMES.map((g) => {
           const inner = (
             <>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-panel border border-border bg-card">
                 <Image
                   src={g.thumbnail}
                   alt=""
                   fill
                   sizes="(min-width: 768px) 420px, 80vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
-                <div className="absolute left-4 right-4 top-4 flex items-center justify-between font-mono text-xs  uppercase tracking-[0.06em] text-white/90">
-                  <span>{String(i + 1).padStart(2, '0')}</span>
+                <div className="absolute left-3 right-3 top-3 flex items-center justify-end">
                   <span className="flex gap-2">
-                    {g.isNew && <span className="rounded-full bg-primary px-2.5 py-1 text-primary-foreground">New</span>}
-                    {g.online && <span className="rounded-full border border-white/50 px-2.5 py-1">Online</span>}
+                    {g.isNew && <span className="chip chip-dot chip-now bg-background/90">NEW</span>}
+                    {g.online && <span className="chip bg-background/90">Online</span>}
                   </span>
                 </div>
-                <span className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-black opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <ArrowUpRight size={22} />
-                </span>
               </div>
-              <h3 className="mt-4 font-grotesk text-3xl md:text-4xl font-bold tracking-[-0.03em] transition-colors group-hover:text-primary">
+              <h3 className="mt-3 text-base font-semibold group-hover:underline group-hover:underline-offset-4 group-hover:decoration-line-strong">
                 {g.title}
               </h3>
-              <p className="mt-1 text-sm md:text-base text-muted-foreground">{g.ja}</p>
+              <p className="mt-0.5 text-[13px] text-muted-foreground">{g.ja}</p>
             </>
           );
           return (
-            <li key={g.title} className="w-[80vw] shrink-0 snap-start sm:w-[360px] md:w-[420px]">
+            <li key={g.title} className="w-[72vw] shrink-0 snap-start sm:w-[280px] md:w-[300px]">
               {g.external ? (
                 <a href={g.href} target="_blank" rel="noopener noreferrer" className="group block focus-visible:outline-none">
                   {inner}

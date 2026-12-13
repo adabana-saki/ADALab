@@ -105,13 +105,13 @@ export function BgmControl({ game, isPlaying, className = '' }: BgmControlProps)
           border transition-all duration-200
           ${
             isBgmPlaying
-              ? 'bg-purple-500/20 border-purple-500/50 text-purple-400'
-              : 'bg-slate-800/50 border-slate-700 text-slate-400 hover:text-slate-200'
+              ? 'bg-surface-2 border-border text-muted-foreground'
+              : 'bg-surface-2 border-border text-muted-foreground hover:text-muted-foreground'
           }
         `}
         title="サウンド設定"
       >
-        <Music className={`w-4 h-4 ${isBgmPlaying ? 'animate-pulse' : ''}`} />
+        <Music className={`w-4 h-4 ${isBgmPlaying ? '' : ''}`} />
         <span className="text-sm hidden sm:inline">{currentTrackLabel}</span>
         <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
@@ -119,25 +119,25 @@ export function BgmControl({ game, isPlaying, className = '' }: BgmControlProps)
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 mt-2 w-72 bg-slate-800 border border-slate-700 rounded-lg shadow-xl z-50 overflow-hidden">
+          <div className="absolute right-0 mt-2 w-72 bg-surface-2 border border-border rounded-lg z-50 overflow-hidden">
             {/* 効果音設定 */}
-            <div className="p-3 border-b border-slate-700">
+            <div className="p-3 border-b border-border">
               <div className="flex items-center gap-2 mb-2">
-                <Zap className="w-4 h-4 text-yellow-400" />
-                <span className="text-sm text-slate-300">効果音</span>
+                <Zap className="w-4 h-4 text-accent" />
+                <span className="text-sm text-muted-foreground">効果音</span>
                 <button
                   onClick={handleSeToggle}
                   className={`ml-auto px-2 py-0.5 rounded text-xs font-medium transition-colors ${
                     seEnabled
-                      ? 'bg-green-500/20 text-green-400'
-                      : 'bg-slate-700 text-slate-500'
+                      ? 'bg-ok/10 text-ok'
+                      : 'bg-surface-2 text-muted-foreground'
                   }`}
                 >
                   {seEnabled ? 'ON' : 'OFF'}
                 </button>
               </div>
               <div className="flex items-center gap-2">
-                <VolumeX className="w-3 h-3 text-slate-500" />
+                <VolumeX className="w-3 h-3 text-muted-foreground" />
                 <input
                   type="range"
                   min="0"
@@ -146,22 +146,22 @@ export function BgmControl({ game, isPlaying, className = '' }: BgmControlProps)
                   value={seVolume}
                   onChange={handleSeVolumeChange}
                   disabled={!seEnabled}
-                  className="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-500 disabled:opacity-50"
+                  className="flex-1 h-2 bg-surface-2 rounded-lg appearance-none cursor-pointer accent-yellow-500 disabled:opacity-50"
                 />
-                <Volume2 className="w-3 h-3 text-slate-500" />
-                <span className="text-xs text-slate-500 w-8">{Math.round(seVolume * 100)}%</span>
+                <Volume2 className="w-3 h-3 text-muted-foreground" />
+                <span className="text-xs text-muted-foreground w-8">{Math.round(seVolume * 100)}%</span>
               </div>
             </div>
 
             {/* BGM音量 */}
-            <div className="p-3 border-b border-slate-700">
+            <div className="p-3 border-b border-border">
               <div className="flex items-center gap-2 mb-2">
-                <Music className="w-4 h-4 text-purple-400" />
-                <span className="text-sm text-slate-300">BGM音量</span>
-                <span className="text-xs text-slate-500 ml-auto">{Math.round(bgmVolume * 100)}%</span>
+                <Music className="w-4 h-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">BGM音量</span>
+                <span className="text-xs text-muted-foreground ml-auto">{Math.round(bgmVolume * 100)}%</span>
               </div>
               <div className="flex items-center gap-2">
-                <VolumeX className="w-3 h-3 text-slate-500" />
+                <VolumeX className="w-3 h-3 text-muted-foreground" />
                 <input
                   type="range"
                   min="0"
@@ -169,15 +169,15 @@ export function BgmControl({ game, isPlaying, className = '' }: BgmControlProps)
                   step="0.1"
                   value={bgmVolume}
                   onChange={handleBgmVolumeChange}
-                  className="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500"
+                  className="flex-1 h-2 bg-surface-2 rounded-lg appearance-none cursor-pointer accent-purple-500"
                 />
-                <Volume2 className="w-3 h-3 text-slate-500" />
+                <Volume2 className="w-3 h-3 text-muted-foreground" />
               </div>
             </div>
 
             {/* BGMトラック選択 */}
             <div className="p-2">
-              <p className="text-xs text-slate-500 px-2 mb-1">BGMトラック</p>
+              <p className="text-xs text-muted-foreground px-2 mb-1">BGMトラック</p>
               {tracks.map((track) => (
                 <button
                   key={track.id}
@@ -186,8 +186,8 @@ export function BgmControl({ game, isPlaying, className = '' }: BgmControlProps)
                     w-full text-left px-3 py-2 rounded-md text-sm transition-colors
                     ${
                       currentTrack === track.id
-                        ? 'bg-purple-500/20 text-purple-400'
-                        : 'text-slate-300 hover:bg-slate-700/50'
+                        ? 'bg-surface-2 text-muted-foreground'
+                        : 'text-muted-foreground hover:bg-surface-2'
                     }
                   `}
                 >

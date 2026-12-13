@@ -17,7 +17,7 @@ const tabs: { id: ViewTab; label: string; icon: typeof LayoutGrid }[] = [
 
 export function BlogViewTabs({ activeTab, onTabChange }: BlogViewTabsProps) {
   return (
-    <div className="flex gap-1 p-1 rounded-xl bg-muted/50 backdrop-blur-sm border border-border w-fit">
+    <div className="flex gap-1 p-1 rounded-panel bg-muted/50 backdrop-blur-sm border border-border w-fit">
       {tabs.map((tab) => {
         const Icon = tab.icon;
         const isActive = activeTab === tab.id;
@@ -33,7 +33,7 @@ export function BlogViewTabs({ activeTab, onTabChange }: BlogViewTabsProps) {
               <motion.div
                 layoutId="blog-view-tab-bg"
                 className="absolute inset-0 rounded-lg bg-foreground pointer-events-none"
-                transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
+                transition={{ type: 'spring', bounce: 0.2, duration: 0.2 }}
               />
             )}
             <span className="relative z-10 flex items-center gap-2">

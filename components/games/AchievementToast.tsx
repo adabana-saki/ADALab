@@ -40,14 +40,14 @@ export function AchievementToast({
           className={`
             fixed top-4 left-4 right-4 sm:left-auto z-[100]
             sm:max-w-sm sm:w-full
-            p-4 rounded-xl bg-card
+            p-4 rounded-panel bg-card
             border-2 ${rarityStyle.border}
             backdrop-blur-md
-            shadow-2xl ${rarityStyle.glow}
+             ${rarityStyle.glow}
           `}
         >
           {/* 背景エフェクト */}
-          <div className="absolute inset-0 overflow-hidden rounded-xl">
+          <div className="absolute inset-0 overflow-hidden rounded-panel">
             <motion.div
               className={`absolute inset-0 ${rarityStyle.bg} opacity-50`}
               animate={{
@@ -66,7 +66,7 @@ export function AchievementToast({
             <motion.div
               className={`
                 flex-shrink-0
-                w-14 h-14 rounded-xl
+                w-14 h-14 rounded-panel
                 flex items-center justify-center
                 text-3xl
                 border ${rarityStyle.border}
@@ -83,19 +83,19 @@ export function AchievementToast({
             <div className="flex-1 min-w-0">
               {/* ヘッダー */}
               <motion.div
-                className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${rarityStyle.text} mb-1`}
+                className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-wider ${rarityStyle.text} mb-1`}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
               >
                 <Trophy size={12} />
                 <span>実績解除</span>
-                <Sparkles size={12} className="text-yellow-400" />
+                <Sparkles size={12} className="text-accent" />
               </motion.div>
 
               {/* タイトル */}
               <motion.h4
-                className="text-lg font-bold text-foreground truncate"
+                className="text-lg font-semibold text-foreground truncate"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
@@ -120,7 +120,7 @@ export function AchievementToast({
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
               >
-                <span className={`text-xs font-bold ${rarityStyle.text}`}>
+                <span className={`text-xs font-semibold ${rarityStyle.text}`}>
                   +{achievement.xp} XP
                 </span>
                 <span className={`text-xs px-2 py-0.5 rounded-full ${rarityStyle.bg} ${rarityStyle.text} border ${rarityStyle.border}`}>

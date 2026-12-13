@@ -133,15 +133,15 @@ export function MermaidDiagram({ chart, caption }: MermaidDiagramProps) {
   return (
     <figure className="my-8">
       <div
-        className={`relative rounded-xl border border-border/50 bg-slate-900/50 overflow-hidden transition-all ${
+        className={`relative rounded-panel border border-border bg-surface-2 overflow-hidden transition-all ${
           isFullscreen
-            ? 'fixed inset-4 z-50 bg-slate-900'
+            ? 'fixed inset-4 z-50 bg-surface-2'
             : ''
         }`}
       >
         {/* ヘッダー */}
-        <div className="flex items-center justify-between px-4 py-2 bg-slate-800/50 border-b border-border/30">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
+        <div className="flex items-center justify-between px-4 py-2 bg-surface-2 border-b border-border">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <svg
               viewBox="0 0 24 24"
               className="w-4 h-4"
@@ -154,7 +154,7 @@ export function MermaidDiagram({ chart, caption }: MermaidDiagramProps) {
           <div className="flex items-center gap-1">
             <button
               onClick={handleRefresh}
-              className="p-1.5 rounded-md hover:bg-white/10 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
+              className="p-1.5 rounded-md hover:bg-surface-2 text-muted-foreground hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground transition-colors"
               aria-label="Refresh diagram"
               title="Refresh"
             >
@@ -162,7 +162,7 @@ export function MermaidDiagram({ chart, caption }: MermaidDiagramProps) {
             </button>
             <button
               onClick={() => setIsFullscreen(!isFullscreen)}
-              className="p-1.5 rounded-md hover:bg-white/10 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
+              className="p-1.5 rounded-md hover:bg-surface-2 text-muted-foreground hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground transition-colors"
               aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
               title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             >
@@ -179,15 +179,15 @@ export function MermaidDiagram({ chart, caption }: MermaidDiagramProps) {
           }`}
         >
           {isLoading && (
-            <div className="flex items-center gap-2 text-gray-400">
-              <div className="w-5 h-5 border-2 border-gray-600 border-t-primary rounded-full animate-spin" />
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <div className="w-5 h-5 border-2 border-border border-t-primary rounded-full animate-spin" />
               <span className="text-sm">Loading diagram...</span>
             </div>
           )}
           {error && (
-            <div className="text-red-400 text-sm p-4 bg-red-500/10 rounded-lg border border-red-500/30">
+            <div className="text-danger text-sm p-4 bg-danger/10 rounded-lg border border-danger/40">
               <p className="font-medium mb-1">Failed to render diagram</p>
-              <p className="text-xs text-red-300/70">{error}</p>
+              <p className="text-xs text-danger">{error}</p>
             </div>
           )}
           {svg && !isLoading && (
@@ -202,7 +202,7 @@ export function MermaidDiagram({ chart, caption }: MermaidDiagramProps) {
       {/* フルスクリーン時のオーバーレイ */}
       {isFullscreen && (
         <div
-          className="fixed inset-0 bg-black/80 z-40"
+          className="fixed inset-0 bg-background/90 z-40"
           onClick={() => setIsFullscreen(false)}
         />
       )}

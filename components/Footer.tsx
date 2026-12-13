@@ -2,7 +2,7 @@
 
 import { EmailLink } from '@/components/ui/EmailLink';
 
-import { motion } from 'framer-motion';
+import { Logo } from '@/components/design/Logo';
 import { Mail, Github, Twitter, Gift } from 'lucide-react';
 import { SiDiscord, SiQiita } from 'react-icons/si';
 import Link from 'next/link';
@@ -100,29 +100,21 @@ export function Footer() {
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="mb-8 grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5">
           {/* Brand */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
             className="col-span-2 md:col-span-1"
           >
-            <p className="logo-text mb-4 text-2xl">
-              ADA<span className="text-primary">.</span>LAB
+            <p className="mb-4">
+              <Logo />
             </p>
-            <p className="mb-4 text-sm text-muted-foreground">
+            <p className="mb-4 max-w-xs text-[13px] leading-[1.8] text-muted-foreground">
               {content[language].description}
             </p>
-          </motion.div>
+          </div>
 
           {/* Products Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <h4 className="mb-4 font-semibold">{content[language].products}</h4>
+          <div
+            >
+            <h4 className="eyebrow-i mb-4">{content[language].products}</h4>
             <ul className="space-y-2">
               {productLinks.map((link) => (
                 <li key={link.name}>
@@ -135,16 +127,12 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Company Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h4 className="mb-4 font-semibold">{content[language].company}</h4>
+          <div
+            >
+            <h4 className="eyebrow-i mb-4">{content[language].company}</h4>
             <ul className="space-y-2">
               {companyLinks.map((link) => (
                 <li key={link.name}>
@@ -157,16 +145,12 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Legal Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <h4 className="mb-4 font-semibold">{content[language].legal}</h4>
+          <div
+            >
+            <h4 className="eyebrow-i mb-4">{content[language].legal}</h4>
             <ul className="space-y-2">
               {legalLinks.map((link) => (
                 <li key={link.name}>
@@ -179,28 +163,24 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Social & Contact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+          <div
             className="col-span-2 md:col-span-1"
           >
-            <h4 className="mb-4 font-semibold">{content[language].connect}</h4>
+            <h4 className="eyebrow-i mb-4">{content[language].connect}</h4>
             <div className="mb-4 flex gap-2">
               {footerLinksData.social.map((social) =>
                 social.href.startsWith('mailto:') ? (
                   <EmailLink
                     key={social.name}
-                    className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground/20 transition-colors hover:border-foreground"
+                    className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-btn border border-line-strong bg-card transition-colors hover:bg-surface-2"
                     aria-label={social.name}
                   >
                     <social.icon
-                      size={18}
-                      className="text-foreground/80 transition-colors group-hover:text-foreground"
+                      size={16}
+                      className="text-muted-foreground transition-colors group-hover:text-foreground"
                     />
                   </EmailLink>
                 ) : (
@@ -215,55 +195,44 @@ export function Footer() {
                         ? 'noopener noreferrer'
                         : undefined
                     }
-                    className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground/20 transition-colors hover:border-foreground"
+                    className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-btn border border-line-strong bg-card transition-colors hover:bg-surface-2"
                     aria-label={social.name}
                   >
                     <social.icon
-                      size={18}
-                      className="text-foreground/80 transition-colors group-hover:text-foreground"
+                      size={16}
+                      className="text-muted-foreground transition-colors group-hover:text-foreground"
                     />
                   </a>
                 )
               )}
             </div>
-            <p className="mb-3 whitespace-nowrap text-sm text-muted-foreground">
+            <p className="mb-3 whitespace-nowrap font-mono text-[13px] text-muted-foreground">
               info.adalabtech@gmail.com
             </p>
             <a
               href="https://www.amazon.jp/hz/wishlist/ls/1FXQCNL1IGYNG?ref_=wl_share"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
               <Gift size={14} />
               {language === 'ja' ? 'ほしいものリスト' : 'Wishlist'}
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* Bottom Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row"
+        <div
+            className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row"
         >
-          <p className="text-sm text-muted-foreground">
+          <p className="font-mono text-[13px] text-muted-foreground">
             © {new Date().getFullYear()} ADA Lab. All rights reserved.
           </p>
-          <p className="flex items-center gap-1 text-sm text-muted-foreground">
+          <p className="flex items-center gap-1 text-[13px] text-muted-foreground">
             <span className="font-mono">Made in Japan</span>
           </p>
-        </motion.div>
+        </div>
       </div>
-      {/* 締めの巨大ロゴ */}
-      <p
-        aria-hidden="true"
-        className="-mb-[0.06em] select-none overflow-hidden whitespace-nowrap text-center font-grotesk text-[clamp(4.5rem,23.5vw,24rem)] font-semibold uppercase leading-[0.75] tracking-[-0.06em] text-foreground/[0.09]"
-      >
-        ADA<span className="text-primary/60">.</span>LAB
-      </p>
     </footer>
   );
 }

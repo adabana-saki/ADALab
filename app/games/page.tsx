@@ -82,7 +82,7 @@ const games: GameCard[] = [
 ];
 
 const cardClassName =
-  'group relative flex h-full flex-col bg-card border border-foreground/10 rounded-2xl overflow-hidden hover:border-foreground/40 transition-all duration-500 hover:-translate-y-1';
+  'card-i group relative flex h-full flex-col overflow-hidden';
 
 export default function GamesPage() {
   return (
@@ -101,10 +101,10 @@ export default function GamesPage() {
                     src={game.thumbnail}
                     alt={game.title}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                    className="object-cover"
                   />
                   {game.isNew && (
-                    <span className="absolute right-2 top-2 rounded-full bg-primary px-2 py-1 text-xs font-bold text-primary-foreground">
+                    <span className="chip chip-dot chip-now absolute right-3 top-3 bg-background/90">
                       NEW
                     </span>
                   )}
@@ -112,10 +112,10 @@ export default function GamesPage() {
 
                 {/* コンテンツ */}
                 <div className="flex flex-1 flex-col p-5">
-                  <h2 className="mb-2 font-grotesk text-2xl font-bold tracking-tight transition-colors group-hover:text-primary">
+                  <h2 className="mb-1.5 text-xl font-semibold">
                     {game.title}
                   </h2>
-                  <p className="mb-4 text-[15px] leading-[1.8] text-foreground/75">
+                  <p className="mb-4 text-sm leading-[1.8] text-muted-foreground">
                     {game.description}
                   </p>
                   <div className="mt-auto flex items-center gap-2 pt-2 text-sm font-semibold text-foreground transition-colors group-hover:text-primary">
@@ -151,15 +151,15 @@ export default function GamesPage() {
           })}
 
           {/* Coming Soon カード */}
-          <div className="relative overflow-hidden rounded-xl border border-dashed border-border bg-card/50 opacity-60">
+          <div className="relative overflow-hidden rounded-panel border border-dashed border-border bg-card/50">
             <div className="flex aspect-[16/10] items-center justify-center bg-muted/30">
-              <Gamepad2 size={48} className="text-muted-foreground/30" />
+              <Gamepad2 size={40} strokeWidth={1.6} className="text-subtle" />
             </div>
             <div className="p-5">
               <h2 className="mb-2 text-xl font-semibold text-muted-foreground">
                 Coming Soon
               </h2>
-              <p className="text-sm text-muted-foreground/70">
+              <p className="text-sm text-muted-foreground">
                 新しいゲームを準備中...
               </p>
             </div>

@@ -2,56 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design system: 02 計器 / Quiet Instrument
+ * - 面の明るさと 1px の線で奥行きを出す（影はメニューだけ）
+ * - 琥珀色（--accent）は「いま・アクティブ」にだけ使う
+ * - 発光・グラデーション文字・点滅は使わない
+ * 値は HSL の成分で持つ（hsl(var(--x) / 0.5) の形で透明度を付けられるように）
+ */
 @layer base {
   :root {
-    --font-noto-jp: 'Noto Sans JP Variable';
-    --background: 0 0% 6%;
-    --foreground: 0 0% 98%;
+    --font-sans: 'IBM Plex Sans JP', 'IBM Plex Sans', system-ui, -apple-system, 'Hiragino Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'IBM Plex Sans JP', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 98%;
+    /* Dark（基本） */
+    --background: 220 10% 6%;        /* #0D0E10 base */
+    --foreground: 220 6% 91%;        /* #E6E7E9 text */
+    --card: 225 9% 9%;               /* #141518 surface */
+    --card-foreground: 220 6% 91%;
+    --surface-2: 220 10% 12%;        /* #1B1D21 raised */
+    --popover: 220 10% 12%;
+    --popover-foreground: 220 6% 91%;
+    --muted: 220 10% 12%;
+    --muted-foreground: 220 6% 63%;  /* #9A9EA6 secondary text */
+    --subtle: 220 6% 42%;            /* #666A72 tertiary（装飾・大きい文字だけ） */
+    --border: 218 10% 16%;           /* #24272C line */
+    --line-2: 216 9% 22%;            /* #33373D strong line */
+    --input: 216 9% 22%;
 
-    --secondary: 189 94% 43%;
-    --secondary-foreground: 0 0% 98%;
+    /* 主ボタンは文字色の面（白に近いボタン） */
+    --primary: 220 6% 91%;
+    --primary-foreground: 220 10% 6%;
+    --secondary: 220 10% 12%;
+    --secondary-foreground: 220 6% 91%;
 
-    --accent: 271 91% 65%;
-    --accent-foreground: 0 0% 98%;
+    /* 琥珀：いま・アクティブ */
+    --accent: 36 80% 57%;            /* #E9A23B */
+    --accent-foreground: 36 67% 6%;  /* #1A1205 */
+    --ok: 142 35% 54%;               /* #5FB37E 公開中 */
+    --danger: 4 70% 62%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 74%;
-
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 98%;
-
-    --border: 0 0% 22%;
-    --input: 0 0% 22%;
-    --ring: 217 91% 60%;
-
+    --ring: 36 80% 57%;
     --radius: 0.5rem;
+    color-scheme: dark;
   }
 
-  /* Light theme */
+  /* Light */
   .light {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 189 94% 43%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 36%;
-    --accent: 271 91% 65%;
-    --accent-foreground: 0 0% 9%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 217 91% 60%;
+    --background: 60 9% 98%;         /* #FAFAF9 */
+    --foreground: 240 6% 10%;        /* #18181B */
+    --card: 60 5% 95%;               /* #F4F4F2 */
+    --card-foreground: 240 6% 10%;
+    --surface-2: 60 6% 92%;          /* #EDEDEA */
+    --popover: 60 9% 98%;
+    --popover-foreground: 240 6% 10%;
+    --muted: 60 6% 92%;
+    --muted-foreground: 225 4% 37%;  /* #5B5D63 */
+    --subtle: 225 3% 52%;
+    --border: 60 4% 89%;             /* #E4E4E2 */
+    --line-2: 60 4% 82%;             /* #D4D4D1 */
+    --input: 60 4% 82%;
+    --primary: 240 6% 10%;
+    --primary-foreground: 60 9% 98%;
+    --secondary: 60 6% 92%;
+    --secondary-foreground: 240 6% 10%;
+    --accent: 35 85% 39%;            /* #B8710F */
+    --accent-foreground: 60 9% 98%;
+    --ok: 142 45% 32%;
+    --danger: 4 65% 45%;
+    --ring: 35 85% 39%;
+    color-scheme: light;
   }
 }
 
@@ -73,13 +92,9 @@
 
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: 'rlig' 1, 'calt' 1, 'palt' 1;
+    font-family: var(--font-sans);
+    font-feature-settings: 'palt' 1;
     line-height: 1.8;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* Performance optimizations */
-  * {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -96,7 +111,6 @@
     }
   }
 
-  /* Improve rendering performance */
   img,
   video,
   canvas,
@@ -106,7 +120,6 @@
     height: auto;
   }
 
-  /* Hardware acceleration for animations */
   .will-change-transform {
     will-change: transform;
   }
@@ -115,16 +128,27 @@
     will-change: opacity;
   }
 
-  /* Enhanced keyboard focus styles */
+  /* キーボード操作のフォーカスは琥珀の 2px 線 */
   :focus-visible {
-    outline: 2px solid hsl(var(--primary));
+    outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
     border-radius: 4px;
   }
 
-  /* Skip focus outline for mouse users */
   :focus:not(:focus-visible) {
     outline: none;
+  }
+
+  /* 太字は 600 まで（700 を読み込んでいないので、ブラウザに太字を合成させない） */
+  b,
+  strong,
+  th {
+    font-weight: 600;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent) / 0.3);
+    color: hsl(var(--foreground));
   }
 }
 
@@ -132,258 +156,150 @@
   .text-balance {
     text-wrap: balance;
   }
+  .tnum {
+    font-feature-settings: 'tnum' 1;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-/* Custom Scrollbar */
+@layer components {
+  /* ---- Instrument primitives ---- */
+
+  /* キーボードのキー表示 */
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid hsl(var(--line-2));
+    border-radius: 4px;
+    font: 500 11px/1 var(--font-mono);
+    color: hsl(var(--muted-foreground));
+    background: hsl(var(--surface-2));
+  }
+
+  /* ステータスやタグの小さなラベル（radius 5） */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 5px;
+    border: 1px solid hsl(var(--line-2));
+    font: 500 11px/20px var(--font-mono);
+    color: hsl(var(--muted-foreground));
+    white-space: nowrap;
+  }
+  .chip-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: hsl(var(--subtle));
+  }
+  .chip-live::before { background: hsl(var(--ok)); }
+  .chip-now::before { background: hsl(var(--accent)); }
+
+  /* ボタン（radius 8） */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid hsl(var(--line-2));
+    color: hsl(var(--foreground));
+    background: hsl(var(--card));
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .btn:hover { background: hsl(var(--surface-2)); border-color: hsl(var(--subtle)); }
+  .btn-primary {
+    background: hsl(var(--foreground));
+    border-color: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+  .btn-primary:hover { background: hsl(var(--foreground) / 0.88); border-color: hsl(var(--foreground) / 0.88); }
+  .btn-accent {
+    background: hsl(var(--accent));
+    border-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+  .btn-accent:hover { background: hsl(var(--accent) / 0.9); }
+
+  /* パネル（radius 12）とカード（radius 14） */
+  .panel {
+    border: 1px solid hsl(var(--border));
+    border-radius: 12px;
+    background: hsl(var(--card));
+  }
+  .card-i {
+    border: 1px solid hsl(var(--border));
+    border-radius: 14px;
+    background: hsl(var(--card));
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  a.card-i:hover,
+  .card-i-hover:hover { border-color: hsl(var(--line-2)); background: hsl(var(--surface-2)); }
+
+  /* 製品アイコンの枠（画像の大きさや余白をそろえる） */
+  .icon-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex: none;
+    border-radius: 9px;
+    background: hsl(var(--surface-2));
+    border: 1px solid hsl(var(--line-2));
+  }
+
+  /* 小さな見出しラベル（mono） */
+  .eyebrow-i {
+    font: 500 11px/1.4 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+/* Scrollbar（控えめな線の色） */
 ::-webkit-scrollbar {
   width: 10px;
 }
-
 ::-webkit-scrollbar-track {
   background: hsl(var(--background));
 }
-
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary));
+  background: hsl(var(--line-2));
   border-radius: 5px;
+  border: 2px solid hsl(var(--background));
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--secondary));
+  background: hsl(var(--subtle));
 }
 
-/* Heading accent — 単色（レインボーのグラデ文字は AI 生成 LP の最頻出パターンなので廃止） */
+/* ライトでは琥珀 #B8710F が白地の小さな文字で AA (4.5:1) に届かないため、
+   文字に使うときだけ同じ色相で少し暗くする（点・線・面はそのまま） */
+.light .text-accent {
+  color: hsl(35 85% 28%);
+}
+
+/* 旧クラスの互換（中身はすべて静かな表現に置き換え） */
 .gradient-text {
   color: hsl(var(--foreground));
 }
-
-/* Epic Logo Style */
 .logo-text {
-  font-family: var(--font-geist-sans), sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: hsl(var(--foreground));
-}
-
-/* Logo Hover Effect */
-.logo-text:hover {
-  color: hsl(var(--primary));
-}
-
-/* Glassmorphism */
-.glass {
-  @apply bg-white/5 backdrop-blur-md border border-white/10;
-}
-
-.light .glass {
-  @apply bg-black/5 border-black/10;
-}
-
-/* Bento Card - Modern Grid Card Style */
-.bento-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  color: hsl(var(--foreground));
-}
-
-.bento-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(6, 182, 212, 0.25) 0%,
-    transparent 60%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.bento-card:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 40px rgba(0, 0, 0, 0.3),
-    0 0 40px rgba(6, 182, 212, 0.1);
-}
-
-.bento-card:hover::before {
-  opacity: 1;
-}
-
-/* Bento Card - Light Mode */
-.light .bento-card {
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.light .bento-card:hover {
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow:
-    0 20px 40px rgba(0, 0, 0, 0.08),
-    0 0 40px rgba(6, 182, 212, 0.05);
-}
-
-/* Glow Effect */
-.glow {
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
-}
-
-/* Cyberpunk Neon Glow */
-.neon-cyan {
-  text-shadow: 0 0 10px rgba(6, 182, 212, 0.8),
-               0 0 20px rgba(6, 182, 212, 0.6),
-               0 0 30px rgba(6, 182, 212, 0.4);
-}
-
-.neon-fuchsia {
-  text-shadow: 0 0 10px rgba(217, 70, 239, 0.8),
-               0 0 20px rgba(217, 70, 239, 0.6),
-               0 0 30px rgba(217, 70, 239, 0.4);
-}
-
-.neon-purple {
-  text-shadow: 0 0 10px rgba(168, 85, 247, 0.8),
-               0 0 20px rgba(168, 85, 247, 0.6),
-               0 0 30px rgba(168, 85, 247, 0.4);
-}
-
-.neon-border-cyan {
-  border-color: rgb(6, 182, 212);
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5),
-              inset 0 0 10px rgba(6, 182, 212, 0.2);
-}
-
-.neon-border-fuchsia {
-  border-color: rgb(217, 70, 239);
-  box-shadow: 0 0 10px rgba(217, 70, 239, 0.5),
-              inset 0 0 10px rgba(217, 70, 239, 0.2);
-}
-
-/* Data highlight — 統計などの数字。単色シアン（レインボー廃止） */
-.holographic-text {
-  color: #06b6d4;
-}
-
-/* Cyber Grid */
-.cyber-grid {
-  background-image:
-    linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
-  background-size: 50px 50px;
-  background-position: center center;
-  transform: perspective(500px) rotateX(60deg) scale(2);
-  transform-origin: center bottom;
-}
-
-/* CRT Scanlines */
-.scanlines {
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.15),
-    rgba(0, 0, 0, 0.15) 1px,
-    transparent 1px,
-    transparent 2px
-  );
-}
-
-.scan-line {
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(6, 182, 212, 0.3) 50%,
-    transparent 100%
-  );
-  height: 100px;
-  animation: scan 8s linear infinite;
-}
-
-@keyframes scan {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(100vh);
-  }
-}
-
-/* Cyber Counter */
-.cyber-counter {
-  font-family: var(--font-geist-mono), monospace;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-/* Glitch Animation */
-@keyframes glitch {
-  0% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(-2px, 2px);
-  }
-  40% {
-    transform: translate(-2px, -2px);
-  }
-  60% {
-    transform: translate(2px, 2px);
-  }
-  80% {
-    transform: translate(2px, -2px);
-  }
-  100% {
-    transform: translate(0);
-  }
-}
-
-/* Enhanced Glow Effects */
-.glow-cyan {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.5),
-              0 0 40px rgba(6, 182, 212, 0.3),
-              0 0 60px rgba(6, 182, 212, 0.2);
-}
-
-.glow-fuchsia {
-  box-shadow: 0 0 20px rgba(217, 70, 239, 0.5),
-              0 0 40px rgba(217, 70, 239, 0.3),
-              0 0 60px rgba(217, 70, 239, 0.2);
-}
-
-.glow-purple {
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5),
-              0 0 40px rgba(168, 85, 247, 0.3),
-              0 0 60px rgba(168, 85, 247, 0.2);
-}
-
-/* Pulsing Glow Animation */
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5),
-                0 0 40px rgba(6, 182, 212, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(6, 182, 212, 0.8),
-                0 0 60px rgba(6, 182, 212, 0.5);
-  }
-}
-
-.pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
 }
 
 /* Touch Device Optimizations */
@@ -393,14 +309,10 @@
     min-height: 44px;
     min-width: 44px;
   }
-
-  /* Remove hover effects on touch devices */
   .hover\:scale-105:hover,
   .hover\:scale-110:hover {
     transform: none;
   }
-
-  /* Use active states instead */
   .active\:scale-95:active {
     transform: scale(0.95);
   }
@@ -408,7 +320,6 @@
 
 /* Mobile Performance Optimizations */
 @media (max-width: 767px) {
-  /* Disable CSS animations and backdrop-filter on mobile */
   /* Note: Don't disable transitions as it breaks Framer Motion */
   *,
   *::before,
@@ -421,93 +332,18 @@
 
   /* Improve readability: minimum font size 13px on mobile */
   .text-xs {
-    font-size: 0.8125rem !important; /* 13px instead of 12px */
-  }
-
-  /* Disable heavy box-shadows on mobile */
-  .glow-cyan,
-  .glow-fuchsia,
-  .glow-purple,
-  .pulse-glow {
-    box-shadow: none !important;
-    animation: none !important;
-  }
-
-  /* Simplify neon effects */
-  .neon-cyan,
-  .neon-fuchsia,
-  .neon-purple {
-    text-shadow: none !important;
-  }
-
-  .neon-border-cyan,
-  .neon-border-fuchsia {
-    box-shadow: none !important;
-  }
-
-  /* Disable bento card animations */
-  .bento-card {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .bento-card:hover {
-    transform: none !important;
-    box-shadow: none !important;
-  }
-
-  .bento-card::before {
-    display: none !important;
-  }
-
-  /* Disable glass effect */
-  .glass {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-
-  /* Disable logo text-shadow */
-  .logo-text,
-  .logo-text:hover {
-    text-shadow: none !important;
-  }
-
-  /* Disable scan animation */
-  .scan-line {
-    animation: none !important;
+    font-size: 0.8125rem !important;
   }
 }
 
-/* Tap Highlight */
 html {
-  -webkit-tap-highlight-color: rgba(6, 182, 212, 0.2);
+  -webkit-tap-highlight-color: hsl(var(--accent) / 0.15);
 }
 
-/* Better Focus Styles */
-*:focus-visible {
-  outline: 2px solid rgba(6, 182, 212, 0.8);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Smooth Scroll Behavior - Respects user preference */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-}
-
-/* Dark Mode Text Selection */
-::selection {
-  background-color: rgba(6, 182, 212, 0.3);
-  color: #fff;
-}
-
-::-moz-selection {
-  background-color: rgba(6, 182, 212, 0.3);
-  color: #fff;
 }
 
 /* ============================================
@@ -556,7 +392,7 @@ html {
 }
 
 .group:hover .anchor-link::before {
-  color: hsl(var(--primary) / 0.6);
+  color: hsl(var(--subtle));
 }
 
 /* Code Block Styles */
@@ -570,7 +406,7 @@ html {
 .code-block-content,
 .code-block-content pre,
 .code-block-content code {
-  font-family: var(--font-geist-mono), 'BIZ UDGothic', 'MS Gothic', 'Osaka-Mono', var(--font-noto-jp), ui-monospace, monospace;
+  font-family: var(--font-mono), 'BIZ UDGothic', 'MS Gothic', 'Osaka-Mono', var(--font-sans), monospace;
   font-size: 0.84rem;
   line-height: 1.65;
   letter-spacing: 0;
@@ -650,8 +486,8 @@ p, li, dd {
   position: relative;
   margin: 1.5rem 0;
   padding: 1rem 1.5rem;
-  background: hsl(var(--primary) / 0.05);
-  border-left: 4px solid hsl(var(--primary) / 0.5);
+  background: hsl(var(--card));
+  border-left: 2px solid hsl(var(--line-2));
   border-radius: 0 0.5rem 0.5rem 0;
 }
 
@@ -683,9 +519,10 @@ p, li, dd {
 }
 
 .blog-content sup a {
-  color: hsl(var(--primary));
+  color: hsl(var(--foreground));
   text-decoration: none;
   font-weight: 600;
+  font-family: var(--font-mono);
 }
 
 .blog-content sup a:hover {
@@ -695,7 +532,7 @@ p, li, dd {
 /* Task List Styles */
 .blog-content input[type="checkbox"] {
   margin-right: 0.5rem;
-  accent-color: hsl(var(--primary));
+  accent-color: hsl(var(--accent));
 }
 
 /* Image Caption */
@@ -715,12 +552,7 @@ p, li, dd {
   margin: 3rem 0;
   border: none;
   height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    hsl(var(--border)),
-    transparent
-  );
+  background: hsl(var(--border));
 }
 
 /* Print Styles for Blog */
@@ -791,18 +623,9 @@ p, li, dd {
 }
 
 /* Streak Counter Animation */
-@keyframes streak-pulse {
-  0%, 100% {
-    transform: scale(1);
-    text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
-  }
-  50% {
-    transform: scale(1.1);
-    text-shadow: 0 0 20px rgba(251, 191, 36, 0.8), 0 0 30px rgba(251, 191, 36, 0.5);
-  }
-}
+/* 連続記録は色だけで示す（発光・点滅はしない） */
 .streak-pulse {
-  animation: streak-pulse 0.8s ease-in-out infinite;
+  color: hsl(var(--accent));
 }
 
 /* Garbage Indicator */
@@ -866,20 +689,9 @@ p, li, dd {
   animation: powerup-collect 0.4s ease-out forwards;
 }
 
-/* Shield Effect */
-@keyframes shield-shimmer {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5),
-                inset 0 0 10px rgba(59, 130, 246, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(59, 130, 246, 0.8),
-                inset 0 0 15px rgba(59, 130, 246, 0.5);
-  }
-}
+/* Shield Effect（発光なし・琥珀の線だけ） */
 .shield-active {
-  border: 2px solid rgba(59, 130, 246, 0.8);
-  animation: shield-shimmer 1.5s ease-in-out infinite;
+  border: 2px solid hsl(var(--accent));
 }
 
 /* Blur Word Effect (for Typing Battle) */
@@ -951,79 +763,38 @@ p, li, dd {
 
 /* Battle Progress Bar */
 .battle-progress-bar {
-  background: linear-gradient(90deg,
-    rgba(6, 182, 212, 0.3) 0%,
-    rgba(168, 85, 247, 0.3) 100%
-  );
+  background: hsl(var(--line-2));
   border-radius: 9999px;
   overflow: hidden;
 }
 .battle-progress-bar .progress-fill {
-  background: linear-gradient(90deg,
-    #06b6d4 0%,
-    #8b5cf6 50%,
-    #d946ef 100%
-  );
-  background-size: 200% 100%;
-  animation: progress-gradient 2s ease infinite;
-}
-@keyframes progress-gradient {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  background: hsl(var(--accent));
 }
 
 /* Activity Indicator */
 .activity-indicator {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background-color: #22c55e;
-  position: relative;
-}
-.activity-indicator::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 2px solid #22c55e;
-  animation: activity-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes activity-ping {
-  0% { transform: scale(1); opacity: 1; }
-  75%, 100% { transform: scale(2); opacity: 0; }
+  background-color: hsl(var(--ok));
 }
 .activity-indicator.inactive {
-  background-color: #6b7280;
-}
-.activity-indicator.inactive::after {
-  display: none;
+  background-color: hsl(var(--subtle));
 }
 
-/* Opponent Card Glow */
+/* Opponent Card */
 .opponent-card {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.3);
-  transition: all 0.3s ease;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  transition: border-color 150ms ease;
 }
 .opponent-card:hover {
-  border-color: rgba(6, 182, 212, 0.3);
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+  border-color: hsl(var(--line-2));
 }
 
-/* Winner Celebration */
-@keyframes winner-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(251, 191, 36, 0.5),
-                0 0 40px rgba(251, 191, 36, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(251, 191, 36, 0.8),
-                0 0 60px rgba(251, 191, 36, 0.5);
-  }
-}
+/* Winner（琥珀の線で示す。発光しない） */
 .winner-card {
-  border-color: #fbbf24 !important;
-  animation: winner-glow 1s ease-in-out infinite;
+  border-color: hsl(var(--accent)) !important;
 }
 
 /* Countdown Animation */
@@ -1043,36 +814,12 @@ p, li, dd {
 }
 .countdown-number {
   animation: countdown-pop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  font-family: 'Courier New', monospace;
-  font-weight: 700;
-  text-shadow: 0 0 20px rgba(6, 182, 212, 0.8),
-               0 0 40px rgba(6, 182, 212, 0.5);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-feature-settings: 'tnum' 1;
 }
 
-/* ===== Bold refresh: marquee ===== */
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: marquee-scroll 40s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
 
-/* ロゴの青い点をカーソルのように点滅させる（動きを減らす設定では止める） */
-@keyframes caret-blink {
-  0%, 55% { opacity: 1; }
-  60%, 95% { opacity: 0.15; }
-  100% { opacity: 1; }
-}
-.caret-blink {
-  animation: caret-blink 1.6s steps(1, end) infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .caret-blink { animation: none; }
-}
 
 /* 記事本文の先頭にある H1 はページ上部のタイトルと同じなので表示しない */
 .blog-content > h1:first-child {

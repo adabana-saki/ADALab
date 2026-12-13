@@ -31,7 +31,7 @@ export function UserButton() {
 
   if (loading) {
     return (
-      <div className="w-9 h-9 rounded-full bg-muted animate-pulse" />
+      <div className="w-8 h-8 rounded-full bg-muted" />
     );
   }
 
@@ -40,9 +40,9 @@ export function UserButton() {
       <>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-full border border-foreground/25 text-sm font-medium hover:border-foreground transition-colors"
+          className="flex items-center gap-2 px-2 py-1.5 rounded-btn text-[13px] text-muted-foreground hover:text-foreground transition-colors"
         >
-          <User size={18} />
+          <User size={16} strokeWidth={1.6} />
           <span className="hidden sm:inline">ログイン</span>
         </button>
         <AuthModal isOpen={showModal} onClose={() => setShowModal(false)} />
@@ -66,7 +66,7 @@ export function UserButton() {
             onError={handleImageError}
           />
         ) : (
-          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-medium">
+          <div className="w-8 h-8 rounded-full bg-surface-2 border border-line-strong flex items-center justify-center text-muted-foreground text-xs font-medium">
             {profile?.displayName?.[0]?.toUpperCase() || profile?.email?.[0]?.toUpperCase() || 'U'}
           </div>
         )}
@@ -82,7 +82,7 @@ export function UserButton() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute right-0 mt-2 w-56 rounded-lg bg-card border border-border shadow-lg py-2 z-50"
+            className="absolute right-0 mt-2 w-56 rounded-panel bg-popover border border-border shadow-menu py-2 z-50"
           >
             {/* ユーザー情報 */}
             <div className="px-4 py-2 border-b border-border">
@@ -121,7 +121,7 @@ export function UserButton() {
                   signOut();
                   setShowDropdown(false);
                 }}
-                className="w-full flex items-center gap-3 px-4 py-2 hover:bg-muted transition-colors text-red-500"
+                className="w-full flex items-center gap-3 px-4 py-2 hover:bg-muted transition-colors text-danger"
               >
                 <LogOut size={18} />
                 <span>ログアウト</span>

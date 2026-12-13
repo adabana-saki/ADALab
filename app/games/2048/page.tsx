@@ -42,7 +42,7 @@ export default function Game2048Page() {
         playMode="SinglePlayer"
         applicationCategory="Game"
       />
-      <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+      <main className="min-h-screen  ">
         <div className="container mx-auto px-4 py-4">
           {/* ナビゲーション */}
           <div className="flex items-center justify-between flex-wrap gap-4 mb-3 sm:mb-6">
@@ -63,7 +63,7 @@ export default function Game2048Page() {
               <Gamepad2 size={16} />
               ADA Lab Games
             </span>
-            <h1 className="text-2xl sm:text-3xl font-bold">2048</h1>
+            <h1 className="text-2xl sm:text-3xl font-semibold">2048</h1>
             <p className="hidden sm:block text-sm text-muted-foreground">
               数字タイルをスライドして合体させ、2048タイルを作ろう！
             </p>
@@ -85,7 +85,7 @@ export default function Game2048Page() {
 
           {/* ゲーム情報 */}
           <div className="max-w-2xl mx-auto mt-12 grid gap-6 md:grid-cols-2">
-            <div className="bg-card border border-border rounded-xl p-6">
+            <div className="bg-card border border-border rounded-panel p-6">
               <h2 className="font-semibold mb-3">遊び方</h2>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li>• 矢印キーまたはスワイプでタイルをスライド</li>
@@ -94,7 +94,7 @@ export default function Game2048Page() {
                 <li>• 動かせなくなったらゲームオーバー</li>
               </ul>
             </div>
-            <div className="bg-card border border-border rounded-xl p-6">
+            <div className="bg-card border border-border rounded-panel p-6">
               <h2 className="font-semibold mb-3">ヒント</h2>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li>• 大きいタイルは隅に集める</li>

@@ -87,9 +87,9 @@ export default function CompanyInfoPage() {
 
 
         {/* 基本情報（キー / 値の行） */}
-        <dl className="mb-16 border-b border-foreground/15">
+        <dl className="mb-16 border-b border-border">
           {t.info.map((item) => (
-            <div key={item.label} className="grid gap-1 border-t border-foreground/15 py-5 md:grid-cols-12 md:gap-8">
+            <div key={item.label} className="grid gap-1 border-t border-border py-5 md:grid-cols-12 md:gap-8">
               <dt className="font-mono text-sm text-muted-foreground md:col-span-4">{item.label}</dt>
               <dd className="text-lg font-semibold break-all md:col-span-8">{item.value}</dd>
             </div>
@@ -97,14 +97,14 @@ export default function CompanyInfoPage() {
         </dl>
 
         {/* 本文（左に見出し、右に本文） */}
-        <div className="border-b border-foreground/15">
+        <div className="border-b border-border">
           {t.sections.map((section, index) => (
-            <section key={index} className="grid gap-4 border-t border-foreground/15 py-10 md:grid-cols-12 md:gap-8 md:py-14">
+            <section key={index} className="grid gap-4 border-t border-border py-10 md:grid-cols-12 md:gap-8 md:py-14">
               <div className="md:col-span-4">
                 <span className="font-mono text-sm text-primary">{String(index + 1).padStart(2, '0')}</span>
-                <h2 className="mt-2 text-2xl md:text-3xl font-bold leading-snug">{section.title}</h2>
+                <h2 className="mt-2 text-2xl font-semibold leading-snug">{section.title}</h2>
               </div>
-              <p className="md:col-span-8 max-w-[38em] whitespace-pre-line text-base md:text-[17px] leading-[1.95] text-foreground/85">
+              <p className="md:col-span-8 max-w-[38em] whitespace-pre-line text-base md:text-[17px] leading-[1.95] text-muted-foreground">
                 {section.content}
               </p>
             </section>

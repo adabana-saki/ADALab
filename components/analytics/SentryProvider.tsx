@@ -39,7 +39,7 @@ export function SentryErrorBoundary({ children }: { children: React.ReactNode })
       fallback={() => (
         <div className="min-h-screen flex items-center justify-center bg-background">
           <div className="text-center p-8">
-            <h1 className="text-2xl font-bold mb-4">エラーが発生しました</h1>
+            <h1 className="text-2xl font-semibold mb-4">エラーが発生しました</h1>
             <p className="text-muted-foreground mb-4">
               問題が発生しました。ページを再読み込みしてください。
             </p>

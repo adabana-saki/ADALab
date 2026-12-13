@@ -52,7 +52,7 @@ export function BlogSearch({ posts, onFilteredPosts }: BlogSearchProps) {
           value={query}
           onChange={(e) => handleSearch(e.target.value)}
           placeholder="記事を検索..."
-          className="w-full pl-10 pr-10 py-2.5 bg-card border border-border/50 rounded-lg text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+          className="w-full pl-10 pr-10 py-2.5 bg-card border border-border rounded-lg text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
         />
         {query && (
           <button

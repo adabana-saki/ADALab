@@ -42,7 +42,7 @@ export default function OthelloPage() {
         playMode="SinglePlayer"
         applicationCategory="Game"
       />
-      <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+      <main className="min-h-screen  ">
         <div className="container mx-auto px-3 sm:px-4 py-4">
           {/* ナビゲーション */}
           <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
@@ -62,7 +62,7 @@ export default function OthelloPage() {
               <Gamepad2 size={24} />
               <span className="text-sm font-medium uppercase tracking-wider">ADA Lab Games</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-bold mb-4">リバーシ</h1>
+            <h1 className="text-2xl sm:text-4xl font-semibold mb-4">リバーシ</h1>
             <p className="text-muted-foreground max-w-md mx-auto">
               AIと対戦！相手より多くの駒を自分の色にしよう！
             </p>
@@ -84,7 +84,7 @@ export default function OthelloPage() {
 
           {/* ゲーム情報 */}
           <div className="max-w-2xl mx-auto mt-12 grid gap-6 md:grid-cols-2">
-            <div className="bg-card border border-border rounded-xl p-6">
+            <div className="bg-card border border-border rounded-panel p-6">
               <h2 className="font-semibold mb-3">遊び方</h2>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li>• あなたは黒（●）、AIは白（○）です</li>
@@ -93,7 +93,7 @@ export default function OthelloPage() {
                 <li>• 最終的に駒が多い方が勝ち</li>
               </ul>
             </div>
-            <div className="bg-card border border-border rounded-xl p-6">
+            <div className="bg-card border border-border rounded-panel p-6">
               <h2 className="font-semibold mb-3">ヒント</h2>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li>• 角を取ると圧倒的に有利</li>

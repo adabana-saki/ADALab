@@ -42,7 +42,7 @@ export default function TetrisPage() {
         playMode="SinglePlayer"
         applicationCategory="Game"
       />
-      <main className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+      <main className="min-h-screen  ">
       <div className="container mx-auto px-4 py-4">
         {/* ナビゲーション */}
         <div className="flex items-center justify-between flex-wrap gap-4 mb-3">
@@ -63,7 +63,7 @@ export default function TetrisPage() {
             <Gamepad2 size={16} />
             ADA Lab Games
           </span>
-          <h1 className="text-3xl font-bold">Tetris</h1>
+          <h1 className="text-3xl font-semibold">Tetris</h1>
           <p className="text-sm text-muted-foreground">
             クラシックなテトリスをブラウザで。ブロックを回転させてラインを消そう！
           </p>
@@ -85,7 +85,7 @@ export default function TetrisPage() {
 
         {/* ゲーム情報 */}
         <div className="max-w-2xl mx-auto mt-12 grid gap-6 md:grid-cols-2">
-          <div className="bg-card border border-border rounded-xl p-6">
+          <div className="bg-card border border-border rounded-panel p-6">
             <h2 className="font-semibold mb-3">遊び方</h2>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• ブロックを左右に動かして配置</li>
@@ -94,7 +94,7 @@ export default function TetrisPage() {
               <li>• ブロックが画面上部に達するとゲームオーバー</li>
             </ul>
           </div>
-          <div className="bg-card border border-border rounded-xl p-6">
+          <div className="bg-card border border-border rounded-panel p-6">
             <h2 className="font-semibold mb-3">スコアリング</h2>
             <ul className="text-sm text-muted-foreground space-y-2">
               <li>• 1ライン: 100点</li>

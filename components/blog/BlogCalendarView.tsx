@@ -167,7 +167,7 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
   return (
     <div className="space-y-6">
       {/* カレンダー本体 */}
-      <div className="rounded-2xl border border-border bg-card/50 backdrop-blur-sm overflow-hidden">
+      <div className="rounded-card border border-border bg-card/50 backdrop-blur-sm overflow-hidden">
         {/* ヘッダー：月ナビゲーション */}
         <div className="flex items-center justify-between p-4 border-b border-border bg-muted/30">
           <button
@@ -181,7 +181,7 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
           <div className="flex items-center gap-3">
             <button
               onClick={handleMonthClick}
-              className={`text-lg font-bold transition-colors cursor-pointer px-3 py-1 rounded-lg ${
+              className={`text-lg font-semibold transition-colors cursor-pointer px-3 py-1 rounded-lg ${
                 isMonthSelected()
                   ? 'text-primary bg-primary/10'
                   : 'hover:text-primary hover:bg-muted'
@@ -212,7 +212,7 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
             <div
               key={day}
               className={`py-2 text-center text-xs font-medium ${
-                i === 0 ? 'text-red-400' : i === 6 ? 'text-blue-400' : 'text-muted-foreground'
+                i === 0 ? 'text-danger' : i === 6 ? 'text-muted-foreground' : 'text-muted-foreground'
               }`}
             >
               {day}
@@ -224,7 +224,7 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
         <div className="grid grid-cols-7">
           {calendarDays.map((day, index) => {
             if (day === null) {
-              return <div key={`empty-${index}`} className="aspect-square bg-muted/10 border-b border-r border-border/30" />;
+              return <div key={`empty-${index}`} className="aspect-square bg-muted/10 border-b border-r border-border" />;
             }
 
             const dateKey = formatDateKey(currentYear, currentMonth, day);
@@ -242,9 +242,9 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
                   onClick={() => handleDayClick(day)}
                   onMouseEnter={() => postCount > 0 && setHoveredDate(dateKey)}
                   onMouseLeave={() => setHoveredDate(null)}
-                  className={`relative w-full aspect-square flex flex-col items-center justify-center border-b border-r border-border/30 transition-all duration-150 cursor-pointer
+                  className={`relative w-full aspect-square flex flex-col items-center justify-center border-b border-r border-border transition-all duration-150 cursor-pointer
                     ${isSelectedDate ? 'bg-primary/20' : 'hover:bg-muted/50'}
-                    ${dayOfWeek === 0 ? 'text-red-400' : dayOfWeek === 6 ? 'text-blue-400' : ''}
+                    ${dayOfWeek === 0 ? 'text-danger' : dayOfWeek === 6 ? 'text-muted-foreground' : ''}
                   `}
                 >
                   <span
@@ -252,7 +252,7 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
                       isTodayDate
                         ? 'w-7 h-7 flex items-center justify-center rounded-full ring-2 ring-primary text-primary'
                         : ''
-                    } ${isSelectedDate ? 'text-primary font-bold' : ''}`}
+                    } ${isSelectedDate ? 'text-primary font-semibold' : ''}`}
                   >
                     {day}
                   </span>
@@ -265,10 +265,10 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
                           key={i}
                           className={`w-1.5 h-1.5 rounded-full ${
                             postCount >= 3
-                              ? 'bg-cyan-400 shadow-sm shadow-cyan-400/50'
+                              ? 'bg-surface-2  '
                               : postCount >= 2
-                                ? 'bg-cyan-400/80'
-                                : 'bg-cyan-500/60'
+                                ? 'bg-surface-2'
+                                : 'bg-surface-2'
                           }`}
                         />
                       ))}
@@ -278,7 +278,7 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
 
                 {/* ホバーツールチップ */}
                 {isHovered && (
-                  <div className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 rounded-lg bg-popover border border-border shadow-lg pointer-events-none">
+                  <div className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 rounded-lg bg-popover border border-border pointer-events-none">
                     <p className="text-xs font-medium text-muted-foreground mb-1">
                       {currentMonth + 1}/{day}の記事
                     </p>
@@ -328,7 +328,7 @@ export function BlogCalendarView({ posts, postDates, engagement, onDateSelect }:
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8 text-muted-foreground rounded-xl border border-border bg-card/50">
+              <div className="text-center py-8 text-muted-foreground rounded-panel border border-border bg-card/50">
                 この日には記事がありません
               </div>
             )}

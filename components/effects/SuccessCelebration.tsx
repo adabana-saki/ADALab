@@ -53,7 +53,7 @@ const StarParticle = ({ index }: { index: number }) => {
 
   return (
     <motion.div
-      className="absolute text-yellow-400"
+      className="absolute text-accent"
       style={{
         left: '50%',
         top: '50%',
@@ -66,7 +66,7 @@ const StarParticle = ({ index }: { index: number }) => {
         scale: [0, 1.5, 0],
       }}
       transition={{
-        duration: 0.8,
+        duration: 0.2,
         delay: 0.3 + index * 0.05,
         ease: 'easeOut',
       }}
@@ -120,10 +120,10 @@ export function SuccessCelebration({
             <div className="relative inline-block mb-6">
               {/* 背景のグロー */}
               <motion.div
-                className="absolute inset-0 bg-green-500/30 rounded-full blur-xl"
+                className="absolute inset-0 bg-ok/10 rounded-full blur-xl"
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 2, opacity: [0, 0.5, 0.3] }}
-                transition={{ duration: 0.8 }}
+                transition={{ duration: 0.2 }}
               />
 
               {/* 星のパーティクル */}
@@ -153,30 +153,30 @@ export function SuccessCelebration({
                     ],
                   }}
                   transition={{
-                    duration: 1,
+                    duration: 0.2,
                     repeat: 2,
                   }}
-                  className="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center"
+                  className="w-20 h-20 rounded-full border border-ok/40 bg-ok/10 flex items-center justify-center"
                 >
-                  <CheckCircle className="w-10 h-10 text-white" />
+                  <CheckCircle className="w-10 h-10 text-ok" />
                 </motion.div>
               </motion.div>
 
               {/* スパークル */}
               <motion.div
-                className="absolute -top-2 -right-2 text-yellow-400"
+                className="absolute -top-2 -right-2 text-accent"
                 initial={{ scale: 0, rotate: -45 }}
                 animate={{ scale: [0, 1.2, 1], rotate: 0 }}
-                transition={{ delay: 0.5, duration: 0.4 }}
+                transition={{ delay: 0.5, duration: 0.2 }}
               >
                 <Sparkles size={24} />
               </motion.div>
 
               <motion.div
-                className="absolute -bottom-1 -left-3 text-neon-fuchsia"
+                className="absolute -bottom-1 -left-3 text-foreground"
                 initial={{ scale: 0, rotate: 45 }}
                 animate={{ scale: [0, 1.2, 1], rotate: 0 }}
-                transition={{ delay: 0.6, duration: 0.4 }}
+                transition={{ delay: 0.6, duration: 0.2 }}
               >
                 <PartyPopper size={20} />
               </motion.div>
@@ -184,8 +184,8 @@ export function SuccessCelebration({
 
             {/* タイトル */}
             <motion.h3
-              className="text-2xl md:text-3xl font-bold mb-3 bg-gradient-to-r from-green-400 to-neon-cyan bg-clip-text text-transparent"
-              initial={{ opacity: 0, y: 20 }}
+              className="text-2xl md:text-3xl font-semibold mb-3 "
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
@@ -195,7 +195,7 @@ export function SuccessCelebration({
             {/* メッセージ */}
             <motion.p
               className="text-muted-foreground mb-2"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
             >
@@ -206,7 +206,7 @@ export function SuccessCelebration({
             {subMessage && (
               <motion.p
                 className="text-sm text-muted-foreground/70"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
               >

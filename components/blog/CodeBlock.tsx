@@ -175,9 +175,9 @@ export function CodeBlock({
   const isDiff = language === 'diff';
 
   return (
-    <div className="group relative my-8 rounded-xl overflow-hidden border border-foreground/10 bg-[#f6f7f9] dark:bg-[#0b0d10]">
+    <div className="group relative my-8 rounded-panel overflow-hidden border border-border bg-[#f6f7f9] dark:bg-[#0b0d10]">
       {/* ヘッダー */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-foreground/10">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-border">
         <div className="flex items-center gap-3">
           {/* 言語バッジ */}
           <div className="flex items-center gap-2">
@@ -191,7 +191,7 @@ export function CodeBlock({
           </div>
           {/* ファイル名 */}
           {filename && (
-            <div className="flex items-center gap-1.5 text-xs text-gray-400 border-l border-border/30 pl-3">
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground border-l border-border pl-3">
               <FileCode size={14} />
               <span className="font-mono">{filename}</span>
             </div>
@@ -200,13 +200,13 @@ export function CodeBlock({
         {/* コピーボタン */}
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all bg-white/5 hover:bg-white/10 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all bg-surface-2 hover:bg-surface-2 text-muted-foreground hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground"
           aria-label={copied ? 'Copied!' : 'Copy code'}
         >
           {copied ? (
             <>
-              <Check size={14} className="text-green-400" />
-              <span className="text-green-400">Copied!</span>
+              <Check size={14} className="text-ok" />
+              <span className="text-ok">Copied!</span>
             </>
           ) : (
             <>
@@ -220,7 +220,7 @@ export function CodeBlock({
       {/* コード本体 */}
       <div className="relative overflow-x-auto">
         {showLineNumbers && (
-          <div className="absolute left-0 top-0 bottom-0 w-12 bg-muted/50 dark:bg-[#0b0d10] border-r border-foreground/10 pointer-events-none">
+          <div className="absolute left-0 top-0 bottom-0 w-12 bg-muted/50 dark:bg-[#0b0d10] border-r border-border pointer-events-none">
             <div className="py-4 text-right pr-3">
               {code.split('\n').map((_, i) => (
                 <div
@@ -228,7 +228,7 @@ export function CodeBlock({
                   className={`text-[0.84rem] leading-[1.65] font-mono ${
                     highlightLines.includes(i + 1)
                       ? 'text-primary'
-                      : 'text-gray-600'
+                      : 'text-muted-foreground'
                   }`}
                 >
                   {i + 1}

@@ -92,19 +92,19 @@ export default function SecurityPage() {
 
             {/* Security Badges */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="glass p-6 rounded-2xl mb-8"
+              transition={{ duration: 0.2, delay: 0.1 }}
+              className="bg-card border border-border p-6 rounded-card mb-8"
             >
-              <h2 className="text-xl font-bold mb-4">{content[language].certifications}</h2>
+              <h2 className="text-xl font-semibold mb-4">{content[language].certifications}</h2>
               <div className="flex flex-wrap gap-3">
                 {certBadges.map((badge) => (
                   <div
                     key={badge.name}
-                    className="flex items-center gap-2 px-3 py-2 bg-green-500/10 border border-green-500/30 rounded-lg"
+                    className="flex items-center gap-2 px-3 py-2 bg-ok/10 border border-ok/40 rounded-lg"
                   >
-                    <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-ok " />
                     <span className="text-sm font-medium">{badge.name}</span>
                   </div>
                 ))}
@@ -116,17 +116,17 @@ export default function SecurityPage() {
               {content[language].sections.map((section, index) => (
                 <motion.div
                   key={section.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 * (index + 2) }}
-                  className="glass p-6 rounded-2xl"
+                  transition={{ duration: 0.2, delay: 0.1 * (index + 2) }}
+                  className="bg-card border border-border p-6 rounded-card"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-neon-cyan/10 flex items-center justify-center flex-shrink-0">
-                      <section.icon className="w-5 h-5 text-neon-cyan" />
+                    <div className="w-10 h-10 rounded-panel bg-surface-2 flex items-center justify-center flex-shrink-0">
+                      <section.icon className="w-5 h-5 text-foreground" />
                     </div>
                     <div>
-                      <h3 className="font-bold mb-2">{section.title}</h3>
+                      <h3 className="font-semibold mb-2">{section.title}</h3>
                       <p className="text-sm text-muted-foreground">
                         {section.description}
                       </p>
@@ -138,16 +138,16 @@ export default function SecurityPage() {
 
             {/* Contact */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-              className="glass p-6 rounded-2xl text-center"
+              transition={{ duration: 0.2, delay: 0.8 }}
+              className="bg-card border border-border p-6 rounded-card text-center"
             >
-              <h2 className="text-xl font-bold mb-2">{content[language].contact}</h2>
+              <h2 className="text-xl font-semibold mb-2">{content[language].contact}</h2>
               <p className="text-sm text-muted-foreground mb-4">
                 {content[language].contactDesc}
               </p>
-              <EmailLink className="text-neon-cyan hover:text-neon-cyan/80 font-mono">
+              <EmailLink className="text-foreground hover:text-foreground font-mono">
                 info.adalabtech@gmail.com
               </EmailLink>
             </motion.div>

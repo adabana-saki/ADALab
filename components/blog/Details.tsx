@@ -13,7 +13,7 @@ export function Details({ title, children, defaultOpen = false }: DetailsProps) 
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <div className="my-6 rounded-lg border border-border/50 bg-muted/20 overflow-hidden">
+    <div className="my-6 rounded-lg border border-border bg-muted/20 overflow-hidden">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -33,7 +33,7 @@ export function Details({ title, children, defaultOpen = false }: DetailsProps) 
           isOpen ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="px-4 pb-4 pt-2 border-t border-border/30">
+        <div className="px-4 pb-4 pt-2 border-t border-border">
           <div className="prose prose-invert max-w-none text-sm">
             {children}
           </div>

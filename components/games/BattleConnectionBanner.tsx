@@ -18,7 +18,7 @@ export function BattleConnectionBanner() {
       role="status"
       aria-live="polite"
       data-testid="battle-connection-banner"
-      className="fixed top-2 left-1/2 -translate-x-1/2 z-[120] flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500 text-black text-sm font-medium shadow-lg"
+      className="fixed top-2 left-1/2 -translate-x-1/2 z-[120] flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground text-sm font-medium "
     >
       <WifiOff className="w-4 h-4 shrink-0" />
       <span>{text}</span>

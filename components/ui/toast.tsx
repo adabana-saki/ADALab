@@ -22,10 +22,10 @@ export function Toast({ message, type, isVisible, onClose }: ToastProps) {
         >
           <div
             className={`
-              flex items-center gap-3 p-4 rounded-lg shadow-lg backdrop-blur-md border
+              flex items-center gap-3 p-4 rounded-lg backdrop-blur-md border
               ${type === 'success'
-                ? 'bg-green-500/10 border-green-500/30 text-green-500'
-                : 'bg-red-500/10 border-red-500/30 text-red-500'
+                ? 'bg-ok/10 border-ok/40 text-ok'
+                : 'bg-danger/10 border-danger/40 text-danger'
               }
             `}
           >
@@ -37,7 +37,7 @@ export function Toast({ message, type, isVisible, onClose }: ToastProps) {
             <p className="text-sm font-medium flex-1">{message}</p>
             <button
               onClick={onClose}
-              className="p-1 hover:bg-white/10 rounded transition-colors"
+              className="p-1 hover:bg-surface-2 rounded transition-colors"
               aria-label="Close notification"
             >
               <X className="w-4 h-4" />

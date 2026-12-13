@@ -54,7 +54,7 @@ export function LinkCard({ url }: LinkCardProps) {
 
   if (isLoading) {
     return (
-      <div className="my-6 rounded-xl border border-border/50 bg-muted/20 overflow-hidden animate-pulse">
+      <div className="my-6 rounded-panel border border-border bg-muted/20 overflow-hidden ">
         <div className="flex items-stretch">
           <div className="flex-1 p-4">
             <div className="h-4 bg-muted/50 rounded w-3/4 mb-2" />
@@ -74,7 +74,7 @@ export function LinkCard({ url }: LinkCardProps) {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="my-6 flex items-center gap-3 p-4 rounded-xl border border-border/50 bg-muted/20 hover:bg-muted/40 transition-colors group"
+        className="my-6 flex items-center gap-3 p-4 rounded-panel border border-border bg-muted/20 hover:bg-muted/40 transition-colors group"
       >
         <Globe size={20} className="text-muted-foreground flex-shrink-0" />
         <span className="flex-1 text-primary group-hover:underline truncate">
@@ -90,7 +90,7 @@ export function LinkCard({ url }: LinkCardProps) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="my-6 flex rounded-xl border border-border/50 bg-muted/20 hover:bg-muted/30 hover:border-primary/30 transition-all overflow-hidden group"
+      className="my-6 flex rounded-panel border border-border bg-muted/20 hover:bg-muted/30 hover:border-primary/30 transition-all overflow-hidden group"
     >
       {/* コンテンツ */}
       <div className="flex-1 p-4 min-w-0">

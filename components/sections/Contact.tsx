@@ -253,29 +253,29 @@ export function Contact() {
 
   if (!isConfigured) {
     return (
-      <section id="contact" className="py-20 md:py-28 border-t border-foreground/15 relative overflow-hidden">
+      <section id="contact" className="py-16 md:py-20 border-t border-border relative overflow-hidden">
         <div className="container mx-auto px-4">
           {/* 締めの大きな呼びかけ */}
-          <div className="mb-16 md:mb-20">
-            <div className="flex items-center gap-3 font-mono text-xs md:text-[13px] text-muted-foreground">
-              <span className="text-primary">07</span>
-              <span aria-hidden="true" className="h-px w-8 bg-foreground/25" />
-              <span className="uppercase tracking-[0.06em]">Contact</span>
+          <div className="mb-12">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
+              <span className="tnum">07</span>
+              <span aria-hidden="true" className="text-subtle">/</span>
+              <span>Contact</span>
             </div>
-            <h2 className="mt-5 font-grotesk font-semibold leading-[0.92] tracking-[-0.05em] text-[clamp(3.25rem,11vw,10rem)]">
+            <h2 className="mt-3 font-semibold leading-[1.2] tracking-[-0.02em] text-[32px] md:text-[40px]">
               <span aria-hidden="true">
-                Let&apos;s build<span className="text-primary">.</span>
+                Let&apos;s build.
               </span>
               <span className="sr-only">お問い合わせ</span>
             </h2>
-            <p className="mt-6 max-w-2xl text-base md:text-lg leading-[1.9] text-foreground/85">
+            <p className="mt-3 max-w-2xl text-base leading-[1.85] text-muted-foreground">
               {language === 'ja'
                 ? '開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
                 : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
             </p>
-            <EmailLink className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-foreground/30 pb-2 font-grotesk text-xl md:text-4xl font-medium tracking-[-0.02em] transition-colors hover:border-primary hover:text-primary">
+            <EmailLink className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-line-strong pb-1.5 text-lg md:text-2xl font-medium tracking-[-0.02em] transition-colors hover:border-foreground">
               info.adalabtech@gmail.com
-              <ArrowUpRight className="h-6 w-6 shrink-0 md:h-9 md:w-9 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-subtle transition-colors group-hover:text-foreground" strokeWidth={1.6} />
             </EmailLink>
           </div>
 
@@ -285,7 +285,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 md:py-28 border-t border-foreground/15 relative overflow-hidden">
+    <section id="contact" className="py-16 md:py-20 border-t border-border relative overflow-hidden">
       {/* Toast Notification */}
       <Toast
         message={toast.message}
@@ -298,26 +298,26 @@ export function Contact() {
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         {/* 締めの大きな呼びかけ */}
-        <div className="mb-16 md:mb-20">
-          <div className="flex items-center gap-3 font-mono text-xs md:text-[13px] text-muted-foreground">
-            <span className="text-primary">07</span>
-            <span aria-hidden="true" className="h-px w-8 bg-foreground/25" />
-            <span className="uppercase tracking-[0.06em]">Contact</span>
+        <div className="mb-12">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
+            <span className="tnum">07</span>
+            <span aria-hidden="true" className="text-subtle">/</span>
+            <span>Contact</span>
           </div>
-          <h2 className="mt-5 font-grotesk font-semibold leading-[0.92] tracking-[-0.05em] text-[clamp(3.25rem,11vw,10rem)]">
+          <h2 className="mt-3 font-semibold leading-[1.2] tracking-[-0.02em] text-[32px] md:text-[40px]">
             <span aria-hidden="true">
-              Let&apos;s build<span className="text-primary">.</span>
+              Let&apos;s build.
             </span>
             <span className="sr-only">お問い合わせ</span>
           </h2>
-          <p className="mt-6 max-w-2xl text-base md:text-lg leading-[1.9] text-foreground/85">
+          <p className="mt-3 max-w-2xl text-base leading-[1.85] text-muted-foreground">
             {language === 'ja'
               ? '開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
               : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
           </p>
-          <EmailLink className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-foreground/30 pb-2 font-grotesk text-xl md:text-4xl font-medium tracking-[-0.02em] transition-colors hover:border-primary hover:text-primary">
+          <EmailLink className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-line-strong pb-1.5 text-lg md:text-2xl font-medium tracking-[-0.02em] transition-colors hover:border-foreground">
             info.adalabtech@gmail.com
-            <ArrowUpRight className="h-6 w-6 shrink-0 md:h-9 md:w-9 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+            <ArrowUpRight className="h-5 w-5 shrink-0 text-subtle transition-colors group-hover:text-foreground" strokeWidth={1.6} />
           </EmailLink>
         </div>
 
@@ -327,10 +327,10 @@ export function Contact() {
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.2 }}
           >
-            <div className="rounded-2xl border border-foreground/15 bg-card p-8">
-              <h3 className="text-2xl font-bold mb-6">{content[language].contactUs}</h3>
+            <div className="rounded-card border border-border bg-card p-8">
+              <h3 className="text-2xl font-semibold mb-6">{content[language].contactUs}</h3>
 
               <div className="space-y-6 mb-8">
                 <div>
@@ -370,7 +370,7 @@ export function Contact() {
                     >
                       <social.icon
                         size={20}
-                        className="text-primary group-hover:scale-110 transition-transform"
+                        className="text-primary transition-transform"
                       />
                     </a>
                   ))}
@@ -384,10 +384,10 @@ export function Contact() {
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.2 }}
           >
             {isSubmitted ? (
-              <div className="rounded-2xl border border-foreground/15 bg-card p-8">
+              <div className="rounded-card border border-border bg-card p-8">
                 {/* ピーク・エンドの法則: 印象的な成功体験 */}
                 <SuccessCelebration
                   isVisible={isSubmitted}
@@ -399,19 +399,19 @@ export function Contact() {
                   <Button
                     variant="outline"
                     onClick={() => setIsSubmitted(false)}
-                    className="hover:scale-105 transition-transform"
+                    className="transition-transform"
                   >
                     {content[language].newInquiry}
                   </Button>
                 </div>
               </div>
             ) : (
-            <form onSubmit={handleSubmit} className="rounded-2xl border border-foreground/15 bg-card p-8" noValidate>
+            <form onSubmit={handleSubmit} className="rounded-card border border-border bg-card p-8" noValidate>
               <div className="space-y-6">
                 {/* Name */}
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium mb-2">
-                    {content[language].name} <span className="text-red-500">*</span>
+                    {content[language].name} <span className="text-danger">*</span>
                   </label>
                   <Input
                     id="name"
@@ -424,10 +424,10 @@ export function Contact() {
                     placeholder={content[language].namePlaceholder}
                     aria-invalid={!!errors.name}
                     aria-describedby={errors.name ? 'name-error' : undefined}
-                    className={errors.name && touched.name ? 'border-red-500 focus:ring-red-500' : ''}
+                    className={errors.name && touched.name ? 'border-danger/40 focus:ring-danger/40' : ''}
                   />
                   {errors.name && touched.name && (
-                    <p id="name-error" className="mt-1 text-sm text-red-500 flex items-center gap-1">
+                    <p id="name-error" className="mt-1 text-sm text-danger flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
                       {errors.name}
                     </p>
@@ -437,7 +437,7 @@ export function Contact() {
                 {/* Email */}
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium mb-2">
-                    {content[language].emailLabel} <span className="text-red-500">*</span>
+                    {content[language].emailLabel} <span className="text-danger">*</span>
                   </label>
                   <Input
                     id="email"
@@ -450,10 +450,10 @@ export function Contact() {
                     placeholder="example@email.com"
                     aria-invalid={!!errors.email}
                     aria-describedby={errors.email ? 'email-error' : undefined}
-                    className={errors.email && touched.email ? 'border-red-500 focus:ring-red-500' : ''}
+                    className={errors.email && touched.email ? 'border-danger/40 focus:ring-danger/40' : ''}
                   />
                   {errors.email && touched.email && (
-                    <p id="email-error" className="mt-1 text-sm text-red-500 flex items-center gap-1">
+                    <p id="email-error" className="mt-1 text-sm text-danger flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
                       {errors.email}
                     </p>
@@ -484,7 +484,7 @@ export function Contact() {
                 {/* Message */}
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    {content[language].message} <span className="text-red-500">*</span>
+                    {content[language].message} <span className="text-danger">*</span>
                   </label>
                   <Textarea
                     id="message"
@@ -497,10 +497,10 @@ export function Contact() {
                     rows={5}
                     aria-invalid={!!errors.message}
                     aria-describedby={errors.message ? 'message-error' : undefined}
-                    className={errors.message && touched.message ? 'border-red-500 focus:ring-red-500' : ''}
+                    className={errors.message && touched.message ? 'border-danger/40 focus:ring-danger/40' : ''}
                   />
                   {errors.message && touched.message && (
-                    <p id="message-error" className="mt-1 text-sm text-red-500 flex items-center gap-1">
+                    <p id="message-error" className="mt-1 text-sm text-danger flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" />
                       {errors.message}
                     </p>
@@ -521,7 +521,7 @@ export function Contact() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full group hover:scale-[1.02] active:scale-[0.98] transition-transform"
+                  className="w-full group active:scale-[0.98] transition-transform"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (

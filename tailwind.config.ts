@@ -9,12 +9,30 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // 02 計器 / Quiet Instrument: IBM Plex Sans JP（本文・見出し）+ IBM Plex Mono（ラベル・数字・キー）
       fontFamily: {
-        orbitron: ['var(--font-orbitron)', 'sans-serif'],
-        grotesk: ['var(--font-geist-sans)', 'var(--font-noto-jp)', 'sans-serif'],
-        sans: ['var(--font-geist-sans)', 'var(--font-noto-jp)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'var(--font-noto-jp)', 'ui-monospace', 'monospace'],
-        jp: ['var(--font-noto-jp)', 'sans-serif'],
+        sans: ['var(--font-sans)'],
+        mono: ['var(--font-mono)'],
+        // 旧クラス名の互換（すべて Plex に寄せる）
+        grotesk: ['var(--font-sans)'],
+        jp: ['var(--font-sans)'],
+      },
+      // 読み込むのは 400/500/600 だけ。700 以上を指定しても 600 を使い、太字の合成を防ぐ
+      fontWeight: {
+        bold: '600',
+        extrabold: '600',
+        black: '600',
+      },
+      fontSize: {
+        // 11 · 13 · 14 · 16 · 20 · 24 · 40 · 64
+        '2xs': ['11px', { lineHeight: '1.5' }],
+        caption: ['13px', { lineHeight: '1.6' }],
+        body: ['14px', { lineHeight: '1.8' }],
+        lead: ['16px', { lineHeight: '1.85' }],
+        h4: ['20px', { lineHeight: '1.4' }],
+        h3: ['24px', { lineHeight: '1.35' }],
+        h2: ['40px', { lineHeight: '1.2', letterSpacing: '-0.02em' }],
+        h1: ['64px', { lineHeight: '1.15', letterSpacing: '-0.025em' }],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -46,41 +64,42 @@ const config: Config = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        // Neon Cyberpunk Colors
-        neon: {
-          cyan: '#06b6d4',
-          blue: '#3b82f6',
-          purple: '#8b5cf6',
-          fuchsia: '#d946ef',
-          pink: '#ec4899',
-          yellow: '#eab308',
+        surface: {
+          DEFAULT: 'hsl(var(--card))',
+          2: 'hsl(var(--surface-2))',
         },
+        line: {
+          DEFAULT: 'hsl(var(--border))',
+          strong: 'hsl(var(--line-2))',
+        },
+        subtle: 'hsl(var(--subtle))',
+        ok: 'hsl(var(--ok))',
+        danger: 'hsl(var(--danger))',
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+        chip: '5px',
+        btn: '8px',
+        panel: '12px',
+        card: '14px',
       },
       boxShadow: {
-        'neon-cyan': '0 0 20px rgba(6, 182, 212, 0.5), 0 0 40px rgba(6, 182, 212, 0.3)',
-        'neon-fuchsia': '0 0 20px rgba(217, 70, 239, 0.5), 0 0 40px rgba(217, 70, 239, 0.3)',
-        'neon-purple': '0 0 20px rgba(139, 92, 246, 0.5), 0 0 40px rgba(139, 92, 246, 0.3)',
-        'bento': '0 20px 40px rgba(0, 0, 0, 0.3), 0 0 40px rgba(6, 182, 212, 0.1)',
+        // 影はメニュー（浮いている面）だけ
+        menu: '0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 1px hsl(var(--line-2))',
+      },
+      transitionTimingFunction: {
+        DEFAULT: 'ease',
+      },
+      transitionDuration: {
+        DEFAULT: '150ms',
       },
       animation: {
-        'fade-in': 'fade-in 0.6s ease-out',
-        'slide-up': 'slide-up 0.6s ease-out',
-        'slide-down': 'slide-down 0.6s ease-out',
-        'scale-in': 'scale-in 0.4s ease-out',
-        'float': 'float 3s ease-in-out infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'glitch': 'glitch 0.3s ease-in-out',
-        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
-        'scan': 'scan 8s linear infinite',
-        'neon-flicker': 'neon-flicker 1.5s infinite',
-        'cyber-slide': 'cyber-slide 20s linear infinite',
-        'scan-line': 'scan-line 8s ease-in-out infinite',
-        'streak-pulse': 'streak-pulse 0.8s ease-in-out infinite',
+        'fade-in': 'fade-in 0.2s ease',
+        'slide-up': 'slide-up 0.2s ease',
+        'slide-down': 'slide-down 0.2s ease',
+        'scale-in': 'scale-in 0.16s ease',
         'receive-attack': 'receive-attack 0.3s ease-in-out',
       },
       keyframes: {
@@ -89,69 +108,16 @@ const config: Config = {
           '100%': { opacity: '1' },
         },
         'slide-up': {
-          '0%': { transform: 'translateY(30px)', opacity: '0' },
+          '0%': { transform: 'translateY(8px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
         'slide-down': {
-          '0%': { transform: 'translateY(-30px)', opacity: '0' },
+          '0%': { transform: 'translateY(-8px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
         'scale-in': {
-          '0%': { transform: 'scale(0.95)', opacity: '0' },
+          '0%': { transform: 'scale(0.98)', opacity: '0' },
           '100%': { transform: 'scale(1)', opacity: '1' },
-        },
-        'float': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        'glow': {
-          '0%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.5)' },
-          '100%': { boxShadow: '0 0 30px rgba(59, 130, 246, 0.8)' },
-        },
-        'glitch': {
-          '0%': { transform: 'translate(0)' },
-          '20%': { transform: 'translate(-2px, 2px)' },
-          '40%': { transform: 'translate(-2px, -2px)' },
-          '60%': { transform: 'translate(2px, 2px)' },
-          '80%': { transform: 'translate(2px, -2px)' },
-          '100%': { transform: 'translate(0)' },
-        },
-        'pulse-glow': {
-          '0%, 100%': {
-            boxShadow: '0 0 20px rgba(6, 182, 212, 0.5), 0 0 40px rgba(6, 182, 212, 0.3)',
-          },
-          '50%': {
-            boxShadow: '0 0 30px rgba(6, 182, 212, 0.8), 0 0 60px rgba(6, 182, 212, 0.5)',
-          },
-        },
-        'scan': {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100vh)' },
-        },
-        'neon-flicker': {
-          '0%, 19%, 21%, 23%, 25%, 54%, 56%, 100%': {
-            opacity: '1',
-            textShadow: '0 0 10px rgba(6, 182, 212, 0.8), 0 0 20px rgba(6, 182, 212, 0.6)',
-          },
-          '20%, 24%, 55%': {
-            opacity: '0.8',
-            textShadow: '0 0 5px rgba(6, 182, 212, 0.4)',
-          },
-        },
-        'cyber-slide': {
-          '0%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-          '100%': { backgroundPosition: '0% 50%' },
-        },
-        'scan-line': {
-          '0%': { transform: 'translateY(-100vh)', opacity: '0' },
-          '10%': { opacity: '1' },
-          '90%': { opacity: '1' },
-          '100%': { transform: 'translateY(100vh)', opacity: '0' },
-        },
-        'streak-pulse': {
-          '0%, 100%': { transform: 'scale(1)', textShadow: '0 0 10px rgba(251, 191, 36, 0.5)' },
-          '50%': { transform: 'scale(1.1)', textShadow: '0 0 20px rgba(251, 191, 36, 0.8), 0 0 30px rgba(251, 191, 36, 0.5)' },
         },
         'receive-attack': {
           '0%, 100%': { transform: 'translateX(0)' },

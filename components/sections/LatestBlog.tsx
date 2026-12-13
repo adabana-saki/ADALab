@@ -16,51 +16,48 @@ export function LatestBlog({ posts }: LatestBlogProps) {
   }
 
   return (
-    <section id="blog" className="py-20 md:py-28 relative overflow-hidden">
+    <section id="blog" className="py-16 md:py-20 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <SectionHeading index="04" en="Journal" label={'ブログ'} sub={'つくる過程で考えたこと、つまずいたこと。'} />
 
         {/* 行で区切った記事一覧 */}
-        <ul className="border-b border-foreground/15">
+        <ul className="border-b border-border">
           {posts.slice(0, 5).map((post, index) => (
             <motion.li
               key={post.slug}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.06 * index }}
-              className="border-t border-foreground/15"
+              transition={{ duration: 0.2, delay: 0.06 * index }}
+              className="border-t border-border"
             >
               <Link
                 href={`/blog/${post.slug}`}
-                className="group grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-2 py-7 md:grid-cols-[8.5rem_1fr_7rem_auto] md:items-center md:py-9"
+                className="group grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-1 py-5 md:grid-cols-[7rem_1fr_6rem_auto] md:items-center"
               >
-                <span className="col-span-2 font-grotesk text-sm tabular-nums text-muted-foreground md:col-span-1">
+                <span className="col-span-2 font-mono text-[13px] tnum text-muted-foreground md:col-span-1">
                   {post.date.replaceAll('-', '.')}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xl md:text-3xl font-bold leading-snug tracking-[-0.01em] transition-[color,transform] duration-300 group-hover:text-primary md:group-hover:translate-x-2 line-clamp-2">
+                  <span className="block text-base md:text-lg font-semibold leading-snug line-clamp-2 group-hover:underline group-hover:underline-offset-4 group-hover:decoration-line-strong">
                     {post.title}
                   </span>
                 </span>
-                <span className="hidden font-grotesk text-sm text-muted-foreground md:block">{post.readingTime}</span>
-                <ArrowUpRight
-                  size={24}
-                  className="mt-1 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary md:mt-0"
-                />
+                <span className="hidden font-mono text-[13px] text-muted-foreground md:block">{post.readingTime}</span>
+                <ArrowUpRight size={18} strokeWidth={1.6} className="mt-1 shrink-0 text-subtle transition-colors group-hover:text-foreground md:mt-0" />
               </Link>
             </motion.li>
           ))}
         </ul>
 
-        <div className="mt-10 flex justify-end">
+        <div className="mt-8 flex justify-end">
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-4 rounded-full border border-foreground/30 px-7 py-4 font-mono text-sm  uppercase tracking-[0.06em] transition-colors hover:bg-foreground hover:text-background"
+            className="btn"
           >
             すべての記事へ
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={16} strokeWidth={1.6} />
           </Link>
         </div>
       </div>

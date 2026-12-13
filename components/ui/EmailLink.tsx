@@ -44,7 +44,7 @@ export function EmailLink({ className, children, 'aria-label': ariaLabel }: Prop
       {copied && (
         <span
           role="status"
-          className="fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 rounded-full bg-foreground px-4 py-2 text-sm text-background shadow-lg"
+          className="fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 rounded-full bg-foreground px-4 py-2 text-sm text-background "
         >
           {language === 'ja'
             ? `メールアドレスをコピーしました：${CONTACT_EMAIL}`

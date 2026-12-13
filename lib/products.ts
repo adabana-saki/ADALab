@@ -1,0 +1,147 @@
+// プロダクト一覧のデータ（/products とトップページで共通）
+export interface ProductEntry {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  image: string;
+  features: string[];
+  externalUrl?: string;
+}
+
+export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
+  ja: [
+    {
+      slug: 'adalabstudy',
+      name: 'adalab focus',
+      tagline: '集中力を可視化する PWA',
+      description: 'TODO・ポモドーロ・学習記録・統計・カウントダウンを 1 つにまとめた集中管理 PWA。みんなで集中できる自習室と Discord 連携つき。PC とスマホで自動同期、オフライン対応。',
+      image: '/images/products/adalab-focus-v2.png',
+      features: ['TODO 管理', 'ポモドーロ', '自習室', 'Discord 連携'],
+      externalUrl: 'https://study.adalabtech.com',
+    },
+    {
+      slug: 'adalab-shield',
+      name: 'adalab shield',
+      tagline: '集中ガード拡張機能',
+      description: 'adalab focus と連携し、フォーカス中の誘惑サイトを自動ブロック・休憩中は解除するブラウザ拡張機能。ペアリングすれば adalab focus のタブを開いていなくてもタイマーに追従します',
+      image: '/images/products/adalab-shield-v2.png',
+      features: ['adalab focus 連携', 'タブなしで追従', '読み込み前ブロック', 'ブロック統計'],
+    },
+    {
+      slug: 'sumio',
+      name: 'Sumio',
+      tagline: 'AI要約アシスタント',
+      description: '閲覧中のWebページをChrome内蔵AIで要約。データは外に出ず、無料で使えるブラウザ拡張機能',
+      image: '/images/products/Sumio.png',
+      features: ['社外秘も安心', '判例・法律モード', 'Ankiカード', 'ページに質問'],
+    },
+    {
+      slug: 'rem',
+      name: 'Rem bot',
+      tagline: 'Discord多機能Bot',
+      description: 'リマインダー、投票、読み上げ、ゲーム、サーバー管理など、Discordライフを便利にする多機能Bot',
+      image: '/images/products/Rembot.png',
+      features: ['リマインダー', '投票', '読み上げ（TTS）', 'ロール管理'],
+    },
+    {
+      slug: 'navi',
+      name: 'Navi',
+      tagline: '片手操作トラックパッド',
+      description: '画面下部をトラックパッドにして、片手でカーソル操作・タップ・スクロールを実現するAndroidアプリ',
+      image: '/images/products/Navi.png',
+      features: ['トラックパッド操作', 'カーソル＆タップ', 'スクロール＆ドラッグ', '37種のアクション'],
+    },
+    {
+      slug: 'qraft',
+      name: 'QRaft',
+      tagline: '期限切れしない、だまされないQRコード',
+      description: 'QRコードの読み取りと生成をブラウザで。サーバーを経由しないので期限切れなし、パスワードも外に出ません。読んだURLは詐欺サイトチェックつき',
+      image: '/images/products/QRaft.png',
+      features: ['期限切れしない', 'QR詐欺チェック', '読み取り確認', '4か国語Wi-Fiポスター'],
+      externalUrl: 'https://qraft.adalabtech.com',
+    },
+    {
+      slug: 'puzzme',
+      name: 'PuzzMe',
+      tagline: '写真をパズルに',
+      description: '好きな写真をスライドパズルやジグソーパズルにして遊べる Web アプリ。登録なしで、ブラウザだけで遊べます',
+      image: '/images/products/PuzzMe.png',
+      features: ['スライド', 'ジグソー', '4段階の難易度', '実績・ベストタイム'],
+      externalUrl: 'https://puzzme.adalabtech.com',
+    },
+  ],
+  en: [
+    {
+      slug: 'adalabstudy',
+      name: 'adalab focus',
+      tagline: 'Visualize Your Focus',
+      description: 'A focus management PWA combining TODO, Pomodoro, study records, statistics, and countdowns, with a shared study room and Discord integration. Auto-syncs between PC and phone with full offline support.',
+      image: '/images/products/adalab-focus-v2.png',
+      features: ['TODO', 'Pomodoro', 'Study room', 'Discord'],
+      externalUrl: 'https://study.adalabtech.com',
+    },
+    {
+      slug: 'adalab-shield',
+      name: 'adalab shield',
+      tagline: 'Focus Guard Extension',
+      description: 'A browser extension that syncs with adalab focus: distracting sites are blocked during focus sessions and unblocked during breaks. Once paired, it follows the timer even without an adalab focus tab open',
+      image: '/images/products/adalab-shield-v2.png',
+      features: ['adalab focus sync', 'Works without a tab', 'Pre-load blocking', 'Block stats'],
+    },
+    {
+      slug: 'sumio',
+      name: 'Sumio',
+      tagline: 'AI Summary Assistant',
+      description: 'Summarizes the page you are viewing with Chrome\'s built-in AI. Private and free',
+      image: '/images/products/Sumio.png',
+      features: ['Private', 'Law mode', 'Anki cards', 'Ask the page'],
+    },
+    {
+      slug: 'rem',
+      name: 'Rem bot',
+      tagline: 'Multi-functional Discord Bot',
+      description: 'A feature-rich bot for reminders, polls, text-to-speech, games, server management, and more to enhance your Discord experience',
+      image: '/images/products/Rembot.png',
+      features: ['Reminders', 'Polls', 'Text-to-speech', 'Role Management'],
+    },
+    {
+      slug: 'navi',
+      name: 'Navi',
+      tagline: 'One-handed Trackpad',
+      description: 'An Android app that turns the bottom of your screen into a trackpad for one-handed cursor control, tapping, and scrolling',
+      image: '/images/products/Navi.png',
+      features: ['Trackpad Control', 'Cursor & Tap', 'Scroll & Drag', '37 Actions'],
+    },
+    {
+      slug: 'qraft',
+      name: 'QRaft',
+      tagline: 'QR codes that never expire, and never fool you',
+      description: 'Scan and create QR codes in your browser. No redirect server, so codes never expire; passwords never leave your device; scanned links are checked for scams',
+      image: '/images/products/QRaft.png',
+      features: ['Never expires', 'Scam check', 'Verified on creation', '4-language Wi-Fi poster'],
+      externalUrl: 'https://qraft.adalabtech.com',
+    },
+    {
+      slug: 'puzzme',
+      name: 'PuzzMe',
+      tagline: 'Turn Photos into Puzzles',
+      description: 'A web app that turns your photos into sliding and jigsaw puzzles. No sign-up, plays right in the browser',
+      image: '/images/products/PuzzMe.png',
+      features: ['Sliding', 'Jigsaw', '4 difficulty levels', 'Achievements'],
+      externalUrl: 'https://puzzme.adalabtech.com',
+    },
+  ],
+};
+
+// 公開状況（トップの一覧・会社概要と同じ表記にそろえる）
+export type ProductStatus = 'live' | 'beta' | 'review' | 'dev';
+export const productStatus: Record<string, ProductStatus> = {
+  adalabstudy: 'live',
+  'adalab-shield': 'beta',
+  sumio: 'live',
+  rem: 'dev',
+  navi: 'dev',
+  qraft: 'live',
+  puzzme: 'live',
+};

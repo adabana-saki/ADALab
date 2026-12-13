@@ -48,7 +48,7 @@ export function CounterAnimation({
   }, [end, duration, isInView]);
 
   return (
-    <span ref={ref} className={`cyber-counter ${className}`}>
+    <span ref={ref} className={`font-mono tnum ${className}`}>
       {prefix}
       {count.toLocaleString()}
       {suffix}

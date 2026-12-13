@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import dynamic from 'next/dynamic';
+import { Logo } from './design/Logo';
 
 const ThemeToggle = dynamic(
   () => import('./ThemeToggle').then((mod) => mod.ThemeToggle),
@@ -76,28 +77,22 @@ export function Navigation() {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+          'fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-150',
           // 透明だと本文がヘッダーの下に透けて重なるので、最初から背景を敷く
           isScrolled
-            ? 'bg-background/90 backdrop-blur-xl border-b border-foreground/10'
-            : 'bg-background/70 backdrop-blur-md border-b border-transparent'
+            ? 'bg-background/95 backdrop-blur-md border-border'
+            : 'bg-background border-border'
         )}
       >
-        <nav className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+        <nav className="container mx-auto px-4">
+          <div className="flex h-[60px] items-center justify-between gap-10">
             {/* Logo */}
-            <Link href="/">
-              <motion.span
-                className="text-xl sm:text-2xl logo-text cursor-pointer"
-                data-text="ADA.LAB"
-                whileTap={{ scale: 0.97 }}
-              >
-                ADA<span className="text-primary">.</span>LAB
-              </motion.span>
+            <Link href="/" aria-label="ADA Lab ホーム" className="shrink-0">
+              <Logo />
             </Link>
 
             {/* Desktop Navigation - シンプルに */}
-            <div className="hidden lg:flex items-center gap-4 xl:gap-8">
+            <div className="hidden lg:flex flex-1 items-center gap-6">
               <ul className="flex items-center gap-1">
                 {navItems.map((item) => (
                   <li key={item.name}>
@@ -107,8 +102,8 @@ export function Navigation() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          "px-3 xl:px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all inline-flex items-center gap-1",
-                          "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                          "px-3 py-2 rounded-btn text-sm whitespace-nowrap transition-colors inline-flex items-center gap-1",
+                          "text-muted-foreground hover:text-foreground"
                         )}
                       >
                         {item.name}
@@ -119,10 +114,10 @@ export function Navigation() {
                         href={item.href}
                         onClick={(e) => handleNavClick(e, item.href)}
                         className={cn(
-                          "px-3 xl:px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all",
+                          "px-3 py-2 rounded-btn text-sm whitespace-nowrap transition-colors",
                           isActiveLink(item.href)
-                            ? "bg-primary/10 text-primary"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                            ? "text-foreground font-medium"
+                            : "text-muted-foreground hover:text-foreground"
                         )}
                       >
                         {item.name}
@@ -133,23 +128,27 @@ export function Navigation() {
               </ul>
 
               {/* 右側のコントロール */}
-              <div className="flex items-center gap-2">
+              <div className="ml-auto flex items-center gap-3">
                 <ThemeToggle />
                 <button
                   onClick={() => setLanguage(language === 'ja' ? 'en' : 'ja')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-muted/50 hover:bg-muted transition-all"
+                  className="px-2 py-1.5 rounded-btn font-mono text-[13px] text-muted-foreground hover:text-foreground transition-colors"
                   aria-label="Toggle language"
                 >
-                  <Globe className="w-4 h-4" />
-                  <span className="text-sm font-medium">{language.toUpperCase()}</span>
+                  <span className={language === 'ja' ? 'text-foreground' : ''}>JA</span>
+                  <span className="mx-1 text-subtle">/</span>
+                  <span className={language === 'en' ? 'text-foreground' : ''}>EN</span>
                 </button>
                 <UserButton />
+                <Link href="/#contact" onClick={(e) => handleNavClick(e, '/#contact')} className="btn btn-primary h-8 px-3.5 text-[13px]">
+                  {language === 'ja' ? '相談する' : 'Contact'}
+                </Link>
               </div>
             </div>
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden text-foreground p-2 rounded-lg hover:bg-muted/50 transition-all"
+              className="lg:hidden text-foreground p-2 rounded-btn hover:bg-muted transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -163,11 +162,11 @@ export function Navigation() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[72px] z-40 bg-background/95 backdrop-blur-xl border-b border-border/50 lg:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="fixed inset-x-0 top-[61px] z-40 bg-background border-b border-border shadow-menu lg:hidden"
           >
             <div className="container mx-auto px-4 py-4 space-y-2">
               {navItems.map((item) =>
@@ -178,8 +177,8 @@ export function Navigation() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(
-                      "block px-4 py-3 rounded-lg text-base font-medium transition-all",
-                      "text-foreground hover:bg-muted/50 inline-flex items-center gap-1"
+                      "block px-4 py-3 rounded-btn text-base transition-colors",
+                      "text-foreground hover:bg-muted inline-flex items-center gap-1"
                     )}
                   >
                     {item.name}
@@ -191,10 +190,10 @@ export function Navigation() {
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={cn(
-                      "block px-4 py-3 rounded-lg text-base font-medium transition-all",
+                      "block px-4 py-3 rounded-btn text-base transition-colors",
                       isActiveLink(item.href)
-                        ? "bg-primary/10 text-primary"
-                        : "text-foreground hover:bg-muted/50"
+                        ? "bg-surface-2 text-foreground font-medium"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                   >
                     {item.name}
@@ -202,16 +201,17 @@ export function Navigation() {
                 ),
               )}
 
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/50">
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-border">
                 <div className="flex items-center gap-2">
                   <ThemeToggle />
                   <button
                     onClick={() => setLanguage(language === 'ja' ? 'en' : 'ja')}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted/50"
+                    className="px-3 py-2 rounded-btn border border-line-strong font-mono text-[13px] text-muted-foreground"
                     aria-label="Toggle language"
                   >
-                    <Globe className="w-4 h-4" />
-                    <span className="text-sm font-medium">{language.toUpperCase()}</span>
+                    <span className={language === 'ja' ? 'text-foreground' : ''}>JA</span>
+                    <span className="mx-1 text-subtle">/</span>
+                    <span className={language === 'en' ? 'text-foreground' : ''}>EN</span>
                   </button>
                 </div>
                 <UserButton />

@@ -477,7 +477,7 @@ export function TypingBattle({
         {/* My streak display */}
         {myStreak >= 3 && (
           <div className="flex items-center justify-center gap-2 py-2">
-            <div className="flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/50 rounded-full animate-streak-pulse">
+            <div className="flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/50 rounded-full">
               <Flame className="w-4 h-4 text-yellow-500" />
               <span className="text-sm font-bold text-yellow-500">{myStreak}連続ストリーク!</span>
               {myStreak >= 10 && <Zap className="w-4 h-4 text-yellow-500" />}

@@ -23,58 +23,58 @@ const calloutConfig: Record<
 > = {
   info: {
     icon: Info,
-    bgColor: 'bg-blue-500/10',
-    borderColor: 'border-blue-500/50',
-    iconColor: 'text-blue-400',
-    titleColor: 'text-blue-700 dark:text-blue-300',
+    bgColor: 'bg-surface-2',
+    borderColor: 'border-border',
+    iconColor: 'text-muted-foreground',
+    titleColor: 'text-muted-foreground',
     defaultTitle: 'Info',
   },
   tip: {
     icon: Lightbulb,
-    bgColor: 'bg-green-500/10',
-    borderColor: 'border-green-500/50',
-    iconColor: 'text-green-400',
-    titleColor: 'text-green-700 dark:text-green-300',
+    bgColor: 'bg-ok/10',
+    borderColor: 'border-ok/40',
+    iconColor: 'text-ok',
+    titleColor: 'text-ok dark:text-ok',
     defaultTitle: 'Tip',
   },
   warn: {
     icon: AlertTriangle,
-    bgColor: 'bg-yellow-500/10',
-    borderColor: 'border-yellow-500/50',
-    iconColor: 'text-yellow-400',
-    titleColor: 'text-yellow-700 dark:text-yellow-300',
+    bgColor: 'bg-accent/10',
+    borderColor: 'border-accent/40',
+    iconColor: 'text-accent',
+    titleColor: 'text-accent dark:text-accent',
     defaultTitle: 'Warning',
   },
   warning: {
     icon: AlertTriangle,
-    bgColor: 'bg-yellow-500/10',
-    borderColor: 'border-yellow-500/50',
-    iconColor: 'text-yellow-400',
-    titleColor: 'text-yellow-700 dark:text-yellow-300',
+    bgColor: 'bg-accent/10',
+    borderColor: 'border-accent/40',
+    iconColor: 'text-accent',
+    titleColor: 'text-accent dark:text-accent',
     defaultTitle: 'Warning',
   },
   alert: {
     icon: XCircle,
-    bgColor: 'bg-red-500/10',
-    borderColor: 'border-red-500/50',
-    iconColor: 'text-red-400',
-    titleColor: 'text-red-700 dark:text-red-300',
+    bgColor: 'bg-danger/10',
+    borderColor: 'border-danger/40',
+    iconColor: 'text-danger',
+    titleColor: 'text-danger dark:text-danger',
     defaultTitle: 'Alert',
   },
   danger: {
     icon: XCircle,
-    bgColor: 'bg-red-500/10',
-    borderColor: 'border-red-500/50',
-    iconColor: 'text-red-400',
-    titleColor: 'text-red-700 dark:text-red-300',
+    bgColor: 'bg-danger/10',
+    borderColor: 'border-danger/40',
+    iconColor: 'text-danger',
+    titleColor: 'text-danger dark:text-danger',
     defaultTitle: 'Danger',
   },
   success: {
     icon: CheckCircle,
-    bgColor: 'bg-emerald-500/10',
-    borderColor: 'border-emerald-500/50',
-    iconColor: 'text-emerald-400',
-    titleColor: 'text-emerald-700 dark:text-emerald-300',
+    bgColor: 'bg-ok/10',
+    borderColor: 'border-ok/40',
+    iconColor: 'text-ok',
+    titleColor: 'text-ok dark:text-ok',
     defaultTitle: 'Success',
   },
 };
@@ -99,7 +99,7 @@ export function Callout({ type = 'info', title, children }: CalloutProps) {
                 {displayTitle}
               </p>
             )}
-            <div className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed prose-p:my-2 first:prose-p:mt-0 last:prose-p:mb-0">
+            <div className="text-muted-foreground text-sm leading-relaxed prose-p:my-2 first:prose-p:mt-0 last:prose-p:mb-0">
               {children}
             </div>
           </div>

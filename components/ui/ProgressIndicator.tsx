@@ -24,17 +24,10 @@ export function ProgressIndicator({ steps, currentStep }: ProgressIndicatorProps
       {/* プログレスバー */}
       <div className="relative h-2 bg-muted rounded-full overflow-hidden mb-4">
         <motion.div
-          className="absolute inset-y-0 left-0 bg-gradient-to-r from-neon-cyan to-neon-fuchsia rounded-full"
+          className="absolute inset-y-0 left-0 rounded-full bg-accent"
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-        />
-        {/* グローエフェクト */}
-        <motion.div
-          className="absolute inset-y-0 left-0 bg-gradient-to-r from-neon-cyan/50 to-neon-fuchsia/50 rounded-full blur-sm"
-          initial={{ width: 0 }}
-          animate={{ width: `${progress}%` }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
         />
       </div>
 
@@ -48,15 +41,14 @@ export function ProgressIndicator({ steps, currentStep }: ProgressIndicatorProps
             <motion.div
               className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all ${
                 index < currentStep
-                  ? 'bg-green-500 border-green-500 text-white'
+                  ? 'bg-ok border-ok/40 text-background'
                   : index === currentStep
-                    ? 'bg-primary border-primary text-primary-foreground'
+                    ? 'bg-accent border-accent text-accent-foreground'
                     : 'bg-background border-muted-foreground/30 text-muted-foreground'
               }`}
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.1 }}
             >
               {index < currentStep ? (
                 <Check size={16} />
@@ -109,7 +101,7 @@ export function FormProgress({ filledFields, totalFields, showPercentage = true 
           key={getMessage()}
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
-          className={`font-medium ${isComplete ? 'text-green-500' : 'text-muted-foreground'}`}
+          className={`font-medium ${isComplete ? 'text-ok' : 'text-muted-foreground'}`}
         >
           {getMessage()}
         </motion.span>
@@ -123,12 +115,12 @@ export function FormProgress({ filledFields, totalFields, showPercentage = true 
         <motion.div
           className={`absolute inset-y-0 left-0 rounded-full ${
             isComplete
-              ? 'bg-gradient-to-r from-green-400 to-green-500'
-              : 'bg-gradient-to-r from-neon-cyan to-neon-fuchsia'
+              ? 'bg-ok'
+              : 'bg-accent'
           }`}
           initial={{ width: 0 }}
           animate={{ width: `${percentage}%` }}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
         />
       </div>
     </div>
@@ -149,7 +141,7 @@ export function ReadingProgress({ progress }: ReadingProgressProps) {
     >
       <div className="h-full bg-muted">
         <motion.div
-          className="h-full bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-fuchsia"
+          className="h-full bg-accent"
           style={{ width: `${progress}%` }}
           transition={{ duration: 0.1 }}
         />
@@ -171,8 +163,8 @@ export function AchievementBadge({ title, description, progress, icon }: Achieve
 
   return (
     <motion.div
-      className={`p-4 rounded-xl border ${
-        isComplete ? 'border-green-500/50 bg-green-500/10' : 'border-border bg-muted/30'
+      className={`p-4 rounded-panel border ${
+        isComplete ? 'border-ok/40 bg-ok/10' : 'border-border bg-muted/30'
       }`}
       whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.2 }}
@@ -181,23 +173,23 @@ export function AchievementBadge({ title, description, progress, icon }: Achieve
         <div
           className={`w-10 h-10 rounded-full flex items-center justify-center ${
             isComplete
-              ? 'bg-green-500 text-white'
+              ? 'bg-ok text-background'
               : 'bg-muted text-muted-foreground'
           }`}
         >
           {icon || (isComplete ? <Check size={20} /> : <Circle size={20} />)}
         </div>
         <div className="flex-1">
-          <h4 className={`font-medium ${isComplete ? 'text-green-500' : ''}`}>{title}</h4>
+          <h4 className={`font-medium ${isComplete ? 'text-ok' : ''}`}>{title}</h4>
           <p className="text-xs text-muted-foreground mb-2">{description}</p>
           <div className="h-1.5 bg-muted rounded-full overflow-hidden">
             <motion.div
               className={`h-full rounded-full ${
-                isComplete ? 'bg-green-500' : 'bg-primary'
+                isComplete ? 'bg-ok' : 'bg-primary'
               }`}
               initial={{ width: 0 }}
               animate={{ width: `${Math.min(progress, 100)}%` }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.2 }}
             />
           </div>
         </div>

@@ -116,11 +116,11 @@ function FAQItem({ faq, index }: FAQItemProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: 0.05 * index }}
-      className="border-t border-foreground/15 last:border-b"
+      transition={{ duration: 0.2, delay: 0.05 * index }}
+      className="border-t border-border last:border-b"
     >
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -128,10 +128,10 @@ function FAQItem({ faq, index }: FAQItemProps) {
         aria-expanded={isOpen}
       >
         <span className="font-mono text-sm text-primary w-8 shrink-0">Q{index + 1}</span>
-        <span className="flex-1 text-lg md:text-xl font-bold leading-snug [word-break:auto-phrase] transition-colors group-hover:text-primary">{faq.question}</span>
+        <span className="flex-1 text-lg md:text-xl font-semibold leading-snug [word-break:auto-phrase] transition-colors group-hover:text-primary">{faq.question}</span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.2 }}
         >
           <ChevronDown className="text-primary flex-shrink-0" size={20} />
         </motion.div>
@@ -143,12 +143,12 @@ function FAQItem({ faq, index }: FAQItemProps) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
             <div className="pb-7 pl-[3.25rem] pr-8">
               <div
-                className="max-w-3xl text-base md:text-[17px] text-foreground/80 leading-[1.9] whitespace-pre-line [&_strong]:text-foreground [&_strong]:font-semibold [&_li]:ml-4 [&_li]:list-disc"
+                className="max-w-3xl text-base md:text-[17px] text-muted-foreground leading-[1.9] whitespace-pre-line [&_strong]:text-foreground [&_strong]:font-semibold [&_li]:ml-4 [&_li]:list-disc"
                 dangerouslySetInnerHTML={{ __html: parseMarkdown(faq.answer) }}
               />
             </div>
@@ -165,7 +165,7 @@ export function FAQ() {
   const content = uiContent[language];
 
   return (
-    <section id="faq" className="py-20 md:py-28 relative overflow-hidden">
+    <section id="faq" className="py-16 md:py-20 relative overflow-hidden">
       {/* Background decoration */}
 
       <div className="container mx-auto px-4 relative z-10">
@@ -180,11 +180,11 @@ export function FAQ() {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <p className="text-base text-foreground/80">{content.moreQuestions}</p>
+          <p className="text-base text-muted-foreground">{content.moreQuestions}</p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/faq"
-              className="inline-flex items-center gap-3 rounded-full border border-foreground/30 px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
+              className="inline-flex items-center gap-3 rounded-full border border-line-strong px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
             >
               {content.viewAll}
               <ArrowRight size={16} />

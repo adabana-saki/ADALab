@@ -95,8 +95,8 @@ export default function TermsOfServicePage() {
         {/* Content */}
         <div className="space-y-10">
           {t.sections.map((section, index) => (
-            <section key={index} className="border-t border-foreground/15 pt-6">
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4">
+            <section key={index} className="border-t border-border pt-6">
+              <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-4">
                 {section.title}
               </h2>
               <p className="text-muted-foreground whitespace-pre-line leading-relaxed">

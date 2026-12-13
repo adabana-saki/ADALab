@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 interface PageHeaderProps {
   /** 左上の小さなラベル（例: 'Index'） */
   eyebrow?: string;
-  /** 大きく見せる英語のタイトル */
+  /** 英語のタイトル（ラベル行に小さく出す） */
   en: string;
-  /** 日本語のタイトル。読み上げと検索にはこちらを渡す */
+  /** ページのタイトル。見出し（h1）として表示する */
   label: string;
   sub?: ReactNode;
   /** タイトル下に並べる数値など（例: [{ value: '53', label: 'Articles' }]） */
@@ -16,41 +16,37 @@ interface PageHeaderProps {
 }
 
 /**
- * 下層ページ共通の大見出し。画面幅に合わせた巨大な英字タイトルと、英日ラベル・数値の行。
+ * 下層ページ共通の見出し（02 計器）。mono の小さなラベル行、h1、説明文、数値の行。
+ * 大きさで押さず、余白と 1px の線で区切る。
  */
 export function PageHeader({ eyebrow = 'Index', en, label, sub, meta, children, topClassName = 'pt-28 md:pt-36' }: PageHeaderProps) {
   return (
-    <header className={`relative overflow-hidden ${topClassName}`}>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[size:calc(100%/6)_100%] md:bg-[size:calc(100%/12)_100%] bg-[linear-gradient(to_right,hsl(var(--foreground)/0.05)_1px,transparent_1px)]"
-      />
+    <header className={`relative ${topClassName}`}>
       <div className="container relative mx-auto px-4">
-        <div className="flex items-center gap-3 border-b border-foreground/15 pb-4 font-mono text-xs md:text-[13px] text-muted-foreground">
-          <span className="text-primary">●</span>
-          <span className="uppercase tracking-[0.06em]">{eyebrow}</span>
-          <span aria-hidden="true" className="h-px w-8 bg-foreground/25" />
-          <span>{label}</span>
-        </div>
-        <h1 className="mt-8 md:mt-10 font-grotesk font-semibold leading-[0.9] tracking-[-0.05em] text-[clamp(3.25rem,10vw,9rem)] break-words">
-          <span aria-hidden="true">
-            {en}
-            <span className="text-primary">.</span>
-          </span>
-          <span className="sr-only">{label}</span>
+        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
+          <span>{eyebrow}</span>
+          {en !== eyebrow ? (
+            <>
+              <span aria-hidden="true" className="text-subtle">/</span>
+              <span>{en}</span>
+            </>
+          ) : null}
+        </p>
+        <h1 className="mt-4 text-[32px] font-semibold leading-[1.2] tracking-[-0.02em] md:text-[40px] break-words">
+          {label}
         </h1>
-        <div className="mt-8 md:mt-12 grid gap-8 border-b border-foreground/15 pb-10 md:grid-cols-12 md:pb-14">
+        <div className="mt-6 grid gap-8 border-b border-border pb-10 md:grid-cols-12 md:pb-12">
           {sub ? (
-            <p className="md:col-span-6 text-base md:text-lg leading-[1.9] text-foreground/85">{sub}</p>
+            <p className="md:col-span-7 text-base leading-[1.85] text-muted-foreground">{sub}</p>
           ) : (
-            <span className="md:col-span-6" />
+            <span className="md:col-span-7" />
           )}
           {meta && meta.length > 0 ? (
-            <dl className="md:col-span-6 grid grid-cols-3 gap-4 sm:gap-6 sm:grid-cols-4">
+            <dl className="md:col-span-5 grid grid-cols-3 gap-4 sm:gap-6 sm:grid-cols-4 md:self-end">
               {meta.map((m) => (
-                <div key={m.label} className="border-l border-foreground/15 pl-4">
-                  <dd className="font-grotesk text-3xl md:text-4xl font-semibold tracking-[-0.03em] tabular-nums">{m.value}</dd>
-                  <dt className="mt-1 font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground">{m.label}</dt>
+                <div key={m.label} className="flex flex-col-reverse border-l border-border pl-4">
+                  <dd className="text-2xl font-medium tracking-[-0.01em] tnum">{m.value}</dd>
+                  <dt className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{m.label}</dt>
                 </div>
               ))}
             </dl>

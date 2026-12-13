@@ -79,7 +79,7 @@ export function MDXContent({ content }: MDXContentProps) {
             return (
               <h1
                 id={id}
-                className="group text-3xl font-bold mt-10 mb-4 pb-3 border-b border-border/50 scroll-mt-24"
+                className="group text-3xl font-semibold mt-10 mb-4 pb-3 border-b border-border scroll-mt-24"
               >
                 <a href={`#${id}`} className="anchor-link">
                   {children}
@@ -93,7 +93,7 @@ export function MDXContent({ content }: MDXContentProps) {
             return (
               <h2
                 id={id}
-                className="group text-[1.6rem] md:text-[1.95rem] font-bold leading-snug tracking-[-0.015em] mt-16 mb-6 pt-6 border-t border-foreground/15 scroll-mt-24"
+                className="group text-[1.6rem] md:text-[1.95rem] font-semibold leading-snug tracking-[-0.015em] mt-16 mb-6 pt-6 border-t border-border scroll-mt-24"
               >
                 <a href={`#${id}`} className="anchor-link">
                   {children}
@@ -107,7 +107,7 @@ export function MDXContent({ content }: MDXContentProps) {
             return (
               <h3
                 id={id}
-                className="group text-xl md:text-[1.35rem] font-bold leading-snug mt-10 mb-4 pl-4 border-l-2 border-primary scroll-mt-24"
+                className="group text-xl md:text-[1.35rem] font-semibold leading-snug mt-10 mb-4 pl-4 border-l-2 border-primary scroll-mt-24"
               >
                 <a href={`#${id}`} className="anchor-link">
                   {children}
@@ -136,7 +136,7 @@ export function MDXContent({ content }: MDXContentProps) {
             // 空のパラグラフをスキップ
             if (!text.trim()) return null;
 
-            return <p className="mb-6 leading-[1.95] text-gray-800 dark:text-gray-200">{children}</p>;
+            return <p className="mb-6 leading-[1.95] text-muted-foreground">{children}</p>;
           },
           a: ({ href, children }) => {
             const isExternal = href?.startsWith('http');
@@ -172,11 +172,11 @@ export function MDXContent({ content }: MDXContentProps) {
             </ol>
           ),
           li: ({ children }) => (
-            <li className="leading-[1.9] pl-2 text-gray-800 dark:text-gray-200">{children}</li>
+            <li className="leading-[1.9] pl-2 text-muted-foreground">{children}</li>
           ),
           blockquote: ({ children }) => (
             <blockquote className="border-l-2 border-primary pl-6 py-2 my-8">
-              <div className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">{children}</div>
+              <div className="text-lg leading-relaxed text-muted-foreground">{children}</div>
             </blockquote>
           ),
           code: ({ className, children }) => {
@@ -188,7 +188,7 @@ export function MDXContent({ content }: MDXContentProps) {
 
             if (isInline) {
               return (
-                <code className="bg-muted/80 px-1.5 py-0.5 rounded text-sm font-mono text-primary border border-border/30">
+                <code className="bg-muted/80 px-1.5 py-0.5 rounded text-sm font-mono text-primary border border-border">
                   {children}
                 </code>
               );
@@ -229,7 +229,7 @@ export function MDXContent({ content }: MDXContentProps) {
                   <img
                     src={src}
                     alt={alt || ''}
-                    className="rounded-xl max-w-full h-auto shadow-lg"
+                    className="rounded-panel max-w-full h-auto "
                     loading="lazy"
                     decoding="async"
                   />
@@ -239,7 +239,7 @@ export function MDXContent({ content }: MDXContentProps) {
                     alt={alt || ''}
                     width={800}
                     height={450}
-                    className="rounded-xl max-w-full h-auto shadow-lg"
+                    className="rounded-panel max-w-full h-auto "
                     loading="lazy"
                     placeholder="blur"
                     blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUH/8QAIBAAAgEEAgMBAAAAAAAAAAAAAQIDAAQFESExBhJBUf/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCzx3Py4mCVJkgkdnlLbRB0AOh6qT/RL/0pSg//2Q=="
@@ -255,10 +255,10 @@ export function MDXContent({ content }: MDXContentProps) {
             );
           },
           hr: () => (
-            <hr className="my-10 border-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+            <hr className="my-10 border-0 h-px bg-border" />
           ),
           table: ({ children }) => (
-            <div className="overflow-x-auto my-6 rounded-lg border border-border/50">
+            <div className="overflow-x-auto my-6 rounded-lg border border-border">
               <table className="w-full border-collapse">
                 {children}
               </table>
@@ -268,12 +268,12 @@ export function MDXContent({ content }: MDXContentProps) {
             <thead className="bg-muted/50">{children}</thead>
           ),
           th: ({ children }) => (
-            <th className="border-b border-border/50 px-4 py-3 text-left font-semibold text-foreground">
+            <th className="border-b border-border px-4 py-3 text-left font-semibold text-foreground">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="border-b border-border/30 px-4 py-3 text-gray-700 dark:text-gray-300">
+            <td className="border-b border-border px-4 py-3 text-muted-foreground">
               {children}
             </td>
           ),
@@ -281,10 +281,10 @@ export function MDXContent({ content }: MDXContentProps) {
             <tr className="hover:bg-muted/20 transition-colors">{children}</tr>
           ),
           strong: ({ children }) => (
-            <strong className="font-bold text-foreground">{children}</strong>
+            <strong className="font-semibold text-foreground">{children}</strong>
           ),
           em: ({ children }) => (
-            <em className="italic text-gray-700 dark:text-gray-300">{children}</em>
+            <em className="italic text-muted-foreground">{children}</em>
           ),
           del: ({ children }) => (
             <del className="text-muted-foreground line-through">{children}</del>

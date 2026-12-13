@@ -61,14 +61,14 @@ export function BlogArchiveView({ postsByMonth, engagement }: BlogArchiveViewPro
           return (
             <div key={key} className="relative">
               {/* タイムラインドット */}
-              <div className="absolute -left-6 md:-left-8 top-3 w-3 h-3 md:w-4 md:h-4 rounded-full bg-primary border-2 border-background shadow-sm shadow-primary/30" />
+              <div className="absolute -left-6 md:-left-8 top-3 w-3 h-3 md:w-4 md:h-4 rounded-full bg-primary border-2 border-background shadow-primary/30" />
 
               {/* 月ヘッダー */}
               <button
                 onClick={() => toggleMonth(key)}
                 className="flex items-center gap-2 mb-3 group cursor-pointer"
               >
-                <span className="text-lg font-bold group-hover:text-primary transition-colors">
+                <span className="text-lg font-semibold group-hover:text-primary transition-colors">
                   {formatMonthLabel(key)}
                 </span>
                 <span className="text-sm text-muted-foreground">
@@ -88,7 +88,7 @@ export function BlogArchiveView({ postsByMonth, engagement }: BlogArchiveViewPro
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: 'easeInOut' }}
+                    transition={{ duration: 0.2, ease: 'easeInOut' }}
                     className="overflow-hidden"
                   >
                     <div className="space-y-3 pb-2">
