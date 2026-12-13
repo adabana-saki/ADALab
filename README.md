@@ -30,7 +30,8 @@ ADA Lab の公式 Web サイトです。ADA Lab は、自分が困ったもの�
 | [adalab shield](https://adalabtech.com/products/adalab-shield) | ブラウザ拡張 | adalab focus と連携し、フォーカス中だけ誘惑サイトをブロック | GitHub で公開中（v0.3）・ストア未公開 |
 | [Sumio](https://adalabtech.com/products/sumio) | Chrome 拡張 | Chrome 内蔵 AI で読んでいるページを要約・質問・クイズ（端末内処理） | [Chrome ウェブストア](https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc)で公開中 |
 | [QRaft](https://qraft.adalabtech.com) | Web / PWA | 期限切れしない QR コードの読み取り・生成 | 公開中 |
-| [PuzzMe](https://puzzme.adalabtech.com) | Web | 写真をスライド・ジグソーパズルに | 公開中 |
+| [PuzzMe](https://puzzme.adalabtech.com) | Web ゲーム | 写真をスライド・ジグソーなど7種類のパズルに | 公開中 |
+| [BoolShoot](https://boolshoot.adalabtech.com) | Web ゲーム | 敵の弾幕を吸収してスキルで撃ち返す弾幕アクション | 公開中 |
 | [Navi](https://adalabtech.com/products/navi) | Android | 片手操作トラックパッド | Google Play 公開準備中 |
 | [Rem bot](https://adalabtech.com/products/rem) | Discord Bot | リマインダー・投票・読み上げなどの多機能 Bot | 開発中 |
 | [Games](https://adalabtech.com/games) | Web | テトリス・2048・Snake・Typing・マインスイーパー・リバーシ（オンライン対戦対応） | 公開中 |

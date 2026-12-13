@@ -46,10 +46,10 @@ const rulesData = {
 
 // サイトに嘘の数字を置かないため、実際に稼働している事実だけを表示
 const stats = [
-  // 公開中（/products の Live と同じ数え方）: adalab focus / Sumio / QRaft / PuzzMe
-  { value: 4, suffix: '', label: 'Live' },
+  // 公開中（/products の Live と同じ数え方）: adalab focus / Sumio / QRaft / PuzzMe / BoolShoot
+  { value: 5, suffix: '', label: 'Live' },
   { value: 2025, suffix: '', label: 'Since' },
-  { value: 7, suffix: '', label: 'Products' },
+  { value: 8, suffix: '', label: 'Products' },
 ];
 
 export function About() {

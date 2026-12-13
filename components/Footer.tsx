@@ -17,6 +17,7 @@ const footerLinksData = {
       { name: 'QRaft', href: '/products/qraft' },
       { name: 'Sumio', href: '/products/sumio' },
       { name: 'PuzzMe', href: 'https://puzzme.adalabtech.com' },
+      { name: 'BoolShoot', href: 'https://boolshoot.adalabtech.com' },
       { name: 'ゲーム', href: '/games' },
     ],
     en: [
@@ -26,6 +27,7 @@ const footerLinksData = {
       { name: 'QRaft', href: '/products/qraft' },
       { name: 'Sumio', href: '/products/sumio' },
       { name: 'PuzzMe', href: 'https://puzzme.adalabtech.com' },
+      { name: 'BoolShoot', href: 'https://boolshoot.adalabtech.com' },
       { name: 'Games', href: '/games' },
     ],
   },
