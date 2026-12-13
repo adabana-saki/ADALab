@@ -26,7 +26,7 @@ const ITEMS: Item[] = [
     status: 'Live',
     href: 'https://study.adalabtech.com',
     external: true,
-    image: '/images/products/Adalabstudy.png',
+    image: '/images/products/adalab-focus-v2.png',
   },
   {
     name: 'adalab shield',
