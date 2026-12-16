@@ -4,6 +4,7 @@ import type { ProductStatus } from '@/lib/products';
 const chipTone: Record<ProductStatus, string> = {
   live: 'chip-live',
   beta: '',
+  soon: 'chip-now',
   review: 'chip-now',
   dev: '',
 };

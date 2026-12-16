@@ -29,6 +29,14 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       features: ['adalab focus 連携', 'タブなしで追従', '読み込み前ブロック', 'ブロック統計'],
     },
     {
+      slug: 'nanashinokoe',
+      name: 'ナナシノコエ',
+      tagline: '知らない誰かと、声か文字で。数分だけ。',
+      description: '匿名で雑談できる、18歳以上向けのサービス。音声通話かチャットを選び、最初は匿名の名前と年代区分だけで話します。名前はお互いが「見せる」を選んだときだけ表示。ブラウザだけで使えます',
+      image: '/images/products/nanashinokoe.png',
+      features: ['音声通話・チャット', '18歳以上限定', '音声は保存しない', 'ブラウザで完結'],
+    },
+    {
       slug: 'sumio',
       name: 'Sumio',
       tagline: 'AI要約アシスタント',
@@ -99,6 +107,14 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       features: ['adalab focus sync', 'Works without a tab', 'Pre-load blocking', 'Block stats'],
     },
     {
+      slug: 'nanashinokoe',
+      name: 'Nanashinokoe',
+      tagline: 'A stranger, by voice or text. Just a few minutes.',
+      description: 'An anonymous small-talk service in Japanese for adults 18+. Pick a voice call or a text chat and start with only an anonymous name and age group. Names show only if both of you choose to show them. Runs in the browser',
+      image: '/images/products/nanashinokoe.png',
+      features: ['Voice & chat', '18+ only', 'Voice never recorded', 'Browser only'],
+    },
+    {
       slug: 'sumio',
       name: 'Sumio',
       tagline: 'AI Summary Assistant',
@@ -153,10 +169,11 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
 };
 
 // 公開状況（トップの一覧・会社概要と同じ表記にそろえる）
-export type ProductStatus = 'live' | 'beta' | 'review' | 'dev';
+export type ProductStatus = 'live' | 'beta' | 'soon' | 'review' | 'dev';
 export const productStatus: Record<string, ProductStatus> = {
   adalabstudy: 'live',
   'adalab-shield': 'beta',
+  nanashinokoe: 'soon',
   sumio: 'live',
   rem: 'dev',
   navi: 'dev',

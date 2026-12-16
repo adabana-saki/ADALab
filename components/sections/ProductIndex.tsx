@@ -7,8 +7,8 @@ import { productsData, productStatus, type ProductEntry, type ProductStatus } fr
 import { Chip, ProductIcon, StatusChip } from '@/components/design/ProductBits';
 
 const statusLabel: Record<'ja' | 'en', Record<ProductStatus, string>> = {
-  ja: { live: '公開中', beta: 'v0.3', review: '審査中', dev: '開発中' },
-  en: { live: 'Live', beta: 'v0.3', review: 'In review', dev: 'In dev' },
+  ja: { live: '公開中', beta: 'v0.3', soon: '公開準備中', review: '審査中', dev: '開発中' },
+  en: { live: 'Live', beta: 'v0.3', soon: 'Coming soon', review: 'In review', dev: 'In dev' },
 };
 
 const FEATURED = ['adalabstudy', 'adalab-shield'];
