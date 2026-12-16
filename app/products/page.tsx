@@ -18,7 +18,6 @@ export default function ProductsPage() {
       subtitle: 'ADA Lab が自分たちで開発・公開しているサービスです。今すぐ使えるものと、開発中のものを正直に分けています。',
       live: '公開中',
       beta: 'GitHub で公開中（v0.3）',
-      soon: '公開準備中（12月18日頃）',
       review: 'ストア審査中',
       dev: '開発中',
       liveHead: '今すぐ使える',
@@ -30,7 +29,6 @@ export default function ProductsPage() {
       subtitle: 'Services ADA Lab builds and runs itself. Honestly split into what you can use today and what is still in progress.',
       live: 'Live',
       beta: 'On GitHub (v0.3)',
-      soon: 'Coming soon (around Dec 18)',
       review: 'In store review',
       dev: 'In development',
       liveHead: 'Available now',
@@ -41,7 +39,7 @@ export default function ProductsPage() {
   };
   const t = content[language];
   const live = products.filter((p) => productStatus[p.slug] === 'live' || productStatus[p.slug] === 'beta');
-  const dev = products.filter((p) => productStatus[p.slug] === 'soon' || productStatus[p.slug] === 'review' || productStatus[p.slug] === 'dev');
+  const dev = products.filter((p) => productStatus[p.slug] === 'review' || productStatus[p.slug] === 'dev');
 
   const Row = ({ product, n }: { product: (typeof products)[number]; n: number }) => {
     const status = productStatus[product.slug];

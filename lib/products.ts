@@ -169,11 +169,11 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
 };
 
 // 公開状況（トップの一覧・会社概要と同じ表記にそろえる）
-export type ProductStatus = 'live' | 'beta' | 'soon' | 'review' | 'dev';
+export type ProductStatus = 'live' | 'beta' | 'review' | 'dev';
 export const productStatus: Record<string, ProductStatus> = {
   adalabstudy: 'live',
   'adalab-shield': 'beta',
-  nanashinokoe: 'soon',
+  nanashinokoe: 'dev',
   sumio: 'live',
   rem: 'dev',
   navi: 'dev',
