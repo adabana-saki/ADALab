@@ -11,6 +11,7 @@ const STATIC_PAGES = [
   { path: '/blog', changeFrequency: 'daily' as const, priority: 0.9 },
   { path: '/products', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/products/adalab-shield', changeFrequency: 'weekly' as const, priority: 0.8 },
+  { path: '/products/nanashinokoe', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/products/sumio', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/products/qraft', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/products/rem', changeFrequency: 'weekly' as const, priority: 0.8 },

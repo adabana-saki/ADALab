@@ -49,7 +49,7 @@ const stats = [
   // 公開中（/products の Live と同じ数え方）: adalab focus / Sumio / QRaft / PuzzMe / BoolShoot
   { value: 5, suffix: '', label: 'Live' },
   { value: 2025, suffix: '', label: 'Since' },
-  { value: 8, suffix: '', label: 'Products' },
+  { value: 9, suffix: '', label: 'Products' },
 ];
 
 export function About() {

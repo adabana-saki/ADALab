@@ -32,6 +32,7 @@ ADA Lab の公式 Web サイトです。ADA Lab は、自分が困ったもの�
 | [QRaft](https://qraft.adalabtech.com) | Web / PWA | 期限切れしない QR コードの読み取り・生成 | 公開中 |
 | [PuzzMe](https://puzzme.adalabtech.com) | Web ゲーム | 写真をスライド・ジグソーなど7種類のパズルに | 公開中 |
 | [BoolShoot](https://boolshoot.adalabtech.com) | Web ゲーム | 敵の弾幕を吸収してスキルで撃ち返す弾幕アクション | 公開中 |
+| [ナナシノコエ](https://adalabtech.com/products/nanashinokoe) | Web | 18歳以上向けの匿名の音声通話・チャット（ブラウザで完結） | 開発中 |
 | [Navi](https://adalabtech.com/products/navi) | Android | 片手操作トラックパッド | Google Play 公開準備中 |
 | [Rem bot](https://adalabtech.com/products/rem) | Discord Bot | リマインダー・投票・読み上げなどの多機能 Bot | 開発中 |
 | [Games](https://adalabtech.com/games) | Web | テトリス・2048・Snake・Typing・マインスイーパー・リバーシ（オンライン対戦対応） | 公開中 |
