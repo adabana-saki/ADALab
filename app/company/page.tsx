@@ -34,7 +34,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: '現在のプロダクト',
-          content: '• adalab focus — 集中管理アプリ / PWA（公開中）\n• adalab shield — 集中ガード拡張機能（GitHubで公開中・ストア未公開）\n• QRaft — 期限切れしないQRコード（公開中）\n• PuzzMe — 写真をパズルに（公開中）\n• BoolShoot — 弾幕を吸収して撃ち返すアクションゲーム（公開中）\n• ナナシノコエ — 18歳以上向けの匿名の音声通話・チャット（開発中）\n• Sumio — ページ要約の拡張機能（Chrome ウェブストアで公開中）\n• Rem bot・Navi（開発中）\n\n自分が使いたいものを、自分のペースで作っています。',
+          content: '• adalab focus — 集中管理アプリ / PWA（公開中）\n• adalab shield — 集中ガード拡張機能（GitHubで公開中・ストア未公開）\n• QRaft — 期限切れしないQRコード（公開中）\n• PuzzMe — 写真をパズルに（公開中）\n• BoolShoot — 弾幕を吸収して撃ち返すアクションゲーム（公開中）\n• ナナシノコエ — 18歳以上向けの匿名の音声通話・チャット（' + (process.env.NEXT_PUBLIC_NANASHINOKOE_LIVE === '1' ? '公開中' : '開発中') + '）\n• Sumio — ページ要約の拡張機能（Chrome ウェブストアで公開中）\n• Rem bot・Navi（開発中）\n\n自分が使いたいものを、自分のペースで作っています。',
         },
         {
           title: 'お問い合わせ',
@@ -65,7 +65,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'Current Products',
-          content: '• adalab focus — study-focus app / PWA (Live)\n• adalab shield — focus-guard extension (Open source on GitHub, not yet in stores)\n• QRaft — QR codes that never expire (Live)\n• PuzzMe — photos into puzzles (Live)\n• BoolShoot — bullet-hell action game where you absorb and fire back (Live)\n• Nanashinokoe — anonymous voice call and chat for adults 18+ (In Development)\n• Sumio — page summary extension (Live on the Chrome Web Store)\n• Rem bot, Navi (In Development)\n\nI build what I want to use, at my own pace.',
+          content: '• adalab focus — study-focus app / PWA (Live)\n• adalab shield — focus-guard extension (Open source on GitHub, not yet in stores)\n• QRaft — QR codes that never expire (Live)\n• PuzzMe — photos into puzzles (Live)\n• BoolShoot — bullet-hell action game where you absorb and fire back (Live)\n• Nanashinokoe — anonymous voice call and chat for adults 18+ (' + (process.env.NEXT_PUBLIC_NANASHINOKOE_LIVE === '1' ? 'Live' : 'In Development') + ')\n• Sumio — page summary extension (Live on the Chrome Web Store)\n• Rem bot, Navi (In Development)\n\nI build what I want to use, at my own pace.',
         },
         {
           title: 'Contact',

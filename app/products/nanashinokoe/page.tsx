@@ -7,20 +7,23 @@ import { Footer } from '@/components/Footer';
 import { Mic, EyeOff, Trash2, Flag, ArrowLeft, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const SERVICE_URL = 'https://nanashinokoe.jp';
+// 公開時刻（next.config.js）より前のビルドでは、URL をページにも JS にも含めない。
+// process.env はビルド時に文字列へ置き換わるので、公開前は三項演算子ごと URL が消える。
+const SERVICE_URL: string | null =
+  process.env.NEXT_PUBLIC_NANASHINOKOE_LIVE === '1' ? 'https://nanashinokoe.jp' : null;
 
 const featuresData = {
   ja: [
     {
       icon: Mic,
       title: '声か文字で',
-      description: '音声通話かチャットを選んで、知らない誰かと数分だけ雑談できます。',
+      description: '音声通話かチャットを選ぶと、相手は自動で決まります。知らない誰かと数分だけ雑談できます。',
     },
     {
       icon: EyeOff,
-      title: '最初は匿名',
+      title: '最初は何も見えない',
       description:
-        '最初に相手に表示されるのは、匿名の名前と年代区分だけ。プレイヤーネーム（Xでログインしている場合はXの@ユーザー名も）は、お互いが「見せる」を選んだときだけ表示されます。',
+        '最初はお互いのことは何も表示されません。通話を2人とも延長するか、チャットでやりとりが続くと、名前・ID・年代が表示されます。メールアドレスやログインの方法は相手に見えません。',
     },
     {
       icon: Trash2,
@@ -37,13 +40,13 @@ const featuresData = {
     {
       icon: Mic,
       title: 'Voice or text',
-      description: 'Choose a voice call or a text chat and make small talk with a stranger for a few minutes.',
+      description: 'Choose a voice call or a text chat and you are matched automatically for a few minutes of small talk.',
     },
     {
       icon: EyeOff,
-      title: 'Anonymous at first',
+      title: 'Nothing shown at first',
       description:
-        'At first, the other person sees only an anonymous name and your age group. Your player name (and your X @username if you signed in with X) shows only if both of you choose to show it.',
+        'At first, neither of you sees anything about the other. Names, IDs and age groups show only after you both extend the call or keep the chat going. Your email address and how you signed in are never shown.',
     },
     {
       icon: Trash2,
@@ -61,13 +64,13 @@ const featuresData = {
 const stepsData = {
   ja: [
     { title: '選ぶ', note: '音声通話かチャット' },
-    { title: '話す', note: '最初は匿名で' },
-    { title: '見せるか選ぶ', note: 'お互いが選べば、名前を表示' },
+    { title: '話す', note: '最初はお互い何も見えない' },
+    { title: '延長する', note: '2人とも延長すると、名前・ID・年代を表示' },
   ],
   en: [
     { title: 'Choose', note: 'Voice call or chat' },
-    { title: 'Talk', note: 'Anonymously at first' },
-    { title: 'Decide to show', note: 'Names show if both of you choose' },
+    { title: 'Talk', note: 'Nothing shown at first' },
+    { title: 'Extend', note: 'If you both extend, names, IDs and age groups show' },
   ],
 };
 
@@ -75,7 +78,9 @@ const faqsData = {
   ja: [
     {
       q: 'どうやって使いますか？',
-      a: 'ブラウザで nanashinokoe.jp を開き、XかGoogleのアカウントで始めます。アプリのインストールは要りません。',
+      a: SERVICE_URL
+        ? 'ブラウザで nanashinokoe.jp を開き、XやGoogleのアカウントなどで始めます。パスワードもアプリのインストールも要りません。'
+        : 'ブラウザで開き、XやGoogleのアカウントなどで始めます。パスワードもアプリのインストールも要りません。',
     },
     {
       q: '誰が使えますか？',
@@ -83,13 +88,15 @@ const faqsData = {
     },
     {
       q: 'いつから使えますか？',
-      a: '12月18日頃の公開を予定しています。',
+      a: SERVICE_URL ? '2026年12月18日に公開しました。今すぐ使えます。' : '12月18日19時に公開します。',
     },
   ],
   en: [
     {
       q: 'How do I use it?',
-      a: 'Open nanashinokoe.jp in your browser and start with your X or Google account. No app to install. The service is in Japanese.',
+      a: SERVICE_URL
+        ? 'Open nanashinokoe.jp in your browser and start with your X or Google account, among other options. No password or app needed. The service is in Japanese.'
+        : 'Open it in your browser and start with your X or Google account, among other options. No password or app needed. The service is in Japanese.',
     },
     {
       q: 'Who can use it?',
@@ -97,7 +104,7 @@ const faqsData = {
     },
     {
       q: 'When can I use it?',
-      a: 'It is planned to open around December 18.',
+      a: SERVICE_URL ? 'It opened on December 18, 2026. You can use it now.' : 'It opens on December 18 at 19:00 JST.',
     },
   ],
 };
@@ -156,12 +163,14 @@ export default function NanashinokoePage() {
               <h1 className="text-[32px] md:text-[40px] font-semibold leading-[1.2] tracking-[-0.02em] mb-3">{t.name}</h1>
               <p className="text-base md:text-lg leading-[1.85] text-foreground mb-2">{t.tagline}</p>
               <p className="text-base leading-[1.85] text-muted-foreground mb-8">{t.lead}</p>
-              <div className="flex flex-wrap gap-3">
-                <a href={SERVICE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  {t.openApp}
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              </div>
+              {SERVICE_URL && (
+                <div className="flex flex-wrap gap-3">
+                  <a href={SERVICE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                    {t.openApp}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Features */}
@@ -204,12 +213,14 @@ export default function NanashinokoePage() {
                   </div>
                 ))}
               </div>
-              <div className="mt-10">
-                <a href={SERVICE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  {t.openApp}
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              </div>
+              {SERVICE_URL && (
+                <div className="mt-10">
+                  <a href={SERVICE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                    {t.openApp}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
             </section>
           </div>
         </div>
