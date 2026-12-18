@@ -32,7 +32,7 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       slug: 'nanashinokoe',
       name: 'ナナシノコエ',
       tagline: '知らない誰かと、声か文字で。数分だけ。',
-      description: '匿名で雑談できる、18歳以上向けのサービス。音声通話かチャットを選び、最初は匿名の名前と年代区分だけで話します。名前はお互いが「見せる」を選んだときだけ表示。ブラウザだけで使えます',
+      description: '匿名で雑談できる、18歳以上向けのサービス。音声通話かチャットを選ぶと、相手は自動で決まります。最初はお互いのことは何も表示されず、通話を2人とも延長するか、チャットでやりとりが続くと名前・ID・年代が表示されます。ブラウザだけで使えます',
       image: '/images/products/nanashinokoe.png',
       features: ['音声通話・チャット', '18歳以上限定', '音声は保存しない', 'ブラウザで完結'],
     },
@@ -110,7 +110,7 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       slug: 'nanashinokoe',
       name: 'Nanashinokoe',
       tagline: 'A stranger, by voice or text. Just a few minutes.',
-      description: 'An anonymous small-talk service in Japanese for adults 18+. Pick a voice call or a text chat and start with only an anonymous name and age group. Names show only if both of you choose to show them. Runs in the browser',
+      description: 'An anonymous small-talk service in Japanese for adults 18+. Pick a voice call or a text chat and you are matched automatically. At first neither of you sees anything about the other; names, IDs and age groups show only after you both extend the call or keep the chat going. Runs in the browser',
       image: '/images/products/nanashinokoe.png',
       features: ['Voice & chat', '18+ only', 'Voice never recorded', 'Browser only'],
     },
@@ -173,7 +173,8 @@ export type ProductStatus = 'live' | 'beta' | 'review' | 'dev';
 export const productStatus: Record<string, ProductStatus> = {
   adalabstudy: 'live',
   'adalab-shield': 'beta',
-  nanashinokoe: 'dev',
+  // 公開時刻（next.config.js）より前のビルドでは「開発中」、後のビルドでは「公開中」
+  nanashinokoe: process.env.NEXT_PUBLIC_NANASHINOKOE_LIVE === '1' ? 'live' : 'dev',
   sumio: 'live',
   rem: 'dev',
   navi: 'dev',
