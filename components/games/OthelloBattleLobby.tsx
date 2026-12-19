@@ -12,7 +12,7 @@ import {
   ArrowLeft,
   Loader2,
   UserCheck,
-  UserX,
+  User,
   Play,
   Home,
   HelpCircle,
@@ -170,6 +170,13 @@ export function OthelloBattleLobby() {
   }, [currentOpponentName]);
 
   // 通信が途切れて切断された（対戦中の画面を残さない）
+  // 画面（メニュー・待機室・対戦・結果）が切り替わったらページの先頭へ戻す。
+  // 待機室で下までスクロールして「準備完了」を押すと、盤面の上半分が画面外のまま対戦が始まっていた。
+  const screenKey = `${lobbyMode}:${gameStatus}`;
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [screenKey]);
+
   if (gameStatus === 'disconnected' && error === CONNECTION_LOST_MESSAGE && lobbyMode !== 'menu') {
     const lostCode = roomCode;
     return (
@@ -452,7 +459,7 @@ export function OthelloBattleLobby() {
                   {isReady ? (
                     <UserCheck className="w-5 h-5 text-ok" />
                   ) : (
-                    <UserX className="w-5 h-5 text-muted-foreground" />
+                    <User className="w-5 h-5 text-muted-foreground" aria-hidden="true" />
                   )}
                   <span className="font-medium">{nickname} (あなた)</span>
                   {myColor > 0 && (
@@ -475,7 +482,7 @@ export function OthelloBattleLobby() {
                     {otherPlayer.isReady ? (
                       <UserCheck className="w-5 h-5 text-ok" />
                     ) : (
-                      <UserX className="w-5 h-5 text-muted-foreground" />
+                      <User className="w-5 h-5 text-muted-foreground" aria-hidden="true" />
                     )}
                     <span className="font-medium">{otherPlayer.nickname}</span>
                     {otherPlayer.color > 0 && (
@@ -503,7 +510,7 @@ export function OthelloBattleLobby() {
                 : 'bg-ok text-background hover:bg-ok/90'
             }`}
           >
-            <Play className="w-5 h-5" />
+            {isReady ? <X className="w-5 h-5" aria-hidden="true" /> : <Play className="w-5 h-5" aria-hidden="true" />}
             {isReady ? 'キャンセル' : '準備完了'}
           </button>
 

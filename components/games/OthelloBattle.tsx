@@ -218,6 +218,7 @@ export function OthelloBattle({
                 }}
                 onClick={() => handleCellClick(r, c)}
                 disabled={!isValid || !isMyTurn || isFinished}
+                aria-label={`${c + 1}列 ${r + 1}行${cell === 1 ? ' 黒' : cell === 2 ? ' 白' : isValid && isMyTurn ? ' 置ける' : ''}`}
               >
                 {cell === 1 && (
                   <motion.div
