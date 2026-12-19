@@ -123,7 +123,8 @@ export const works: Work[] = [
       { label: '画像のリサイズ（EXIF・HEIC 対応）', href: '/blog/browser-image-resize-exif-heic' },
     ],
     shots: [
-      { src: '/images/works/nanashinokoe-og.jpg', alt: 'ナナシノコエの紹介画像。「どのナナシで話す？」の文字と、アイコンのキャラクターが並ぶ', width: 1200, height: 630, caption: 'シェア用の紹介画像。相手のことは最初は何も見えないので、名前の代わりに「ナナシ」のアイコンを使う' },
+      { src: '/images/works/nanashinokoe-desktop.jpg', alt: 'ナナシノコエのPC画面。「名前を出さずに、少しだけ話す」の見出しと「はじめる」ボタン、左に話す・マイク・ランキングなどのメニュー', width: 1280, height: 800, caption: 'PC のトップ画面。最初に見えるのは「はじめる」だけにして、迷わせない' },
+      { src: '/images/works/nanashinokoe-mobile.jpg', alt: 'ナナシノコエのスマホ画面', width: 600, height: 1298, caption: 'スマホでもブラウザだけで使える' },
     ],
     architecture: [
       { title: 'ブラウザ', nodes: [{ label: 'React SPA', sub: 'Vite・React Router' }] },
@@ -203,9 +204,9 @@ export const works: Work[] = [
       { label: 'ポモドーロタイマーの状態設計', href: '/blog/pomodoro-timer-state-design' },
     ],
     shots: [
-      { src: '/images/works/focus-landing.jpg', alt: 'adalab focus のスマホ画面。FOCUS. TRACK. LEVEL UP. の見出しと Google ログインのボタン', width: 720, height: 1280, caption: 'スマホのトップ画面（ストア掲載用の画像）' },
-      { src: '/images/works/focus-features.jpg', alt: 'adalab focus の機能一覧。ポモドーロ・TODO・スケジュール・ランキング', width: 720, height: 1280, caption: '機能の一覧。ポモドーロ・TODO・予定・ランキング' },
-      { src: '/images/works/shield-store.jpg', alt: '拡張機能 adalab shield のストア用画像', width: 1280, height: 800, caption: '連携する拡張機能 adalab shield' },
+      { src: '/images/works/focus-lp.jpg', alt: 'adalab focus のスマホのトップ画面。FOCUS. TRACK. LEVEL UP. の見出しと Google でログインのボタン', width: 600, height: 1298, caption: 'スマホのトップ画面' },
+      { src: '/images/works/focus-pomodoro.jpg', alt: 'adalab focus のポモドーロ画面。25:00 のタイマーと開始ボタン', width: 600, height: 1298, caption: 'ポモドーロ。オフラインでも動き、記録は後で同期' },
+      { src: '/images/works/shield-store.jpg', alt: '拡張機能 adalab shield のストア用画像', width: 1280, height: 800, caption: '連携する拡張機能 adalab shield（集中中は誘惑サイトをブロック）' },
     ],
     architecture: [
       { title: '端末', nodes: [{ label: 'PWA（React）', sub: '画面はローカルだけを読む' }, { label: 'adalab shield', sub: '拡張機能・postMessage で連携' }] },
