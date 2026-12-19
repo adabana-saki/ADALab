@@ -24,7 +24,7 @@ export default function CompanyInfoPage() {
       sections: [
         {
           title: '自己紹介',
-          content: '困ったら、まず自分で作ってみる人です。\n\n勉強に集中できなかったので集中アプリ「adalab focus」を作り、気軽に雑談できる場所がほしくて「ナナシノコエ」を作りました。法律の勉強で判例を読むのに時間がかかるので、要約拡張の Sumio には判例を【事案・争点・結論】に整理するモードを入れています。\n\n大学は台湾で、授業は英語と中国語でした。言葉も環境も違う中で、わからないことは調べて、聞いて、試してみる癖がつきました。新しい Linux 環境やエディタが出るとつい入れて触ってしまい、そのまま記事にしています。\n\n数字や機能は盛らないようにしています。Sumio で、実際は外部に送っていたのに「ローカル処理」と書いていたと気づいたときは、表記を直すだけでなく構成ごと作り替えました。ナナシノコエも、法律の線引きを調べてから公開しています。\n\n作るときの決まりは「手元で動く」「迷わせない」「使うものだけ作る」の3つです。',
+          content: '困ったら、まず自分で作ってみる人です。\n\n勉強に集中できなかったので集中アプリ「adalab focus」を作り、それでも勉強中につい YouTube のショート動画を開いてしまうので、集中している間だけブロックする拡張機能「adalab shield」も作りました。気軽に雑談できる場所がほしくて「ナナシノコエ」を、法律の勉強で判例を読むのに時間がかかるので、判例を【事案・争点・結論】に整理するモードを Sumio に入れています。\n\n大学は台湾で、授業は英語と中国語でした。前の職場では、初めて触る十数種類の外部サービスの API を、公式ドキュメントを読み込み、わからないところは早めに先輩に聞きながら連携していました。調べたことは仕様書や Wiki に残して、次の人が同じ調査をしなくて済むようにするのが好きです。このサイトのブログも、その延長で書いています。\n\n数字や機能は盛らないようにしています。Sumio で、実際は外部に送っていたのに「ローカル処理」と書いていたと気づいたときは、表記を直すだけでなく構成ごと作り替えました。\n\n作るときの決まりは「手元で動く」「迷わせない」「使うものだけ作る」の3つです。',
         },
         {
           title: '経歴',
@@ -36,7 +36,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'AI との作り方',
-          content: '実装の多くは Claude Code などの AI と一緒に書いています。そのかわり、何を作るか・何を保存しないか・どの構成にするかは自分で決め、仕様書と決定メモに理由を残します。\n\nナナシノコエでは、実装する AI とレビューする AI を別のセッションに分け、AI が自分の変更を自分で承認しない決まりにしました。テストと CI で確かめてから、本番に出すのは自分の手で行います。',
+          content: '実装の多くは Claude Code などの AI と一緒に書いています。そのかわり、何を作るか・何を保存しないか・どの構成にするかは自分で決め、仕様書と決定メモに理由を残します。\n\nナナシノコエでは、実装する AI とレビューする AI を別のセッションに分け、AI が自分の変更を自分で承認しない決まりにしました。テストと CI で確かめてから、本番に出すのは自分の手で行います。\n\nAI が書いたコードを自分の言葉で説明できることを大事にしていて、今もコードを読み解きながら理解を深めています。',
         },
         {
           title: 'これからやりたいこと',
@@ -61,7 +61,7 @@ export default function CompanyInfoPage() {
       sections: [
         {
           title: 'About me',
-          content: 'When something bothers me, my first move is to build a fix.\n\nI could not focus while studying, so I built adalab focus. I wanted a place for casual chats, so I built Nanashinokoe. Reading court cases for my law studies took too long, so Sumio has a mode that sorts a case into facts, issues and holding.\n\nI went to university in Taiwan, with classes in English and Chinese. Living with a different language and culture taught me to look things up, ask, and try. When a new Linux setup or editor comes out, I install it, play with it, and write about it.\n\nI try not to overstate numbers or features. When I noticed Sumio said “processed locally” while it actually sent text to an external API, I did not just fix the wording — I rebuilt it so the claim became true. For Nanashinokoe, I researched the legal lines before launch.\n\nMy three rules: it runs on your device, it never makes you guess, and I only build what I use.',
+          content: 'When something bothers me, my first move is to build a fix.\n\nI could not focus while studying, so I built adalab focus. I still kept opening YouTube Shorts, so I built adalab shield to block them while I focus. I wanted a place for casual chats, so I built Nanashinokoe. Reading court cases for my law studies took too long, so Sumio has a mode that sorts a case into facts, issues and holding.\n\nI went to university in Taiwan, with classes in English and Chinese. At my last job I integrated APIs from more than ten external services I had never touched, reading the official docs and asking senior colleagues early when I got stuck. I like writing down what I learn in specs and wikis so the next person does not have to repeat the research — this blog comes from the same habit.\n\nI try not to overstate numbers or features. When I noticed Sumio said “processed locally” while it actually sent text to an external API, I did not just fix the wording — I rebuilt it so the claim became true.\n\nMy three rules: it runs on your device, it never makes you guess, and I only build what I use.',
         },
         {
           title: 'Background',
@@ -73,7 +73,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'How I build with AI',
-          content: 'Much of the code is written with AI such as Claude Code. What to build, what not to store and which architecture to use are my decisions, recorded with reasons in specs and decision memos.\n\nFor Nanashinokoe, the implementing AI and the reviewing AI run in separate sessions, and no AI approves its own change. I ship to production by hand after tests and CI pass.',
+          content: 'Much of the code is written with AI such as Claude Code. What to build, what not to store and which architecture to use are my decisions, recorded with reasons in specs and decision memos.\n\nFor Nanashinokoe, the implementing AI and the reviewing AI run in separate sessions, and no AI approves its own change. I ship to production by hand after tests and CI pass.\n\nI care about being able to explain AI-written code in my own words, and I keep reading the code to deepen that understanding.',
         },
         {
           title: 'What I want to do next',
