@@ -135,6 +135,8 @@ export function AchievementToast({
 
             {/* 閉じるボタン */}
             <button
+              aria-label="閉じる"
+              title="閉じる"
               onClick={() => {
                 setIsVisible(false);
                 setTimeout(onClose, 300);

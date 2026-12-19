@@ -273,11 +273,6 @@ export function TypingGame() {
   if (showSettings) {
     return (
       <div className="flex flex-col items-center gap-6 w-full max-w-lg mx-auto p-4">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-primary mb-2">Typing</h1>
-          <p className="text-muted-foreground">タイピング速度を測定しよう</p>
-        </div>
-
         {/* High scores */}
         <div className="w-full flex gap-4 justify-center">
           <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted">
@@ -301,8 +296,8 @@ export function TypingGame() {
             <Trophy size={18} className="text-yellow-500" />
             ランキング
           </button>
-          <div className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-muted">
-            <Award size={18} className="text-purple-500" />
+          <div className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm text-muted-foreground">
+            <Award size={18} className="text-purple-500" aria-hidden="true" />
             <span className="text-sm">実績: {achievementProgress.unlocked}/{achievementProgress.total}</span>
           </div>
         </div>
@@ -553,8 +548,7 @@ export function TypingGame() {
     <div ref={playAreaRef} className="flex flex-col items-center gap-4 w-full max-w-2xl mx-auto p-4 scroll-mt-20">
       {/* Header */}
       <div className="w-full flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-primary">Typing</h1>
+        <div className="min-w-0">
           <p className="text-sm text-muted-foreground">
             {MODE_INFO[mode].name} / {LANGUAGE_INFO[language].name}
             {inputType === 'word' && wordCategory === 'programming' && ' / プログラミング用語'}
@@ -883,6 +877,8 @@ export function TypingGame() {
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold">シェアする</h3>
                 <button
+                  aria-label="閉じる"
+                  title="閉じる"
                   onClick={() => setShowShare(false)}
                   className="p-2 rounded-lg hover:bg-muted transition-colors"
                 >

@@ -32,6 +32,13 @@ import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 
+const DIRECTION_LABELS: Record<Direction, string> = {
+  up: '上へ',
+  down: '下へ',
+  left: '左へ',
+  right: '右へ',
+};
+
 // 色定義
 const COLORS = {
   background: '#1a1a2e',
@@ -350,10 +357,11 @@ export function SnakeGame() {
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       onClick={() => changeDirection(direction)}
-      className="w-14 h-14 flex items-center justify-center rounded-xl bg-muted hover:bg-muted/80 transition-colors"
+      aria-label={DIRECTION_LABELS[direction]}
+      className="w-14 h-14 flex items-center justify-center rounded-xl bg-muted hover:bg-muted/80 transition-colors disabled:opacity-40"
       disabled={gameOver || isPaused}
     >
-      <Icon size={28} />
+      <Icon size={28} aria-hidden="true" />
     </motion.button>
   );
 
@@ -371,10 +379,9 @@ export function SnakeGame() {
 
       {/* ヘッダー */}
       <div className="w-full flex items-center justify-between">
-        <div className="min-w-0">
-          <h1 className="text-3xl font-bold text-primary">Snake</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">矢印キーまたはスワイプで操作</p>
-        </div>
+        <p className="min-w-0 text-xs sm:text-sm text-muted-foreground">
+          矢印キー・WASD・スワイプで向きを変える
+        </p>
         <div className="flex gap-2">
           <div className="flex flex-col items-center px-3 sm:px-4 py-2 rounded-lg min-w-[4.5rem] shrink-0 bg-primary text-primary-foreground">
             <span className="text-xs uppercase opacity-80 whitespace-nowrap">スコア</span>
@@ -394,9 +401,11 @@ export function SnakeGame() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={newGame}
+            aria-label="新しいゲーム"
+            title="新しいゲーム"
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium"
           >
-            <RotateCcw size={18} />
+            <RotateCcw size={18} aria-hidden="true" />
             <span className="hidden sm:inline">新しいゲーム</span>
           </motion.button>
 
@@ -405,9 +414,11 @@ export function SnakeGame() {
             whileTap={{ scale: 0.95 }}
             onClick={isPaused && !gameOver ? startGame : togglePause}
             disabled={gameOver}
+            aria-label={isPaused ? (score === 0 ? 'スタート' : '再開') : '一時停止'}
+            title={isPaused ? (score === 0 ? 'スタート' : '再開') : '一時停止'}
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted font-medium disabled:opacity-50"
           >
-            {isPaused ? <Play size={18} /> : <Pause size={18} />}
+            {isPaused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
           </motion.button>
         </div>
 
@@ -417,6 +428,8 @@ export function SnakeGame() {
 
           {/* ランキングボタン */}
           <motion.button
+            aria-label="ランキング"
+            title="ランキング"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowLeaderboard(true)}
@@ -427,6 +440,8 @@ export function SnakeGame() {
 
           {/* シェアボタン */}
           <motion.button
+            aria-label="シェア"
+            title="シェア"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowShare(true)}
@@ -540,9 +555,11 @@ export function SnakeGame() {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setShowLeaderboard(true)}
+                      aria-label="ランキング"
+                      title="ランキング"
                       className="px-4 py-3 rounded-lg bg-white/20 text-white font-medium"
                     >
-                      <Trophy size={18} />
+                      <Trophy size={18} aria-hidden="true" />
                     </motion.button>
                   </div>
                 </div>
@@ -564,7 +581,7 @@ export function SnakeGame() {
 
       {/* 遊び方 */}
       <div className="w-full p-4 rounded-lg bg-muted/50 text-sm">
-        <h3 className="font-bold mb-2">遊び方</h3>
+        <h3 className="font-bold mb-2">操作方法</h3>
         <ul className="space-y-1 text-muted-foreground">
           <li><strong>操作:</strong> 矢印キー / WASD / スワイプ</li>
           <li><strong>一時停止:</strong> スペースキー / P</li>
@@ -673,6 +690,8 @@ export function SnakeGame() {
                   <h3 className="text-xl font-bold">ランキング</h3>
                 </div>
                 <button
+                  aria-label="閉じる"
+                  title="閉じる"
                   onClick={() => setShowLeaderboard(false)}
                   className="p-2 rounded-lg hover:bg-muted transition-colors"
                 >
@@ -788,6 +807,8 @@ export function SnakeGame() {
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold">シェアする</h3>
                 <button
+                  aria-label="閉じる"
+                  title="閉じる"
                   onClick={() => setShowShare(false)}
                   className="p-2 rounded-lg hover:bg-muted transition-colors"
                 >

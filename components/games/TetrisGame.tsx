@@ -1283,6 +1283,15 @@ export function TetrisGame() {
   const startGameWithCountdown = useCallback((mode: GameMode) => {
     clearCountdownTimers();
     setShowModeSelect(false);
+    // PC では盤面の下端が画面外のまま始まらないよう、盤面全体が見える位置へ動かす
+    // （スマホは全画面表示に切り替わるので不要）
+    const board = canvasRef.current;
+    if (board && !window.matchMedia('(pointer: coarse)').matches) {
+      const r = board.getBoundingClientRect();
+      if (r.top < 64 || r.bottom > window.innerHeight) {
+        board.scrollIntoView({ block: r.height + 72 > window.innerHeight ? 'end' : 'center', behavior: 'smooth' });
+      }
+    }
     setGameMode(mode);
     gameState.current.mode = mode;
     gameState.current.randomFunc = Math.random;
@@ -1346,7 +1355,9 @@ export function TetrisGame() {
   }, [startGame]);
 
   // Canvas初期化（タイトル表示）
-  useEffect(() => {
+  // 描画倍率が変わったとき（初回マウント直後も）にも呼ぶ。盤面が空のまま draw() すると
+  // タイトルが消えて真っ暗な盤面になるため、開始前はこちらで描き直す。
+  const drawTitle = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     if (gameState.current.field.length > 0) {
@@ -1364,10 +1375,13 @@ export function TetrisGame() {
       ctx.fillText('TETRIS', BOARD_W / 2, BOARD_H / 2 - 30);
       ctx.font = '14px sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText(isTouch ? 'スタートを押して開始' : 'SPACE キーでスタート', BOARD_W / 2, BOARD_H / 2 + 10);
+      if (!isTouch) ctx.fillText('SPACE キーでもスタートできます', BOARD_W / 2, BOARD_H / 2 + 10);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, isTouch]);
+  }, [theme, isTouch, draw]);
+  useEffect(() => {
+    drawTitle();
+  }, [drawTitle]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
@@ -1553,8 +1567,8 @@ export function TetrisGame() {
   useEffect(() => {
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     renderScaleRef.current = dpr * (mobilePlay ? Math.max(1, cellSize / BLOCK_SIZE) : 1);
-    draw();
-  }, [mobilePlay, cellSize, draw]);
+    drawTitle();
+  }, [mobilePlay, cellSize, drawTitle]);
 
   // 全画面プレイ中はページのスクロールを止める
   useEffect(() => {
@@ -1781,6 +1795,19 @@ export function TetrisGame() {
                 : { width: BOARD_W + 8, aspectRatio: `${BOARD_W + 8} / ${BOARD_H + 8}` }
             }
           />
+          {/* 盤面上のスタートボタン（スマホでは操作ボタンが盤面の下に隠れるため、盤面の上で押せるようにする） */}
+          {!mobilePlay && countdown === null && (!isStarted || gameOver) && !showModeSelect && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-[18%] flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowModeSelect(true)}
+                className="pointer-events-auto flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground shadow-lg transition-colors hover:bg-primary/90"
+              >
+                {gameOver ? <RotateCcw size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+                {gameOver ? 'もう一度' : 'スタート'}
+              </button>
+            </div>
+          )}
           {mobilePlay && (lastAction || stats.combo > 1) && (
             <div className="pointer-events-none absolute top-2 inset-x-0 flex flex-col items-center gap-0.5">
               {lastAction && <div className="text-sm font-bold text-cyan-300 drop-shadow">{lastAction}</div>}
@@ -1843,7 +1870,7 @@ export function TetrisGame() {
 
         {!mobilePlay && (
           <div className="w-full p-4 rounded-lg bg-muted/50 text-sm">
-            <h3 className="font-bold mb-2">遊び方</h3>
+            <h3 className="font-bold mb-2">操作方法</h3>
             {isTouch ? (
               <ul className="space-y-1 text-muted-foreground">
                 <li><strong>操作:</strong> 下のボタン / 盤面タップで回転</li>
@@ -1917,39 +1944,15 @@ export function TetrisGame() {
           </div>
         </div>
 
-        {/* スコアボード */}
-        <div className="bg-card border-2 border-primary/30 rounded-lg p-3">
-          <div className="text-xs text-primary tracking-wider mb-2 flex items-center gap-1 font-bold">
-            <Trophy size={12} />スコアボード
-          </div>
-          <div className="space-y-2">
-            <div className="text-center p-2 bg-primary/10 rounded-lg">
-              <div className="text-xs text-muted-foreground">スコア</div>
-              <div className="text-xl font-bold text-primary">{stats.score.toLocaleString()}</div>
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-center">
-              <div className="p-1.5 bg-muted/50 rounded">
-                <div className="text-[10px] text-muted-foreground">ライン</div>
-                <div className="text-sm font-bold">{stats.lines}</div>
-              </div>
-              <div className="p-1.5 bg-muted/50 rounded">
-                <div className="text-[10px] text-muted-foreground">レベル</div>
-                <div className="text-sm font-bold text-cyan-500">{stats.level}</div>
-              </div>
-            </div>
-            <div className="text-center p-2 bg-yellow-500/10 rounded-lg border border-yellow-500/30">
-              <div className="text-[10px] text-muted-foreground">ハイスコア</div>
-              <div className="text-lg font-bold text-yellow-500">{stats.highScore.toLocaleString()}</div>
-            </div>
-            <button
-              onClick={() => setShowLeaderboard(true)}
-              className="w-full flex items-center justify-center gap-1 p-1.5 bg-muted/50 hover:bg-muted rounded text-xs text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Medal size={12} />
-              ランキング
-            </button>
-          </div>
-        </div>
+        {/* ランキング（スコア・ライン・ベストは盤面の上に出しているので重複させない） */}
+        <button
+          type="button"
+          onClick={() => setShowLeaderboard(true)}
+          className="flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <Medal size={16} className="text-yellow-500" aria-hidden="true" />
+          ランキング
+        </button>
 
         <div className="bg-card border border-border rounded-lg p-3">
           <div className="text-xs text-muted-foreground tracking-wider mb-2">統計</div>
@@ -1975,7 +1978,7 @@ export function TetrisGame() {
           <div className="bg-card border border-border rounded-2xl p-6 max-w-sm w-full">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-bold">ゲームモード</h3>
-              <button onClick={() => setShowModeSelect(false)} className="p-2 rounded-lg hover:bg-muted transition-colors"><X size={20} /></button>
+              <button aria-label="閉じる" title="閉じる" onClick={() => setShowModeSelect(false)} className="p-2 rounded-lg hover:bg-muted transition-colors"><X size={20} /></button>
             </div>
             <div className="space-y-2">
               {([
@@ -2006,7 +2009,7 @@ export function TetrisGame() {
           <div className="bg-card border border-border rounded-2xl p-6 max-w-sm w-full max-h-[80vh] overflow-auto">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-bold">設定</h3>
-              <button onClick={() => setShowSettings(false)} className="p-2 rounded-lg hover:bg-muted transition-colors"><X size={20} /></button>
+              <button aria-label="閉じる" title="閉じる" onClick={() => setShowSettings(false)} className="p-2 rounded-lg hover:bg-muted transition-colors"><X size={20} /></button>
             </div>
             <div className="space-y-4">
               <div>
@@ -2231,6 +2234,8 @@ export function TetrisGame() {
                   <h3 className="text-xl font-bold">ランキング</h3>
                 </div>
                 <button
+                  aria-label="閉じる"
+                  title="閉じる"
                   onClick={() => setShowLeaderboard(false)}
                   className="p-2 rounded-lg hover:bg-muted transition-colors"
                 >
@@ -2310,12 +2315,6 @@ export function TetrisGame() {
         )}
       </AnimatePresence>
 
-      {/* ランキングボタン */}
-      {leaderboard.length > 0 && !showNicknameInput && !showLeaderboard && !showModeSelect && !showSettings && (
-        <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} onClick={() => setShowLeaderboard(true)} className="fixed bottom-24 right-4 p-3 bg-card border border-border rounded-full shadow-lg hover:bg-muted transition-colors z-30 md:bottom-8 md:right-8" title="ランキング">
-          <Medal size={24} className="text-yellow-500" />
-        </motion.button>
-      )}
 
       {/* 実績トースト通知 */}
       {recentUnlocks.length > 0 && (

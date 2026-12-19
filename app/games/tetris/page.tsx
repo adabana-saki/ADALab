@@ -2,9 +2,7 @@ import { Metadata } from 'next';
 import { TetrisGame } from '@/components/games/TetrisGame';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
-import { Gamepad2, ArrowLeft, Swords } from 'lucide-react';
-import Link from 'next/link';
-import { OnlineIndicator } from '@/components/OnlineIndicator';
+import { GamePageHeader } from '@/components/games/GamePageHeader';
 
 export const metadata: Metadata = {
   title: 'Tetris',
@@ -42,41 +40,14 @@ export default function TetrisPage() {
         playMode="SinglePlayer"
         applicationCategory="Game"
       />
-      <main className="min-h-screen  ">
+      <main id="main-content" className="min-h-screen">
       <div className="container mx-auto px-4 py-4">
-        {/* ナビゲーション */}
-        <div className="flex items-center justify-between flex-wrap gap-4 mb-3">
-          <Link
-            href="/games"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft size={16} />
-            ゲーム一覧に戻る
-          </Link>
-          <OnlineIndicator page="tetris" />
-        </div>
-
-        {/* ヘッダー */}
-        {/* 盤面が 1 画面に収まるよう見出しはコンパクトに */}
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-4 text-center">
-          <span className="inline-flex items-center gap-1.5 text-primary text-xs font-medium uppercase tracking-wider">
-            <Gamepad2 size={16} />
-            ADA Lab Games
-          </span>
-          <h1 className="text-3xl font-semibold">Tetris</h1>
-          <p className="text-sm text-muted-foreground">
-            クラシックなテトリスをブラウザで。ブロックを回転させてラインを消そう！
-          </p>
-
-          {/* 対戦モードへのリンク */}
-          <Link
-            href="/games/tetris/battle"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
-          >
-            <Swords className="w-4 h-4" />
-            オンライン対戦
-          </Link>
-        </div>
+        <GamePageHeader
+          title="Tetris"
+          description="クラシックなテトリスをブラウザで。ブロックを回転させてラインを消そう！"
+          page="tetris"
+          battleHref="/games/tetris/battle"
+        />
 
         {/* ゲーム本体 */}
         <div className="flex justify-center">

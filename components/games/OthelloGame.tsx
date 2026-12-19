@@ -158,10 +158,6 @@ export function OthelloGame() {
   };
 
   const [cellSize, setCellSize] = useState(48);
-  const [isTouch, setIsTouch] = useState(false);
-  useEffect(() => {
-    setIsTouch(window.matchMedia('(pointer: coarse)').matches);
-  }, []);
 
   useEffect(() => {
     const updateSize = () => setCellSize(getCellSize());
@@ -177,7 +173,7 @@ export function OthelloGame() {
   };
 
   const statusText = () => {
-    if (gameStatus === 'idle') return isTouch ? 'タップで開始' : 'クリックで開始';
+    if (gameStatus === 'idle') return '点のあるマスに置いて開始';
     if (gameStatus === 'won') return '勝利！';
     if (gameStatus === 'lost') return '敗北...';
     if (gameStatus === 'draw') return '引き分け';
@@ -209,6 +205,7 @@ export function OthelloGame() {
         }}
         onClick={() => handleCellClick(row, col)}
         disabled={!isValid}
+        aria-label={`${col + 1}列 ${row + 1}行${cellValue === 1 ? ' 黒' : cellValue === 2 ? ' 白' : isValid ? ' 置ける' : ''}`}
       >
         {cellValue === 1 && (
           <motion.div
@@ -369,16 +366,19 @@ export function OthelloGame() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setShowAchievements(true)}
+          aria-label={`実績 ${achievementProgress.unlocked}/${achievementProgress.total}`}
           className="flex items-center gap-2 px-4 py-2 bg-muted rounded-lg font-medium"
         >
-          <Award size={18} />
-          <span className="hidden sm:inline">実績</span>
+          <Award size={18} aria-hidden="true" />
+          <span>実績</span>
           <span className="bg-primary/10 text-primary px-1.5 py-0.5 rounded text-xs">
             {achievementProgress.unlocked}/{achievementProgress.total}
           </span>
         </motion.button>
 
         <motion.button
+          aria-label="遊び方"
+          title="遊び方"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setShowHelp(true)}

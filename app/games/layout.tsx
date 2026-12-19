@@ -6,7 +6,7 @@ import { FocusCta } from '@/components/games/FocusCta';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Games | ADA Lab',
+    default: 'Games',
     template: '%s | ADA Lab Games',
   },
   description: 'ブラウザで遊べるミニゲームコレクション。テトリスなど、無料で楽しめるゲームを公開しています。',
