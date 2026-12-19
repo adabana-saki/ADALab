@@ -7,9 +7,9 @@ import type { ArchColumn } from '@/lib/works';
 export function ArchFigure({ columns, title }: { columns: ArchColumn[]; title: string }) {
   return (
     <figure aria-label={title} className="rounded-md border border-border bg-surface-2/40 p-4 md:p-6">
-      <ol className="flex flex-col gap-3 md:flex-row md:items-stretch md:gap-0">
+      <ol className="flex flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-0">
         {columns.map((col, i) => (
-          <li key={col.title} className="flex flex-col md:flex-1 md:flex-row md:items-center">
+          <li key={col.title} className="flex flex-col lg:flex-1 lg:flex-row lg:items-center">
             <div className="flex-1">
               <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
                 {String(i + 1).padStart(2, '0')} / {col.title}
@@ -27,9 +27,9 @@ export function ArchFigure({ columns, title }: { columns: ArchColumn[]; title: s
               </div>
             </div>
             {i < columns.length - 1 ? (
-              <span aria-hidden="true" className="select-none py-1 text-center font-mono text-muted-foreground md:px-3 md:py-0">
-                <span className="md:hidden">↓</span>
-                <span className="hidden md:inline">→</span>
+              <span aria-hidden="true" className="select-none py-1 text-center font-mono text-muted-foreground lg:px-3 lg:py-0">
+                <span className="lg:hidden">↓</span>
+                <span className="hidden lg:inline">→</span>
               </span>
             ) : null}
           </li>
