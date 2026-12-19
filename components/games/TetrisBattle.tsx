@@ -856,7 +856,7 @@ export function TetrisBattle({
           </button>
           <button
             onClick={handleLeave}
-            className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent"
+            className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted"
           >
             ロビーに戻る
           </button>
@@ -868,7 +868,7 @@ export function TetrisBattle({
   const soundButton = (
     <button
       onClick={() => setSoundEnabled(!soundEnabled)}
-      className="p-2 hover:bg-accent rounded"
+      className="p-2 hover:bg-muted rounded"
       aria-label={soundEnabled ? '効果音をオフ' : '効果音をオン'}
     >
       {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}

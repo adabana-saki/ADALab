@@ -5,9 +5,9 @@ import { BattleConnectionBanner } from '@/components/games/BattleConnectionBanne
 
 export default function Game2048BattlePage() {
   return (
-    <div className="min-h-screen  ">
+    <main id="main-content" className="min-h-screen">
       <BattleConnectionBanner />
       <Game2048BattleLobby />
-    </div>
+    </main>
   );
 }

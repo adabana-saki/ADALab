@@ -198,8 +198,9 @@ export function TypingBattleLobby() {
 
           {/* Nickname input */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">ニックネーム</label>
+            <label htmlFor="battle-nickname" className="text-sm font-medium text-foreground">ニックネーム</label>
             <input
+              id="battle-nickname"
               type="text"
               value={nickname}
               ref={nicknameInputRef}
@@ -208,6 +209,9 @@ export function TypingBattleLobby() {
               className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               maxLength={12}
             />
+            {!nickname.trim() && (
+              <p className="text-xs text-muted-foreground">ニックネームを入れると対戦を始められます（12文字まで）</p>
+            )}
           </div>
 
           {/* Game settings */}
@@ -223,7 +227,7 @@ export function TypingBattleLobby() {
                     className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                       localSettings.language === 'en'
                         ? 'bg-primary text-primary-foreground'
-                        : 'bg-muted hover:bg-accent'
+                        : 'bg-muted hover:bg-muted/70'
                     }`}
                   >
                     English
@@ -233,7 +237,7 @@ export function TypingBattleLobby() {
                     className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                       localSettings.language === 'ja'
                         ? 'bg-primary text-primary-foreground'
-                        : 'bg-muted hover:bg-accent'
+                        : 'bg-muted hover:bg-muted/70'
                     }`}
                   >
                     日本語
@@ -249,8 +253,8 @@ export function TypingBattleLobby() {
                     onClick={() => setLocalSettings(s => ({ ...s, difficulty: 'easy' }))}
                     className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                       localSettings.difficulty === 'easy'
-                        ? 'bg-ok text-background'
-                        : 'bg-muted hover:bg-accent'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted hover:bg-muted/70'
                     }`}
                   >
                     簡単
@@ -259,8 +263,8 @@ export function TypingBattleLobby() {
                     onClick={() => setLocalSettings(s => ({ ...s, difficulty: 'medium' }))}
                     className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                       localSettings.difficulty === 'medium'
-                        ? 'bg-accent text-white'
-                        : 'bg-muted hover:bg-accent'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted hover:bg-muted/70'
                     }`}
                   >
                     普通
@@ -269,8 +273,8 @@ export function TypingBattleLobby() {
                     onClick={() => setLocalSettings(s => ({ ...s, difficulty: 'hard' }))}
                     className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                       localSettings.difficulty === 'hard'
-                        ? 'bg-danger text-white'
-                        : 'bg-muted hover:bg-accent'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted hover:bg-muted/70'
                     }`}
                   >
                     難しい
@@ -289,7 +293,7 @@ export function TypingBattleLobby() {
                       className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                         localSettings.wordCount === count
                           ? 'bg-primary text-primary-foreground'
-                          : 'bg-muted hover:bg-accent'
+                          : 'bg-muted hover:bg-muted/70'
                       }`}
                     >
                       {count}
@@ -315,7 +319,7 @@ export function TypingBattleLobby() {
               <button
                 onClick={handleCreateRoom}
                 disabled={!nickname.trim()}
-                className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 <Users className="w-4 h-4" />
                 部屋を作る
@@ -324,7 +328,7 @@ export function TypingBattleLobby() {
               <button
                 onClick={() => setLobbyMode('join')}
                 disabled={!nickname.trim()}
-                className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 <Users className="w-4 h-4" />
                 部屋に参加
@@ -357,8 +361,10 @@ export function TypingBattleLobby() {
                 <div className="flex items-center justify-between p-4 border-b border-border">
                   <h3 className="text-lg font-semibold">バトルルール</h3>
                   <button
+                    aria-label="閉じる"
+                    title="閉じる"
                     onClick={() => setShowRules(false)}
-                    className="p-1 hover:bg-accent rounded"
+                    className="p-1 hover:bg-muted rounded"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -434,6 +440,9 @@ export function TypingBattleLobby() {
               value={roomCodeInput}
               onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase().slice(0, 6))}
               placeholder="XXXXXX"
+              aria-label="ルームコード（6文字）"
+              autoCapitalize="characters"
+              autoComplete="off"
               className="w-full px-4 py-4 bg-card border border-border rounded-lg text-foreground text-center text-2xl tracking-widest font-mono placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               maxLength={6}
             />
@@ -511,7 +520,7 @@ export function TypingBattleLobby() {
                   </span>
                   <button
                     onClick={handleCopyCode}
-                    className="p-2 hover:bg-accent rounded-lg transition-colors"
+                    className="p-2 hover:bg-muted rounded-lg transition-colors"
                     title="コピー"
                   >
                     {copied ? (
@@ -582,7 +591,7 @@ export function TypingBattleLobby() {
             disabled={players.length < 2}
             className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
               isReady
-                ? 'bg-accent text-accent hover:bg-accent'
+                ? 'bg-muted text-foreground hover:bg-muted/80'
                 : 'bg-ok text-background hover:bg-ok/90'
             }`}
           >
@@ -701,7 +710,7 @@ export function TypingBattleLobby() {
             </button>
             <button
               onClick={handleBack}
-              className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent"
+              className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted"
             >
               ロビーに戻る
             </button>
@@ -718,7 +727,7 @@ export function TypingBattleLobby() {
         <p className="text-destructive">{error || '予期しないエラーが発生しました'}</p>
         <button
           onClick={handleBack}
-          className="px-6 py-2 bg-card border border-border rounded-lg hover:bg-accent"
+          className="px-6 py-2 bg-card border border-border rounded-lg hover:bg-muted"
         >
           戻る
         </button>

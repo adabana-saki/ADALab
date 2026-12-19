@@ -5,9 +5,9 @@ import { BattleConnectionBanner } from '@/components/games/BattleConnectionBanne
 
 export default function MinesweeperBattlePage() {
   return (
-    <div className="min-h-screen  ">
+    <main id="main-content" className="min-h-screen">
       <BattleConnectionBanner />
       <MinesweeperBattleLobby />
-    </div>
+    </main>
   );
 }
