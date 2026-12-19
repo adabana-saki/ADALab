@@ -10,6 +10,9 @@ category: "プログラミング"
 
 # JavaScriptとは？AI時代に学ぶ価値と将来性をレビュー
 
+> 8つの言語をまとめて比べたい人は [AI時代にどのプログラミング言語を学ぶ？8言語の比較](/blog/programming-language-choice-ai-era) をどうぞ。
+
+
 「Webサイトを作りたいけど、何から始めればいいか分からない」
 
 「JavaScriptって名前は聞くけど、Javaとは違うの？」

@@ -35,13 +35,17 @@ const footerLinksData = {
   },
   company: {
     ja: [
-      { name: '作っている人', href: '/company' },
+      { name: 'プロフィール', href: '/company' },
+      { name: '経歴', href: '/career' },
+      { name: '制作事例', href: '/works' },
       { name: 'ブログ', href: '/blog' },
       { name: 'ニュース', href: '/news' },
       { name: '技術スタック', href: '/tech-stack' },
     ],
     en: [
       { name: 'About Me', href: '/company' },
+      { name: 'Career', href: '/career' },
+      { name: 'Case Studies', href: '/works' },
       { name: 'Blog', href: '/blog' },
       { name: 'News', href: '/news' },
       { name: 'Tech Stack', href: '/tech-stack' },
@@ -81,7 +85,7 @@ export function Footer() {
   const content = {
     ja: {
       description:
-        'ご依頼の開発と、作りたいサービスづくり。AI 駆動開発・SNS × AI・3D など、幅広い分野 × AI を追いかける開発ラボです。',
+        'Adabana Saki の個人開発ラボ。自分の困りごとから作り、AI で速く、設計の判断と検証は自分で。',
       products: 'プロダクト',
       company: 'ADA Lab について',
       legal: 'サポート',
@@ -90,7 +94,7 @@ export function Footer() {
     },
     en: {
       description:
-        'Client work and our own services. A development lab exploring many fields × AI: AI-driven development, social media × AI, 3D and more.',
+        'The personal development lab of Adabana Saki. Built from real problems — fast with AI, with design decisions and verification done by me.',
       products: 'Products',
       company: 'About',
       legal: 'Support',

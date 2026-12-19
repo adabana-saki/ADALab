@@ -10,6 +10,9 @@ category: "プログラミング"
 
 # TypeScriptとは？AI時代に学ぶ価値と将来性をレビュー
 
+> 8つの言語をまとめて比べたい人は [AI時代にどのプログラミング言語を学ぶ？8言語の比較](/blog/programming-language-choice-ai-era) をどうぞ。
+
+
 「JavaScriptを学んだけど、TypeScriptって何が違うの？」
 
 「型って言われても、初心者の自分には難しそう」

@@ -10,6 +10,9 @@ category: "プログラミング"
 
 # Rubyとは？AI時代に学ぶ価値と将来性をレビュー
 
+> 8つの言語をまとめて比べたい人は [AI時代にどのプログラミング言語を学ぶ？8言語の比較](/blog/programming-language-choice-ai-era) をどうぞ。
+
+
 「Rubyって日本人が作った言語なんでしょ？」
 
 「Ruby on Railsで有名だけど、今でも使われているの？」

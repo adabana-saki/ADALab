@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { GamePageHeader } from '@/components/games/GamePageHeader';
 
 export const metadata: Metadata = {
-  title: 'マインスイーパー',
+  title: 'マインスイーパー オンライン対戦｜無料・登録なしでブラウザで遊べる',
   description:
     'クラシックなマインスイーパーゲーム。地雷を避けてすべてのセルを開けよう！初級・中級・上級の3つの難易度でプレイ可能。',
   keywords: ['マインスイーパー', 'Minesweeper', 'ブラウザゲーム', '無料', 'パズル', 'ADA Lab'],
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.url}/games/minesweeper`,
   },
   openGraph: {
-    title: 'マインスイーパー | ADA Lab Games',
+    title: 'マインスイーパー オンライン対戦 | ADA Lab Games',
     description: 'クラシックなマインスイーパーゲーム。地雷を避けてすべてのセルを開けよう！',
     url: `${SITE_CONFIG.url}/games/minesweeper`,
     images: ['/images/games/minesweeper-thumbnail.png'],
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'マインスイーパー | ADA Lab Games',
+    title: 'マインスイーパー オンライン対戦 | ADA Lab Games',
     description: 'クラシックなマインスイーパーゲーム',
     images: ['/images/games/minesweeper-thumbnail.png'],
   },

@@ -1,4 +1,3 @@
-import Script from 'next/script';
 
 export function StructuredData() {
   const combinedSchema = {
@@ -6,36 +5,49 @@ export function StructuredData() {
     '@graph': [
       {
         '@type': 'Organization',
+        '@id': 'https://adalabtech.com/#org',
         name: 'ADA Lab',
+        alternateName: ['アダラボ', 'ADA Lab（アダラボ）', 'adalab', 'あだらぼ'],
         description:
-          'ADA Labは、自分が困ったものを自分のために作っている開発ラボです。集中管理アプリ「adalab focus」や連携拡張「adalab shield」など、実際に使うツールを公開しています。',
+          'ADA Lab（アダラボ）は Adabana Saki の個人開発ラボです。学習集中アプリ adalab focus、匿名通話ナナシノコエ、AI 要約拡張 Sumio、オンライン対戦できるブラウザゲームなどを公開しています。',
         url: 'https://adalabtech.com',
-        logo: 'https://adalabtech.com/logo.png',
+        logo: 'https://adalabtech.com/images/adalab-icon.png',
         foundingDate: '2025',
+        founder: { '@id': 'https://adalabtech.com/#person' },
         sameAs: [
           'https://github.com/adabana-saki',
-          'https://x.com/adasaki_159tech',
+          'https://x.com/ADA_Lab_tech',
+          'https://qiita.com/adabana-saki',
           'https://discord.gg/7Egm8uJPDs',
         ],
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'Customer Service',
           email: 'info.adalabtech@gmail.com',
-          availableLanguage: ['Japanese', 'English'],
+          availableLanguage: ['Japanese', 'English', 'Chinese'],
         },
       },
       {
+        '@type': 'Person',
+        '@id': 'https://adalabtech.com/#person',
+        name: 'Adabana Saki',
+        alternateName: 'ADA',
+        url: 'https://adalabtech.com/company',
+        jobTitle: 'ソフトウェア開発者',
+        worksFor: { '@id': 'https://adalabtech.com/#org' },
+        knowsLanguage: ['ja', 'en', 'zh'],
+        knowsAbout: ['TypeScript', 'Python', 'Cloudflare Workers', 'Durable Objects', 'OAuth 2.0', 'SaaS 連携', '生成 AI'],
+        sameAs: ['https://github.com/adabana-saki', 'https://x.com/adasaki_159tech', 'https://qiita.com/adabana-saki'],
+      },
+      {
         '@type': 'WebSite',
+        '@id': 'https://adalabtech.com/#website',
         name: 'ADA Lab',
-        alternateName: 'ADA Lab - 開発ラボ',
+        alternateName: ['アダラボ', 'ADA Lab（アダラボ）'],
         url: 'https://adalabtech.com',
-        description:
-          '自分が困ったものを自分のために作っている開発ラボ ADA Lab。集中管理アプリ「adalab focus」を中心にツールを公開しています。',
+        description: 'ADA Lab（アダラボ）— Adabana Saki が AI と一緒に作る個人開発ラボ。',
         inLanguage: 'ja-JP',
-        publisher: {
-          '@type': 'Organization',
-          name: 'ADA Lab',
-        },
+        publisher: { '@id': 'https://adalabtech.com/#org' },
       },
       {
         '@type': 'SoftwareApplication',
@@ -59,10 +71,7 @@ export function StructuredData() {
           'Google ログイン',
         ],
         url: 'https://study.adalabtech.com',
-        author: {
-          '@type': 'Organization',
-          name: 'ADA Lab',
-        },
+        author: { '@id': 'https://adalabtech.com/#person' },
       },
       {
         '@type': 'SoftwareApplication',
@@ -86,10 +95,7 @@ export function StructuredData() {
           'ブロック統計',
         ],
         url: 'https://adalabtech.com/products/adalab-shield',
-        author: {
-          '@type': 'Organization',
-          name: 'ADA Lab',
-        },
+        author: { '@id': 'https://adalabtech.com/#person' },
       },
       {
         '@type': 'SoftwareApplication',
@@ -108,57 +114,17 @@ export function StructuredData() {
         featureList: ['端末内AIで要約', 'ページへの質問', '判例・法律モード', 'クイズ・Ankiカード'],
         url: 'https://adalabtech.com/products/sumio',
         sameAs: 'https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc',
-        author: {
-          '@type': 'Organization',
-          name: 'ADA Lab',
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: 'https://adalabtech.com',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Products',
-            item: 'https://adalabtech.com/products',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Blog',
-            item: 'https://adalabtech.com/blog',
-          },
-          {
-            '@type': 'ListItem',
-            position: 4,
-            name: 'About',
-            item: 'https://adalabtech.com/company',
-          },
-          {
-            '@type': 'ListItem',
-            position: 5,
-            name: 'Contact',
-            item: 'https://adalabtech.com/#contact',
-          },
-        ],
+        author: { '@id': 'https://adalabtech.com/#person' },
       },
     ],
   };
 
+  // next/script ではなく素の <script> にして、静的 HTML に含める（クローラーが JS 実行なしで読める）
   return (
-    <Script
+    <script
       id="structured-data"
       type="application/ld+json"
-      strategy="afterInteractive"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(combinedSchema),
-      }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(combinedSchema) }}
     />
   );
 }

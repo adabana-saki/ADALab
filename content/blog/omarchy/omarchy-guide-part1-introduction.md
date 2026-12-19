@@ -1,12 +1,15 @@
 ---
-title: "Omarchyとは？特徴とインストール方法 - 入門ガイド Part 1"
+title: "Omarchy（オマーキー）とは？DHH製Linuxの特徴とインストール方法【入門 Part 1】"
 date: "2025-11-29"
-description: "DHHが作ったLinux環境「Omarchy」とは何か、Ubuntuなどとの違い、インストール手順と最初にやる設定を初心者向けに解説します。"
+description: "Omarchy（オマーキー）はRuby on Railsの作者DHHが作ったArch Linuxベースの開発環境。読み方・特徴・インストール手順・最初の設定を初心者向けに解説します。"
 tags: ["Omarchy", "Linux", "開発環境", "初心者向け", "Hyprland"]
 author: "Adabana Saki"
 ---
 
 # Omarchy入門ガイド Part 1 - 美しいLinux開発環境を始めよう
+
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
 
 「Linuxは難しそう」「設定が面倒」と思っていませんか？
 
@@ -17,6 +20,8 @@ author: "Adabana Saki"
 ## Omarchyとは？
 
 Omarchyは、**Arch Linux**と**Hyprland**タイルウィンドウマネージャーをベースにした、開発者向けのLinuxディストリビューションです。
+
+読み方は「**オマーキー**」。日本語の「おまかせ（Omakase）」と「Arch」を合わせた名前で、「設定はおまかせで、すぐ使えるArch Linux」という意味が込められています。Ubuntuなど他のディストリビューションとの違いは[Omarchy vs Ubuntu・Fedora・Arch Linux比較](/blog/omarchy-vs-linux-distros)で詳しくまとめています。
 
 ```
 Omarchy = Arch Linux + Hyprland + 厳選されたツール + 美しいテーマ

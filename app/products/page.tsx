@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { labNotes } from '@/lib/lab-notes';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { ArrowUpRight } from 'lucide-react';
@@ -15,7 +16,7 @@ export default function ProductsPage() {
 
   const content = {
     ja: {
-      subtitle: 'ADA Lab が自分たちで開発・公開しているサービスです。今すぐ使えるものと、開発中のものを正直に分けています。',
+      subtitle: 'ADA Lab（Adabana Saki）が個人で開発・公開しているサービスです。今すぐ使えるものと、開発中のものを正直に分けています。',
       live: '公開中',
       beta: 'GitHub で公開中（v0.3）',
       review: 'ストア審査中',
@@ -105,12 +106,45 @@ export default function ProductsPage() {
           meta={[
             { value: products.length, label: language === 'ja' ? 'Total' : 'Total' },
             { value: products.filter((p) => productStatus[p.slug] === 'live').length, label: 'Live' },
-            { value: products.filter((p) => productStatus[p.slug] !== 'live').length, label: 'Coming' },
+            { value: products.filter((p) => productStatus[p.slug] === 'beta').length, label: 'Beta' },
+            { value: products.filter((p) => productStatus[p.slug] === 'dev' || productStatus[p.slug] === 'review').length, label: 'Coming' },
           ]}
         />
         <div className="container mx-auto px-4">
           <Group title={t.liveHead} items={live} start={1} />
           <Group title={t.devHead} items={dev} start={live.length + 1} />
+
+          {/* 試作・研究（製品ページを作っていないもの） */}
+          <section aria-labelledby="lab-notes" className="mt-20 pb-24">
+            <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-3">
+              <h2 id="lab-notes" className="text-xl font-semibold">{language === 'ja' ? '試作・研究' : 'Prototypes & research'}</h2>
+              <p className="font-mono text-[12px] text-muted-foreground">
+                {language === 'ja' ? '公開していない試作も、状態を正直に書いています' : 'Unreleased experiments, with honest status'}
+              </p>
+            </div>
+            <ul>
+              {labNotes.map((n) => {
+                const label = { dev: language === 'ja' ? '開発中' : 'In dev', proto: language === 'ja' ? '試作' : 'Prototype', school: language === 'ja' ? '大学' : 'University' }[n.status];
+                const body = (
+                  <>
+                    <span className="font-mono text-[12px] text-muted-foreground md:col-span-2">{n.year} · <span className={n.status === 'dev' ? 'text-accent' : ''}>{label}</span></span>
+                    <span className="font-semibold md:col-span-3">{n.name}{n.href ? ' ↗' : ''}</span>
+                    <span className="text-[15px] leading-relaxed text-muted-foreground md:col-span-5">{language === 'ja' ? n.ja : n.en}</span>
+                    <span className="font-mono text-[12px] text-muted-foreground md:col-span-2 md:text-right">{n.stack}</span>
+                  </>
+                );
+                return (
+                  <li key={n.name} className="border-b border-border">
+                    {n.href ? (
+                      <a href={n.href} target="_blank" rel="noopener noreferrer" className="grid gap-1 py-4 hover:bg-surface-2/40 md:grid-cols-12 md:items-baseline md:gap-6">{body}</a>
+                    ) : (
+                      <div className="grid gap-1 py-4 md:grid-cols-12 md:items-baseline md:gap-6">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         </div>
       </main>
       <Footer />

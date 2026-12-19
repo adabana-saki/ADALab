@@ -4,7 +4,7 @@ import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import { WifiOff, SlidersHorizontal, Hand, MessageSquare } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { QiitaFeed } from '../QiitaFeed';
+import { productStatus } from '@/lib/products';
 
 // 作るときに決めているルール（一人称・言い切り）
 const rulesData = {
@@ -22,14 +22,14 @@ const rulesData = {
     {
       icon: Hand,
       title: '使うものを作る。',
-      description: '「誰かが使うかも」では作らない。自分たちが毎日開くものだけを形にします。',
+      description: '「誰かが使うかも」では作らない。自分が毎日開くものだけを形にします。',
     },
   ],
   en: [
     {
       icon: WifiOff,
       title: 'Runs on your device.',
-      description: 'No connection, no server? It keeps working. We choose designs that run entirely on your device.',
+      description: 'No connection, no server? It keeps working. I choose designs that run entirely on your device.',
     },
     {
       icon: SlidersHorizontal,
@@ -38,18 +38,18 @@ const rulesData = {
     },
     {
       icon: Hand,
-      title: 'Build what we use.',
-      description: 'Never "someone might use it." We only ship what we open every day ourselves.',
+      title: 'Build what I use.',
+      description: 'Never "someone might use it." I only ship what I open every day myself.',
     },
   ],
 };
 
 // サイトに嘘の数字を置かないため、実際に稼働している事実だけを表示
+// 公開中の数は /products の Live と同じ数え方（lib/products.ts の productStatus から数える）
 const stats = [
-  // 公開中（/products の Live と同じ数え方）: adalab focus / Sumio / QRaft / PuzzMe / BoolShoot
-  { value: 5, suffix: '', label: 'Live' },
+  { value: Object.values(productStatus).filter((s) => s === 'live').length, suffix: '', label: 'Live' },
   { value: 2025, suffix: '', label: 'Since' },
-  { value: 9, suffix: '', label: 'Products' },
+  { value: Object.keys(productStatus).length, suffix: '', label: 'Products' },
 ];
 
 export function About() {
@@ -60,16 +60,16 @@ export function About() {
     ja: {
       description: '困りごとから作る。AI で速く、仕上げは丁寧に。',
       missionLabel: 'なぜ作っているか',
-      mission: 'はじまりは、勉強と作業のあいだでタイマー・TODO・学習記録の3つのアプリを行き来する面倒さでした。それを1つにまとめた「adalab focus」から ADA Lab は始まり、いまはご依頼の開発や、AI × いろいろな分野の研究にも広がっています。',
+      mission: 'はじまりは、勉強と作業のあいだでタイマー・TODO・学習記録の3つのアプリを行き来する面倒さでした。それを1つにまとめた「adalab focus」から ADA Lab は始まり、いまは匿名通話のナナシノコエや AI 要約拡張の Sumio など、毎日使うものを AI と一緒に作っています。',
       philosophy: '声は、そのまま次の改善に。',
       philosophyDesc: 'Discord や X でもらった意見の多くは、そのまま製品に入っています。',
     },
     en: {
-      description: 'We start from real problems. Fast with AI, finished with care.',
+      description: 'I start from real problems. Fast with AI, finished with care.',
       missionLabel: 'Why I build this',
-      mission: 'It started with the hassle of juggling three apps — a timer, a to-do list and a study log — between studying and work. Merging them into one became adalab focus, and ADA Lab grew from there into client work and research on many fields × AI.',
+      mission: 'It started with the hassle of juggling three apps — a timer, a to-do list and a study log — between studying and work. Merging them into one became adalab focus, and ADA Lab grew from there into Nanashinokoe, the Sumio AI summary extension and more — built every day with AI.',
       philosophy: 'Your feedback ships.',
-      philosophyDesc: 'Much of what people tell us on Discord or X goes straight into the products.',
+      philosophyDesc: 'Much of what people tell me on Discord or X goes straight into the products.',
     },
   };
 
@@ -151,18 +151,6 @@ export function About() {
           </motion.p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 md:gap-6">
-          {/* 技術ブログ（Qiita） */}
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.2, delay: 0.8 }}
-            className="col-span-1 md:col-span-6 lg:col-span-12"
-          >
-            <QiitaFeed />
-          </motion.div>
-        </div>
       </div>
     </section>
   );

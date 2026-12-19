@@ -9,6 +9,9 @@ draft: false
 
 # fzf活用テクニック集 - ファイル検索を劇的に効率化
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 **fzf**（fuzzy finder）は、ターミナルでの検索を**劇的に効率化**するツールです。
 
 「ファイル名をうろ覚えでも見つけられる」「コマンド履歴から一瞬で過去のコマンドを呼び出せる」など、一度使うと手放せなくなります。

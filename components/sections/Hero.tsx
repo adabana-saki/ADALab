@@ -41,7 +41,7 @@ export function Hero() {
                 </>
               ) : (
                 <>
-                  Building what we want —
+                  Building what I want —
                   <span className="block text-muted-foreground">with AI, and with care.</span>
                 </>
               )}
@@ -51,18 +51,17 @@ export function Hero() {
           <div className="lg:pb-1.5">
             <p className="text-base leading-[1.85] text-muted-foreground">
               {ja
-                ? 'ご依頼の開発も、自分たちのサービスも。AI 駆動開発、AI × SNS 戦略、3D モデリングまで。いろいろな分野 × AI を追いかける開発ラボです。'
-                : 'ADA Lab builds services for clients and the services we want to make ourselves. We explore many fields × AI: AI-driven development, AI-run social media strategy, 3D modeling and more.'}
+                ? 'Adabana Saki の個人開発ラボです。自分の困りごとから、集中アプリ・匿名通話・AI 要約拡張・オンライン対戦ゲームを作って公開しています。AI で速く作り、設計の判断と検証は自分で。'
+                : 'The personal development lab of Adabana Saki. From my own problems I build and ship a focus app, anonymous voice chat, an AI summary extension and online multiplayer games — fast with AI, with the design decisions and verification done by me.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={() => scrollToSection('projects')} className="btn btn-primary">
-                {ja ? 'つくったものを見る' : 'See our work'}
+                {ja ? 'つくったものを見る' : 'See my work'}
                 <ArrowRight size={18} strokeWidth={1.6} />
               </button>
-              <button type="button" onClick={() => scrollToSection('contact')} className="btn">
-                {ja ? '開発を相談する' : 'Talk to us'}
-                <span className="kbd hidden sm:inline-grid" aria-hidden="true">C</span>
-              </button>
+              <Link href="/works" className="btn">
+                {ja ? '制作事例を読む' : 'Read case studies'}
+              </Link>
             </div>
           </div>
         </div>

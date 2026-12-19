@@ -5,7 +5,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { GamePageHeader } from '@/components/games/GamePageHeader';
 
 export const metadata: Metadata = {
-  title: '2048',
+  title: '2048 オンライン対戦｜無料・登録なしでブラウザで遊べる',
   description:
     'ブラウザで遊べる2048パズルゲーム。数字タイルをスライドして合体させ、2048を目指そう！アンドゥ機能付き。',
   keywords: ['2048', 'パズル', 'ブラウザゲーム', '無料', '数字パズル', 'ADA Lab'],
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.url}/games/2048`,
   },
   openGraph: {
-    title: '2048 | ADA Lab Games',
+    title: '2048 オンライン対戦 | ADA Lab Games',
     description: 'ブラウザで遊べる2048パズルゲーム。タイルを合体させて2048を目指そう！',
     url: `${SITE_CONFIG.url}/games/2048`,
     images: ['/images/games/2048-thumbnail.png'],
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '2048 | ADA Lab Games',
+    title: '2048 オンライン対戦 | ADA Lab Games',
     description: 'ブラウザで遊べる2048パズルゲーム',
     images: ['/images/games/2048-thumbnail.png'],
   },

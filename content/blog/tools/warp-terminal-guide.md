@@ -1,13 +1,16 @@
 ---
-title: "【2025年版】Warp完全ガイド - AIが変える次世代ターミナルの使い方"
+title: "【2026年版】Warpターミナルの使い方｜AI機能・ブロック・Warp Driveまで解説"
 date: "2025-12-30T15:00:00"
-description: "Warpターミナルの導入から実践的な使い方まで徹底解説。AI補完、ブロック機能、Warp Drive、ワークフローなど、エンジニアの生産性を劇的に向上させる機能を紹介します。"
+description: "Warpターミナルとは何か、インストールから使い方までを解説。AI機能（Warp AI）、ブロック、Warp Drive、ワークフローなど普通のターミナルとの違いがわかります。"
 tags: ["Warp", "ターミナル", "AI", "開発環境", "CLI", "生産性向上"]
 author: "Adabana Saki"
 draft: false
 ---
 
 # Warp完全ガイド - AIが変える次世代ターミナルの使い方
+
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
 
 **Warp**は、従来のターミナルの概念を覆す**次世代ターミナルエミュレーター**です。
 
