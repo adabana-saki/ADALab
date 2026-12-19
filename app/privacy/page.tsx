@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
   const content = {
     ja: {
       title: 'プライバシーポリシー',
-      lastUpdated: '最終更新日: 2026年12月11日',
+      lastUpdated: '最終更新日: 2026年12月19日',
       sections: [
         {
           title: '収集する情報',
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: '各サービスでのデータ',
-          content: '• Rem bot: Discordサーバー内のコマンド使用履歴を一時保存（サーバー退出時に削除）\n• ブラウザ拡張機能: すべてのデータはローカル保存、外部送信なし（Sumio で自分のAPIキーを設定した場合を除く。下記「Sumio プライバシーポリシー」参照）\n• モバイルアプリ（Navi）: 下記「Navi プライバシーポリシー」をご参照ください',
+          content: '• Rem bot: Discordサーバー内のコマンド使用履歴を一時保存（サーバー退出時に削除）\n• ブラウザ拡張機能: 下記「adalab shield」「Sumio」それぞれのプライバシーポリシーをご参照ください\n• モバイルアプリ（Navi）: 下記「Navi プライバシーポリシー」をご参照ください',
         },
         {
           title: '第三者への提供',
@@ -34,6 +34,25 @@ export default function PrivacyPolicyPage() {
         {
           title: 'お問い合わせ',
           content: 'プライバシーに関するご質問は info.adalabtech@gmail.com までお気軽にどうぞ。',
+        },
+      ],
+      shieldTitle: "adalab shield プライバシーポリシー",
+      shieldSections: [
+        {
+          title: "基本方針",
+          content: "adalab shield は、ショート動画・SNS・気が散るサイトをブロックする ADA Lab のブラウザ拡張機能です。\n\n• 初期設定では、ADA Lab や第三者のサーバーへの通信を一切しません\n• 解析・広告・トラッキング・クラッシュレポートはありません\n• 閲覧履歴や開いたページの URL は記録も送信もしません（ブロックするかどうかはブラウザの中だけで判定します）",
+        },
+        {
+          title: "端末に保存されるもの",
+          content: "設定、ブロック回数、サイトごとの利用時間（初期設定で90日分）、タイマーの状態、ロック用 PIN のハッシュ（PIN そのものは保存しません）を、ブラウザ内（storage.local）にだけ保存します。「クラウドに保存」を押したときだけ、設定のコピーがブラウザの同期ストレージ（storage.sync）に書かれます。アンインストールするとすべて削除されます。",
+        },
+        {
+          title: "adalab study との連携（任意）",
+          content: "• study.adalabtech.com のページを開いているときは、ブラウザの中でそのページとタイマーの状態・作業名・ブロック回数をやり取りします（サーバーには送りません）。オプションで無効にできます。\n• 接続コードでアカウントにつないだ場合だけ、study.adalabtech.com のサーバーからタイマーの状態を読み、日ごとのブロック回数（数だけ）を送ります。URL・ページ名・追加したドメイン・閲覧履歴は送りません。\n• 拡張機能の「連携を解除」、または adalab study の「連携デバイス」からいつでも解除できます。",
+        },
+        {
+          title: "権限の利用目的",
+          content: "• サイトへのアクセス: ショート動画や指定したサイトを見つけてブロック画面を出すため、adalab study と連携するため\n• declarativeNetRequest: ページを読み込む前にブロックするため\n• storage: 設定と記録をローカルに保存するため\n• alarms: タイマー・時間制限・スケジュールのため\n• notifications: タイマー終了や制限到達を知らせるため",
         },
       ],
       sumioTitle: 'Sumio プライバシーポリシー',
@@ -93,7 +112,7 @@ export default function PrivacyPolicyPage() {
     },
     en: {
       title: 'Privacy Policy',
-      lastUpdated: 'Last Updated: December 11, 2026',
+      lastUpdated: 'Last Updated: December 19, 2026',
       sections: [
         {
           title: 'Information We Collect',
@@ -105,7 +124,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'Data in Our Services',
-          content: '• Rem bot: Temporarily stores command usage history within Discord servers (deleted when bot leaves)\n• Browser extensions: All data stored locally, nothing sent externally (except when you add your own API key in Sumio; see "Sumio Privacy Policy" below)\n• Mobile apps (Navi): See "Navi Privacy Policy" section below',
+          content: '• Rem bot: Temporarily stores command usage history within Discord servers (deleted when bot leaves)\n• Browser extensions: See the "adalab shield" and "Sumio" privacy policies below\n• Mobile apps (Navi): See "Navi Privacy Policy" section below',
         },
         {
           title: 'Third-Party Sharing',
@@ -114,6 +133,25 @@ export default function PrivacyPolicyPage() {
         {
           title: 'Contact',
           content: 'Privacy questions? Email us at info.adalabtech@gmail.com.',
+        },
+      ],
+      shieldTitle: "adalab shield Privacy Policy",
+      shieldSections: [
+        {
+          title: "Core Principles",
+          content: "adalab shield is an ADA Lab browser extension that blocks short-form videos, social media and other distracting sites.\n\n• By default it makes no network requests to ADA Lab or any third party\n• No analytics, ads, tracking or crash reports\n• Visited URLs and browsing history are never recorded or sent (blocking decisions are made inside your browser)",
+        },
+        {
+          title: "Stored on Your Device",
+          content: "Settings, block counts, per-site usage time (90 days by default), timer state and a hash of your lock PIN (never the PIN itself) are kept only in your browser (storage.local). A copy of your settings is written to your browser's sync storage (storage.sync) only when you press \"Save to cloud\". Uninstalling removes everything.",
+        },
+        {
+          title: "adalab study Integration (optional)",
+          content: "• While study.adalabtech.com is open, the extension exchanges timer state, the task title and block counts with that page inside your browser (no server involved). You can turn this off in Options.\n• Only if you connect your account with a pairing code, it reads your timer state from the study.adalabtech.com server and sends daily block counts (numbers only). URLs, page titles, added domains and browsing history are never sent.\n• Disconnect at any time in the extension or under \"Linked devices\" in adalab study.",
+        },
+        {
+          title: "Permissions",
+          content: "• Site access: detect short-video pages and the sites you add, show the block screen, and link with adalab study\n• declarativeNetRequest: block sites before the page loads\n• storage: keep settings and records locally\n• alarms: timers, time limits and schedules\n• notifications: tell you when a timer ends or a limit is reached",
         },
       ],
       sumioTitle: 'Sumio Privacy Policy',
@@ -196,6 +234,25 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
           ))}
+        </div>
+
+        {/* adalab shield Privacy Policy */}
+        <div id="shield" className="mt-16">
+          <h2 className="text-2xl font-semibold mb-6">
+            {t.shieldTitle}
+          </h2>
+          <div className="space-y-10">
+            {t.shieldSections.map((section, index) => (
+              <section key={index} className="border-t border-border pt-6">
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-4">
+                  {section.title}
+                </h3>
+                <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
+                  {section.content}
+                </p>
+              </section>
+            ))}
+          </div>
         </div>
 
         {/* Sumio Privacy Policy */}
