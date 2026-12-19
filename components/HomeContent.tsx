@@ -13,8 +13,6 @@ import { About } from '@/components/sections/About';
 import { GamesHighlight } from '@/components/sections/GamesHighlight';
 import { ProductIndex } from '@/components/sections/ProductIndex';
 import { WorksHighlight } from '@/components/sections/WorksHighlight';
-import { News } from '@/components/sections/News';
-import { FAQ } from '@/components/sections/FAQ';
 const Contact = dynamic(
   () => import('@/components/sections/Contact').then(mod => ({ default: mod.Contact })),
   { ssr: false }
@@ -87,11 +85,15 @@ export function HomeContent({ latestPosts }: HomeContentProps) {
           break;
         case 'n':
           e.preventDefault();
-          scrollToSection('news');
+          window.location.href = '/news';
           break;
         case 'f':
           e.preventDefault();
-          scrollToSection('faq');
+          window.location.href = '/faq';
+          break;
+        case 'w':
+          e.preventDefault();
+          scrollToSection('works');
           break;
         case 'c':
           e.preventDefault();
@@ -132,8 +134,6 @@ export function HomeContent({ latestPosts }: HomeContentProps) {
         <GamesHighlight />
         <About />
         <LatestBlog posts={latestPosts} />
-        <News />
-        <FAQ />
         <Contact />
       </main>
       <Footer />

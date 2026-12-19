@@ -105,22 +105,29 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             ))}
           </dl>
 
-          {/* 実際の画面 */}
-          <div className={`mb-10 grid gap-4 ${work.shots.length > 1 ? 'md:grid-cols-3' : ''}`}>
-            {work.shots.map((shot) => (
-              <figure key={shot.src} className={work.shots.length === 1 ? 'max-w-3xl' : ''}>
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  className="w-full rounded-md border border-border"
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  priority
-                />
-                <figcaption className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{shot.caption}</figcaption>
-              </figure>
-            ))}
+          {/* 実際の画面。縦長は3列、横長は残りの幅を使う（12列の格子） */}
+          <div className="mb-10 grid gap-4 md:grid-cols-12">
+            {(() => {
+              const portrait = work.shots.filter((x) => x.height > x.width).length;
+              const landscape = work.shots.length - portrait;
+              const rest = 12 - portrait * 3;
+              const landSpan = landscape === 1 ? Math.min(9, Math.max(6, rest)) : 6;
+              const span: Record<number, string> = { 3: 'md:col-span-3', 6: 'md:col-span-6', 9: 'md:col-span-9', 12: 'md:col-span-12' };
+              return work.shots.map((shot) => (
+                <figure key={shot.src} className={shot.height > shot.width ? 'md:col-span-3' : span[landSpan] ?? 'md:col-span-6'}>
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={shot.width}
+                    height={shot.height}
+                    className="w-full rounded-md border border-border"
+                    sizes="(min-width: 768px) 60vw, 100vw"
+                    priority
+                  />
+                  <figcaption className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{shot.caption}</figcaption>
+                </figure>
+              ));
+            })()}
           </div>
 
           <div className="border-b border-border">
