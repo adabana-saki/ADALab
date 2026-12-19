@@ -1360,7 +1360,8 @@ export function TetrisGame() {
   const drawTitle = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (gameState.current.field.length > 0) {
+    // カウントダウン中・プレイ中は盤面側の描画に任せる（タイトルで 3・2・1 を上書きしない）
+    if (gameState.current.field.length > 0 || countdown !== null) {
       draw();
       return;
     }
@@ -1378,7 +1379,7 @@ export function TetrisGame() {
       if (!isTouch) ctx.fillText('SPACE キーでもスタートできます', BOARD_W / 2, BOARD_H / 2 + 10);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, isTouch, draw]);
+  }, [theme, isTouch, draw, countdown]);
   useEffect(() => {
     drawTitle();
   }, [drawTitle]);
