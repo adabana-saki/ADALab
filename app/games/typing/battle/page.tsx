@@ -5,9 +5,9 @@ import { BattleConnectionBanner } from '@/components/games/BattleConnectionBanne
 
 export default function TypingBattlePage() {
   return (
-    <div className="min-h-screen  ">
+    <main id="main-content" className="min-h-screen">
       <BattleConnectionBanner />
       <TypingBattleLobby />
-    </div>
+    </main>
   );
 }

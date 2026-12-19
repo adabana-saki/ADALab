@@ -293,7 +293,7 @@ export function MinesweeperBattle({
             <button onClick={onRematch} className="w-full px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90">
               再戦する
             </button>
-            <button onClick={onLeave} className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent">
+            <button onClick={onLeave} className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted">
               ロビーに戻る
             </button>
           </div>
