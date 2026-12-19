@@ -17,6 +17,9 @@ import { getSoundEngine } from '@/lib/sound-engine';
 import { matchPartialRomaji, getFirstRomajiPattern } from '@/lib/romaji-converter';
 import { evaluateTypingInput, isJapaneseTarget, normalizeTypingInput } from '@/lib/typing-engine';
 
+/** リアルタイム WPM の計算に使う最小経過秒数 */
+const LIVE_WPM_MIN_SECONDS = 3;
+
 // 新しいゲームモード
 export type GameMode = 'time' | 'sudden_death' | 'word_count';
 
@@ -465,7 +468,9 @@ export function useTypingGame(options: UseTypingGameOptions) {
 
   // リアルタイム統計
   const liveStats = (): TypingStats => {
-    const elapsed = elapsedTime;
+    // 打ち始め直後は経過時間がほぼ 0 で WPM が数千に跳ねるため、表示用は最低 3 秒として計算する
+    // （結果画面・ランキングの WPM は calculateStats の実時間のまま）
+    const elapsed = elapsedTime > 0 ? Math.max(elapsedTime, LIVE_WPM_MIN_SECONDS) : 0;
     const minutes = elapsed / 60;
     const { correctChars, totalChars, correctItems, mistakes, items, currentItemIndex } = gameState;
 
