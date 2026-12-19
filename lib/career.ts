@@ -80,7 +80,7 @@ export const commits: CareerCommit[] = [
     lane: 2,
     title: '大学を卒業',
     summary: '台湾の大学を卒業。情報・EC とマーケティング・外国語の3つを軸に学んだ。',
-    tags: ['語学'],
+    tags: ['語学', 'Python', 'C#', 'AI'],
   },
   {
     date: '2024-12',
@@ -123,9 +123,13 @@ export const commits: CareerCommit[] = [
     lane: 2,
     title: '台湾の大学に入学',
     summary: '授業は英語と中国語。情報・EC とマーケティング・外国語の3つを軸に学ぶ。',
-    details: ['中国語は日常会話、英語は技術文書の読み書きができる程度'],
-    added: ['英語', '中国語'],
-    tags: ['語学'],
+    details: [
+      '情報の授業で Python・Java・C# を学び、AI の基礎も学んだ',
+      'EC とマーケティングの授業で、ネットでのものの売り方を学んだ',
+      '中国語は日常会話、英語は技術文書の読み書きができる程度',
+    ],
+    added: ['Python', 'Java', 'C#', 'AI の基礎', '英語', '中国語'],
+    tags: ['語学', 'Python', 'C#', 'AI'],
     figure: 'campus',
   },
 ];
@@ -135,13 +139,14 @@ export type Use = true | 'light' | false;
 export const skillContexts = ['大学', 'インターン', '業務', '個人開発'] as const;
 export const skillMatrix: { skill: string; use: [Use, Use, Use, Use] }[] = [
   { skill: 'TypeScript', use: [false, 'light', true, true] },
-  { skill: 'Python', use: ['light', true, true, 'light'] },
+  { skill: 'Python', use: [true, true, true, 'light'] },
+  { skill: 'Java', use: [true, false, false, false] },
   { skill: 'Go', use: [false, false, true, false] },
-  { skill: 'C# / Unity', use: [false, true, false, false] },
+  { skill: 'C# / Unity', use: [true, true, false, false] },
   { skill: '認証（OAuth・AWS IAM）', use: [false, false, true, true] },
   { skill: '外部 API 連携', use: [false, 'light', true, true] },
   { skill: 'テスト（単体・E2E）', use: [false, false, true, true] },
-  { skill: '生成 AI の活用', use: [false, true, true, true] },
+  { skill: 'AI（基礎・生成 AI の活用）', use: [true, true, true, true] },
   { skill: 'Cloudflare', use: [false, false, false, true] },
   { skill: 'ドキュメント・技術記事', use: [false, false, true, true] },
   { skill: '英語・中国語', use: [true, false, false, false] },

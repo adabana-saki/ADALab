@@ -28,7 +28,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: '経歴',
-          content: '• 2021〜2025年 台湾の大学。情報・EC とマーケティング・外国語の3つを軸に、英語と中国語の授業で学ぶ\n• 2024年 インターン2社：AI 活用のスタートアップで生成 AI サービスのデモ作成、ゲーム開発会社でクイズゲームの機能開発\n• 2024年12月〜2026年2月 SaaS 企業：SaaS 管理サービスで、外部 SaaS との連携、アカウントの自動作成・削除、認証、テスト、業務の自動化を担当\n• 2025年〜 ADA Lab として個人開発。6つのプロダクトを公開中\n\nくわしくは「経歴」のページに、図つきでまとめています。',
+          content: '• 2021〜2025年 台湾の大学。情報（Python・Java・C#・AI）・EC とマーケティング・外国語の3つを軸に、英語と中国語の授業で学ぶ\n• 2024年 インターン2社：AI 活用のスタートアップで生成 AI サービスのデモ作成、ゲーム開発会社でクイズゲームの機能開発\n• 2024年12月〜2026年2月 SaaS 企業：SaaS 管理サービスで、外部 SaaS との連携、アカウントの自動作成・削除、認証、テスト、業務の自動化を担当\n• 2025年〜 ADA Lab として個人開発。6つのプロダクトを公開中\n\nくわしくは「経歴」のページに、図つきでまとめています。',
         },
         {
           title: '得意なこと',
@@ -65,7 +65,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'Background',
-          content: '• 2021–2025: university in Taiwan — information, e-commerce and marketing, and foreign languages, taught in English and Chinese\n• 2024: two internships — generative AI demos at an AI startup, a quiz feature for a game studio\n• Dec 2024 – Feb 2026: SaaS company — external SaaS integrations, automated account provisioning and deprovisioning, authentication, testing and workflow automation for a SaaS management service\n• 2025 –: building as ADA Lab, six products live\n\nThe Career page has the full timeline with diagrams.',
+          content: '• 2021–2025: university in Taiwan — information (Python, Java, C#, AI), e-commerce and marketing, and foreign languages, taught in English and Chinese\n• 2024: two internships — generative AI demos at an AI startup, a quiz feature for a game studio\n• Dec 2024 – Feb 2026: SaaS company — external SaaS integrations, automated account provisioning and deprovisioning, authentication, testing and workflow automation for a SaaS management service\n• 2025 –: building as ADA Lab, six products live\n\nThe Career page has the full timeline with diagrams.',
         },
         {
           title: 'Strengths',

@@ -71,7 +71,7 @@ export function ProvisioningFigure() {
 /** 大学で学んだ3つの軸 */
 export function CampusFigure() {
   const axes = [
-    { label: '情報', sub: 'プログラミング・IT', x: 190, y: 110 },
+    { label: '情報', sub: 'Python・Java・C#・AI', x: 190, y: 110 },
     { label: 'EC・マーケティング', sub: 'ビジネスと売り方', x: 330, y: 110 },
     { label: '外国語', sub: '英語・中国語', x: 260, y: 215 },
   ];
