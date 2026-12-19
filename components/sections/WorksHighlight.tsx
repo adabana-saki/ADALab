@@ -32,10 +32,10 @@ export function WorksHighlight() {
         </div>
       </div>
 
-      <ol className="grid md:grid-cols-3">
+      <ol className="grid lg:grid-cols-3">
         {works.map((w, i) => (
-          <li key={w.slug} className="border-b border-border md:border-b-0 md:border-r md:last:border-r-0">
-            <Link href={`/works/${w.slug}`} className="group flex h-full flex-col gap-3 py-6 md:px-6 md:first:pl-0">
+          <li key={w.slug} className="border-b border-border lg:border-b-0 lg:border-r lg:last:border-r-0">
+            <Link href={`/works/${w.slug}`} className="group flex h-full flex-col gap-3 py-6 lg:px-6">
               <span className="font-mono text-[12px] text-accent">{String(i + 1).padStart(2, '0')} — {w.status}</span>
               <span className="text-lg font-semibold group-hover:underline group-hover:underline-offset-4">{w.name}</span>
               <span className="text-[15px] leading-relaxed text-muted-foreground">{w.catch}</span>

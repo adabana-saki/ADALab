@@ -41,11 +41,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 function Section({ no, title, children, wide = false }: { no: string; title: string; children: React.ReactNode; wide?: boolean }) {
   return (
     <section className="grid gap-4 border-t border-border py-10 md:grid-cols-12 md:gap-8 md:py-14">
-      <div className="md:col-span-4">
+      <div className={wide ? 'md:col-span-12' : 'md:col-span-4'}>
         <span className="font-mono text-sm text-primary">{no}</span>
         <h2 className="mt-2 text-2xl font-semibold leading-snug">{title}</h2>
       </div>
-      <div className={`md:col-span-8 ${wide ? "" : "max-w-[40em]"} text-base md:text-[17px] leading-[1.95] text-muted-foreground`}>
+      <div className={`${wide ? "md:col-span-12" : "md:col-span-8 max-w-[40em]"} text-base md:text-[17px] leading-[1.95] text-muted-foreground`}>
         {children}
       </div>
     </section>
