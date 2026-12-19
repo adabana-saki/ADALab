@@ -23,8 +23,8 @@ export default function CompanyInfoPage() {
       ],
       sections: [
         {
-          title: 'どんな人か',
-          content: '自分が困ったものを、自分で毎日使う形にして公開しています。勉強に集中できなかったので集中アプリ「adalab focus」を作り、気軽に雑談できる場所がほしくて匿名通話「ナナシノコエ」を作りました。\n\n作るときは「手元で動く」「迷わせない」「使うものだけ作る」を決まりにしています。',
+          title: '自己紹介',
+          content: '困ったら、まず自分で作ってみる人です。\n\n勉強に集中できなかったので集中アプリ「adalab focus」を作り、気軽に雑談できる場所がほしくて「ナナシノコエ」を作りました。法律の勉強で判例を読むのに時間がかかるので、要約拡張の Sumio には判例を【事案・争点・結論】に整理するモードを入れています。\n\n大学は台湾で、授業は英語と中国語でした。言葉も環境も違う中で、わからないことは調べて、聞いて、試してみる癖がつきました。新しい Linux 環境やエディタが出るとつい入れて触ってしまい、そのまま記事にしています。\n\n数字や機能は盛らないようにしています。Sumio で、実際は外部に送っていたのに「ローカル処理」と書いていたと気づいたときは、表記を直すだけでなく構成ごと作り替えました。ナナシノコエも、法律の線引きを調べてから公開しています。\n\n作るときの決まりは「手元で動く」「迷わせない」「使うものだけ作る」の3つです。',
         },
         {
           title: '経歴',
@@ -61,7 +61,7 @@ export default function CompanyInfoPage() {
       sections: [
         {
           title: 'About me',
-          content: 'I turn problems I have into tools I use every day, and publish them. I built adalab focus because I could not focus while studying, and Nanashinokoe because I wanted a place for casual anonymous chats.\n\nMy rules: it runs on your device, it never makes you guess, and I only build what I use.',
+          content: 'When something bothers me, my first move is to build a fix.\n\nI could not focus while studying, so I built adalab focus. I wanted a place for casual chats, so I built Nanashinokoe. Reading court cases for my law studies took too long, so Sumio has a mode that sorts a case into facts, issues and holding.\n\nI went to university in Taiwan, with classes in English and Chinese. Living with a different language and culture taught me to look things up, ask, and try. When a new Linux setup or editor comes out, I install it, play with it, and write about it.\n\nI try not to overstate numbers or features. When I noticed Sumio said “processed locally” while it actually sent text to an external API, I did not just fix the wording — I rebuilt it so the claim became true. For Nanashinokoe, I researched the legal lines before launch.\n\nMy three rules: it runs on your device, it never makes you guess, and I only build what I use.',
         },
         {
           title: 'Background',
