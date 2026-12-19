@@ -93,7 +93,8 @@ interface MinesweeperGameProps {
   showBattleButton?: boolean;
 }
 
-export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProps) {
+// オンライン対戦はページ見出しに常にあるので、盤面下のリンクは既定で出さない
+export function MinesweeperGame({ showBattleButton = false }: MinesweeperGameProps) {
   const {
     board,
     difficulty,
@@ -516,6 +517,8 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
         )}
 
         <motion.button
+          aria-label="遊び方"
+          title="遊び方"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setShowHelp(true)}
@@ -602,7 +605,7 @@ export function MinesweeperGame({ showBattleButton = true }: MinesweeperGameProp
 
       {/* 遊び方 */}
       <div className="w-full max-w-md p-4 rounded-lg bg-muted/50 text-sm">
-        <h3 className="font-bold mb-2">遊び方</h3>
+        <h3 className="font-bold mb-2">操作方法</h3>
         <ul className="space-y-1 text-muted-foreground">
           <li><strong>操作:</strong> クリックで開く / 右クリック・長押しでフラグ</li>
           <li><strong>ダブルクリック:</strong> 数字セル周囲を一括開示</li>

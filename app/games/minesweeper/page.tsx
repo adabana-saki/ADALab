@@ -2,9 +2,7 @@ import { Metadata } from 'next';
 import { MinesweeperGame } from '@/components/games/MinesweeperGame';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
-import { Gamepad2, ArrowLeft, Swords } from 'lucide-react';
-import Link from 'next/link';
-import { OnlineIndicator } from '@/components/OnlineIndicator';
+import { GamePageHeader } from '@/components/games/GamePageHeader';
 
 export const metadata: Metadata = {
   title: 'マインスイーパー',
@@ -42,40 +40,14 @@ export default function MinesweeperPage() {
         playMode="SinglePlayer"
         applicationCategory="Game"
       />
-      <main className="min-h-screen  ">
+      <main id="main-content" className="min-h-screen">
         <div className="container mx-auto px-3 sm:px-4 py-4">
-          {/* ナビゲーション */}
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
-            <Link
-              href="/games"
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ArrowLeft size={16} />
-              ゲーム一覧に戻る
-            </Link>
-            <OnlineIndicator page="minesweeper" />
-          </div>
-
-          {/* ヘッダー */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 text-primary mb-4">
-              <Gamepad2 size={24} />
-              <span className="text-sm font-medium uppercase tracking-wider">ADA Lab Games</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-semibold mb-4">マインスイーパー</h1>
-            <p className="text-muted-foreground max-w-md mx-auto">
-              地雷を避けてすべてのセルを開けよう！
-            </p>
-
-            {/* 対戦モードへのリンク */}
-            <Link
-              href="/games/minesweeper/battle"
-              className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
-            >
-              <Swords className="w-5 h-5" />
-              オンライン対戦
-            </Link>
-          </div>
+          <GamePageHeader
+            title="マインスイーパー"
+            description="地雷を避けてすべてのセルを開けよう！"
+            page="minesweeper"
+            battleHref="/games/minesweeper/battle"
+          />
 
           {/* ゲーム本体 */}
           <div className="flex justify-center">
