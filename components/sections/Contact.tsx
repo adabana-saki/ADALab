@@ -22,7 +22,7 @@ const socialLinks = [
 
 const inquiryTypesData = {
   ja: [
-    '開発のご依頼・ご相談',
+    'お仕事・開発のご相談',
     'プロダクトに関するお問い合わせ',
     'バグ報告・機能要望',
     'パートナーシップ',
@@ -60,7 +60,7 @@ export function Contact() {
       inquiryType: 'お問い合わせ種別',
       selectPlaceholder: '選択してください',
       message: 'メッセージ',
-      messagePlaceholder: 'ご依頼の内容、ご質問、ご感想など',
+      messagePlaceholder: 'ご用件、ご質問、ご感想など',
       submit: '送信する',
       submitting: '送信中...',
       submitted: '送信完了',
@@ -270,8 +270,8 @@ export function Contact() {
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-[1.85] text-muted-foreground">
               {language === 'ja'
-                ? '開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
-                : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
+                ? 'お仕事のお話、開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
+                : 'Work inquiries, questions, or feedback on the products — feel free to reach out.'}
             </p>
             <EmailLink className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-line-strong pb-1.5 text-lg md:text-2xl font-medium tracking-[-0.02em] transition-colors hover:border-foreground">
               info.adalabtech@gmail.com
@@ -312,8 +312,8 @@ export function Contact() {
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-[1.85] text-muted-foreground">
             {language === 'ja'
-              ? '開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
-              : 'Commissions, questions, or feedback on our products — feel free to reach out.'}
+              ? 'お仕事のお話、開発の相談から、ちょっとした感想まで。気軽にどうぞ。'
+              : 'Work inquiries, questions, or feedback on the products — feel free to reach out.'}
           </p>
           <EmailLink className="group mt-8 inline-flex max-w-full items-center gap-3 break-all border-b border-line-strong pb-1.5 text-lg md:text-2xl font-medium tracking-[-0.02em] transition-colors hover:border-foreground">
             info.adalabtech@gmail.com

@@ -1,7 +1,7 @@
 ---
-title: "LazyVimの使い方完全ガイド - インストール・キーマップ・カスタマイズまで"
+title: "LazyVimとは？使い方・インストール・キーマップを初心者向けに解説【2026年版】"
 date: "2025-11-30T15:00:00"
-description: "LazyVimのインストール手順、覚えるべきキーマップ、プラグインの追加・設定変更までを順番に解説。Neovim初心者がつまずくポイントもまとめています。"
+description: "LazyVimとは何か、NeovimへのLazyVimのインストール方法、最初に覚えるキーマップ、ファイルエクスプローラー、プラグインの追加までを初心者向けに順番に解説します。"
 tags: ["LazyVim", "Neovim", "Vim", "エディタ", "開発環境", "Omarchy"]
 author: "Adabana Saki"
 draft: false

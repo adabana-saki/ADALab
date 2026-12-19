@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
 
 export const metadata: Metadata = {
-  title: 'リバーシ',
+  title: 'リバーシ（オセロ）AI対戦・オンライン対戦｜無料ブラウザゲーム',
   description:
     'AIと対戦できるリバーシ（オセロ）ゲーム。かんたん・ふつう・むずかしいの3つの難易度でプレイ可能。',
   keywords: ['リバーシ', 'オセロ', 'Reversi', 'Othello', 'ブラウザゲーム', '無料', 'AI対戦', 'ADA Lab'],
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.url}/games/othello`,
   },
   openGraph: {
-    title: 'リバーシ | ADA Lab Games',
+    title: 'リバーシ（オセロ）オンライン対戦 | ADA Lab Games',
     description: 'AIと対戦できるリバーシゲーム。3つの難易度で遊べます！',
     url: `${SITE_CONFIG.url}/games/othello`,
     images: ['/images/games/othello-thumbnail.png'],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'リバーシ | ADA Lab Games',
+    title: 'リバーシ（オセロ）オンライン対戦 | ADA Lab Games',
     description: 'AIと対戦できるリバーシゲーム',
     images: ['/images/games/othello-thumbnail.png'],
   },

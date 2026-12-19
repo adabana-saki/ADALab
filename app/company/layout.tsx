@@ -3,23 +3,23 @@ import type { Metadata } from 'next';
 const baseUrl = 'https://adalabtech.com';
 
 export const metadata: Metadata = {
-  title: 'About ADA Lab',
-  description: '自分が困ったものを自分のために作っている開発ラボ ADA Lab について。集中管理アプリ「adalab focus」を中心に、実際に使うツールを公開しています。',
-  keywords: ['ADA Lab', '開発ラボ', 'adalab focus', 'アプリ開発', '作っている人', 'Web開発'],
+  title: 'プロフィール｜Adabana Saki',
+  description: 'ADA Lab を運営する Adabana Saki のプロフィール。経歴、得意な技術（Cloudflare・リアルタイム通信・PWA・Chrome 拡張）、AI と一緒に作るときに自分で決めていることをまとめています。',
+  keywords: ['Adabana Saki', 'ADA Lab', 'アダラボ', '個人開発', 'ポートフォリオ', 'Cloudflare', 'AI駆動開発'],
   alternates: {
     canonical: `${baseUrl}/company`,
   },
   openGraph: {
-    title: 'About ADA Lab | 作っている人',
-    description: '自分が困ったものを自分のために作っている開発ラボ ADA Lab について。adalab focus を中心に公開しています。',
+    title: 'プロフィール | Adabana Saki（ADA Lab）',
+    description: 'ADA Lab を運営する Adabana Saki のプロフィールと経歴。',
     url: `${baseUrl}/company`,
     type: 'website',
     locale: 'ja_JP',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About ADA Lab',
-    description: '自分が困ったものを自分のために作っている開発ラボ ADA Lab について。',
+    title: 'プロフィール | Adabana Saki（ADA Lab）',
+    description: 'ADA Lab を運営する Adabana Saki のプロフィールと経歴。',
   },
 };
 

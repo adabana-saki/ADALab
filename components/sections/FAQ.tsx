@@ -30,7 +30,7 @@ const faqsData = {
       id: '1',
       question: 'ADA Lab はどんなことをしていますか？',
       answer:
-        'ADA Lab は、お客様のご依頼に沿ったサービス開発と、自分たちが作りたいサービスづくりを自由に行っている開発ラボ（組織）です。\n\nあわせて、AI 駆動開発・AI が自律的に運用する SNS 戦略の研究・3D モデリングなど、幅広い分野 × AI を追求しています。',
+        'ADA Lab は Adabana Saki が運営する個人開発ラボです。自分が困ったものを自分で使う形にして、adalab focus・ナナシノコエ・Sumio などを公開しています。\n\n作っている人については「プロフィール」、代表作の設計は「制作事例」にまとめています。',
     },
     {
       id: '2',
@@ -52,9 +52,9 @@ const faqsData = {
     },
     {
       id: '5',
-      question: '開発の依頼はできますか？',
+      question: 'お仕事や開発の相談はできますか？',
       answer:
-        '可能です。遠慮なくご相談ください。このページ下のお問い合わせフォーム、メール（info.adalabtech@gmail.com）、X（@adasaki_159tech）から受け付けています。',
+        'はい。お仕事のお話や開発のご相談は、このページ下のお問い合わせフォーム、メール（info.adalabtech@gmail.com）、X（@adasaki_159tech）からどうぞ。',
     },
   ],
   en: [
@@ -62,7 +62,7 @@ const faqsData = {
       id: '1',
       question: 'What does ADA Lab do?',
       answer:
-        'ADA Lab is a development lab that builds services to match our clients\' requests, and freely builds the services we want to make ourselves.\n\nWe also explore many fields × AI: AI-driven development, research into AI-run social media strategy, 3D modeling and more.',
+        'ADA Lab is the personal development lab run by Adabana Saki. I turn problems I have into tools I use myself, such as adalab focus, Nanashinokoe and Sumio.\n\nSee the Profile page for who I am, and the Case Studies for how the main products were designed.',
     },
     {
       id: '2',
@@ -84,7 +84,7 @@ const faqsData = {
     },
     {
       id: '5',
-      question: 'Can I commission development work?',
+      question: 'Can I contact you about work or a project?',
       answer:
         'Yes. Feel free to get in touch through the contact form below, by email (info.adalabtech@gmail.com) or on X (@adasaki_159tech).',
     },

@@ -6,11 +6,11 @@ import { FocusCta } from '@/components/games/FocusCta';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Games | ADA Lab',
+    default: '無料ブラウザゲーム｜テトリス・2048・タイピングをオンライン対戦 | ADA Lab',
     template: '%s | ADA Lab Games',
   },
-  description: 'ブラウザで遊べるミニゲームコレクション。テトリスなど、無料で楽しめるゲームを公開しています。',
-  keywords: ['ゲーム', 'ブラウザゲーム', 'テトリス', '無料ゲーム', 'ADA Lab'],
+  description: 'テトリス・2048・タイピング・リバーシ・スネーク・マインスイーパーを無料で。登録なし・インストールなしでブラウザからすぐ遊べて、6タイトルすべて友達とオンライン対戦できます。',
+  keywords: ['ブラウザゲーム', 'オンライン対戦', 'テトリス', '2048', 'タイピングゲーム', '無料ゲーム', 'ADA Lab'],
   alternates: {
     canonical: `${SITE_CONFIG.url}/games`,
   },

@@ -15,7 +15,7 @@ export default function ProductsPage() {
 
   const content = {
     ja: {
-      subtitle: 'ADA Lab が自分たちで開発・公開しているサービスです。今すぐ使えるものと、開発中のものを正直に分けています。',
+      subtitle: 'ADA Lab（Adabana Saki）が個人で開発・公開しているサービスです。今すぐ使えるものと、開発中のものを正直に分けています。',
       live: '公開中',
       beta: 'GitHub で公開中（v0.3）',
       review: 'ストア審査中',
@@ -105,7 +105,8 @@ export default function ProductsPage() {
           meta={[
             { value: products.length, label: language === 'ja' ? 'Total' : 'Total' },
             { value: products.filter((p) => productStatus[p.slug] === 'live').length, label: 'Live' },
-            { value: products.filter((p) => productStatus[p.slug] !== 'live').length, label: 'Coming' },
+            { value: products.filter((p) => productStatus[p.slug] === 'beta').length, label: 'Beta' },
+            { value: products.filter((p) => productStatus[p.slug] === 'dev' || productStatus[p.slug] === 'review').length, label: 'Coming' },
           ]}
         />
         <div className="container mx-auto px-4">

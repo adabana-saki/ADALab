@@ -1,7 +1,7 @@
 ---
-title: "Lazygitの使い方 - 基本操作からリベース・チェリーピックまで"
+title: "Lazygitの使い方まとめ｜基本操作・終了方法・config設定まで"
 date: "2025-11-30T15:01:00"
-description: "Lazygitのインストールと基本キー操作、コミット・ブランチ・stash・インタラクティブリベース・チェリーピックの手順を画面の流れに沿って解説します。"
+description: "Lazygitのインストール、基本キー操作、終了方法（q）、コミット・ブランチ・stash・リベース・チェリーピック、config.ymlの設定まで画面の流れに沿って解説します。"
 tags: ["Lazygit", "Git", "ターミナル", "開発ツール", "Omarchy"]
 author: "Adabana Saki"
 draft: false

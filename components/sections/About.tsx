@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { WifiOff, SlidersHorizontal, Hand, MessageSquare } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { QiitaFeed } from '../QiitaFeed';
+import { productStatus } from '@/lib/products';
 
 // 作るときに決めているルール（一人称・言い切り）
 const rulesData = {
@@ -45,11 +46,11 @@ const rulesData = {
 };
 
 // サイトに嘘の数字を置かないため、実際に稼働している事実だけを表示
+// 公開中の数は /products の Live と同じ数え方（lib/products.ts の productStatus から数える）
 const stats = [
-  // 公開中（/products の Live と同じ数え方）: adalab focus / Sumio / QRaft / PuzzMe / BoolShoot
-  { value: 5, suffix: '', label: 'Live' },
+  { value: Object.values(productStatus).filter((s) => s === 'live').length, suffix: '', label: 'Live' },
   { value: 2025, suffix: '', label: 'Since' },
-  { value: 9, suffix: '', label: 'Products' },
+  { value: Object.keys(productStatus).length, suffix: '', label: 'Products' },
 ];
 
 export function About() {
@@ -60,14 +61,14 @@ export function About() {
     ja: {
       description: '困りごとから作る。AI で速く、仕上げは丁寧に。',
       missionLabel: 'なぜ作っているか',
-      mission: 'はじまりは、勉強と作業のあいだでタイマー・TODO・学習記録の3つのアプリを行き来する面倒さでした。それを1つにまとめた「adalab focus」から ADA Lab は始まり、いまはご依頼の開発や、AI × いろいろな分野の研究にも広がっています。',
+      mission: 'はじまりは、勉強と作業のあいだでタイマー・TODO・学習記録の3つのアプリを行き来する面倒さでした。それを1つにまとめた「adalab focus」から ADA Lab は始まり、いまは匿名通話のナナシノコエや AI 要約拡張の Sumio など、毎日使うものを AI と一緒に作っています。',
       philosophy: '声は、そのまま次の改善に。',
       philosophyDesc: 'Discord や X でもらった意見の多くは、そのまま製品に入っています。',
     },
     en: {
       description: 'We start from real problems. Fast with AI, finished with care.',
       missionLabel: 'Why I build this',
-      mission: 'It started with the hassle of juggling three apps — a timer, a to-do list and a study log — between studying and work. Merging them into one became adalab focus, and ADA Lab grew from there into client work and research on many fields × AI.',
+      mission: 'It started with the hassle of juggling three apps — a timer, a to-do list and a study log — between studying and work. Merging them into one became adalab focus, and ADA Lab grew from there into Nanashinokoe, the Sumio AI summary extension and more — built every day with AI.',
       philosophy: 'Your feedback ships.',
       philosophyDesc: 'Much of what people tell us on Discord or X goes straight into the products.',
     },

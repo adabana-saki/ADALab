@@ -3,7 +3,7 @@
 import { PageHeader } from '@/components/design/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
-import { ArrowLeft, Code, Mail, Calendar } from 'lucide-react';
+import { Code, Mail, Calendar, User, Github } from 'lucide-react';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 
@@ -12,64 +12,76 @@ export default function CompanyInfoPage() {
 
   const content = {
     ja: {
-      title: 'About ADA Lab',
-      subtitle: 'ご依頼の開発も、作りたいサービスも。幅広い分野 × AI を追いかける開発ラボです。',
+      title: 'プロフィール',
+      subtitle: 'ADA Lab は Adabana Saki（ADA）の個人開発ラボです。自分の困りごとから作り、AI で速く作って、設計の判断と検証は自分でやります。',
       info: [
-        { icon: Code, label: '活動', value: '受託開発・自社サービス・AI 研究' },
+        { icon: User, label: '名前', value: 'Adabana Saki（ADA）' },
+        { icon: Code, label: 'やっていること', value: '個人開発（Web・ブラウザ拡張・リアルタイム通信）と技術ブログ' },
         { icon: Calendar, label: '活動開始', value: '2025年' },
+        { icon: Github, label: 'GitHub', value: 'github.com/adabana-saki' },
         { icon: Mail, label: 'メール', value: 'info.adalabtech@gmail.com' },
       ],
       sections: [
         {
-          title: 'ADA Labとは',
-          content: 'ADA Lab は、お客様のご依頼に沿ったサービス開発と、自分たちが作りたいサービスづくりを自由に行っている開発ラボ（組織）です。\n\nAI 駆動開発・AI が自律的に運用する SNS 戦略の研究・3D モデリングなど、幅広い分野 × AI を追求しています。',
+          title: 'どんな人か',
+          content: '自分が困ったものを、自分で毎日使う形にして公開しています。勉強に集中できなかったので集中アプリ「adalab focus」を作り、気軽に雑談できる場所がほしくて匿名通話「ナナシノコエ」を作りました。\n\n作るときは「手元で動く」「迷わせない」「使うものだけ作る」を決まりにしています。',
         },
         {
-          title: '開発スタイル',
-          content: '速さは AI で、仕上げは手で。\n\n極端に短い納期の案件はお受けできないことがありますが、企画から一緒に考えて、じっくり形にしたい方に向いています。',
+          title: '経歴',
+          content: '• 台湾の大学で情報を専攻（2025年卒業）。英語と中国語で学ぶ\n• 2024年 インターン2社：AI 活用サービスのデモ作成（Python / TypeScript）、ゲームの新しいクイズ機能の開発とバグ修正（C#）\n• 2024年12月〜2026年2月 SaaS 企業：SaaS 管理サービスの API 連携、アカウントの自動作成・削除の仕組みづくり、技術文書の作成\n• 2025年〜 ADA Lab として個人開発を続け、6つのプロダクトを公開中',
         },
         {
-          title: '受託開発について',
-          content: 'ご依頼をお受けする場合もあります。\n\n• 納期に余裕がある案件\n• 企画からコーディングまで一貫して任せていただける案件\n\nデザインのみ、コーディングのみといった部分的なご依頼は基本的にお受けしていません。',
+          title: '得意なこと',
+          content: '• Cloudflare（Workers・Durable Objects・D1・Pages）でのサーバーレス構成と、無料枠に収める設計\n• WebSocket・WebRTC を使ったリアルタイム通信\n• オフラインでも動くローカルファーストな PWA と同期\n• Chrome 拡張（Manifest V3・Side Panel・Chrome 内蔵 AI）\n• Playwright での E2E テスト、GitHub Actions での CI\n• 技術記事と SEO：検索で3か月に約1.4万回表示（LazyVim・Omarchy などの記事）',
         },
         {
-          title: '現在のプロダクト',
-          content: '• adalab focus — 集中管理アプリ / PWA（公開中）\n• adalab shield — 集中ガード拡張機能（GitHubで公開中・ストア未公開）\n• QRaft — 期限切れしないQRコード（公開中）\n• PuzzMe — 写真をパズルに（公開中）\n• BoolShoot — 弾幕を吸収して撃ち返すアクションゲーム（公開中）\n• ナナシノコエ — 18歳以上向けの匿名の音声通話・チャット（' + (process.env.NEXT_PUBLIC_NANASHINOKOE_LIVE === '1' ? '公開中' : '開発中') + '）\n• Sumio — ページ要約の拡張機能（Chrome ウェブストアで公開中）\n• Rem bot・Navi（開発中）\n\n自分が使いたいものを、自分のペースで作っています。',
+          title: 'AI との作り方',
+          content: '実装の多くは Claude Code などの AI と一緒に書いています。そのかわり、何を作るか・何を保存しないか・どの構成にするかは自分で決め、仕様書と決定メモに理由を残します。\n\nナナシノコエでは、実装する AI とレビューする AI を別のセッションに分け、AI が自分の変更を自分で承認しない決まりにしました。テストと CI で確かめてから、本番に出すのは自分の手で行います。',
         },
         {
-          title: 'お問い合わせ',
-          content: 'プロダクトへのご質問、ご依頼のご相談など、お気軽にどうぞ。\n\nメール: info.adalabtech@gmail.com\nX: @adasaki_159tech',
+          title: 'これからやりたいこと',
+          content: 'AI を組み込んだプロダクトづくりと、AI を使った開発の進め方そのものに関わる仕事に興味があります。制作事例では、代表作3つの設計と判断をくわしく書いています。',
+        },
+        {
+          title: '連絡先',
+          content: 'メール: info.adalabtech@gmail.com\nX: @adasaki_159tech\nGitHub: github.com/adabana-saki',
         },
       ],
     },
     en: {
-      title: 'About ADA Lab',
-      subtitle: 'Client work and our own services — a lab exploring many fields × AI.',
+      title: 'Profile',
+      subtitle: 'ADA Lab is the personal development lab of Adabana Saki (ADA). I build from my own problems, move fast with AI, and make the design decisions and verification myself.',
       info: [
-        { icon: Code, label: 'Work', value: 'Client work, own services, AI research' },
-        { icon: Calendar, label: 'Started', value: '2025' },
+        { icon: User, label: 'Name', value: 'Adabana Saki (ADA)' },
+        { icon: Code, label: 'Focus', value: 'Personal products (web, browser extensions, real-time) and a tech blog' },
+        { icon: Calendar, label: 'Since', value: '2025' },
+        { icon: Github, label: 'GitHub', value: 'github.com/adabana-saki' },
         { icon: Mail, label: 'Email', value: 'info.adalabtech@gmail.com' },
       ],
       sections: [
         {
-          title: 'What is ADA Lab',
-          content: 'ADA Lab is a development lab that builds services to match client requests, and freely builds the services we want to make ourselves.\n\nWe explore many fields × AI: AI-driven development, research into AI-run social media strategy, 3D modeling and more.',
+          title: 'About me',
+          content: 'I turn problems I have into tools I use every day, and publish them. I built adalab focus because I could not focus while studying, and Nanashinokoe because I wanted a place for casual anonymous chats.\n\nMy rules: it runs on your device, it never makes you guess, and I only build what I use.',
         },
         {
-          title: 'Development Style',
-          content: 'Speed from AI, finish by hand.\n\nWe may not take projects with extremely tight deadlines, but we are a good fit if you want to plan together and build carefully.',
+          title: 'Background',
+          content: '• Information studies at a university in Taiwan (graduated 2025), taught in English and Chinese\n• 2024: two internships — AI service demos (Python / TypeScript), a new quiz feature and bug fixes for a game (C#)\n• Dec 2024 – Feb 2026: SaaS company — API integrations for a SaaS management service, automated account provisioning and deprovisioning, technical documentation\n• 2025 –: building as ADA Lab, six products live',
         },
         {
-          title: 'About Commissions',
-          content: 'I occasionally accept project requests.\n\n• Projects with flexible timelines\n• Projects where I handle everything from planning to coding\n\nI generally don\'t accept partial work like design-only or coding-only requests.',
+          title: 'Strengths',
+          content: '• Serverless on Cloudflare (Workers, Durable Objects, D1, Pages) designed to fit the free tier\n• Real-time with WebSocket and WebRTC\n• Local-first PWAs with offline sync\n• Chrome extensions (Manifest V3, Side Panel, Chrome built-in AI)\n• E2E tests with Playwright, CI with GitHub Actions\n• Technical writing and SEO: about 14,000 search impressions in three months',
         },
         {
-          title: 'Current Products',
-          content: '• adalab focus — study-focus app / PWA (Live)\n• adalab shield — focus-guard extension (Open source on GitHub, not yet in stores)\n• QRaft — QR codes that never expire (Live)\n• PuzzMe — photos into puzzles (Live)\n• BoolShoot — bullet-hell action game where you absorb and fire back (Live)\n• Nanashinokoe — anonymous voice call and chat for adults 18+ (' + (process.env.NEXT_PUBLIC_NANASHINOKOE_LIVE === '1' ? 'Live' : 'In Development') + ')\n• Sumio — page summary extension (Live on the Chrome Web Store)\n• Rem bot, Navi (In Development)\n\nI build what I want to use, at my own pace.',
+          title: 'How I build with AI',
+          content: 'Much of the code is written with AI such as Claude Code. What to build, what not to store and which architecture to use are my decisions, recorded with reasons in specs and decision memos.\n\nFor Nanashinokoe, the implementing AI and the reviewing AI run in separate sessions, and no AI approves its own change. I ship to production by hand after tests and CI pass.',
+        },
+        {
+          title: 'What I want to do next',
+          content: 'I am interested in building products with AI inside, and in how teams develop with AI. See the case studies for the design decisions behind three main products.',
         },
         {
           title: 'Contact',
-          content: 'Feel free to reach out for product questions or project inquiries.\n\nEmail: info.adalabtech@gmail.com\nX: @adasaki_159tech',
+          content: 'Email: info.adalabtech@gmail.com\nX: @adasaki_159tech\nGitHub: github.com/adabana-saki',
         },
       ],
     },
@@ -81,7 +93,12 @@ export default function CompanyInfoPage() {
     <>
       <Navigation />
       <div className="min-h-screen bg-background">
-        <PageHeader eyebrow="Profile" en="About" label={t.title} sub={t.subtitle} />
+        <PageHeader eyebrow="Profile" en="About" label={t.title} sub={t.subtitle}>
+          <div className="md:col-span-12 flex flex-wrap gap-3">
+            <Link href="/works" className="btn btn-primary h-9 px-4 text-sm">{language === 'ja' ? '制作事例を見る' : 'See case studies'}</Link>
+            <Link href="/products" className="btn h-9 px-4 text-sm border border-border">{language === 'ja' ? '製品一覧' : 'All products'}</Link>
+          </div>
+        </PageHeader>
 
       <div className="container mx-auto px-4 pt-12 pb-24">
 

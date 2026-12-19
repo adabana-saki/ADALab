@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
 
 export const metadata: Metadata = {
-  title: 'Tetris',
+  title: 'テトリス オンライン対戦｜無料・登録なしでブラウザで遊べる',
   description:
     'ブラウザで遊べるクラシックテトリス。キーボードまたはタッチ操作で楽しめます。T-Spin、Back-to-Backボーナス、ランキング機能搭載。',
   keywords: ['テトリス', 'Tetris', 'ブラウザゲーム', '無料', 'パズルゲーム', 'ADA Lab'],
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.url}/games/tetris`,
   },
   openGraph: {
-    title: 'Tetris | ADA Lab Games',
+    title: 'テトリス オンライン対戦 | ADA Lab Games',
     description: 'ブラウザで遊べるクラシックテトリス。T-Spin、Back-to-Backボーナス搭載。',
     url: `${SITE_CONFIG.url}/games/tetris`,
     images: ['/images/games/tetris-thumbnail.png'],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tetris | ADA Lab Games',
+    title: 'テトリス オンライン対戦 | ADA Lab Games',
     description: 'ブラウザで遊べるクラシックテトリス',
     images: ['/images/games/tetris-thumbnail.png'],
   },

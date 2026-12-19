@@ -1,7 +1,7 @@
 ---
-title: "pages.devと独自ドメインのSEO差を実体験から解説【Cloudflare Pages】"
+title: "pages.devとは？Cloudflare Pagesの無料ドメインと独自ドメインの違い【SEO比較】"
 date: "2025-12-03T10:00:00"
-description: "Cloudflare Pagesのpages.devドメインでSearch Consoleのサイトマップが取得できない問題に遭遇。独自ドメインとの違いをSEO観点から徹底比較します。"
+description: "pages.devとはCloudflare Pagesが無料で発行するドメインのこと。pages.devのままだとSearch Consoleでサイトマップが取れなかった実体験から、独自ドメインとのSEOの違いを比較します。"
 tags: ["Cloudflare", "SEO", "ドメイン", "Search Console", "Next.js"]
 category: "web"
 draft: false
@@ -14,6 +14,12 @@ draft: false
 Cloudflare Pagesで作ったこのサイト、Search Consoleにサイトマップを登録したら**3日経っても「取得できませんでした」のまま**。色々試したけど全部ダメで、正直かなり焦りました。
 
 結論から言うと、**`pages.dev`という共有ドメインを使っていたのが原因**でした。この記事では、その経緯と学んだことをシェアします。
+
+## pages.devとは？
+
+`pages.dev`は、Cloudflare Pagesでサイトを公開したときに無料で自動発行されるドメインです。`プロジェクト名.pages.dev`の形になり、独自ドメインを買わなくてもすぐにHTTPSでサイトを公開できます。
+
+手軽な反面、`pages.dev`はたくさんのユーザーが共有するドメインです。この「共有ドメイン」であることが、SEOでは思わぬ落とし穴になりました。
 
 ## 発端：何をやってもサイトマップが読み込まれない
 

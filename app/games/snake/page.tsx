@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { SnakePageClient } from './SnakePageClient';
 
 export const metadata: Metadata = {
-  title: 'Snake',
+  title: 'スネークゲーム オンライン対戦｜無料・登録なしでブラウザで遊べる',
   description:
     'ブラウザで遊べるクラシックなスネークゲーム。エサを食べて長くなろう。キーボード・スワイプ操作対応、オンライン対戦機能付き。',
   keywords: [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_CONFIG.url}/games/snake`,
   },
   openGraph: {
-    title: 'Snake | ADA Lab Games',
+    title: 'スネークゲーム オンライン対戦 | ADA Lab Games',
     description:
       'ブラウザで遊べるクラシックなスネークゲーム。オンライン対戦にも対応。',
     url: `${SITE_CONFIG.url}/games/snake`,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Snake | ADA Lab Games',
+    title: 'スネークゲーム オンライン対戦 | ADA Lab Games',
     description:
       'ブラウザで遊べるクラシックなスネークゲーム。オンライン対戦にも対応。',
     images: ['/images/games/snake-thumbnail.png'],

@@ -28,11 +28,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://adalabtech.com'),
   title: {
-    default: 'ADA Lab | 集中できない人のための集中アプリ adalab focus',
+    default: 'ADA Lab（アダラボ）| AIと一緒に作る個人開発ラボ',
     template: '%s | ADA Lab',
   },
   description:
-    '勉強に集中できなかったので、集中するためのアプリを作りました。adalab focus はポモドーロ・TODO・学習記録・誘惑サイトブロックを1つにまとめた無料の学習集中アプリ（Web / PWA）。開発ラボです。',
+    'ADA Lab（アダラボ）は Adabana Saki の個人開発ラボ。学習集中アプリ adalab focus、匿名通話ナナシノコエ、AI要約拡張 Sumio、オンライン対戦できるブラウザゲームなどを AI と一緒に作って公開しています。',
   keywords: [
     'adalab focus',
     '集中アプリ',
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: 'ADA Lab | 集中できない人のための集中アプリ adalab focus',
+    title: 'ADA Lab（アダラボ）| AIと一緒に作る個人開発ラボ',
     description:
-      '勉強に集中できなかったので、集中するためのアプリを作りました。ポモドーロ・TODO・学習記録・誘惑サイトブロックを1つに。無料の学習集中アプリ、開発ラボです。',
+      'Adabana Saki の個人開発ラボ。adalab focus・ナナシノコエ・Sumio・オンライン対戦ゲームなどを AI と一緒に作って公開しています。',
     url: 'https://adalabtech.com',
     siteName: 'ADA Lab',
     type: 'website',
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
         url: 'https://adalabtech.com/opengraph-image.png',
         width: 1200,
         height: 630,
-        alt: 'ADA Lab - 集中できない人のための集中アプリ',
+        alt: 'ADA Lab（アダラボ）- AIと一緒に作る個人開発ラボ',
         type: 'image/png',
       },
     ],
@@ -80,12 +80,12 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@adasaki_159tech',
     creator: '@adasaki_159tech',
-    title: 'ADA Lab | 集中できない人のための集中アプリ adalab focus',
+    title: 'ADA Lab（アダラボ）| AIと一緒に作る個人開発ラボ',
     description:
-      '勉強に集中できなかったので、集中するためのアプリを作りました。ポモドーロ・TODO・学習記録・誘惑サイトブロックを1つに。無料・開発ラボ。',
+      'Adabana Saki の個人開発ラボ。adalab focus・ナナシノコエ・Sumio・オンライン対戦ゲームなどを AI と一緒に作って公開しています。',
     images: {
       url: 'https://adalabtech.com/twitter-image.png',
-      alt: 'ADA Lab - 集中できない人のための集中アプリ',
+      alt: 'ADA Lab（アダラボ）- AIと一緒に作る個人開発ラボ',
     },
   },
   alternates: {

@@ -29,7 +29,8 @@ export function Navigation() {
 
   // ナビ項目は絞る（News/FAQ/Contact はフッター導線へ）。外部リンクの Study は端に置く
   const navItems = [
-    { name: 'About', href: '/#about' },
+    { name: 'About', href: '/company' },
+    { name: 'Works', href: '/works' },
     { name: 'Products', href: '/products' },
     { name: 'Blog', href: '/blog' },
     { name: 'Games', href: '/games' },
@@ -48,6 +49,7 @@ export function Navigation() {
     if (href === '/blog') return pathname.startsWith('/blog');
     if (href === '/products') return pathname.startsWith('/products');
     if (href === '/games') return pathname.startsWith('/games');
+    if (href === '/works') return pathname.startsWith('/works');
     if (href === '/news') return pathname === '/news';
     // ハッシュリンク (About/FAQ/Contact) はホームで 3 つ同時に点灯して
     // 他のボタンと見た目が揃わないため、アクティブ表示しない
