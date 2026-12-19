@@ -32,9 +32,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url,
       type: 'article',
       locale: 'ja_JP',
-      images: [{ url: `/og/works-${work.slug}.png`, width: 1200, height: 630, alt: `${work.name} の制作事例` }],
+      images: [{ url: `/images/og/works-${work.slug}.png`, width: 1200, height: 630, alt: `${work.name} の制作事例` }],
     },
-    twitter: { card: 'summary_large_image', images: [`/og/works-${work.slug}.png`] },
+    twitter: { card: 'summary_large_image', images: [`/images/og/works-${work.slug}.png`] },
   };
 }
 
