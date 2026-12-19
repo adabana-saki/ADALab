@@ -36,6 +36,7 @@ const footerLinksData = {
   company: {
     ja: [
       { name: 'プロフィール', href: '/company' },
+      { name: '経歴', href: '/career' },
       { name: '制作事例', href: '/works' },
       { name: 'ブログ', href: '/blog' },
       { name: 'ニュース', href: '/news' },
@@ -43,6 +44,7 @@ const footerLinksData = {
     ],
     en: [
       { name: 'About Me', href: '/company' },
+      { name: 'Career', href: '/career' },
       { name: 'Case Studies', href: '/works' },
       { name: 'Blog', href: '/blog' },
       { name: 'News', href: '/news' },

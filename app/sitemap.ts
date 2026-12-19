@@ -29,6 +29,7 @@ const STATIC_PAGES = [
   { path: '/games/minesweeper/battle', changeFrequency: 'monthly' as const, priority: 0.7 },
   { path: '/games/othello', changeFrequency: 'monthly' as const, priority: 0.7 },
   { path: '/games/othello/battle', changeFrequency: 'monthly' as const, priority: 0.7 },
+  { path: '/career', changeFrequency: 'monthly' as const, priority: 0.9 },
   { path: '/works', changeFrequency: 'monthly' as const, priority: 0.9 },
   { path: '/works/nanashinokoe', changeFrequency: 'monthly' as const, priority: 0.8 },
   { path: '/works/adalab-focus', changeFrequency: 'monthly' as const, priority: 0.8 },
