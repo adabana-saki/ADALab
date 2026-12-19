@@ -263,7 +263,7 @@ export function SnakeBattle({
             </button>
             <button
               onClick={onLeave}
-              className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent"
+              className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted"
             >
               ロビーに戻る
             </button>
@@ -429,6 +429,7 @@ export function SnakeBattle({
       <div className="flex flex-col items-center gap-2 sm:hidden mt-4">
         <button
           onTouchStart={(e) => { e.preventDefault(); handleDirectionButton('up'); }}
+          aria-label="上へ"
           className="w-14 h-14 rounded-xl bg-muted/80 border border-border flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all"
         >
           <ChevronUp className="w-7 h-7" />
@@ -436,12 +437,14 @@ export function SnakeBattle({
         <div className="flex gap-12">
           <button
             onTouchStart={(e) => { e.preventDefault(); handleDirectionButton('left'); }}
+            aria-label="左へ"
             className="w-14 h-14 rounded-xl bg-muted/80 border border-border flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all"
           >
             <ChevronLeft className="w-7 h-7" />
           </button>
           <button
             onTouchStart={(e) => { e.preventDefault(); handleDirectionButton('right'); }}
+            aria-label="右へ"
             className="w-14 h-14 rounded-xl bg-muted/80 border border-border flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all"
           >
             <ChevronRight className="w-7 h-7" />
@@ -449,6 +452,7 @@ export function SnakeBattle({
         </div>
         <button
           onTouchStart={(e) => { e.preventDefault(); handleDirectionButton('down'); }}
+          aria-label="下へ"
           className="w-14 h-14 rounded-xl bg-muted/80 border border-border flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all"
         >
           <ChevronDown className="w-7 h-7" />

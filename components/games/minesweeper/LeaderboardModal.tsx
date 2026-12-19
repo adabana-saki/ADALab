@@ -61,6 +61,8 @@ export function LeaderboardModal({
                 <h3 className="text-xl font-bold">ランキング - {DIFFICULTY_LABELS[difficulty]}</h3>
               </div>
               <button
+                aria-label="閉じる"
+                title="閉じる"
                 onClick={onClose}
                 className="p-2 rounded-lg hover:bg-muted transition-colors"
               >

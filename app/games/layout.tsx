@@ -6,7 +6,7 @@ import { FocusCta } from '@/components/games/FocusCta';
 
 export const metadata: Metadata = {
   title: {
-    default: '無料ブラウザゲーム｜テトリス・2048・タイピングをオンライン対戦 | ADA Lab',
+    default: '無料ブラウザゲーム｜テトリス・2048・タイピングをオンライン対戦',
     template: '%s | ADA Lab Games',
   },
   description: 'テトリス・2048・タイピング・リバーシ・スネーク・マインスイーパーを無料で。登録なし・インストールなしでブラウザからすぐ遊べて、6タイトルは友達とオンライン対戦もできます。新作はテトリス×タイピングの「タイピングテトリス」。',

@@ -2,9 +2,7 @@ import { Metadata } from 'next';
 import { Game2048 } from '@/components/games/Game2048';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
-import { Gamepad2, ArrowLeft, Swords } from 'lucide-react';
-import Link from 'next/link';
-import { OnlineIndicator } from '@/components/OnlineIndicator';
+import { GamePageHeader } from '@/components/games/GamePageHeader';
 
 export const metadata: Metadata = {
   title: '2048 オンライン対戦｜無料・登録なしでブラウザで遊べる',
@@ -42,41 +40,14 @@ export default function Game2048Page() {
         playMode="SinglePlayer"
         applicationCategory="Game"
       />
-      <main className="min-h-screen  ">
+      <main id="main-content" className="min-h-screen">
         <div className="container mx-auto px-4 py-4">
-          {/* ナビゲーション */}
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-3 sm:mb-6">
-            <Link
-              href="/games"
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ArrowLeft size={16} />
-              ゲーム一覧に戻る
-            </Link>
-            <OnlineIndicator page="2048" />
-          </div>
-
-          {/* ヘッダー */}
-          {/* 盤面が 1 画面に収まるよう見出しはコンパクトに */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-y-2 mb-3 sm:mb-4 text-center">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-primary text-xs font-medium uppercase tracking-wider">
-              <Gamepad2 size={16} />
-              ADA Lab Games
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-semibold">2048</h1>
-            <p className="hidden sm:block text-sm text-muted-foreground">
-              数字タイルをスライドして合体させ、2048タイルを作ろう！
-            </p>
-
-            {/* 対戦モードへのリンク */}
-            <Link
-              href="/games/2048/battle"
-              className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
-            >
-              <Swords className="w-4 h-4" />
-              オンライン対戦
-            </Link>
-          </div>
+          <GamePageHeader
+            title="2048"
+            description="数字タイルをスライドして合体させ、2048タイルを作ろう！"
+            page="2048"
+            battleHref="/games/2048/battle"
+          />
 
           {/* ゲーム本体 */}
           <div className="flex justify-center">

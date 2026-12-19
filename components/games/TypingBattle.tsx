@@ -396,7 +396,7 @@ export function TypingBattle({
             </button>
             <button
               onClick={onLeave}
-              className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent"
+              className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted"
             >
               ロビーに戻る
             </button>

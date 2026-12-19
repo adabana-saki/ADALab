@@ -11,7 +11,7 @@ import {
   ArrowLeft,
   Loader2,
   UserCheck,
-  UserX,
+  User,
   Play,
   Home,
   HelpCircle,
@@ -175,6 +175,13 @@ export function Game2048BattleLobby() {
 
 
   // 通信が途切れて切断された（対戦中の画面を残さない）
+  // 画面（メニュー・待機室・対戦・結果）が切り替わったらページの先頭へ戻す。
+  // 待機室で下までスクロールして「準備完了」を押すと、盤面の上半分が画面外のまま対戦が始まっていた。
+  const screenKey = `${lobbyMode}:${gameStatus}`;
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [screenKey]);
+
   if (gameStatus === 'disconnected' && error === CONNECTION_LOST_MESSAGE && lobbyMode !== 'menu') {
     const lostCode = roomCode;
     return (
@@ -207,8 +214,9 @@ export function Game2048BattleLobby() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">ニックネーム</label>
+            <label htmlFor="battle-nickname" className="text-sm font-medium text-foreground">ニックネーム</label>
             <input
+              id="battle-nickname"
               type="text"
               value={nickname}
               ref={nicknameInputRef}
@@ -217,6 +225,9 @@ export function Game2048BattleLobby() {
               className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               maxLength={12}
             />
+            {!nickname.trim() && (
+              <p className="text-xs text-muted-foreground">ニックネームを入れると対戦を始められます（12文字まで）</p>
+            )}
           </div>
 
           <div className="space-y-3">
@@ -233,7 +244,7 @@ export function Game2048BattleLobby() {
               <button
                 onClick={handleCreateRoom}
                 disabled={!nickname.trim()}
-                className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 <Users className="w-4 h-4" />
                 部屋を作る
@@ -242,7 +253,7 @@ export function Game2048BattleLobby() {
               <button
                 onClick={() => setLobbyMode('join')}
                 disabled={!nickname.trim()}
-                className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 <Users className="w-4 h-4" />
                 部屋に参加
@@ -272,7 +283,7 @@ export function Game2048BattleLobby() {
               <div className="bg-card border border-border rounded-lg max-w-md w-full max-h-[80vh] overflow-y-auto">
                 <div className="flex items-center justify-between p-4 border-b border-border">
                   <h3 className="text-lg font-semibold">バトルルール</h3>
-                  <button onClick={() => setShowRules(false)} className="p-1 hover:bg-accent rounded">
+                  <button aria-label="閉じる" title="閉じる" onClick={() => setShowRules(false)} className="p-1 hover:bg-muted rounded">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
@@ -340,6 +351,9 @@ export function Game2048BattleLobby() {
               value={roomCodeInput}
               onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase().slice(0, 6))}
               placeholder="XXXXXX"
+              aria-label="ルームコード（6文字）"
+              autoCapitalize="characters"
+              autoComplete="off"
               className="w-full px-4 py-4 bg-card border border-border rounded-lg text-foreground text-center text-2xl tracking-widest font-mono placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               maxLength={6}
             />
@@ -417,7 +431,7 @@ export function Game2048BattleLobby() {
                   </span>
                   <button
                     onClick={handleCopyCode}
-                    className="p-2 hover:bg-accent rounded-lg transition-colors"
+                    className="p-2 hover:bg-muted rounded-lg transition-colors"
                     title="コピー"
                   >
                     {copied ? (
@@ -451,7 +465,7 @@ export function Game2048BattleLobby() {
                   {isReady ? (
                     <UserCheck className="w-5 h-5 text-ok" />
                   ) : (
-                    <UserX className="w-5 h-5 text-muted-foreground" />
+                    <User className="w-5 h-5 text-muted-foreground" aria-hidden="true" />
                   )}
                   <span className="font-medium">{nickname} (あなた)</span>
                 </div>
@@ -466,7 +480,7 @@ export function Game2048BattleLobby() {
                     {otherPlayer.isReady ? (
                       <UserCheck className="w-5 h-5 text-ok" />
                     ) : (
-                      <UserX className="w-5 h-5 text-muted-foreground" />
+                      <User className="w-5 h-5 text-muted-foreground" aria-hidden="true" />
                     )}
                     <span className="font-medium">{otherPlayer.nickname}</span>
                   </div>
@@ -487,11 +501,11 @@ export function Game2048BattleLobby() {
             disabled={players.length < 2}
             className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
               isReady
-                ? 'bg-accent text-accent hover:bg-accent'
+                ? 'bg-muted text-foreground hover:bg-muted/80'
                 : 'bg-ok text-background hover:bg-ok/90'
             }`}
           >
-            <Play className="w-5 h-5" />
+            {isReady ? <X className="w-5 h-5" aria-hidden="true" /> : <Play className="w-5 h-5" aria-hidden="true" />}
             {isReady ? 'キャンセル' : '準備完了'}
           </button>
 
@@ -608,7 +622,7 @@ export function Game2048BattleLobby() {
             </button>
             <button
               onClick={handleBack}
-              className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-accent"
+              className="w-full px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-muted"
             >
               ロビーに戻る
             </button>
@@ -624,7 +638,7 @@ export function Game2048BattleLobby() {
         <p className="text-destructive">{error || '予期しないエラーが発生しました'}</p>
         <button
           onClick={handleBack}
-          className="px-6 py-2 bg-card border border-border rounded-lg hover:bg-accent"
+          className="px-6 py-2 bg-card border border-border rounded-lg hover:bg-muted"
         >
           戻る
         </button>

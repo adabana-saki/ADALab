@@ -64,6 +64,8 @@ export function TypingLeaderboardModal({
             </div>
           </div>
           <button
+            aria-label="閉じる"
+            title="閉じる"
             onClick={onClose}
             className="p-2 rounded-lg hover:bg-muted transition-colors"
           >

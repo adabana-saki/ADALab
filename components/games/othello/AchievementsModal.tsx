@@ -42,6 +42,8 @@ export function AchievementsModal({
                 実績 ({achievementProgress.unlocked}/{achievementProgress.total})
               </h3>
               <button
+                aria-label="閉じる"
+                title="閉じる"
                 onClick={onClose}
                 className="p-2 rounded-lg hover:bg-muted transition-colors"
               >

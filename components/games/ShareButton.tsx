@@ -150,6 +150,8 @@ export function ShareButton({
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-border">
                 <span className="text-sm font-medium">シェアする</span>
                 <button
+                  aria-label="閉じる"
+                  title="閉じる"
                   onClick={() => setIsOpen(false)}
                   className="p-1 rounded hover:bg-muted transition-colors"
                 >
