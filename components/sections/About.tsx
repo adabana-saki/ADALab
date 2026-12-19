@@ -4,7 +4,6 @@ import { SectionHeading } from '@/components/design/SectionHeading';
 import { motion } from 'framer-motion';
 import { WifiOff, SlidersHorizontal, Hand, MessageSquare } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { QiitaFeed } from '../QiitaFeed';
 import { productStatus } from '@/lib/products';
 
 // 作るときに決めているルール（一人称・言い切り）
@@ -23,14 +22,14 @@ const rulesData = {
     {
       icon: Hand,
       title: '使うものを作る。',
-      description: '「誰かが使うかも」では作らない。自分たちが毎日開くものだけを形にします。',
+      description: '「誰かが使うかも」では作らない。自分が毎日開くものだけを形にします。',
     },
   ],
   en: [
     {
       icon: WifiOff,
       title: 'Runs on your device.',
-      description: 'No connection, no server? It keeps working. We choose designs that run entirely on your device.',
+      description: 'No connection, no server? It keeps working. I choose designs that run entirely on your device.',
     },
     {
       icon: SlidersHorizontal,
@@ -39,8 +38,8 @@ const rulesData = {
     },
     {
       icon: Hand,
-      title: 'Build what we use.',
-      description: 'Never "someone might use it." We only ship what we open every day ourselves.',
+      title: 'Build what I use.',
+      description: 'Never "someone might use it." I only ship what I open every day myself.',
     },
   ],
 };
@@ -66,11 +65,11 @@ export function About() {
       philosophyDesc: 'Discord や X でもらった意見の多くは、そのまま製品に入っています。',
     },
     en: {
-      description: 'We start from real problems. Fast with AI, finished with care.',
+      description: 'I start from real problems. Fast with AI, finished with care.',
       missionLabel: 'Why I build this',
       mission: 'It started with the hassle of juggling three apps — a timer, a to-do list and a study log — between studying and work. Merging them into one became adalab focus, and ADA Lab grew from there into Nanashinokoe, the Sumio AI summary extension and more — built every day with AI.',
       philosophy: 'Your feedback ships.',
-      philosophyDesc: 'Much of what people tell us on Discord or X goes straight into the products.',
+      philosophyDesc: 'Much of what people tell me on Discord or X goes straight into the products.',
     },
   };
 
@@ -152,18 +151,6 @@ export function About() {
           </motion.p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 md:gap-6">
-          {/* 技術ブログ（Qiita） */}
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.2, delay: 0.8 }}
-            className="col-span-1 md:col-span-6 lg:col-span-12"
-          >
-            <QiitaFeed />
-          </motion.div>
-        </div>
       </div>
     </section>
   );

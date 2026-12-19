@@ -9,6 +9,9 @@ author: "Adabana Saki"
 
 # Omarchy vs Ubuntu・Fedora・Arch Linux徹底比較
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 「Linuxを使ってみたいけど、どれを選べばいいの？」
 
 Linuxには数百種類の「ディストリビューション」（種類）があり、初心者には選択が難しいものです。

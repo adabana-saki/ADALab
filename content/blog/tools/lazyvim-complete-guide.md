@@ -9,6 +9,9 @@ draft: false
 
 # LazyVim完全ガイド - モダンなNeovim環境を構築しよう
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 **LazyVim**は、Neovimを**すぐに使える本格的な開発環境**に変えてくれる設定（ディストリビューション）です。
 
 VimやNeovimは設定が複雑で有名ですが、LazyVimを使えば最初から便利なプラグインが設定済みの状態で使い始められます。

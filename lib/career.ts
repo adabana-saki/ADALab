@@ -125,10 +125,11 @@ export const commits: CareerCommit[] = [
     summary: '授業は英語と中国語。情報・EC とマーケティング・外国語の3つを軸に学ぶ。',
     details: [
       '情報の授業で Python・Java・C# を学び、AI の基礎も学んだ',
+      '授業で、写真から野菜を見分けてレシピを提案する AI の Web アプリを作った（TensorFlow・Flask）',
       'EC とマーケティングの授業で、ネットでのものの売り方を学んだ',
       '中国語は日常会話、英語は技術文書の読み書きができる程度',
     ],
-    added: ['Python', 'Java', 'C#', 'AI の基礎', '英語', '中国語'],
+    added: ['Python', 'Java', 'C#', 'AI の基礎', 'TensorFlow', '英語', '中国語'],
     tags: ['語学', 'Python', 'C#', 'AI'],
     figure: 'campus',
   },

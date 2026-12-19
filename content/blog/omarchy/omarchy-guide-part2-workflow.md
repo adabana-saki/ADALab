@@ -8,6 +8,9 @@ author: "Adabana Saki"
 
 # Omarchy実践ガイド Part 2 - 開発ワークフローを極める
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 [Part 1](/blog/omarchy-guide-part1-introduction)では、Omarchyの基本的なインストールと操作方法を学びました。
 
 この記事では、Omarchyに搭載されている開発ツールを使いこなして、**効率的な開発ワークフロー**を構築する方法を解説します。

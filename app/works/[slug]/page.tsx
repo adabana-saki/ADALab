@@ -6,7 +6,9 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { PageHeader } from '@/components/design/PageHeader';
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import Image from 'next/image';
 import { works, getWork } from '@/lib/works';
+import { ArchFigure } from '@/components/works/ArchFigure';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const dynamicParams = false;
@@ -30,18 +32,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url,
       type: 'article',
       locale: 'ja_JP',
+      images: [{ url: `/og/works-${work.slug}.png`, width: 1200, height: 630, alt: `${work.name} の制作事例` }],
     },
+    twitter: { card: 'summary_large_image', images: [`/og/works-${work.slug}.png`] },
   };
 }
 
-function Section({ no, title, children }: { no: string; title: string; children: React.ReactNode }) {
+function Section({ no, title, children, wide = false }: { no: string; title: string; children: React.ReactNode; wide?: boolean }) {
   return (
     <section className="grid gap-4 border-t border-border py-10 md:grid-cols-12 md:gap-8 md:py-14">
       <div className="md:col-span-4">
         <span className="font-mono text-sm text-primary">{no}</span>
         <h2 className="mt-2 text-2xl font-semibold leading-snug">{title}</h2>
       </div>
-      <div className="md:col-span-8 max-w-[40em] text-base md:text-[17px] leading-[1.95] text-muted-foreground">
+      <div className={`md:col-span-8 ${wide ? "" : "max-w-[40em]"} text-base md:text-[17px] leading-[1.95] text-muted-foreground`}>
         {children}
       </div>
     </section>
@@ -101,7 +105,28 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             ))}
           </dl>
 
+          {/* 実際の画面 */}
+          <div className={`mb-10 grid gap-4 ${work.shots.length > 1 ? 'md:grid-cols-3' : ''}`}>
+            {work.shots.map((shot) => (
+              <figure key={shot.src} className={work.shots.length === 1 ? 'max-w-3xl' : ''}>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  className="w-full rounded-md border border-border"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  priority
+                />
+                <figcaption className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+
           <div className="border-b border-border">
+            <Section no="00" title="構成" wide>
+              <ArchFigure columns={work.architecture} title={`${work.name} の構成図`} />
+            </Section>
             <Section no="01" title="解きたかったこと">
               <p>{work.problem}</p>
             </Section>

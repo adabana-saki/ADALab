@@ -100,7 +100,7 @@ const uiContent = {
   },
   en: {
     subtitle: 'Answers to commonly asked questions',
-    moreQuestions: 'If you have any other questions, please feel free to contact us',
+    moreQuestions: 'If you have any other questions, please feel free to contact me',
     contactUs: 'Contact Us →',
     viewAll: 'View All FAQs',
   },

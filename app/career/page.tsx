@@ -19,7 +19,9 @@ export const metadata: Metadata = {
     url: `${SITE_CONFIG.url}/career`,
     type: 'profile',
     locale: 'ja_JP',
+    images: [{ url: '/og/career.png', width: 1200, height: 630, alt: '経歴 | Adabana Saki' }],
   },
+  twitter: { card: 'summary_large_image', images: ['/og/career.png'] },
 };
 
 function Mark({ use }: { use: Use }) {

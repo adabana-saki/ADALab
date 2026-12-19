@@ -10,6 +10,9 @@ category: "プログラミング"
 
 # Pythonとは？AI時代に学ぶ価値と将来性をレビュー
 
+> 8つの言語をまとめて比べたい人は [AI時代にどのプログラミング言語を学ぶ？8言語の比較](/blog/programming-language-choice-ai-era) をどうぞ。
+
+
 「プログラミングを始めたいけど、どの言語から学べばいいんだろう」
 
 「ChatGPTやCopilotがコードを書いてくれる時代に、Pythonを学ぶ意味はあるの？」

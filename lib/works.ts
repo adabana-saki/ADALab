@@ -11,6 +11,20 @@ export interface WorkLink {
   href: string;
 }
 
+export interface WorkShot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+}
+
+/** 構成図の1列。左から右へ流れる */
+export interface ArchColumn {
+  title: string;
+  nodes: { label: string; sub?: string; highlight?: boolean }[];
+}
+
 export interface Work {
   slug: string;
   name: string;
@@ -33,6 +47,8 @@ export interface Work {
   /** AI をどう使い、どこを自分で判断したか */
   aiUsage: string;
   links: WorkLink[];
+  shots: WorkShot[];
+  architecture: ArchColumn[];
 }
 
 export const works: Work[] = [
@@ -106,6 +122,23 @@ export const works: Work[] = [
       { label: 'Playwright で2人同時操作の E2E', href: '/blog/playwright-multi-user-e2e' },
       { label: '画像のリサイズ（EXIF・HEIC 対応）', href: '/blog/browser-image-resize-exif-heic' },
     ],
+    shots: [
+      { src: '/images/works/nanashinokoe-og.jpg', alt: 'ナナシノコエの紹介画像。「どのナナシで話す？」の文字と、アイコンのキャラクターが並ぶ', width: 1200, height: 630, caption: 'シェア用の紹介画像。相手のことは最初は何も見えないので、名前の代わりに「ナナシ」のアイコンを使う' },
+    ],
+    architecture: [
+      { title: 'ブラウザ', nodes: [{ label: 'React SPA', sub: 'Vite・React Router' }] },
+      { title: 'Cloudflare Workers', nodes: [{ label: 'API（Hono）', sub: '認証・入力の検査（Zod）', highlight: true }] },
+      {
+        title: '状態とデータ',
+        nodes: [
+          { label: 'MatchmakerDO', sub: '相手探しの待機列' },
+          { label: 'SessionRoomDO', sub: '会話の部屋・延長の判定' },
+          { label: 'UserGuardDO', sub: '異常な使い方の検知と段階的な制限' },
+          { label: 'D1', sub: '最小限の永続データ' },
+        ],
+      },
+      { title: '音声', nodes: [{ label: 'Realtime SFU', sub: 'WebRTC・音声は保存しない' }] },
+    ],
   },
   {
     slug: 'adalab-focus',
@@ -169,6 +202,16 @@ export const works: Work[] = [
       { label: 'Web アプリと拡張機能の連携', href: '/blog/webapp-extension-bridge' },
       { label: 'ポモドーロタイマーの状態設計', href: '/blog/pomodoro-timer-state-design' },
     ],
+    shots: [
+      { src: '/images/works/focus-landing.jpg', alt: 'adalab focus のスマホ画面。FOCUS. TRACK. LEVEL UP. の見出しと Google ログインのボタン', width: 720, height: 1280, caption: 'スマホのトップ画面（ストア掲載用の画像）' },
+      { src: '/images/works/focus-features.jpg', alt: 'adalab focus の機能一覧。ポモドーロ・TODO・スケジュール・ランキング', width: 720, height: 1280, caption: '機能の一覧。ポモドーロ・TODO・予定・ランキング' },
+      { src: '/images/works/shield-store.jpg', alt: '拡張機能 adalab shield のストア用画像', width: 1280, height: 800, caption: '連携する拡張機能 adalab shield' },
+    ],
+    architecture: [
+      { title: '端末', nodes: [{ label: 'PWA（React）', sub: '画面はローカルだけを読む' }, { label: 'adalab shield', sub: '拡張機能・postMessage で連携' }] },
+      { title: '端末の保存先', nodes: [{ label: 'IndexedDB（Dexie）', sub: 'ここが正のデータ', highlight: true }, { label: 'outbox', sub: '送る予定の変更の列' }] },
+      { title: 'Cloudflare', nodes: [{ label: 'Pages Functions', sub: '同期 API' }, { label: 'D1', sub: '端末どうしの同期用' }] },
+    ],
   },
   {
     slug: 'sumio',
@@ -224,6 +267,21 @@ export const works: Work[] = [
       { label: 'Chrome 内蔵 AI でサーバーなしの要約拡張を作る', href: '/blog/sumio-chrome-built-in-ai' },
       { label: 'サイドパネルへの作り直しと権限の削減', href: '/blog/sumio-side-panel-extension' },
       { label: 'Anki 書き出しとストア公開', href: '/blog/sumio-anki-export-and-store-release' },
+    ],
+    shots: [
+      { src: '/images/works/sumio-summary.jpg', alt: 'Sumio のサイドパネル。読んでいる記事の要約が箇条書きで出ている', width: 1280, height: 800, caption: 'ページを見ながらサイドパネルで要約（ストア掲載用の画像）' },
+    ],
+    architecture: [
+      { title: 'ブラウザ', nodes: [{ label: '読んでいるページ', sub: '本文を取り出す' }] },
+      { title: '拡張機能', nodes: [{ label: 'サイドパネル', sub: 'activeTab だけで動く', highlight: true }] },
+      {
+        title: '要約の処理（端末内）',
+        nodes: [
+          { label: 'Summarizer API', sub: '長文は分割して要約' },
+          { label: 'Prompt API', sub: '質問・クイズ（JSON Schema）' },
+          { label: '抽出型の簡易要約', sub: '内蔵 AI がない PC 向け' },
+        ],
+      },
     ],
   },
 ];

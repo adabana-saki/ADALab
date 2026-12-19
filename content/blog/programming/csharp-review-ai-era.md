@@ -10,6 +10,9 @@ category: "プログラミング"
 
 # C#とは？AI時代に学ぶ価値と将来性をレビュー
 
+> 8つの言語をまとめて比べたい人は [AI時代にどのプログラミング言語を学ぶ？8言語の比較](/blog/programming-language-choice-ai-era) をどうぞ。
+
+
 「Unityでゲームを作りたいけど、C#って難しい？」
 
 「MicrosoftのC#と、C言語やC++は何が違うの？」

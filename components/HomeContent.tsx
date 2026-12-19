@@ -12,6 +12,7 @@ import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
 import { GamesHighlight } from '@/components/sections/GamesHighlight';
 import { ProductIndex } from '@/components/sections/ProductIndex';
+import { WorksHighlight } from '@/components/sections/WorksHighlight';
 import { News } from '@/components/sections/News';
 import { FAQ } from '@/components/sections/FAQ';
 const Contact = dynamic(
@@ -25,7 +26,6 @@ import type { BlogMeta } from '@/lib/blog';
 // 機能系のみ遅延読み込み（装飾エフェクトはテンプレ感が強いため撤去）
 const KonamiCode = dynamic(() => import('@/components/effects/KonamiCode').then(mod => ({ default: mod.KonamiCode })), { ssr: false });
 const CommandPalette = dynamic(() => import('@/components/CommandPalette').then(mod => ({ default: mod.CommandPalette })), { ssr: false });
-const PageLoader = dynamic(() => import('@/components/PageLoader').then(mod => ({ default: mod.PageLoader })), { ssr: false });
 
 interface HomeContentProps {
   latestPosts: BlogMeta[];
@@ -113,7 +113,6 @@ export function HomeContent({ latestPosts }: HomeContentProps) {
   return (
     <>
       {/* Page Loader */}
-      <PageLoader />
 
       {/* Desktop only: 機能系のみ（コマンドパレット + Konami イースターエッグ） */}
       {!isMobile && (
@@ -128,6 +127,7 @@ export function HomeContent({ latestPosts }: HomeContentProps) {
       <Navigation />
       <main id="main-content" tabIndex={-1} className="focus:outline-none relative z-10">
         <Hero />
+        <WorksHighlight />
         <ProductIndex />
         <GamesHighlight />
         <About />

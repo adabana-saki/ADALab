@@ -8,6 +8,9 @@ author: "Adabana Saki"
 
 # Omarchy入門ガイド Part 1 - 美しいLinux開発環境を始めよう
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 「Linuxは難しそう」「設定が面倒」と思っていませんか？
 
 **Omarchy**は、Ruby on Railsの創設者であるDHH（David Heinemeier Hansson）が開発した、**美しくてすぐに使える**Linuxディストリビューションです。

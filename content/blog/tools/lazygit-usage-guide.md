@@ -9,6 +9,9 @@ draft: false
 
 # Lazygit使いこなし術 - Gitを視覚的に操作する最強ツール
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 **Lazygit**は、Gitをターミナル上で**視覚的に操作**できるツールです。
 
 Gitのコマンドを覚えなくても、キーボード操作だけで複雑なGit操作ができるようになります。

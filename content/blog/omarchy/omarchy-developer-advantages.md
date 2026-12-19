@@ -8,6 +8,9 @@ author: "Adabana Saki"
 
 # Omarchyが他のLinuxと決定的に違う5つの理由
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 「プログラミングを始めたいけど、環境構築で挫折した」
 
 「Linuxを使ってみたいけど、設定が面倒そう」

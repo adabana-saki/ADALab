@@ -1,0 +1,55 @@
+import type { Metadata } from 'next';
+import { PageHeader } from '@/components/design/PageHeader';
+import { GameStructuredData } from '@/components/games/GameStructuredData';
+import { TypingTetrisGame } from '@/components/games/TypingTetrisGame';
+import { SITE_CONFIG } from '@/lib/constants';
+
+export const metadata: Metadata = {
+  title: 'タイピングテトリス｜打つと落ちる、テトリス×タイピングの無料ブラウザゲーム',
+  description:
+    'テトリスとタイピングを合わせたブラウザゲーム。表示された単語を打ち切ると、落ちてくるピースが一気に落ちて確定します。日本語（ローマ字）と英語に対応、登録なし・無料ですぐ遊べます。',
+  keywords: ['タイピングテトリス', 'テトリス タイピング', 'タイピングゲーム', 'テトリス', 'ブラウザゲーム', '無料', 'ADA Lab'],
+  alternates: { canonical: `${SITE_CONFIG.url}/games/typing-tetris` },
+  openGraph: {
+    title: 'タイピングテトリス | ADA Lab Games',
+    description: '単語を打ち切るとピースが落ちる。テトリス×タイピングのブラウザゲーム。',
+    url: `${SITE_CONFIG.url}/games/typing-tetris`,
+    images: ['/images/games/typing-tetris-thumbnail.png'],
+    type: 'website',
+    locale: 'ja_JP',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'タイピングテトリス | ADA Lab Games',
+    description: '単語を打ち切るとピースが落ちる。テトリス×タイピング。',
+    images: ['/images/games/typing-tetris-thumbnail.png'],
+  },
+};
+
+export default function TypingTetrisPage() {
+  return (
+    <>
+      <GameStructuredData
+        name="タイピングテトリス"
+        description="テトリスとタイピングを合わせたブラウザゲーム。単語を打ち切ると、落ちてくるピースが一気に落ちて確定する。"
+        url={`${SITE_CONFIG.url}/games/typing-tetris`}
+        image={`${SITE_CONFIG.url}/images/games/typing-tetris-thumbnail.png`}
+        genre={['Puzzle', 'Educational']}
+        playMode="SinglePlayer"
+        applicationCategory="Game"
+      />
+      <main className="min-h-screen">
+        <PageHeader
+          eyebrow="Play"
+          en="Typing Tetris"
+          label="タイピングテトリス"
+          sub="テトリス×タイピング。単語を打ち切ると、ピースが一気に落ちて確定します。← → で動かし、↑ で回転。"
+          topClassName="pt-8 md:pt-12"
+        />
+        <div className="container mx-auto px-4 pt-10 pb-20">
+          <TypingTetrisGame />
+        </div>
+      </main>
+    </>
+  );
+}

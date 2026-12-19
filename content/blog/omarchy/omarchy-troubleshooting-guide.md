@@ -9,6 +9,9 @@ author: "Adabana Saki"
 
 # Omarchyトラブルシューティング集 - よくある問題と解決法
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 Omarchyを使っていると、様々な問題に遭遇することがあります。
 
 この記事では、**よくある問題とその解決方法**を初心者にもわかりやすく解説します。

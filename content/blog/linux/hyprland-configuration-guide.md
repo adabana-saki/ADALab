@@ -9,6 +9,9 @@ author: "Adabana Saki"
 
 # Hyprland設定大全 - タイルウィンドウマネージャーを使いこなす
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 **Hyprland**（ハイパーランド）は、美しいアニメーションと高いカスタマイズ性を持つ**タイルウィンドウマネージャー**です。
 
 OmarchyやArch Linuxで採用されており、正しく設定すれば非常に効率的な作業環境を構築できます。

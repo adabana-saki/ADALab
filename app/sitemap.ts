@@ -23,6 +23,7 @@ const STATIC_PAGES = [
   { path: '/games/2048/battle', changeFrequency: 'monthly' as const, priority: 0.7 },
   { path: '/games/snake', changeFrequency: 'monthly' as const, priority: 0.7 },
   { path: '/games/snake/battle', changeFrequency: 'monthly' as const, priority: 0.7 },
+  { path: '/games/typing-tetris', changeFrequency: 'monthly' as const, priority: 0.8 },
   { path: '/games/typing', changeFrequency: 'monthly' as const, priority: 0.7 },
   { path: '/games/typing/battle', changeFrequency: 'monthly' as const, priority: 0.7 },
   { path: '/games/minesweeper', changeFrequency: 'monthly' as const, priority: 0.7 },

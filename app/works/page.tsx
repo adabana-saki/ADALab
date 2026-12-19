@@ -19,7 +19,9 @@ export const metadata: Metadata = {
     url: `${SITE_CONFIG.url}/works`,
     type: 'website',
     locale: 'ja_JP',
+    images: [{ url: '/og/works.png', width: 1200, height: 630, alt: '制作事例 | ADA Lab' }],
   },
+  twitter: { card: 'summary_large_image', images: ['/og/works.png'] },
 };
 
 export default function WorksPage() {

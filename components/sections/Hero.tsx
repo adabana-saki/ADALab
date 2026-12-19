@@ -41,7 +41,7 @@ export function Hero() {
                 </>
               ) : (
                 <>
-                  Building what we want —
+                  Building what I want —
                   <span className="block text-muted-foreground">with AI, and with care.</span>
                 </>
               )}
@@ -56,7 +56,7 @@ export function Hero() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={() => scrollToSection('projects')} className="btn btn-primary">
-                {ja ? 'つくったものを見る' : 'See our work'}
+                {ja ? 'つくったものを見る' : 'See my work'}
                 <ArrowRight size={18} strokeWidth={1.6} />
               </button>
               <Link href="/works" className="btn">

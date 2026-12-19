@@ -9,6 +9,9 @@ author: "Adabana Saki"
 
 # デュアルブート vs 仮想マシン - Linuxを試す最適な方法は？
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 「Linuxを使ってみたいけど、今のWindowsやMacも使いたい」
 
 こんな悩みを持つ方は多いのではないでしょうか。

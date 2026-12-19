@@ -15,6 +15,13 @@ interface GameCard {
 
 const games: GameCard[] = [
   {
+    id: 'typing-tetris',
+    title: 'Typing Tetris',
+    description: 'テトリス×タイピング。単語を打ち切ると、ピースが一気に落ちる！',
+    thumbnail: '/images/games/typing-tetris-thumbnail.png',
+    isNew: true,
+  },
+  {
     id: 'tetris',
     title: 'Tetris',
     description: 'クラシックなテトリス。ブロックを回転させてラインを消そう！',
@@ -87,7 +94,7 @@ const cardClassName =
 export default function GamesPage() {
   return (
     <main className="min-h-screen">
-      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。6タイトルすべてオンライン対戦に対応。'} topClassName="pt-8 md:pt-12" />
+      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど6タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12" />
       <div className="container mx-auto px-4 pt-12 pb-16">
 
         {/* ゲーム一覧 */}

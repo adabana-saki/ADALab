@@ -8,6 +8,9 @@ author: "Adabana Saki"
 
 # Omarchyカスタマイズガイド Part 3 - 自分だけの環境を作る
 
+> この記事は [Omarchy・Hyprland・LazyVim・Lazygitで作る開発環境まとめ](/blog/omarchy-dev-environment-roadmap) の一部です。読む順番はまとめページをどうぞ。
+
+
 [Part 1](/blog/omarchy-guide-part1-introduction)でインストール、[Part 2](/blog/omarchy-guide-part2-workflow)で開発ツールの使い方を学びました。
 
 この記事では、Omarchyを**自分好みにカスタマイズ**する方法を上級者向けに解説します。
