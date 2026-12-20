@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 const baseUrl = 'https://adalabtech.com';
 
 export const metadata: Metadata = {
-  title: 'プロダクト一覧｜adalab focus・ナナシノコエほか個人開発アプリ',
+  title: 'アダラボ（ADA Lab）のアプリ一覧｜adalab focus・ナナシノコエほか',
   description: 'ADA Lab（アダラボ）が個人開発して公開しているアプリ一覧。集中アプリ「adalab focus」、匿名通話「ナナシノコエ」、AI要約拡張「Sumio」、QRコードツール「QRaft」など。',
   keywords: ['adalab focus', 'adalab shield', '集中アプリ', 'ポモドーロ', 'サイトブロック', 'ADA Lab', 'プロダクト'],
   alternates: {
