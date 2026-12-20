@@ -9,7 +9,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'TickTick / Todoist 系のタスク管理に、ポモドーロタイマー・学習記録・統計・試験カウントダウンを統合した個人向け集中管理 PWA。Cyberpunk Neon デザインで、PC とスマホで自動同期、完全オフライン対応。Cloudflare D1 + Google OAuth で稼働。',
     category: 'web',
-    image: '/images/products/adalab-focus-v3.png',
+    image: '/images/products/adalab-focus-v3.webp',
     technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Cloudflare Pages', 'D1', 'PWA'],
     features: [
       'TODO 管理',
@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'adalab focus (study.adalabtech.com) のポモドーロと連携し、フォーカス中は YouTube・TikTok などの誘惑サイトを自動ブロック、休憩中は自動解除。ブロックはページ読み込み前のネットワーク層で行われ、ブロック画面にはフォーカスの残り時間と取組中のタスクが表示されます。拡張のポップアップからタイマーの開始/停止やタスク完了も操作可能。ショート動画ブロック・時間制限・ストリークなど単体でも使える集中機能を搭載し、9 言語に対応しています。',
     category: 'web',
-    image: '/images/products/adalab-shield-v3.png',
+    image: '/images/products/adalab-shield-v3.webp',
     technologies: ['TypeScript', 'React', 'Chrome Extension API (MV3)', 'Firefox WebExtensions', 'declarativeNetRequest'],
     features: [
       'adalab focus 連携 (フォーカス中の自動ブロック・休憩で解除)',
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'Chromeに内蔵されたAIで、読んでいるページをパソコンの中だけで要約。サーバーを持たないので無料・データは外に出ません。ページへの質問や理解度クイズにも対応し、任意で自分のAPIキー（OpenAI/Gemini/Claude）も使えます。',
     category: 'web',
-    image: '/images/products/Sumio.png',
+    image: '/images/products/Sumio.webp',
     technologies: ['JavaScript', 'Chrome Extension (MV3)', 'Chrome Built-in AI', 'Gemini Nano'],
     features: [
       'ワンクリック要約',
@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'Discordサーバーの運営に必要な機能をオールインワンで提供する多機能Bot。複数のBotを導入する必要がなく、Rem bot一つで様々なニーズに対応できます。シンプルなコマンドで直感的に操作でき、日本語対応で使いやすさを追求しています。',
     category: 'web',
-    image: '/images/products/Rembot.png',
+    image: '/images/products/Rembot.webp',
     technologies: ['Python', 'discord.py', 'PostgreSQL', 'Railway'],
     features: [
       'リマインダー機能',
@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'Android専用アプリ。満員電車や荷物を持っている時など、両手が使えない状況でもスマートフォンを快適に操作できます。親指一本でカーソルを動かし、タップ、スワイプ、スクロールなど全ての操作が可能。アクセシビリティの向上にも貢献します。',
     category: 'mobile',
-    image: '/images/products/navi-v2.png',
+    image: '/images/products/navi-v2.webp',
     technologies: ['Kotlin', 'Android', 'Jetpack Compose'],
     features: [
       'カーソルによる精密操作',
@@ -171,7 +171,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'カメラを向けるだけでQRコードを読み取り、Wi-Fi・URL・連絡先などのQRコードを作れます。サーバーを経由しないので、作ったQRが期限切れや有料化で使えなくなることはありません。Wi-Fi のパスワードも端末の外に出ません。作った直後にその場で読み取って中身を確認し、読み取ったURLは偽サイト・短縮URLなどをチェックしてから開きます。お店や民泊向けに、日本語・英語・中国語・韓国語の Wi-Fi 案内ポスター（PDF）も作れます。',
     category: 'web',
-    image: '/images/products/qraft-v2.png',
+    image: '/images/products/qraft-v2.webp',
     technologies: ['Next.js', 'TypeScript', 'html5-qrcode', 'qr-code-styling', 'PWA'],
     link: 'https://qraft.adalabtech.com',
     features: [
@@ -204,7 +204,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'ギャラリーの写真か自分の写真を選び、切り抜いて、スライド・ジグソー・入れ替え・回転・神経衰弱・裏返し・ミックスの7種類のパズルで遊べます。難易度は 3×3 から 6×6 までの4段階。ベストタイム・実績・デイリーチャレンジつきで、記録はブラウザに保存されます。ホーム画面に追加するとアプリのように起動できます。',
     category: 'game',
-    image: '/images/products/puzzme-v4.png',
+    image: '/images/products/puzzme-v4.webp',
     technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Konva', 'Cloudflare Pages', 'PWA'],
     link: 'https://puzzme.adalabtech.com',
     features: [
@@ -236,7 +236,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       '自機は自動で撃ち続け、プレイヤーは避ける・吸収する・スキルを撃つことに集中します。吸収フィールドで周りの弾をエネルギーに変え、最大3つ装備できるスキルで反撃。8発以上ためて離すと追尾弾で撃ち返す吸収カウンターもあります。性能の違う6機の機体、2体のボス、レベルアップごとのカード選択、ミッションと図鑑つき。PC でもスマホでも、インストールなしで遊べます。',
     category: 'game',
-    image: '/images/products/boolshoot-v2.png',
+    image: '/images/products/boolshoot-v2.webp',
     technologies: ['JavaScript', 'Canvas 2D', 'Web Audio API', 'Cloudflare Pages'],
     link: 'https://boolshoot.adalabtech.com',
     features: [

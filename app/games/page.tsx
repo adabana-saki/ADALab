@@ -18,21 +18,21 @@ const games: GameCard[] = [
     id: 'typing-tetris',
     title: 'Typing Tetris',
     description: 'テトリス×タイピング。単語を打ち切ると、ピースが一気に落ちる！',
-    thumbnail: '/images/games/typing-tetris-thumbnail.png',
+    thumbnail: '/images/games/typing-tetris-thumbnail.webp',
     isNew: true,
   },
   {
     id: 'tetris',
     title: 'Tetris',
     description: 'クラシックなテトリス。ブロックを回転させてラインを消そう！',
-    thumbnail: '/images/games/tetris-thumbnail.png',
+    thumbnail: '/images/games/tetris-thumbnail.webp',
     isNew: false,
   },
   {
     id: '2048',
     title: '2048',
     description: '数字タイルをスライドして合体！2048を目指すパズルゲーム。',
-    thumbnail: '/images/games/2048-thumbnail.png',
+    thumbnail: '/images/games/2048-thumbnail.webp',
     isNew: false,
   },
   {
@@ -40,7 +40,7 @@ const games: GameCard[] = [
     title: 'Snake',
     description:
       'スネークを操作してエサを食べよう！壁や自分にぶつからないように！',
-    thumbnail: '/images/games/snake-thumbnail.png',
+    thumbnail: '/images/games/snake-thumbnail.webp',
     isNew: false,
   },
   {
@@ -48,7 +48,7 @@ const games: GameCard[] = [
     title: 'Typing',
     description:
       'タイピング速度を測定！日本語・英語・プログラミング用語モード搭載。',
-    thumbnail: '/images/games/typing-thumbnail.png',
+    thumbnail: '/images/games/typing-thumbnail.webp',
     isNew: false,
   },
   {
@@ -56,14 +56,14 @@ const games: GameCard[] = [
     title: 'Minesweeper',
     description:
       '地雷を避けてすべてのセルを開けよう！初級・中級・上級の3難易度。',
-    thumbnail: '/images/games/minesweeper-thumbnail.png',
+    thumbnail: '/images/games/minesweeper-thumbnail.webp',
     isNew: false,
   },
   {
     id: 'othello',
     title: 'Reversi',
     description: 'AIと対戦できるリバーシ。3つの難易度で頭脳バトル！',
-    thumbnail: '/images/games/othello-thumbnail.png',
+    thumbnail: '/images/games/othello-thumbnail.webp',
     isNew: false,
   },
   {
@@ -71,7 +71,7 @@ const games: GameCard[] = [
     title: 'PuzzMe',
     description:
       '好きな写真がパズルに。スライド・ジグソーなど7つのモードで遊べます。',
-    thumbnail: '/images/games/puzzme-thumbnail.png',
+    thumbnail: '/images/games/puzzme-thumbnail.webp',
     isNew: true,
     externalUrl:
       'https://puzzme.adalabtech.com/?utm_source=adalabtech&utm_medium=games&utm_campaign=games_list',
@@ -81,7 +81,7 @@ const games: GameCard[] = [
     title: 'BoolShoot',
     description:
       '敵の弾幕を吸収してスキルをクラフト！避けるだけじゃない弾幕アクション。',
-    thumbnail: '/images/games/boolshoot-thumbnail.png',
+    thumbnail: '/images/games/boolshoot-thumbnail.webp',
     isNew: true,
     externalUrl:
       'https://boolshoot.adalabtech.com/?utm_source=adalabtech&utm_medium=games&utm_campaign=games_list',

@@ -33,7 +33,7 @@ export default function TypingTetrisPage() {
         name="タイピングテトリス"
         description="テトリスとタイピングを合わせたブラウザゲーム。単語を打ち切ると、落ちてくるピースが一気に落ちて確定する。"
         url={`${SITE_CONFIG.url}/games/typing-tetris`}
-        image={`${SITE_CONFIG.url}/images/games/typing-tetris-thumbnail.png`}
+        image={`${SITE_CONFIG.url}/images/games/typing-tetris-thumbnail.webp`}
         genre={['Puzzle', 'Educational']}
         playMode="SinglePlayer"
         applicationCategory="Game"

@@ -35,7 +35,7 @@ export default function TetrisPage() {
         name="Tetris"
         description="ブラウザで遊べるクラシックテトリス。キーボードまたはタッチ操作で楽しめます。T-Spin、Back-to-Backボーナス、ランキング機能搭載。"
         url={`${SITE_CONFIG.url}/games/tetris`}
-        image={`${SITE_CONFIG.url}/images/games/tetris-thumbnail.png`}
+        image={`${SITE_CONFIG.url}/images/games/tetris-thumbnail.webp`}
         genre={['Puzzle', 'Arcade']}
         playMode="SinglePlayer"
         applicationCategory="Game"

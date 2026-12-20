@@ -825,3 +825,13 @@ p, li, dd {
 .blog-content > h1:first-child {
   display: none;
 }
+
+/* ページ切り替えのフェード（app/template.tsx）。初回の表示を JavaScript に待たせない */
+@keyframes page-enter {
+  from { opacity: 0.001; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-enter 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+}

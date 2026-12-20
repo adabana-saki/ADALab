@@ -127,7 +127,7 @@ export default function RemPage() {
             <div className="mb-16 border-b border-border pb-12">
               <div className="icon-frame !w-20 !h-20 md:!w-24 md:!h-24 !rounded-[18px] mb-6">
                 <Image
-                  src="/images/products/Rembot.png"
+                  src="/images/products/Rembot.webp"
                   alt="Rem bot"
                   fill
                   className="object-cover"

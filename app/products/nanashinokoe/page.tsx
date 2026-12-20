@@ -158,7 +158,7 @@ export default function NanashinokoePage() {
             {/* Hero */}
             <div className="mb-16 border-b border-border pb-12">
               <div className="icon-frame !w-20 !h-20 md:!w-24 md:!h-24 !rounded-[18px] mb-6">
-                <Image src="/images/products/nanashinokoe.png" alt={t.name} fill className="object-cover" priority />
+                <Image src="/images/products/nanashinokoe.webp" alt={t.name} fill className="object-cover" priority />
               </div>
               <h1 className="text-[32px] md:text-[40px] font-semibold leading-[1.2] tracking-[-0.02em] mb-3">{t.name}</h1>
               <p className="text-base md:text-lg leading-[1.85] text-foreground mb-2">{t.tagline}</p>
