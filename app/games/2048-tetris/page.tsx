@@ -43,7 +43,7 @@ export default function Tetris2048Page() {
           eyebrow="Play"
           en="2048 Tetris"
           label="2048テトリス"
-          sub="2048×テトリス。落ちてくる数字を、同じ数字の隣に落として合体させよう。← → で動かし、スペースで落とす。"
+          sub="2048×テトリス。落ちてくる数字を、同じ数字の隣に落として合体させよう。← → で動かし、スペースで落とす。オンライン対戦では相手の盤面がリアルタイムに見えます。"
           topClassName="pt-8 md:pt-12"
         />
         <div className="container mx-auto px-4 pt-10 pb-20">

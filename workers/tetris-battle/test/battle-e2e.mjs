@@ -1,0 +1,117 @@
+// 対戦サーバーの通し確認（2人分の偽の接続で、部屋の作成から決着までを動かす）
+// 使い方: npx wrangler dev --port 8787 を起動してから  node test/battle-e2e.mjs http://localhost:8787
+const BASE = process.argv[2] || 'http://localhost:8787';
+const WS = BASE.replace(/^http/, 'ws');
+let failed = 0;
+const ok = (cond, label) => { console.log(`${cond ? '✓' : '✗'} ${label}`); if (!cond) failed++; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function client(path) {
+  const ws = new WebSocket(WS + path);
+  const inbox = [];
+  const waiters = [];
+  ws.addEventListener('message', (e) => {
+    const m = JSON.parse(e.data);
+    const i = waiters.findIndex((w) => w.pred(m));
+    if (i >= 0) waiters.splice(i, 1)[0].resolve(m);
+    else inbox.push(m);
+  });
+  const opened = new Promise((r) => ws.addEventListener('open', r));
+  return {
+    ws, opened, inbox,
+    send: (m) => ws.send(JSON.stringify(m)),
+    wait(type, pred = () => true, ms = 6000) {
+      const p = (m) => m.type === type && pred(m);
+      const i = inbox.findIndex(p);
+      if (i >= 0) return Promise.resolve(inbox.splice(i, 1)[0]);
+      return new Promise((resolve, reject) => {
+        const w = { pred: p, resolve };
+        waiters.push(w);
+        setTimeout(() => { const k = waiters.indexOf(w); if (k >= 0) { waiters.splice(k, 1); reject(new Error(`timeout waiting ${type}`)); } }, ms);
+      });
+    },
+  };
+}
+const post = async (path, body) => (await fetch(BASE + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
+const grid = (v) => Array.from({ length: 7 }, (_, r) => Array.from({ length: 5 }, (_, c) => (r === 6 && c === 0 ? v : 0)));
+
+async function main() {
+  // 1. 部屋を作って、コードで参加する
+  const created = await post('/api/battle/2048-tetris/create', { nickname: 'A' });
+  ok(created.success && /^\/ws\/2048-tetris\//.test(created.wsUrl), '部屋を作れる');
+  const a = client(created.wsUrl); await a.opened; a.send({ type: 'create_room', nickname: 'あだ' });
+  const aj = await a.wait('room_joined');
+  ok(aj.roomCode === created.roomCode && aj.settings.timeLimit === 120, '作った人が部屋に入る');
+
+  const joined = await post('/api/battle/2048-tetris/join', { roomCode: created.roomCode.toLowerCase() });
+  ok(joined.success, 'コード（小文字でも）で参加できる');
+  const b = client(joined.wsUrl); await b.opened; b.send({ type: 'join', nickname: 'Bさん\u0007', roomCode: created.roomCode });
+  const bj = await b.wait('room_joined');
+  ok(bj.players.length === 2 && bj.players[1].nickname === 'Bさん', '2人目が入り、名前の制御文字は消える');
+  await a.wait('player_joined');
+
+  const full = await post('/api/battle/2048-tetris/join', { roomCode: created.roomCode });
+  ok(full.error === 'Room is full', '3人目は満員で断られる');
+
+  // 2. 準備 → カウントダウン → 同じタネで開始
+  a.send({ type: 'ready' }); b.send({ type: 'ready' });
+  await a.wait('countdown');
+  const [sa, sb] = await Promise.all([a.wait('game_start'), b.wait('game_start')]);
+  ok(sa.seed === sb.seed && sa.cols === 5 && sa.rows === 7, '2人に同じタネで開始する');
+
+  // 3. 盤面の中継（相手の画面をリアルタイムに見る）
+  a.send({ type: 'state', grid: grid(8), falling: { col: 2, y: 1.5, value: 4 }, next: 2, score: 40, chain: 1 });
+  const os = await b.wait('opponent_state');
+  ok(os.grid[6][0] === 8 && os.falling.col === 2 && os.score === 40, '自分の盤面が相手にそのまま届く');
+  a.send({ type: 'state', grid: grid(7), score: 50 });
+  a.send({ type: 'state', grid: [[1]], score: 60 });
+  await sleep(300);
+  ok(!b.inbox.some((m) => m.type === 'opponent_state'), '壊れた盤面（2の累乗でない・形が違う）は中継しない');
+
+  // 4. 片方が積み上がって、もう片方が上回っていればその場で決着
+  b.send({ type: 'state', grid: grid(64), score: 500, chain: 2 });
+  await a.wait('opponent_state');
+  a.send({ type: 'topped_out', score: 40 });
+  const end1 = await b.wait('game_end');
+  ok(end1.reason === 'decided' && end1.winnerNickname === 'Bさん' && end1.results[0].maxTile === 64, '積み上がった時点で上回っていれば勝負が決まる');
+  await a.wait('game_end');
+
+  // 5. 先に積み上がった人を、残った人が追い抜いたらその場で決着
+  a.send({ type: 'ready' }); b.send({ type: 'ready' });
+  await a.wait('game_start', () => true, 8000); await b.wait('game_start', () => true, 8000);
+  a.send({ type: 'state', grid: grid(4), score: 100 });
+  a.send({ type: 'topped_out', score: 100 });
+  await b.wait('player_finished');
+  b.send({ type: 'state', grid: grid(2), score: 50 });
+  await sleep(300);
+  ok(!a.inbox.some((m) => m.type === 'game_end'), 'まだ下回っている間は続く');
+  b.send({ type: 'state', grid: grid(8), score: 150 });
+  const end3 = await a.wait('game_end');
+  ok(end3.reason === 'decided' && end3.winnerNickname === 'Bさん', '追い抜いた時点で決着');
+  await b.wait('game_end');
+
+  // 6. 再戦し、途中で相手が抜けたら残った方の勝ち
+  a.send({ type: 'ready' }); b.send({ type: 'ready' });
+  await a.wait('game_start', () => true, 8000);
+  b.send({ type: 'leave' });
+  const end2 = await a.wait('game_end');
+  ok(end2.reason === 'opponent_quit' && end2.winnerNickname === 'あだ', '途中で抜けたら残った方の勝ち');
+  a.ws.close();
+
+  // 7. クイックマッチ
+  const q1 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q1', playerId: 'p-' + Date.now() + '-1' });
+  const q2 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q2', playerId: 'p-' + Date.now() + '-2' });
+  const matched = q2.matched ? q2 : q1;
+  ok(matched.matched && /^\/ws\/2048-tetris\//.test(matched.wsUrl), 'クイックマッチで同じ部屋に入る');
+
+  // 8. 既存の対戦（2048）が今までどおり動く
+  const old = await post('/api/battle/2048/create', { nickname: 'old' });
+  const o = client(old.wsUrl); await o.opened; o.send({ type: 'create_room', nickname: 'old' });
+  const oj = await o.wait('room_joined');
+  ok(oj.settings.targetTile === 2048, '既存の 2048 対戦も今までどおり部屋を作れる');
+  o.ws.close();
+
+  console.log(failed ? `\n${failed} 件失敗` : '\nすべて通過');
+  process.exit(failed ? 1 : 0);
+}
+main().catch((e) => { console.error(e); process.exit(1); });
