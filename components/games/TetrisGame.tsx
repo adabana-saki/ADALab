@@ -298,6 +298,7 @@ class SoundEngine {
 
   startBgm() {
     if (!this.bgmEnabled || this.bgmPlaying || this.bgmTrack === 'none') return;
+    if (typeof document !== 'undefined' && document.hidden) return;
 
     // MP3ファイル再生
     const track = BGM_TRACKS.find(t => t.id === this.bgmTrack);
@@ -329,6 +330,7 @@ class SoundEngine {
   }
 
   resumeBgm() {
+    if (typeof document !== 'undefined' && document.hidden) return;
     if (this.audioElement && this.bgmPlaying) {
       this.audioElement.play().catch(() => {});
     }
@@ -404,6 +406,23 @@ export function TetrisGame() {
     return () => {
       window.removeEventListener('resize', update);
       window.removeEventListener('orientationchange', update);
+    };
+  }, []);
+
+  // ページを離れたら BGM を止める（止めないと、ほかのページに移っても流れ続ける）
+  // 画面が隠れたとき（スマホで画面を消す・タブを切り替える）も止める。
+  // テトリスは隠れるとゲーム自体が一時停止になるので、戻っても BGM はプレイを再開したときに鳴らす
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden) soundEngine.pauseBgm();
+    };
+    const onPageHide = () => soundEngine.stopBgm();
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', onPageHide);
+      soundEngine.stopBgm();
     };
   }, []);
 

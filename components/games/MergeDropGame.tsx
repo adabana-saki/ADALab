@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArcadeLeaderboard } from '@/components/games/ArcadeLeaderboard';
 import {
   COLS,
   ROWS,
@@ -253,6 +254,11 @@ export function MergeDropGame() {
   }, [move, hardDrop, start]);
 
   const flashSet = new Set(st.flash?.cells ?? []);
+  const finished = useMemo(
+    () => (phase === 'over' ? { score: st.score, detail: { max: st.maxTile, chain: st.chainBest } } : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 終わった瞬間の値だけを使う
+    [phase],
+  );
 
   return (
     <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-[340px_1fr]">
@@ -394,6 +400,12 @@ export function MergeDropGame() {
             </div>
           ))}
         </dl>
+
+        <ArcadeLeaderboard
+          game="2048-tetris"
+          finished={finished}
+          describe={(d) => [d.max ? `最大 ${d.max}` : '', d.chain ? `${d.chain} 連鎖` : ''].filter(Boolean).join('・')}
+        />
 
         <div className="text-[13px] leading-relaxed text-muted-foreground">
           <p className="font-medium text-foreground">操作</p>

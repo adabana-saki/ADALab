@@ -56,10 +56,26 @@ export class SoundEngine {
   private bgmVolume: number = 0.5;
   private currentBgmGame: string = '';
   private currentBgmTrackId: string = 'none';
+  /** 画面が隠れたときに止めたか（戻ったら再開するため） */
+  private pausedByHidden = false;
 
   constructor() {
     if (typeof window !== 'undefined') {
       this.loadSettings();
+      // スマホで画面を消したり、別のタブやアプリに切り替えたりしたら BGM を止める
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (this.bgmAudio && !this.bgmAudio.paused) {
+            this.bgmAudio.pause();
+            this.pausedByHidden = true;
+          }
+        } else if (this.pausedByHidden) {
+          this.pausedByHidden = false;
+          this.bgmAudio?.play().catch(() => {});
+        }
+      });
+      // ページを閉じる・別のサイトへ移るときは完全に止める
+      window.addEventListener('pagehide', () => this.stopBgm());
     }
   }
 
@@ -223,6 +239,7 @@ export class SoundEngine {
    * BGM停止
    */
   stopBgm() {
+    this.pausedByHidden = false;
     if (this.bgmAudio) {
       this.bgmAudio.pause();
       this.bgmAudio.currentTime = 0;
@@ -245,6 +262,7 @@ export class SoundEngine {
    * BGM再開
    */
   resumeBgm() {
+    if (typeof document !== 'undefined' && document.hidden) return;
     if (this.bgmAudio && this.bgmAudio.paused) {
       this.bgmAudio.play().catch(() => {});
     }

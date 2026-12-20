@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArcadeLeaderboard } from '@/components/games/ArcadeLeaderboard';
 import {
   FIELD_COL,
   FIELD_ROW,
@@ -89,6 +90,14 @@ export function TypingTetrisGame() {
     misses: 0,
   });
   const inputRef = useRef<HTMLInputElement>(null);
+  const finished = useMemo(
+    () =>
+      phase === 'over'
+        ? { score: s.current.score, detail: { lines: s.current.lines, words: s.current.typedWords, lang } }
+        : null,
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 終わった瞬間の値だけを使う
+    [phase],
+  );
 
   const takeFromBag = () => {
     const st = s.current;
@@ -392,6 +401,12 @@ export function TypingTetrisGame() {
             </div>
           ))}
         </dl>
+
+        <ArcadeLeaderboard
+          game="typing-tetris"
+          finished={finished}
+          describe={(d) => [d.lines !== undefined ? `${d.lines} ライン` : '', d.words !== undefined ? `${d.words} 語` : '', d.lang === 'en' ? '英語' : d.lang === 'ja' ? '日本語' : ''].filter(Boolean).join('・')}
+        />
 
         <p className="text-[13px] leading-relaxed text-muted-foreground">
           <span className="font-mono">← →</span> で移動、<span className="font-mono">↑</span>{' '}
