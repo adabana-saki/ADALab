@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeRaw from 'rehype-raw';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CodeBlock } from './CodeBlock';
@@ -70,7 +71,8 @@ export function MDXContent({ content }: MDXContentProps) {
     <div className="prose prose-invert max-w-none blog-content">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[[rehypeKatex, { strict: false }]]}
+        // 記事の :::note / :::details は <callout> などのタグに変換してから渡すので、rehype-raw で要素として読む
+        rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}
         components={{
           h1: ({ children }) => {
             const text = extractText(children);

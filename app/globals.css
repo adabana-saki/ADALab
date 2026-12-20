@@ -835,3 +835,17 @@ p, li, dd {
 @media (prefers-reduced-motion: reduce) {
   .page-enter { animation: none; }
 }
+
+/* 2048テトリス（components/games/MergeDropGame.tsx） */
+@keyframes merge-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+@keyframes fade-up {
+  from { opacity: 1; transform: translateY(6px); }
+  to { opacity: 0; transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[merge-pop'], [class*='animate-[fade-up'] { animation: none !important; }
+}
