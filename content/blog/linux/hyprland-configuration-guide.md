@@ -1,8 +1,8 @@
 ---
-title: "Hyprland設定ガイド - hyprland.confのキーバインド・アニメーション・マルチモニター"
+title: "Hyprlandとは？使い方と設定ガイド｜hyprland.confのキーバインド・マルチモニター"
 date: "2025-12-01"
 publishDate: "2025-12-01"
-description: "hyprland.confの書き方を、キーバインド・アニメーション・ウィンドウルール・マルチモニター設定ごとにコピペできる例つきで解説します。"
+description: "Hyprland（ハイパーランド）とは何かと基本の使い方、hyprland.confの書き方を、キーバインド・アニメーション・ウィンドウルール・フルスクリーン・マルチモニター設定ごとにコピペできる例つきで解説します。"
 tags: ["Hyprland", "Linux", "ウィンドウマネージャー", "カスタマイズ", "Omarchy"]
 author: "Adabana Saki"
 ---

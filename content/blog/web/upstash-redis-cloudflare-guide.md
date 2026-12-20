@@ -1,8 +1,8 @@
 ---
-title: "Upstash Redis × Cloudflare Pages で作る動的機能 - 静的サイトにいいね・ビュー機能を追加"
+title: "CloudflareでRedisを使う方法｜Upstash Redisで静的サイトにいいね・閲覧数"
 date: "2025-12-04"
 publishDate: "2025-12-04"
-description: "静的サイト（SSG）でも動的な機能を実装する方法を解説。Upstash RedisとCloudflare Functionsを使って、いいねボタンやビューカウンターを作ります。"
+description: "Cloudflare（Pages / Workers）からRedisを使うには？無料枠のあるUpstash RedisをHTTP経由で呼び出し、静的サイト（SSG）にいいねボタンと閲覧数カウンターを付ける手順を解説します。"
 tags: ["Upstash", "Redis", "Cloudflare", "Next.js", "サーバーレス"]
 author: "Adabana Saki"
 category: "Web開発"
