@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FIELD_COL, FIELD_ROW, SPAWN_X, collides, clearFullLines, getPieceMatrix, tryRotatePiece, type Matrix } from '@/lib/tetris-engine';
 import { getFirstRomajiPattern, matchPartialRomaji } from '@/lib/romaji-converter';
-import { englishWords, japaneseWords } from '@/lib/typing-words';
-import { isKanaOnly } from '@/lib/typing-engine';
+import { EN_WORDS, JA_WORDS, WordDeck, tierForLevel } from '@/lib/typing-tetris-words';
 
 /**
  * タイピングテトリスの「遊んでいる最中」の状態と操作。ひとり用と対戦の両方で使う。
@@ -67,17 +66,10 @@ function makeBag(random: () => number): number[] {
   return bag;
 }
 
-function pickWord(lang: Lang, level: number, random: () => number): Word {
-  const tier = level < 3 ? 'easy' : level < 6 ? 'medium' : 'hard';
-  if (lang === 'en') {
-    const list = englishWords[tier];
-    const w = list[Math.floor(random() * list.length)];
-    return { text: w, answer: w };
-  }
-  // 漢字を含む語はローマ字判定できないので、かなだけの語を使う。長音「ー」は「-」で打つ
-  const list = (japaneseWords[tier] as { text: string }[]).filter((w) => isKanaOnly(w.text));
-  const w = list[Math.floor(random() * list.length)];
-  return { text: w.text, answer: getFirstRomajiPattern(w.text) };
+/** 単語帳から次の語を引く（一巡するまで同じ語は出ない）。日本語は表示用のローマ字の一例も付ける */
+function pickWord(lang: Lang, level: number, deck: WordDeck): Word {
+  const text = deck.next(tierForLevel(level));
+  return { text, answer: lang === 'en' ? text : getFirstRomajiPattern(text) };
 }
 
 function dropInterval(level: number) {
@@ -122,6 +114,7 @@ export function useTypingTetris({ lang, random = Math.random, onOver, onLock }: 
   const phaseRef = useRef(phase);
   const inputRef = useRef<HTMLInputElement>(null);
   const opts = useRef({ lang, random, onOver, onLock });
+  const deck = useRef<WordDeck | null>(null);
   phaseRef.current = phase;
   opts.current = { lang, random, onOver, onLock };
 
@@ -143,7 +136,8 @@ export function useTypingTetris({ lang, random = Math.random, onOver, onLock }: 
     st.next = takeFromBag();
     const matrix = getPieceMatrix(type, 0);
     const piece: Piece = { type, rotation: 0, x: SPAWN_X, y: 0, matrix };
-    st.word = pickWord(opts.current.lang, st.level, opts.current.random);
+    if (!deck.current) deck.current = new WordDeck(opts.current.lang === 'en' ? EN_WORDS : JA_WORDS, () => opts.current.random());
+    st.word = pickWord(opts.current.lang, st.level, deck.current);
     st.input = '';
     if (collides(st.field, matrix, piece.x, piece.y)) {
       end();
@@ -234,6 +228,8 @@ export function useTypingTetris({ lang, random = Math.random, onOver, onLock }: 
 
   const start = useCallback(() => {
     s.current = initial();
+    // 単語の山札は毎回作り直す（言語の切り替えと、対戦のタネに合わせるため）
+    deck.current = null;
     setPhase('playing');
     phaseRef.current = 'playing';
     spawn();
