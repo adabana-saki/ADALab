@@ -6,6 +6,7 @@ import { Game2048Room } from './Game2048Room';
 import { SnakeRoom } from './SnakeRoom';
 import { MinesweeperRoom } from './MinesweeperRoom';
 import { OthelloRoom } from './OthelloRoom';
+import { MergeDropRoom } from './games/MergeDropRoom';
 
 interface Env {
   TETRIS_ROOM: DurableObjectNamespace;
@@ -16,6 +17,7 @@ interface Env {
   SNAKE_ROOM: DurableObjectNamespace;
   MINESWEEPER_ROOM: DurableObjectNamespace;
   OTHELLO_ROOM: DurableObjectNamespace;
+  MERGE_DROP_ROOM: DurableObjectNamespace;
   ALLOWED_ORIGINS: string;
 }
 
@@ -33,6 +35,17 @@ export default {
     // CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: corsHeaders });
+    }
+
+    // 共通の土台（framework/BattleRoom）で作ったゲームの経路
+    // /api/battle/<key>/create|join|queue|queue/cancel と /ws/<key>/<room>
+    for (const key of Object.keys(ARCADE_GAMES) as ArcadeKey[]) {
+      const base = `/api/battle/${key}`;
+      if (path === `${base}/create`) return handleCreateRoom(request, env, key);
+      if (path === `${base}/join`) return handleJoinRoom(request, env, key);
+      if (path === `${base}/queue`) return handleMatchmaking(request, env, key);
+      if (path === `${base}/queue/cancel`) return handleMatchmakingCancel(request, env, key);
+      if (path.startsWith(`/ws/${key}/`)) return handleWebSocket(request, env, path.slice(`/ws/${key}/`.length), key);
     }
 
     // API routes
@@ -179,9 +192,20 @@ function generateRoomCode(): string {
   return code;
 }
 
-type GameType = 'tetris' | 'typing' | '2048' | 'snake' | 'minesweeper' | 'othello';
+/** 共通の土台で作ったゲーム。URL の名前 → 部屋の Durable Object */
+const ARCADE_GAMES = {
+  '2048-tetris': (env: Env) => env.MERGE_DROP_ROOM,
+} as const;
+type ArcadeKey = keyof typeof ARCADE_GAMES;
+
+type GameType = 'tetris' | 'typing' | '2048' | 'snake' | 'minesweeper' | 'othello' | ArcadeKey;
+
+function isArcade(gameType: GameType): gameType is ArcadeKey {
+  return Object.prototype.hasOwnProperty.call(ARCADE_GAMES, gameType);
+}
 
 function getRoomNamespace(env: Env, gameType: GameType): DurableObjectNamespace {
+  if (isArcade(gameType)) return ARCADE_GAMES[gameType](env);
   switch (gameType) {
     case 'typing': return env.TYPING_ROOM;
     case '2048': return env.GAME_2048_ROOM;
@@ -193,6 +217,7 @@ function getRoomNamespace(env: Env, gameType: GameType): DurableObjectNamespace 
 }
 
 function getWsPath(gameType: GameType): string {
+  if (isArcade(gameType)) return `/ws/${gameType}/`;
   switch (gameType) {
     case 'typing': return '/ws/typing/';
     case '2048': return '/ws/2048/';
@@ -499,4 +524,4 @@ async function handlePresence(request: Request, env: Env, action: string): Promi
 }
 
 // Export Durable Object classes
-export { TetrisRoom, OnlinePresence, MatchmakingQueue, TypingRoom, Game2048Room, SnakeRoom, MinesweeperRoom, OthelloRoom };
+export { TetrisRoom, OnlinePresence, MatchmakingQueue, TypingRoom, Game2048Room, SnakeRoom, MinesweeperRoom, OthelloRoom, MergeDropRoom };

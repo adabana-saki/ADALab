@@ -36,6 +36,11 @@ class_name = "MinesweeperRoom"
 name = "OTHELLO_ROOM"
 class_name = "OthelloRoom"
 
+# 共通の土台（src/framework/BattleRoom.ts）で作ったゲーム
+[[durable_objects.bindings]]
+name = "MERGE_DROP_ROOM"
+class_name = "MergeDropRoom"
+
 # Migrations for Durable Objects with SQLite storage
 [[migrations]]
 tag = "v1"
@@ -60,6 +65,10 @@ new_sqlite_classes = ["MinesweeperRoom"]
 [[migrations]]
 tag = "v6"
 new_sqlite_classes = ["OthelloRoom"]
+
+[[migrations]]
+tag = "v7"
+new_sqlite_classes = ["MergeDropRoom"]
 
 # CORS settings
 [vars]
