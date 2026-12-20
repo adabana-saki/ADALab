@@ -29,6 +29,8 @@ const STATIC_PAGES = [
   { path: '/works/nanashinokoe', changeFrequency: 'monthly' as const, priority: 0.8 },
   { path: '/works/adalab-focus', changeFrequency: 'monthly' as const, priority: 0.8 },
   { path: '/works/sumio', changeFrequency: 'monthly' as const, priority: 0.8 },
+  { path: '/works/rem-bot', changeFrequency: 'monthly' as const, priority: 0.8 },
+  { path: '/works/qraft', changeFrequency: 'monthly' as const, priority: 0.8 },
   { path: '/company', changeFrequency: 'monthly' as const, priority: 0.8 },
   { path: '/tech-stack', changeFrequency: 'monthly' as const, priority: 0.6 },
   { path: '/news', changeFrequency: 'weekly' as const, priority: 0.7 },
