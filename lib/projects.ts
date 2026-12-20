@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'Android専用アプリ。満員電車や荷物を持っている時など、両手が使えない状況でもスマートフォンを快適に操作できます。親指一本でカーソルを動かし、タップ、スワイプ、スクロールなど全ての操作が可能。アクセシビリティの向上にも貢献します。',
     category: 'mobile',
-    image: '/images/products/Navi.png',
+    image: '/images/products/navi-v2.png',
     technologies: ['Kotlin', 'Android', 'Jetpack Compose'],
     features: [
       'カーソルによる精密操作',
@@ -171,7 +171,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'カメラを向けるだけでQRコードを読み取り、Wi-Fi・URL・連絡先などのQRコードを作れます。サーバーを経由しないので、作ったQRが期限切れや有料化で使えなくなることはありません。Wi-Fi のパスワードも端末の外に出ません。作った直後にその場で読み取って中身を確認し、読み取ったURLは偽サイト・短縮URLなどをチェックしてから開きます。お店や民泊向けに、日本語・英語・中国語・韓国語の Wi-Fi 案内ポスター（PDF）も作れます。',
     category: 'web',
-    image: '/images/products/QRaft.png',
+    image: '/images/products/qraft-v2.png',
     technologies: ['Next.js', 'TypeScript', 'html5-qrcode', 'qr-code-styling', 'PWA'],
     link: 'https://qraft.adalabtech.com',
     features: [
@@ -204,7 +204,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'ギャラリーの写真か自分の写真を選び、切り抜いて、スライド・ジグソー・入れ替え・回転・神経衰弱・裏返し・ミックスの7種類のパズルで遊べます。難易度は 3×3 から 6×6 までの4段階。ベストタイム・実績・デイリーチャレンジつきで、記録はブラウザに保存されます。ホーム画面に追加するとアプリのように起動できます。',
     category: 'game',
-    image: '/images/products/puzzme-v3.png',
+    image: '/images/products/puzzme-v4.png',
     technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind v4', 'Konva', 'Cloudflare Pages', 'PWA'],
     link: 'https://puzzme.adalabtech.com',
     features: [
