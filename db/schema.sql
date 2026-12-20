@@ -95,3 +95,21 @@ CREATE INDEX IF NOT EXISTS idx_typing_leaderboard_wpm ON typing_leaderboard(wpm 
 CREATE INDEX IF NOT EXISTS idx_typing_leaderboard_mode_lang ON typing_leaderboard(mode, language, wpm DESC);
 CREATE INDEX IF NOT EXISTS idx_typing_leaderboard_device ON typing_leaderboard(device_id);
 CREATE INDEX IF NOT EXISTS idx_typing_leaderboard_user ON typing_leaderboard(user_id);
+
+-- 新しいゲーム（2048テトリス・タイピングテトリスなど）の共通ランキング
+-- game ごとに 1 人（ログインならユーザー、なければ端末）1 記録。detail は表示用の小さな JSON
+CREATE TABLE IF NOT EXISTS game_arcade_leaderboard (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  game TEXT NOT NULL,
+  nickname TEXT NOT NULL,
+  score INTEGER NOT NULL,
+  detail TEXT,
+  date TEXT NOT NULL,
+  device_id TEXT,
+  user_id INTEGER,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_arcade_leaderboard_game_score ON game_arcade_leaderboard(game, score DESC);
+CREATE INDEX IF NOT EXISTS idx_arcade_leaderboard_game_device ON game_arcade_leaderboard(game, device_id);
+CREATE INDEX IF NOT EXISTS idx_arcade_leaderboard_game_user ON game_arcade_leaderboard(game, user_id);
