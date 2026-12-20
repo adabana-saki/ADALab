@@ -17,13 +17,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Load language from localStorage
     const savedLanguage = localStorage.getItem('language') as Language;
-    if (savedLanguage && (savedLanguage === 'ja' || savedLanguage === 'en')) {
-      setLanguageState(savedLanguage);
-    } else {
-      // Detect browser language
-      const browserLang = navigator.language;
-      const detectedLang = browserLang.startsWith('ja') ? 'ja' : 'en';
-      setLanguageState(detectedLang);
+    // 日本語を基本にし、本人が切り替えたときだけ英語にする。
+    // ブラウザの言語で自動に切り替えると、英語設定で動く Google のクローラーに英語の本文が登録され、
+    // 読み込み後に文字が入れ替わって表示も遅く見えるため。
+    if (savedLanguage === 'en') {
+      setLanguageState('en');
     }
   }, []);
 

@@ -35,7 +35,7 @@ export default function OthelloPage() {
         name="リバーシ"
         description="AIと対戦できるリバーシ（オセロ）ゲーム。かんたん・ふつう・むずかしいの3つの難易度でプレイ可能。"
         url={`${SITE_CONFIG.url}/games/othello`}
-        image={`${SITE_CONFIG.url}/images/games/othello-thumbnail.png`}
+        image={`${SITE_CONFIG.url}/images/games/othello-thumbnail.webp`}
         genre={['Board', 'Strategy']}
         playMode="SinglePlayer"
         applicationCategory="Game"

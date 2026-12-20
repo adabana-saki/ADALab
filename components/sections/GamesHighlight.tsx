@@ -19,15 +19,15 @@ interface Game {
 const UTM = '?utm_source=adalabtech&utm_medium=home&utm_campaign=games_strip';
 
 const GAMES: Game[] = [
-  { title: 'BoolShoot', ja: '弾幕を吸収してスキルをクラフト', thumbnail: '/images/games/boolshoot-thumbnail.png', href: `https://boolshoot.adalabtech.com/${UTM}`, external: true, isNew: true },
-  { title: 'PuzzMe', ja: '写真がパズルに', thumbnail: '/images/games/puzzme-thumbnail.png', href: `https://puzzme.adalabtech.com/${UTM}`, external: true, isNew: true },
-  { title: 'Typing Tetris', ja: '打ち切ると落ちる、テトリス×タイピング', thumbnail: '/images/games/typing-tetris-thumbnail.png', href: '/games/typing-tetris', isNew: true },
-  { title: 'Tetris', ja: 'オンライン対戦つきテトリス', thumbnail: '/images/games/tetris-thumbnail.png', href: '/games/tetris', online: true },
-  { title: 'Reversi', ja: 'AI と対戦・オンライン対戦', thumbnail: '/images/games/othello-thumbnail.png', href: '/games/othello', online: true },
-  { title: '2048', ja: '数字をつなげて 2048 へ', thumbnail: '/images/games/2048-thumbnail.png', href: '/games/2048' },
-  { title: 'Typing', ja: '日本語・英語・コードのタイピング', thumbnail: '/images/games/typing-thumbnail.png', href: '/games/typing' },
-  { title: 'Snake', ja: 'エサを食べて伸びる', thumbnail: '/images/games/snake-thumbnail.png', href: '/games/snake' },
-  { title: 'Minesweeper', ja: '地雷を避けて全マスを開く', thumbnail: '/images/games/minesweeper-thumbnail.png', href: '/games/minesweeper' },
+  { title: 'BoolShoot', ja: '弾幕を吸収してスキルをクラフト', thumbnail: '/images/games/boolshoot-thumbnail.webp', href: `https://boolshoot.adalabtech.com/${UTM}`, external: true, isNew: true },
+  { title: 'PuzzMe', ja: '写真がパズルに', thumbnail: '/images/games/puzzme-thumbnail.webp', href: `https://puzzme.adalabtech.com/${UTM}`, external: true, isNew: true },
+  { title: 'Typing Tetris', ja: '打ち切ると落ちる、テトリス×タイピング', thumbnail: '/images/games/typing-tetris-thumbnail.webp', href: '/games/typing-tetris', isNew: true },
+  { title: 'Tetris', ja: 'オンライン対戦つきテトリス', thumbnail: '/images/games/tetris-thumbnail.webp', href: '/games/tetris', online: true },
+  { title: 'Reversi', ja: 'AI と対戦・オンライン対戦', thumbnail: '/images/games/othello-thumbnail.webp', href: '/games/othello', online: true },
+  { title: '2048', ja: '数字をつなげて 2048 へ', thumbnail: '/images/games/2048-thumbnail.webp', href: '/games/2048' },
+  { title: 'Typing', ja: '日本語・英語・コードのタイピング', thumbnail: '/images/games/typing-thumbnail.webp', href: '/games/typing' },
+  { title: 'Snake', ja: 'エサを食べて伸びる', thumbnail: '/images/games/snake-thumbnail.webp', href: '/games/snake' },
+  { title: 'Minesweeper', ja: '地雷を避けて全マスを開く', thumbnail: '/images/games/minesweeper-thumbnail.webp', href: '/games/minesweeper' },
 ];
 
 export function GamesHighlight() {

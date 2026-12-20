@@ -43,7 +43,7 @@ export default function Page() {
         name="Snake"
         description="ブラウザで遊べるクラシックなスネークゲーム。エサを食べて長くなろう。キーボード・スワイプ操作対応、オンライン対戦機能付き。"
         url={`${SITE_CONFIG.url}/games/snake`}
-        image={`${SITE_CONFIG.url}/images/games/snake-thumbnail.png`}
+        image={`${SITE_CONFIG.url}/images/games/snake-thumbnail.webp`}
         genre={['Arcade', 'Action']}
         playMode="SinglePlayer"
         applicationCategory="Game"

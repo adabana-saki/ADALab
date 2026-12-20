@@ -1,5 +1,3 @@
-'use client';
-
 import 'katex/dist/katex.min.css';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -7,8 +5,9 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import Link from 'next/link';
 import Image from 'next/image';
-import { CodeBlock, parseCodeMeta } from './CodeBlock';
-import { Callout, parseCalloutType } from './Callout';
+import { CodeBlock } from './CodeBlock';
+import { Callout } from './Callout';
+import { parseCodeMeta, parseCalloutType } from './markdown-utils';
 import { Details } from './Details';
 import { MermaidDiagram } from './MermaidDiagram';
 

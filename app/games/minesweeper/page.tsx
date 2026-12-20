@@ -35,7 +35,7 @@ export default function MinesweeperPage() {
         name="マインスイーパー"
         description="クラシックなマインスイーパーゲーム。地雷を避けてすべてのセルを開けよう！初級・中級・上級の3つの難易度でプレイ可能。オンライン対戦モードも搭載。"
         url={`${SITE_CONFIG.url}/games/minesweeper`}
-        image={`${SITE_CONFIG.url}/images/games/minesweeper-thumbnail.png`}
+        image={`${SITE_CONFIG.url}/images/games/minesweeper-thumbnail.webp`}
         genre={['Puzzle']}
         playMode="SinglePlayer"
         applicationCategory="Game"

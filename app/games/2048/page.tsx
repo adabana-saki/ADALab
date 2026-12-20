@@ -35,7 +35,7 @@ export default function Game2048Page() {
         name="2048"
         description="ブラウザで遊べる2048パズルゲーム。数字タイルをスライドして合体させ、2048を目指そう！アンドゥ機能付き。"
         url={`${SITE_CONFIG.url}/games/2048`}
-        image={`${SITE_CONFIG.url}/images/games/2048-thumbnail.png`}
+        image={`${SITE_CONFIG.url}/images/games/2048-thumbnail.webp`}
         genre={['Puzzle']}
         playMode="SinglePlayer"
         applicationCategory="Game"

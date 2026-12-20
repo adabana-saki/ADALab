@@ -2,7 +2,8 @@
 
 import { Info, Lightbulb, AlertTriangle, XCircle, CheckCircle } from 'lucide-react';
 
-export type CalloutType = 'info' | 'tip' | 'warn' | 'warning' | 'alert' | 'danger' | 'success';
+import type { CalloutType } from './callout-types';
+export type { CalloutType };
 
 interface CalloutProps {
   type?: CalloutType;
@@ -110,15 +111,4 @@ export function Callout({ type = 'info', title, children }: CalloutProps) {
 }
 
 // マークダウンからCalloutタイプを抽出するヘルパー
-export function parseCalloutType(text: string): { type: CalloutType; title?: string } {
-  // :::note info のパターン
-  const match = text.match(/^(info|tip|warn|warning|alert|danger|success)(?:\s+(.+))?$/i);
-  if (match) {
-    return {
-      type: match[1].toLowerCase() as CalloutType,
-      title: match[2]?.trim(),
-    };
-  }
-  // デフォルトはinfo
-  return { type: 'info', title: text.trim() || undefined };
-}
+export { parseCalloutType } from './markdown-utils';

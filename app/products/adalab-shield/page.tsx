@@ -135,7 +135,7 @@ export default function AdalabShieldPage() {
             <div className="mb-16 border-b border-border pb-12">
               <div className="icon-frame !w-20 !h-20 md:!w-24 md:!h-24 !rounded-[18px] mb-6">
                 <Image
-                  src="/images/products/adalab-shield-v3.png"
+                  src="/images/products/adalab-shield-v3.webp"
                   alt="adalab shield"
                   fill
                   className="object-cover"
