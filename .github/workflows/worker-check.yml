@@ -1,0 +1,42 @@
+name: Battle worker check (read-only)
+on:
+  push:
+    branches: [ci/worker-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/tetris-battle
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Who am I / what is deployed (read only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          npx wrangler whoami || true
+          echo "=== deployments ==="
+          npx wrangler deployments list --name tetris-battle 2>&1 | tail -40 || true
+      - name: Compare deployed bundle with this commit's bundle
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          npx wrangler deploy --dry-run --outdir /tmp/build >/dev/null 2>&1 || true
+          ls -la /tmp/build || true
+          curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/tetris-battle/content/v2" -o /tmp/deployed.js -w "content http %{http_code}\n" || true
+          wc -c /tmp/deployed.js /tmp/build/*.js || true
+          # 中身の目印（各ファイルの特徴的な文字列）が両方にあるかを比べる
+          for s in "handleTileMerged" "MinesweeperRoom" "OthelloRoom" "ゲームのバグ修正" "reached_target" "areAllPlayersReady"; do
+            printf "%-22s deployed:%s built:%s\n" "$s" "$(grep -c "$s" /tmp/deployed.js 2>/dev/null)" "$(grep -c "$s" /tmp/build/index.js 2>/dev/null)"
+          done
+          head -c 300 /tmp/deployed.js; echo
+          diff <(tr ';' '\n' < /tmp/deployed.js | sed 's/[[:space:]]//g' | sort) <(tr ';' '\n' < /tmp/build/index.js | sed 's/[[:space:]]//g' | sort) | wc -l || true
