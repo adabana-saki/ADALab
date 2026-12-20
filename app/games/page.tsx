@@ -15,6 +15,13 @@ interface GameCard {
 
 const games: GameCard[] = [
   {
+    id: '2048-tetris',
+    title: '2048 Tetris',
+    description: '2048×テトリス。落ちてくる数字を同じ数字に重ねて合体！',
+    thumbnail: '/images/games/2048-tetris-thumbnail.webp',
+    isNew: true,
+  },
+  {
     id: 'typing-tetris',
     title: 'Typing Tetris',
     description: 'テトリス×タイピング。単語を打ち切ると、ピースが一気に落ちる！',
