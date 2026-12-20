@@ -75,7 +75,7 @@ export function News() {
                 transition={{ duration: 0.2, delay: 0.05 * index }}
                 className="grid gap-2 border-t border-border py-5 md:grid-cols-[7rem_7rem_1fr] md:gap-6"
               >
-                <span className="font-mono text-[13px] tnum text-muted-foreground">{item.date.replaceAll('-', '.')}</span>
+                <span className="font-mono text-[13px] tnum text-muted-foreground">{item.date.slice(0, 10).replaceAll('-', '.')}</span>
                 <span className="flex items-center gap-2 font-mono text-[13px] text-muted-foreground"><span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${config.dot}`} />{config.label[language]}</span>
                 <div className="min-w-0">
                   <h3 className="text-base md:text-lg font-semibold leading-snug">{item.title}</h3>

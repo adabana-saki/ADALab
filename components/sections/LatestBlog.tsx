@@ -37,7 +37,7 @@ export function LatestBlog({ posts }: LatestBlogProps) {
                 className="group grid grid-cols-[1fr_auto] items-start gap-x-6 gap-y-1 py-5 md:grid-cols-[7rem_1fr_6rem_auto] md:items-center"
               >
                 <span className="col-span-2 font-mono text-[13px] tnum text-muted-foreground md:col-span-1">
-                  {post.date.replaceAll('-', '.')}
+                  {post.date.slice(0, 10).replaceAll('-', '.')}
                 </span>
                 <span className="min-w-0">
                   <span className="block text-base md:text-lg font-semibold leading-snug line-clamp-2 group-hover:underline group-hover:underline-offset-4 group-hover:decoration-line-strong">
