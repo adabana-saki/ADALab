@@ -61,7 +61,7 @@ export default function NewsPage() {
                   transition={{ duration: 0.2, delay: Math.min(index, 6) * 0.06 }}
                   className="grid gap-2 border-t border-border py-8 md:grid-cols-[8.5rem_8rem_1fr] md:gap-6 md:py-10"
                 >
-                  <span className="font-mono text-[13px] tnum text-muted-foreground">{item.date.replaceAll('-', '.')}</span>
+                  <span className="font-mono text-[13px] tnum text-muted-foreground">{item.date.slice(0, 10).replaceAll('-', '.')}</span>
                   <span className={`font-mono text-sm ${typeText[item.type]}`}>{label}</span>
                   <div className="min-w-0">
                     <h2 className="text-xl md:text-2xl font-semibold leading-snug">{item.title}</h2>
