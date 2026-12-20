@@ -7,6 +7,7 @@ import { SnakeRoom } from './SnakeRoom';
 import { MinesweeperRoom } from './MinesweeperRoom';
 import { OthelloRoom } from './OthelloRoom';
 import { MergeDropRoom } from './games/MergeDropRoom';
+import { TypingTetrisRoom } from './games/TypingTetrisRoom';
 
 interface Env {
   TETRIS_ROOM: DurableObjectNamespace;
@@ -18,6 +19,7 @@ interface Env {
   MINESWEEPER_ROOM: DurableObjectNamespace;
   OTHELLO_ROOM: DurableObjectNamespace;
   MERGE_DROP_ROOM: DurableObjectNamespace;
+  TYPING_TETRIS_ROOM: DurableObjectNamespace;
   ALLOWED_ORIGINS: string;
 }
 
@@ -195,6 +197,7 @@ function generateRoomCode(): string {
 /** 共通の土台で作ったゲーム。URL の名前 → 部屋の Durable Object */
 const ARCADE_GAMES = {
   '2048-tetris': (env: Env) => env.MERGE_DROP_ROOM,
+  'typing-tetris': (env: Env) => env.TYPING_TETRIS_ROOM,
 } as const;
 type ArcadeKey = keyof typeof ARCADE_GAMES;
 
@@ -524,4 +527,4 @@ async function handlePresence(request: Request, env: Env, action: string): Promi
 }
 
 // Export Durable Object classes
-export { TetrisRoom, OnlinePresence, MatchmakingQueue, TypingRoom, Game2048Room, SnakeRoom, MinesweeperRoom, OthelloRoom, MergeDropRoom };
+export { TetrisRoom, OnlinePresence, MatchmakingQueue, TypingRoom, Game2048Room, SnakeRoom, MinesweeperRoom, OthelloRoom, MergeDropRoom, TypingTetrisRoom };

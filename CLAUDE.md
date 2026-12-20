@@ -68,5 +68,5 @@ main (本番)
 - 新しいゲームの対戦は、共通の土台で作る（既存の6ゲームは、手を入れるときに1つずつ載せ替える）
   - サーバー: `workers/tetris-battle/src/framework/BattleRoom.ts` を継承し、`config` / `createPlayer` / `resetPlayer` / `onGameMessage` だけ書く。相手の盤面は `relayToOthers()` でリアルタイムに中継する。`src/index.ts` の `ARCADE_GAMES` と `wrangler.toml`（binding と migration）に1行ずつ足す
   - 画面: `components/games/battle/ArcadeBattleLobby.tsx`（ロビー・準備・結果）と `hooks/useArcadeBattle.ts`（接続）を使い、ゲームごとには対戦中の画面だけ書く
-  - 例: 2048テトリス（`games/MergeDropRoom.ts`・`components/games/MergeDropBattle.tsx`）
+  - 例: 2048テトリス（`games/MergeDropRoom.ts`・`components/games/MergeDropBattle.tsx`）、タイピングテトリス（`games/TypingTetrisRoom.ts`・`components/games/TypingTetrisBattle.tsx`。おじゃまラインの送り合いあり）
 - 対戦サーバーは main へのマージで自動で本番に出る（`.github/workflows/battle-worker.yml`）。その前に `test/battle-e2e.mjs`（2人分の偽の接続で決着まで動かす）が通ること。新しいゲームを足したら、この通し確認にも1つ足す
