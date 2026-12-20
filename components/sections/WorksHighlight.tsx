@@ -33,7 +33,7 @@ export function WorksHighlight() {
       </div>
 
       <ol className="grid lg:grid-cols-3">
-        {works.map((w, i) => (
+        {works.slice(0, 3).map((w, i) => (
           <li key={w.slug} className="border-b border-border lg:border-b-0 lg:border-r lg:last:border-r-0">
             <Link href={`/works/${w.slug}`} className="group flex h-full flex-col gap-3 py-6 lg:px-6">
               <span className="font-mono text-[12px] text-accent">{String(i + 1).padStart(2, '0')} — {w.status}</span>
