@@ -24,7 +24,7 @@ const games: GameCard[] = [
   {
     id: 'typing-tetris',
     title: 'Typing Tetris',
-    description: 'テトリス×タイピング。単語を打ち切ると、ピースが一気に落ちる！',
+    description: 'テトリス×タイピング。単語を打ち切るとピースが落ちる。オンライン対戦も！',
     thumbnail: '/images/games/typing-tetris-thumbnail.webp',
     isNew: true,
   },

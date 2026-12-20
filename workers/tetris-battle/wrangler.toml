@@ -41,6 +41,10 @@ class_name = "OthelloRoom"
 name = "MERGE_DROP_ROOM"
 class_name = "MergeDropRoom"
 
+[[durable_objects.bindings]]
+name = "TYPING_TETRIS_ROOM"
+class_name = "TypingTetrisRoom"
+
 # Migrations for Durable Objects with SQLite storage
 [[migrations]]
 tag = "v1"
@@ -69,6 +73,10 @@ new_sqlite_classes = ["OthelloRoom"]
 [[migrations]]
 tag = "v7"
 new_sqlite_classes = ["MergeDropRoom"]
+
+[[migrations]]
+tag = "v8"
+new_sqlite_classes = ["TypingTetrisRoom"]
 
 # CORS settings
 [vars]

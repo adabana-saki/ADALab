@@ -98,6 +98,33 @@ async function main() {
   ok(end2.reason === 'opponent_quit' && end2.winnerNickname === 'あだ', '途中で抜けたら残った方の勝ち');
   a.ws.close();
 
+  // タイピングテトリス: 盤面と単語の中継、おじゃまライン、積み上がりで決着
+  {
+    const tf = (v) => Array.from({ length: 20 }, (_, r) => Array.from({ length: 10 }, (_, c) => (r === 19 && c < 9 ? v : 0)));
+    const c = await post('/api/battle/typing-tetris/create', { nickname: 'T1' });
+    const t1 = client(c.wsUrl); await t1.opened; t1.send({ type: 'create_room', nickname: 'T1' }); await t1.wait('room_joined');
+    const t2 = client((await post('/api/battle/typing-tetris/join', { roomCode: c.roomCode })).wsUrl); await t2.opened;
+    t2.send({ type: 'join', nickname: 'T2', roomCode: c.roomCode }); const tj = await t2.wait('room_joined');
+    ok(tj.settings.timeLimit === 180, 'タイピングテトリス: 3分の部屋に入れる');
+    t1.send({ type: 'ready' }); t2.send({ type: 'ready' });
+    const [g1, g2] = await Promise.all([t1.wait('game_start'), t2.wait('game_start')]);
+    ok(g1.seed === g2.seed && g1.lang === 'ja', 'タイピングテトリス: 同じタネ・日本語で開始');
+    t1.send({ type: 'state', field: tf(3), word: 'さくら<b>', typed: 2, score: 120, lines: 2, words: 3, locked: true });
+    const os = await t2.wait('opponent_state');
+    ok(os.field[19][0] === 3 && os.word === 'さくらb' && os.typed === 2, 'タイピングテトリス: 盤面と入力中の単語が相手に届く（タグは消える）');
+    t1.send({ type: 'state', field: tf(9), score: 130 });
+    t1.send({ type: 'attack', lines: 2 });
+    const gb = await t2.wait('garbage');
+    ok(gb.lines === 2 && gb.hole >= 0 && gb.hole < 10, 'タイピングテトリス: おじゃまラインが相手に届く（穴はサーバーが決める）');
+    t1.send({ type: 'attack', lines: 3 });
+    await sleep(200);
+    ok(!t2.inbox.some((m) => m.type === 'garbage'), 'タイピングテトリス: おじゃまの連打は間引く');
+    t2.send({ type: 'topped_out', score: 50 });
+    const te = await t1.wait('game_end');
+    ok(te.reason === 'decided' && te.winnerNickname === 'T1' && te.results[0].sent === 2, 'タイピングテトリス: 相手が積み上がり、上回っていれば決着');
+    t1.ws.close(); t2.ws.close();
+  }
+
   // 7. クイックマッチ
   const q1 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q1', playerId: 'p-' + Date.now() + '-1' });
   const q2 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q2', playerId: 'p-' + Date.now() + '-2' });
