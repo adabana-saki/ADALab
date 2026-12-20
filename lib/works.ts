@@ -270,7 +270,7 @@ export const works: Work[] = [
       { label: 'Anki 書き出しとストア公開', href: '/blog/sumio-anki-export-and-store-release' },
     ],
     shots: [
-      { src: '/images/works/sumio-summary.jpg', alt: 'Sumio のサイドパネル。読んでいる記事の要約が箇条書きで出ている', width: 1280, height: 800, caption: 'ページを見ながらサイドパネルで要約（ストア掲載用の画像）' },
+      { src: '/images/works/sumio-sidepanel.jpg', alt: 'このサイトの LazyVim の記事を開き、右のサイドパネルで Sumio が要点を5つの箇条書きで要約している画面', width: 1340, height: 859, caption: 'このサイトの記事を、サイドパネルで要約したところ。内蔵 AI がない PC だったので、AI を使わない簡易要約（抽出型）で動いている' },
     ],
     architecture: [
       { title: 'ブラウザ', nodes: [{ label: '読んでいるページ', sub: '本文を取り出す' }] },

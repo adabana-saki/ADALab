@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: Props) {
               <dl className="md:col-span-5 grid grid-cols-2 sm:grid-cols-[auto_auto_1fr] gap-x-6 gap-y-4 self-end">
                 <div className="border-l border-border pl-4">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">Date</dt>
-                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date.replaceAll('-', '.')}</dd>
+                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date.slice(0, 10).replaceAll('-', '.')}</dd>
                 </div>
                 <div className="border-l border-border pl-4">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">Read</dt>
