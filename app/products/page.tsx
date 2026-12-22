@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { labNotes } from '@/lib/lab-notes';
 import { Navigation } from '@/components/Navigation';
@@ -8,6 +9,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { PageHeader } from '@/components/design/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { productsData, productStatus } from '@/lib/products';
+import { productShots } from '@/lib/product-shots';
 import { Chip, ProductIcon, StatusChip } from '@/components/design/ProductBits';
 
 export default function ProductsPage() {
@@ -45,20 +47,33 @@ export default function ProductsPage() {
   const Row = ({ product, n }: { product: (typeof products)[number]; n: number }) => {
     const status = productStatus[product.slug];
     const cls =
-      'card-i group grid grid-cols-[56px_1fr] gap-x-5 gap-y-4 p-5 md:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.3fr)] md:gap-x-8 md:p-7';
+      'card-i group grid gap-5 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:items-center md:gap-8 md:p-6';
+    const cover = productShots[product.slug]?.cover;
     const inner = (
       <>
-        <ProductIcon src={product.image} size={56} />
+        {cover ? (
+          <Image
+            src={cover.src}
+            alt={cover.alt[language]}
+            width={cover.width}
+            height={cover.height}
+            priority={n === 1}
+            className="aspect-[16/10] w-full rounded-md border border-border object-cover object-top"
+          />
+        ) : null}
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusChip status={status}>{t[status]}</StatusChip>
-            <span className="font-mono text-[11px] text-muted-foreground tnum">{String(n).padStart(2, '0')}</span>
+          <div className="flex items-start gap-4">
+            <ProductIcon src={product.image} size={48} />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusChip status={status}>{t[status]}</StatusChip>
+                <span className="font-mono text-[11px] text-muted-foreground tnum">{String(n).padStart(2, '0')}</span>
+              </div>
+              <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.01em]">{product.name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{product.tagline}</p>
+            </div>
           </div>
-          <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.01em]">{product.name}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{product.tagline}</p>
-        </div>
-        <div className="col-span-2 md:col-span-1">
-          <p className="text-sm leading-[1.8] text-muted-foreground">{product.description}</p>
+          <p className="mt-4 text-sm leading-[1.8] text-muted-foreground">{product.description}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {product.features.map((f) => (
               <li key={f}>

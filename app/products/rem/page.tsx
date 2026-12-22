@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
+import { ProductShots } from '@/components/design/ProductShots';
 import { Clock, CheckSquare, Users, MessageSquare, ArrowLeft, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -158,6 +159,8 @@ export default function RemPage() {
                 </a>
               </div>
             </div>
+
+            <ProductShots slug="rem" language={language} />
 
             {/* Features */}
             <section className="mb-16">

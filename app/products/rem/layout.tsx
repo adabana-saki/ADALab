@@ -27,9 +27,11 @@ export const metadata: Metadata = {
     url: `${baseUrl}/products/rem`,
     type: 'website',
     locale: 'ja_JP',
+    images: [{ url: '/images/og/works-rem-bot.png', width: 1200, height: 630, alt: 'Rem Bot | ADA Lab' }],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/images/og/works-rem-bot.png'],
     title: 'Rem bot - Discord多機能Bot | ADA Lab',
     description:
       'リマインダー、投票、ロール管理など多彩な機能を備えた無料Discord Bot。',

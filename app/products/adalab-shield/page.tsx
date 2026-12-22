@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
+import { ProductShots } from '@/components/design/ProductShots';
 import { Focus, BarChart3, Ban, ArrowLeft, Zap, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -161,6 +162,8 @@ export default function AdalabShieldPage() {
                 </span>
               </div>
             </div>
+
+            <ProductShots slug="adalab-shield" language={language} />
 
             {/* Features */}
             <section className="mb-16">

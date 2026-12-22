@@ -89,7 +89,7 @@ export function Navigation() {
         <nav className="container mx-auto px-4">
           <div className="flex h-[60px] items-center justify-between gap-10">
             {/* Logo */}
-            <Link href="/" aria-label="ADA Lab ホーム" className="shrink-0">
+            <Link href="/" aria-label="ADA Lab ホーム" className="flex shrink-0 items-center">
               <Logo />
             </Link>
 
@@ -97,7 +97,7 @@ export function Navigation() {
             <div className="hidden lg:flex flex-1 items-center gap-6">
               <ul className="flex items-center gap-1">
                 {navItems.map((item) => (
-                  <li key={item.name}>
+                  <li key={item.name} className="flex">
                     {item.external ? (
                       <a
                         href={item.href}
@@ -116,7 +116,7 @@ export function Navigation() {
                         href={item.href}
                         onClick={(e) => handleNavClick(e, item.href)}
                         className={cn(
-                          "px-3 py-2 rounded-btn text-sm whitespace-nowrap transition-colors",
+                          "px-3 py-2 rounded-btn text-sm whitespace-nowrap transition-colors inline-flex items-center",
                           isActiveLink(item.href)
                             ? "text-foreground font-medium"
                             : "text-muted-foreground hover:text-foreground"

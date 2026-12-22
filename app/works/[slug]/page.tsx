@@ -6,9 +6,10 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { PageHeader } from '@/components/design/PageHeader';
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
-import Image from 'next/image';
-import { works, getWork } from '@/lib/works';
+import { works, getWork, type WorkDecision } from '@/lib/works';
 import { ArchFigure } from '@/components/works/ArchFigure';
+import { WorkFigure } from '@/components/works/WorkFigure';
+import { WorkStructuredData } from '@/components/works/WorkStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const dynamicParams = false;
@@ -52,13 +53,18 @@ function Section({ no, title, children, wide = false }: { no: string; title: str
   );
 }
 
-function ItemList({ items }: { items: { title: string; body: string }[] }) {
+function ItemList({ items }: { items: WorkDecision[] }) {
   return (
-    <dl className="space-y-7">
+    <dl className="space-y-12">
       {items.map((item) => (
         <div key={item.title}>
           <dt className="font-semibold text-foreground">{item.title}</dt>
           <dd className="mt-1">{item.body}</dd>
+          {item.figures?.map((f) => (
+            <dd key={f.src} className="mt-5">
+              <WorkFigure shot={f} className="max-w-[560px]" />
+            </dd>
+          ))}
         </div>
       ))}
     </dl>
@@ -81,6 +87,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
           { name: work.name, path: `/works/${work.slug}` },
         ]}
       />
+      <WorkStructuredData work={work} />
       <Navigation />
       <main id="main-content" className="min-h-screen bg-background">
         <PageHeader eyebrow="Work" en="Case Study" label={work.name} sub={work.catch} />
@@ -90,8 +97,10 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             <ArrowLeft className="h-4 w-4" /> 制作事例の一覧
           </Link>
 
+          <WorkFigure shot={work.cover} className="mt-6" priority />
+
           {/* 概要（キー / 値の行） */}
-          <dl className="mt-8 mb-6 border-b border-border">
+          <dl className="mt-10 mb-6 border-b border-border">
             {[
               { label: '期間', value: work.period },
               { label: '担当', value: work.role },
@@ -105,30 +114,22 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             ))}
           </dl>
 
-          {/* 実際の画面。縦長は3列、横長は残りの幅を使う（12列の格子） */}
-          <div className="mb-10 grid gap-4 md:grid-cols-12">
-            {(() => {
-              const portrait = work.shots.filter((x) => x.height > x.width).length;
-              const landscape = work.shots.length - portrait;
-              const rest = 12 - portrait * 3;
-              const landSpan = landscape === 1 ? Math.min(9, Math.max(6, rest)) : 6;
-              const span: Record<number, string> = { 3: 'md:col-span-3', 6: 'md:col-span-6', 9: 'md:col-span-9', 12: 'md:col-span-12' };
-              return work.shots.map((shot) => (
-                <figure key={shot.src} className={shot.height > shot.width ? 'md:col-span-3' : span[landSpan] ?? 'md:col-span-6'}>
-                  <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={shot.width}
-                    height={shot.height}
-                    className="w-full rounded-md border border-border"
-                    sizes="(min-width: 768px) 60vw, 100vw"
-                    priority
+          {/* 実際の画面。縦長は3列、横長は残りの幅を使う（12列の格子）。スマホでは縦長を2枚ずつ並べる */}
+          {work.shots.length > 0 ? (
+            <div className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-12">
+              {work.shots.map((shot) => {
+                const portrait = work.shots.filter((x) => x.height > x.width).length;
+                const wide = portrait === 1 ? 'md:col-span-9' : 'md:col-span-6';
+                return (
+                  <WorkFigure
+                    key={shot.src}
+                    shot={shot}
+                    className={shot.height > shot.width ? 'md:col-span-3' : `col-span-2 ${wide}`}
                   />
-                  <figcaption className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{shot.caption}</figcaption>
-                </figure>
-              ));
-            })()}
-          </div>
+                );
+              })}
+            </div>
+          ) : null}
 
           <div className="border-b border-border">
             <Section no="00" title="構成" wide>
@@ -152,6 +153,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             </Section>
             <Section no="05" title="AI の使い方と、自分で決めたこと">
               <p>{work.aiUsage}</p>
+              {work.aiFigure ? <WorkFigure shot={work.aiFigure} className="mt-6 max-w-[560px]" /> : null}
             </Section>
             <Section no="06" title="リンク・関連記事">
               <ul className="space-y-2">

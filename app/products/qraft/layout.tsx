@@ -27,9 +27,11 @@ export const metadata: Metadata = {
     url: `${baseUrl}/products/qraft`,
     type: 'website',
     locale: 'ja_JP',
+    images: [{ url: '/images/og/works-qraft.png', width: 1200, height: 630, alt: 'QRaft | ADA Lab' }],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/images/og/works-qraft.png'],
     title: 'QRaft - QRコードユーティリティ | ADA Lab',
     description:
       'QRコードの読み取り・生成・保存を素早く行えるオールインワンアプリ。',

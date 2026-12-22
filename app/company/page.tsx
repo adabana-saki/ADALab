@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { Code, Mail, Calendar, User, Github } from 'lucide-react';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
+import { WorkFigure } from '@/components/works/WorkFigure';
+import { getWork } from '@/lib/works';
 
 export default function CompanyInfoPage() {
   const { language } = useLanguage();
@@ -40,7 +42,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'これからやりたいこと',
-          content: 'AI を組み込んだプロダクトづくりと、AI を使った開発の進め方そのものに関わる仕事に興味があります。制作事例では、代表作3つの設計と判断をくわしく書いています。',
+          content: 'AI を組み込んだプロダクトづくりと、AI を使った開発の進め方そのものに関わる仕事に興味があります。制作事例では、代表作5つの設計と判断をくわしく書いています。',
         },
         {
           title: '連絡先',
@@ -77,7 +79,7 @@ export default function CompanyInfoPage() {
         },
         {
           title: 'What I want to do next',
-          content: 'I am interested in building products with AI inside, and in how teams develop with AI. See the case studies for the design decisions behind three main products.',
+          content: 'I am interested in building products with AI inside, and in how teams develop with AI. See the case studies for the design decisions behind five main products.',
         },
         {
           title: 'Contact',
@@ -88,6 +90,8 @@ export default function CompanyInfoPage() {
   };
 
   const t = content[language];
+  // 「AI との作り方」に添える図（図の文字は日本語だけ）
+  const aiFigure = language === 'ja' ? getWork('nanashinokoe')?.aiFigure : undefined;
 
   return (
     <>
@@ -121,9 +125,14 @@ export default function CompanyInfoPage() {
                 <span className="font-mono text-sm text-primary">{String(index + 1).padStart(2, '0')}</span>
                 <h2 className="mt-2 text-2xl font-semibold leading-snug">{section.title}</h2>
               </div>
-              <p className="md:col-span-8 max-w-[38em] whitespace-pre-line text-base md:text-[17px] leading-[1.95] text-muted-foreground">
-                {section.content}
-              </p>
+              <div className="md:col-span-8">
+                <p className="max-w-[38em] whitespace-pre-line text-base md:text-[17px] leading-[1.95] text-muted-foreground">
+                  {section.content}
+                </p>
+                {section.title === 'AI との作り方' && aiFigure ? (
+                  <WorkFigure shot={aiFigure} className="mt-6 max-w-[560px]" />
+                ) : null}
+              </div>
             </section>
           ))}
         </div>

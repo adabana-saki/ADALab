@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -36,6 +37,13 @@ export function WorksHighlight() {
         {works.slice(0, 3).map((w, i) => (
           <li key={w.slug} className="border-b border-border lg:border-b-0 lg:border-r lg:last:border-r-0">
             <Link href={`/works/${w.slug}`} className="group flex h-full flex-col gap-3 py-6 lg:px-6">
+              <Image
+                src={w.cover.src}
+                alt={w.cover.alt}
+                width={w.cover.width}
+                height={w.cover.height}
+                className="mb-2 aspect-[16/10] w-full rounded-md border border-border object-cover object-top transition-colors group-hover:border-line-strong"
+              />
               <span className="font-mono text-[12px] text-accent">{String(i + 1).padStart(2, '0')} — {w.status}</span>
               <span className="text-lg font-semibold group-hover:underline group-hover:underline-offset-4">{w.name}</span>
               <span className="text-[15px] leading-relaxed text-muted-foreground">{w.catch}</span>

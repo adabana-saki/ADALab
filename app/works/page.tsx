@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Navigation } from '@/components/Navigation';
@@ -11,11 +12,11 @@ import { SITE_CONFIG } from '@/lib/constants';
 export const metadata: Metadata = {
   title: '制作事例｜ナナシノコエ・adalab focus・Sumio の設計と判断',
   description:
-    'Adabana Saki（ADA Lab）の代表作3つの制作事例。解きたかった困りごと、設計で決めたこと、つまずいて直したこと、AI の使い方と自分で判断したところをまとめています。',
+    'Adabana Saki（ADA Lab）の代表作5つの制作事例。解きたかった困りごと、設計で決めたこと、つまずいて直したこと、AI の使い方と自分で判断したところをまとめています。',
   alternates: { canonical: `${SITE_CONFIG.url}/works` },
   openGraph: {
     title: '制作事例 | ADA Lab',
-    description: 'ナナシノコエ・adalab focus・Sumio の設計と判断をまとめた制作事例。',
+    description: 'ナナシノコエ・adalab focus・Sumio・Rem Bot・QRaft の設計と判断をまとめた制作事例。',
     url: `${SITE_CONFIG.url}/works`,
     type: 'website',
     locale: 'ja_JP',
@@ -34,7 +35,7 @@ export default function WorksPage() {
           eyebrow="Work"
           en="Case Studies"
           label="制作事例"
-          sub="作ったものの中から、深く作り込んだ3つを選びました。何を解きたかったか、どう設計したか、どこでつまずいたか、AI をどう使ってどこを自分で決めたかを書いています。ほかのプロダクトは製品一覧にあります。"
+          sub="作ったものの中から、深く作り込んだ5つを選びました。何を解きたかったか、どう設計したか、どこでつまずいたか、AI をどう使ってどこを自分で決めたかを書いています。ほかのプロダクトは製品一覧にあります。"
           meta={[{ value: String(works.length).padStart(2, '0'), label: 'Cases' }]}
         />
 
@@ -44,17 +45,23 @@ export default function WorksPage() {
               <li key={work.slug} className="border-t border-border">
                 <Link
                   href={`/works/${work.slug}`}
-                  className="group grid gap-3 py-10 md:grid-cols-12 md:gap-8 md:py-12"
+                  className="group grid gap-5 py-8 md:grid-cols-12 md:items-center md:gap-10 md:py-12"
                 >
-                  <div className="md:col-span-4">
+                  <Image
+                    src={work.cover.src}
+                    alt={work.cover.alt}
+                    width={work.cover.width}
+                    height={work.cover.height}
+                    priority={i === 0}
+                    className="aspect-[16/10] w-full rounded-md border border-border object-cover object-top transition-colors group-hover:border-line-strong md:col-span-6"
+                  />
+                  <div className="md:col-span-6">
                     <span className="font-mono text-sm text-primary">{String(i + 1).padStart(2, '0')}</span>
                     <h2 className="mt-2 text-2xl font-semibold leading-snug group-hover:text-primary transition-colors">
                       {work.name}
                     </h2>
                     <p className="mt-2 font-mono text-xs text-muted-foreground">{work.status}</p>
-                  </div>
-                  <div className="md:col-span-8">
-                    <p className="text-base md:text-[17px] leading-[1.9]">{work.catch}</p>
+                    <p className="mt-4 text-base md:text-[17px] leading-[1.9]">{work.catch}</p>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {work.stack.slice(0, 5).map((s) => (
                         <li key={s} className="rounded border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
