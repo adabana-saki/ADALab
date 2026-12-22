@@ -6,6 +6,7 @@ import { Logo } from '@/components/design/Logo';
 import { Mail, Github, Twitter, Gift } from 'lucide-react';
 import { SiDiscord, SiQiita } from 'react-icons/si';
 import Link from 'next/link';
+import { MotionToggle } from '@/components/lab/MotionToggle';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const footerLinksData = {
@@ -236,6 +237,7 @@ export function Footer() {
           <p className="font-mono text-[13px] text-muted-foreground">
             © {new Date().getFullYear()} ADA Lab. All rights reserved.
           </p>
+          <MotionToggle ja={language === 'ja'} />
           <p className="flex items-center gap-1 text-[13px] text-muted-foreground">
             <span className="font-mono">Made in Japan</span>
           </p>

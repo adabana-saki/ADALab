@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { Home, ArrowLeft, Search } from 'lucide-react';
+import { LabLines } from '@/components/lab/LabLines';
 import { Logo } from '@/components/design/Logo';
 
 export default function NotFound() {
   return (
     <div className="relative flex min-h-screen flex-col">
-      <div aria-hidden="true" className="lab-lines" />
+      <LabLines name="404" />
       <header className="relative border-b border-border">
         <div className="container mx-auto flex h-[60px] items-center px-4">
           <Link href="/" aria-label="ADA Lab ホーム" className="flex items-center">

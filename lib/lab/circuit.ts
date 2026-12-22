@@ -16,7 +16,7 @@ void main(){
 }`;
 
 const FS = `in vec2 uv; flat in vec4 I; in float d; flat in float len; in vec2 wp;
-uniform float t,front,vh,view; uniform vec3 cur; uniform vec4 shock[3]; out vec4 o;
+uniform float t,front,vh,view,calm; uniform vec3 cur; uniform vec4 shock[3]; out vec4 o;
 ${LAB_HUE}
 void main(){
   float edge=step(1.5,I.y), fine=step(.5,I.y)*(1.-edge);
@@ -24,7 +24,7 @@ void main(){
   vec3 c=hue((wp.y-view)/vh*.75+.25*sin(wp.x*.0021+I.z*3.));
   float r=I.w<.5?length(vec2(max(max(-uv.x,uv.x-len),0.),uv.y)):length(uv), rr=mix(4.6,2.3,fine);
   float core=I.w<.5?1.-smoothstep(.6+edge*.9,1.4+edge*.9,r):I.w<1.5?1.-smoothstep(.8,1.5,abs(r-rr)):1.-smoothstep(rr-.2,rr+.6,r);
-  float sp=150.+190.*I.z, gap=520.+900.*fract(I.z*7.7), s=mod(d-t*sp+I.z*2000.,gap);
+  float quiet=smoothstep(calm-200.,calm+200.,wp.y); float sp=150.+190.*I.z, gap=700.+1000.*fract(I.z*7.7)+(I.z>.35&&fine<.5?quiet*6000.:0.), s=mod(d-t*sp+I.z*2000.,gap);
   float pulse=I.w<.5?smoothstep(gap-95.,gap,s):smoothstep(gap-150.,gap,mod(I.x-t*sp+I.z*2000.,gap)), head=I.w<.5?smoothstep(gap-7.,gap-1.,s):0.;
   vec2 m=wp-cur.xy; float near=exp(-dot(m,m)/26000.)*cur.z, wave=0.;
   for(int i=0;i<3;i++) if(shock[i].w>0.){float q=(length(wp-shock[i].xy)-shock[i].z*900.)/70.;wave+=exp(-q*q)*shock[i].w;}
@@ -47,10 +47,10 @@ function measure(root: HTMLElement, layer: HTMLElement) {
     const b = range.getBoundingClientRect();
     if (b.width > 0 && b.height > 0) avoid.push(rel(b, 12));
   }
-  root.querySelectorAll('img,ul,ol,dl,form,button,.btn,.panel,.card-i,[data-lab-avoid]').forEach((e) => {
+  root.querySelectorAll('img,svg,a,ul,ol,dl,form,button,.btn,.panel,.card-i,[data-lab-avoid]').forEach((e) => {
     if (e.closest('[data-lab]')) return;
     const b = e.getBoundingClientRect();
-    if (b.width > 0) avoid.push(rel(b, 4));
+    if (b.width > 0) avoid.push(rel(b, e.tagName === 'svg' || e.tagName === 'A' ? 10 : 4));
   });
   const pins: Rect[] = [];
   root.querySelectorAll('[data-lab-pin]').forEach((e) => {
@@ -60,11 +60,15 @@ function measure(root: HTMLElement, layer: HTMLElement) {
   const spot = root.querySelector('[data-lab-logo]')?.getBoundingClientRect();
   const s = spot ? Math.min(spot.height / 2, spot.width / 2.05) : 0;
   const logo = spot && s > 20 ? { x: spot.left - origin.left + spot.width / 2, y: spot.top - origin.top + spot.height / 2, s } : undefined;
-  return { width: origin.width, height: origin.height, avoid, pins, logo };
+  const first = root.querySelector('section')?.getBoundingClientRect();
+  const calmBelow = first ? first.bottom - origin.top : 0;
+  return { calmBelow, width: origin.width, height: origin.height, avoid, pins, logo };
 }
 
-export const mount: LabMount = (canvas, options) =>
-  createStage({
+export const mount: LabMount = (canvas, options) => {
+  let seed = 11;
+  let rewire = () => {};
+  const handle = createStage({
     canvas,
     options,
     roam: true,
@@ -86,13 +90,15 @@ export const mount: LabMount = (canvas, options) =>
       let count = 0;
       let key = '';
       let born = 0;
+      let calm = 0;
       const rebuild = () => {
         if (signal.aborted) return;
         const page = measure(root, layer);
-        const next = JSON.stringify([Math.round(page.width), Math.round(page.height), page.avoid.map((r) => Math.round(r[0] + r[1] * 3 + r[2] * 7))]);
+        const next = JSON.stringify([seed, Math.round(page.width), Math.round(page.height), page.avoid.map((r) => Math.round(r[0] + r[1] * 3 + r[2] * 7))]);
         if (next === key) return;
         key = next;
-        const data = buildTraces({ ...page, grid: isSmall() ? 12 : 14, sparse: 42 });
+        calm = page.calmBelow;
+        const data = buildTraces({ ...page, grid: isSmall() ? 12 : 14, sparse: 46, seed });
         count = data.length / TRACE_STRIDE;
         gl.bindBuffer(gl.ARRAY_BUFFER, vb);
         gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
@@ -104,6 +110,10 @@ export const mount: LabMount = (canvas, options) =>
         timer = window.setTimeout(rebuild, 180);
       };
       rebuild();
+      rewire = () => {
+        born = 0;
+        rebuild();
+      };
       document.fonts?.ready.then(later).catch(() => undefined);
       const ro = new ResizeObserver(later);
       ro.observe(root);
@@ -146,6 +156,7 @@ export const mount: LabMount = (canvas, options) =>
         gl.uniform1f(g.u.top, top());
         gl.uniform1f(g.u.view, -o.top);
         gl.uniform1f(g.u.vh, window.innerHeight);
+        gl.uniform1f(g.u.calm, calm);
         gl.uniform1f(g.u.t, t);
         gl.uniform1f(g.u.light, theme === 'light' ? 1 : 0);
         gl.uniform1f(g.u.front, still ? 1e6 : born * 1100 * smooth(0, 0.4, born));
@@ -158,3 +169,12 @@ export const mount: LabMount = (canvas, options) =>
       };
     },
   });
+  return {
+    ...handle,
+    // 種を変えて、同じ文字とカードを別の道順でよけ直す
+    poke: () => {
+      seed = (seed * 48271) % 2147483647;
+      rewire();
+    },
+  };
+};

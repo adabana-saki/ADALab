@@ -107,8 +107,15 @@ export default function GamesPage() {
       <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど6タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12"
         stage={
           <div className="flex flex-col items-center gap-4">
-            <div data-lab-flask className="h-[270px] w-full max-w-[300px] lg:h-[380px] lg:max-w-none" />
-            <PokeButton>フラスコを沸かす</PokeButton>
+            <div data-lab-flask className="flex h-[270px] w-full max-w-[300px] items-center justify-center lg:h-[380px] lg:max-w-none">
+              {/* 動く背景の準備ができるまでと、描けない端末用のフラスコ */}
+              <svg viewBox="-90 -106 180 212" className="lab-fallback h-full w-auto" fill="none" aria-hidden="true">
+                <path d="M-59 40H59L79 82c3 10-4 16-14 16H-65c-10 0-17-6-14-16z" fill="hsl(var(--accent-2) / 0.28)" />
+                <path d="M-24-98h48M-20-98v56L-79 82c-3 10 4 16 14 16H65c10 0 17-6 14-16L20-42v-56" stroke="hsl(var(--accent))" strokeWidth="2.5" strokeLinecap="round" />
+                <g fill="hsl(var(--accent) / 0.5)"><circle cx="-34" cy="76" r="13" /><circle cx="2" cy="70" r="15" /><circle cx="38" cy="78" r="12" /><circle cx="22" cy="48" r="8" /><circle cx="-14" cy="44" r="6" /></g>
+              </svg>
+            </div>
+            <PokeButton className="lab-poke-motion">フラスコを沸かす</PokeButton>
           </div>
         }
       />

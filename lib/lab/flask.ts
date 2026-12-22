@@ -48,7 +48,7 @@ const BACK = `${SHAPE} in vec2 p; out vec4 o; void main(){
 const GLASS = `${SHAPE} in vec2 p; out vec4 o; void main(){
   vec2 w=(p-fl.xy)/fl.z; if(dot(w,w)>3.) discard; vec2 q=loc(p); float d=body(q),a=fwidth(d),in_=step(d,0.);
   float line=(1.-smoothstep(.0045,.0045+a*1.4,abs(d)))*.95, e=exp(-abs(d)*16.)*in_;
-  float hl=in_*smoothstep(.02,.0,abs(abs(q.x)-prof(q.y)+.085)-.012)*step(q.x,0.)*smoothstep(-.35,-.1,q.y)*smoothstep(.8,.5,q.y);
+  float hl=in_*(1.-smoothstep(.0,.02,abs(abs(q.x)-prof(q.y)+.085)-.012))*step(q.x,0.)*smoothstep(-.35,-.1,q.y)*(1.-smoothstep(.5,.8,q.y));
   float lip=1.-smoothstep(.016,.016+a*2.,length(max(abs(q-vec2(0,-1.))-vec2(.25,0.),0.))), tick=0.;
   for(int i=0;i<5;i++){float y=.08+float(i)*.17;tick=max(tick,step(abs(q.y-y),.006)*step(prof(q.y)-(i%2==0?.20:.13),q.x)*step(q.x,prof(q.y)-.05));}
   vec3 c=mix(vec3(.80,.93,1.),vec3(.16,.20,.34),light); float al=max(max(line,lip),max(e*.18,max(hl*mix(.6,.0,light),tick*.65))), under=step(surf(w),w.y)*in_*.15*(1.-al);
@@ -236,6 +236,16 @@ export const mount: LabMount = (canvas, options) => {
             if (ly > 1 - k) push(o, 0, -1, ly - (1 - k), c, s, 0.3);
           } else {
             for (const q of solids) {
+              // 速い玉がカードの中まで入り込んだら、いちばん近い辺から外へ出す
+              if (o.x > q.l && o.x < q.r && o.y > q.t && o.y < q.b) {
+                const gaps = [o.y - q.t, o.x - q.l, q.r - o.x, q.b - o.y];
+                const side = gaps.indexOf(Math.min(...gaps));
+                if (side === 0) { o.y = q.t - o.r; o.vy = -Math.abs(o.vy) * 0.5; }
+                else if (side === 1) { o.x = q.l - o.r; o.vx = -Math.abs(o.vx) * 0.5; }
+                else if (side === 2) { o.x = q.r + o.r; o.vx = Math.abs(o.vx) * 0.5; }
+                else { o.y = q.b + o.r; o.vy = Math.abs(o.vy) * 0.5; }
+                continue;
+              }
               const nx = clamp(o.x, q.l, q.r);
               const ny = clamp(o.y, q.t, q.b);
               const dx = o.x - nx;

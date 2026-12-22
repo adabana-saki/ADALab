@@ -2,7 +2,7 @@
 //   node scripts/generate-circuit.mjs
 // 配線の計算はトップの動く回路と同じ lib/lab/traces.ts を使うので、見た目がそろう。
 //   circuit-a.svg     … トップのロゴの A（動く回路の準備ができるまでと、動かない端末用）
-//   circuit-lines.svg … 下層ページの見出しの背景に敷く線
+//   circuit-lines-0〜4.svg … 下層ページの見出しの背景に敷く線
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -45,4 +45,7 @@ function render(file, input, keep, style) {
 }
 
 render('circuit-a.svg', { width: 900, height: 880, grid: 24, logo: { x: 450, y: 440, s: 438 } }, (kind) => kind > 0, { x2: 200, y2: 880, outer: 0.4 });
-render('circuit-lines.svg', { width: 1200, height: 420, grid: 14, sparse: 46, seed: 5 }, () => true, { x1: 560, x2: 1200, y2: 260, outer: 1 });
+// 文字の入る左下をよけて、線が端子で終わるようにする（途中で切れて見えない）
+const steps = Array.from({ length: 12 }, (_, i) => [0, 0 + i * 26, 330 + i * 72, 300]);
+for (let n = 0; n < 5; n++)
+  render(`circuit-lines-${n}.svg`, { width: 1200, height: 300, grid: 14, sparse: 44, seed: 5 + n * 37, avoid: [...steps, [0, 150, 1200, 300]] }, () => true, { x1: 560, x2: 1200, y2: 200, outer: 1 });

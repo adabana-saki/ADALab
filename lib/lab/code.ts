@@ -49,8 +49,9 @@ void main(){
   if(s.b>.5&&ch<33.) ch=lit>.62?35.:lit>.34?43.:46.;
   float g=ch-32.; vec2 uv=(vec2(mod(g,16.),floor(g/16.))+vec2(l.x,1.-l.y))/vec2(16.,6.); vec4 a=texture(atlas,uv);
   float ink=mix(a.r,a.g,smoothstep(.45,.8,lit)), pale=calm.x<0.?1.:smoothstep(calm.x,calm.y,f.x/res.x);
+  vec2 away=(f/res-vec2(calm.x<0.?.5:.75,.5))*vec2(res.x/res.y,1.); float near=mix(.35,1.,smoothstep(.32,.62,length(away)));
   vec3 solid=mix(violet(),aqua(),smoothstep(.22,.62,lit)); solid=mix(solid,mix(vec3(1),vec3(.02,.10,.16),light),smoothstep(.62,1.02,lit)+smoothstep(.25,.7,s.g)*.6);
-  vec3 col=s.b>.5?solid:mix(violet(),aqua(),.35); float al=s.b>.5?ink*mix(.78,1.,smoothstep(.2,.5,lit)):ink*mix(.20,.26,light)*pale;
+  vec3 col=s.b>.5?solid:mix(violet(),aqua(),.35); float al=s.b>.5?ink*mix(.78,1.,smoothstep(.2,.5,lit)):ink*mix(.26,.34,light)*pale*near;
   al=min(1.,al+ink*s.a*.35*pale); o=vec4(col*al,al); }`;
 
 export const mount: LabMount = (canvas, options) => {
@@ -89,6 +90,8 @@ export const mount: LabMount = (canvas, options) => {
         c.height = ch * 6;
         const x = c.getContext('2d');
         if (!x) return;
+        x.fillStyle = '#000';
+        x.fillRect(0, 0, c.width, c.height);
         x.globalCompositeOperation = 'lighter';
         x.textAlign = 'center';
         x.textBaseline = 'middle';

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { scrollToSection } from '@/hooks/useKeyboardShortcuts';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { PokeButton } from '@/components/lab/PokeButton';
 import { newsData } from '@/lib/news';
 
 /**
@@ -65,6 +66,10 @@ export function Hero() {
                 <Link href="/works" className="btn">
                   {ja ? '制作事例を読む' : 'Read case studies'}
                 </Link>
+              </div>
+              <div className="lab-when-ready mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] leading-[1.7] text-muted-foreground">
+                <span>{ja ? '背景の配線は、文字とカードをよける道順を、いまこのページで計算しています。' : 'The wiring behind this page is computed live, routing around the text and cards.'}</span>
+                <PokeButton>{ja ? '引き直す' : 'Reroute'}</PokeButton>
               </div>
             </div>
           </div>

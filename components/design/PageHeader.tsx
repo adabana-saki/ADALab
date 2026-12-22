@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { CircuitJog } from '@/components/lab/CircuitJog';
+import { LabLines } from '@/components/lab/LabLines';
 
 interface PageHeaderProps {
   /** 左上の小さなラベル（例: 'Index'） */
@@ -54,7 +55,7 @@ export function PageHeader({ eyebrow = 'Index', en, label, sub, meta, children, 
 
   return (
     <header className={`relative ${topClassName}`}>
-      {stage ? null : <div aria-hidden="true" className="lab-lines" />}
+      {stage ? null : <LabLines name={en} />}
       <div className="container relative mx-auto px-4">
         {stage ? (
           <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:items-center lg:gap-16">

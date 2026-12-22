@@ -20,6 +20,8 @@ export interface TraceInput {
   logo?: { x: number; y: number; s: number };
   /** 余白を埋める線の多さ（小さいほど多い） */
   sparse?: number;
+  /** この高さ（px）より下は、線を半分以下に減らす */
+  calmBelow?: number;
   seed?: number;
 }
 
@@ -42,7 +44,7 @@ const leg = (v: number) => 0.1 + (v + 1) * 0.36;
 export const inLogo = (u: number, v: number) =>
   v >= -1 && v <= 1 && (Math.abs(Math.abs(u) - leg(v)) < 0.2 || (Math.abs(v - 0.3) < 0.13 && Math.abs(u) < 0.55));
 
-export function buildTraces({ width, height, grid, avoid, pins, logo, sparse = 40, seed = 11 }: TraceInput): Float32Array {
+export function buildTraces({ width, height, grid, avoid, pins, logo, sparse = 40, calmBelow = Infinity, seed = 11 }: TraceInput): Float32Array {
   const out: number[] = [];
   let state = seed;
   const rnd = () => (state = (state * 16807) % 2147483647) / 2147483647;
@@ -179,7 +181,8 @@ export function buildTraces({ width, height, grid, avoid, pins, logo, sparse = 4
   for (let top = 0, n = 0; top < main.ny; top += band, n++) {
     state = seed * 7919 + n * 104729 + 1;
     const rows = Math.min(band, main.ny - top);
-    for (let k = 0; k < (main.nx * rows) / sparse; k++) {
+    const thin = top * grid >= calmBelow ? 2.6 : 1;
+    for (let k = 0; k < (main.nx * rows) / (sparse * thin); k++) {
       const i = Math.floor(rnd() * main.nx);
       const j = top + Math.floor(rnd() * rows);
       if (!taken(main, i, j)) trace(main, i, j, Math.floor(rnd() * 8), 14 + rnd() * 70, 0, 200 + rnd() * 400);

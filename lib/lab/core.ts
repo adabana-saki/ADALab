@@ -133,6 +133,8 @@ interface StageConfig {
   canvas: HTMLCanvasElement;
   options: LabOptions;
   antialias?: boolean;
+  /** 奥行きの判定を使うか（使わない背景では、その分のメモリを節約する） */
+  depth?: boolean;
   maxDpr?: number;
   /** タッチ端末での上限（電池のため） */
   touchFps?: number;
@@ -152,10 +154,12 @@ export interface StageApi {
   top: () => number;
 }
 
-export function createStage({ canvas, options, antialias = true, maxDpr = 2, touchFps = 60, roam = false, setup }: StageConfig): LabHandle {
+const MAX_PIXELS = 6e6;
+
+export function createStage({ canvas, options, antialias = true, depth = false, maxDpr = 2, touchFps = 60, roam = false, setup }: StageConfig): LabHandle {
   const abort = new AbortController();
   const { signal } = abort;
-  const gl = canvas.getContext('webgl2', { antialias, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
+  const gl = canvas.getContext('webgl2', { antialias, depth, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
   if (!gl) {
     options.onFail();
     return { dispose: () => undefined };
@@ -163,6 +167,8 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
+  /** 端末の設定か、フッターのボタンで動きを止めているか */
+  const stopped = () => motion.matches || root.dataset.labMotion === 'off';
   const theme = (): LabTheme => (root.classList.contains('light') ? 'light' : 'dark');
   const pointer: Pointer = { x: 0, y: 0, vx: 0, vy: 0, on: 0 };
   let tx = 0;
@@ -172,20 +178,34 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
   let last = 0;
   let t = 0;
   let top = 0;
+  let wide = 0;
+  let tall = 0;
   let visible = true;
   let ready = false;
   let dead = false;
   let dirty = true;
-  const base = Math.min(window.devicePixelRatio || 1, isSmall() ? Math.min(maxDpr, 1.75) : maxDpr);
-  let scale = base;
+  let base = 1;
+  let shrink = 1;
+  /** 画面の細かさ。大きな画面では、全体の画素数が増えすぎないようにする */
+  const measure = () => {
+    const area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
+    base = Math.min(window.devicePixelRatio || 1, isSmall() ? Math.min(maxDpr, 1.75) : maxDpr, Math.sqrt(MAX_PIXELS / area));
+  };
 
-  // 重いときは解像度を下げる。下げても速くならない端末（省電力の30fpsなど）では元に戻し、以後は触らない
+  // 重いときは解像度を下げる。下げても速くならない端末では元に戻し、以後は触らない。
+  // 読み込み直後や、別のタブから戻った直後のもたつきは数えない
+  const target = Math.max(1 / 60, isTouch() ? 1 / touchFps : 0);
+  let skip = 60;
   let sum = 0;
   let count = 0;
   let before = 0;
   let settled = false;
   const adapt = (raw: number) => {
     if (settled || raw > 0.25) return;
+    if (skip > 0) {
+      skip--;
+      return;
+    }
     sum += raw;
     count++;
     if (count < 45) return;
@@ -193,15 +213,12 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
     sum = 0;
     count = 0;
     if (before && mean > before * 0.88) {
-      scale = Math.min(base, scale / 0.75);
+      shrink = Math.min(1, shrink / 0.75);
       settled = true;
-    } else if (mean > 0.024 && scale > 0.7) {
+    } else if (mean > target * 1.45 && shrink > 0.45) {
       before = mean;
-      scale *= 0.75;
-    } else {
-      settled = mean < 0.02;
-      before = 0;
-    }
+      shrink *= 0.75;
+    } else settled = true;
   };
 
   const fail = () => {
@@ -218,7 +235,7 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
     const raw = last ? (now - last) / 1000 : 0.016;
     last = now;
     const dt = Math.min(raw, 0.05);
-    const still = motion.matches;
+    const still = stopped();
     if (!still) {
       t += dt;
       adapt(raw);
@@ -235,7 +252,13 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
     if (roam && canvas.parentElement) {
       const box = canvas.parentElement.getBoundingClientRect();
       const vh = window.innerHeight;
-      const height = Math.min(Math.round(vh * 1.6), Math.max(1, Math.round(box.height)));
+      // スマホのアドレスバーの出入りで描画バッファを作り直さないよう、横幅が同じあいだは大きくするだけ
+      if (box.width !== wide) {
+        wide = box.width;
+        tall = 0;
+      }
+      tall = Math.max(tall, Math.round(vh * 1.6));
+      const height = Math.min(tall, Math.max(1, Math.round(box.height)));
       top = Math.round(clamp(-box.top - (height - vh) / 2, 0, Math.max(0, box.height - height)));
       if (canvas.style.height !== `${height}px`) canvas.style.height = `${height}px`;
       canvas.style.transform = `translate3d(0,${top}px,0)`;
@@ -243,6 +266,8 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
     const cw = canvas.clientWidth;
     const ch = canvas.clientHeight;
     if (!cw || !ch) return;
+    measure();
+    const scale = base * shrink;
     const w = Math.max(1, Math.round(cw * scale));
     const h = Math.max(1, Math.round(ch * scale));
     if (canvas.width !== w || canvas.height !== h) {
@@ -260,16 +285,17 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
   const tick = (now: number) => {
     raf = 0;
     if (dead || document.hidden || !visible) return;
-    if (motion.matches && !dirty) return;
+    if (stopped() && !dirty) return;
     if (now - last >= gap || dirty) {
       dirty = false;
       paint(now);
     }
-    if (!motion.matches) raf = requestAnimationFrame(tick);
+    if (!stopped()) raf = requestAnimationFrame(tick);
   };
   const wake = () => {
     if (!raf && !dead) {
       last = 0;
+      skip = Math.max(skip, 20);
       raf = requestAnimationFrame(tick);
     }
   };
@@ -295,7 +321,7 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
   root.addEventListener('pointerleave', () => { inside = 0; }, { signal });
   document.addEventListener('visibilitychange', wake, { signal });
   motion.addEventListener('change', redraw, { signal });
-  if (roam) window.addEventListener('scroll', () => { if (motion.matches) redraw(); }, { passive: true, signal });
+  if (roam) window.addEventListener('scroll', () => { if (stopped()) redraw(); }, { passive: true, signal });
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail(); }, { signal });
   const io = new IntersectionObserver((entries) => {
     visible = entries.some((e) => e.isIntersecting);
@@ -305,7 +331,7 @@ export function createStage({ canvas, options, antialias = true, maxDpr = 2, tou
   const ro = new ResizeObserver(redraw);
   ro.observe(canvas.parentElement ?? canvas);
   const mo = new MutationObserver(redraw);
-  mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+  mo.observe(root, { attributes: true, attributeFilter: ['class', 'data-lab-motion'] });
 
   try {
     draw = setup(gl, { signal, redraw, top: () => top });

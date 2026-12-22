@@ -27,9 +27,9 @@ const fs = (taps: number) => `in vec3 wp; in vec3 nn; in vec3 col; out vec4 o; u
 float lit(vec3 p){vec4 q=lvp*vec4(p,1.);if(max(abs(q.x),abs(q.y))>1.)return 1.;vec3 s=q.xyz*.5+.5;s.z-=.0016;float r=0.;for(int i=-${taps};i<=${taps};i++)for(int j=-${taps};j<=${taps};j++)r+=texture(shadow,vec3(s.xy+vec2(i,j)*.0009,s.z));return r/${(taps * 2 + 1) ** 2}.;}
 void main(){
   vec3 n=normalize(nn); float s=lit(wp+n*.006);
-  if(ground>.5){ o=vec4(0,0,0,(1.-s)*mix(.55,.20,light)*smoothstep(1.5,.7,length(wp.xy))); return; }
+  if(ground>.5){ o=vec4(0,0,0,(1.-s)*mix(.55,.20,light)*(1.-smoothstep(.7,1.5,length(wp.xy)))); return; }
   vec3 L=normalize(vec3(-.35,-.75,1.15)); float nl=max(dot(n,L),0.), ao=mix(.55,1.,smoothstep(-.02,.30,wp.z));
-  vec3 base=max(col,mix(vec3(.024,.026,.070),vec3(.075,.078,.13),light)); vec3 c=base*(.42*ao+.26*n.z+.95*nl*mix(.14,1.,s));
+  vec3 base=max(col,mix(vec3(.024,.026,.070),vec3(.19,.21,.31),light)); vec3 c=base*(.42*ao+.26*n.z+.95*nl*mix(.14,1.,s));
   c+=vec3(.05,.35,.40)*.24*max(-n.x,0.)*ao+vec3(.30,.08,.55)*.24*max(-n.y,0.)*ao; o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);
 }`;
 
@@ -41,6 +41,7 @@ export const mount: LabMount = (canvas, options) => {
   const handle = createStage({
     canvas,
     options: { ...options, onReady: () => undefined },
+    depth: true,
     setup(gl, { signal, redraw }) {
       wake = redraw;
       const small = isSmall();
@@ -159,7 +160,8 @@ export const mount: LabMount = (canvas, options) => {
         const ang = -Math.PI / 2 + 0.46 + Math.sin(t * 0.23) * 0.2 + mx * 0.22 * pointer.on;
         const el = 0.98 - my * 0.12 * pointer.on;
         const eye: Vec3 = [Math.cos(ang) * Math.cos(el) * 5, Math.sin(ang) * Math.cos(el) * 5, Math.sin(el) * 5];
-        const half = Math.max(0.8, 0.74 * as);
+        // 組み替え中に飛び散った立方体が切れないよう、まわりに余白を取る
+        const half = Math.max(0.98, 0.96 * as);
         const vp = mul(ortho(half, half / as, 0.1, 20), look(eye, [0, 0, 0.08], [0, 0, 1]));
         tap[2] += dt;
         tap[3] *= Math.exp(-dt * 1.5);

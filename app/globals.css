@@ -289,24 +289,27 @@
   .lab-fallback { transition: opacity 600ms ease; }
   [data-lab-state='ready'] .lab-fallback { opacity: 0; }
 
-  /* 動く背景がないページの見出しに敷く、動かない配線。文字のある左側と下は消す */
+  /* 動いているときだけ見せる説明（場所は空けておき、表示でページが動かないようにする） */
+  .lab-when-ready { visibility: hidden; }
+  [data-lab-state='ready'] .lab-when-ready { visibility: visible; }
+
+  /* 動く背景がないページの見出しに敷く、動かない配線（ページごとに模様を変える） */
   .lab-lines {
     position: absolute;
-    top: 0;
+    top: 60px;
     right: 0;
-    width: min(62%, 1000px);
-    height: 100%;
+    width: 100%;
+    height: 300px;
+    max-height: calc(100% - 60px);
     pointer-events: none;
-    background: url('/images/lab/circuit-lines.svg') right top / 1200px 420px no-repeat;
-    opacity: 0.34;
-    -webkit-mask-image: linear-gradient(to left, #000 25%, transparent), linear-gradient(to top, transparent 42%, #000 78%);
-    mask-image: linear-gradient(to left, #000 25%, transparent), linear-gradient(to top, transparent 42%, #000 78%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+    background-position: right top;
+    background-size: 1200px 300px;
+    background-repeat: no-repeat;
+    opacity: 0.42;
   }
-  @media (max-width: 767px) {
-    /* スマホは見出しの上の余白だけに敷く */
-    .lab-lines { width: 78%; height: 102px; }
+  @media (max-width: 1023px) {
+    /* 狭い画面では、見出しの上の余白だけに敷く */
+    .lab-lines { height: 44px; background-size: 1000px 250px; }
   }
 
   /* 背景を動かすボタン */
@@ -325,6 +328,14 @@
   }
   .lab-poke:hover { color: hsl(var(--foreground)); border-color: hsl(var(--accent)); }
   [data-lab-state='ready'] .lab-poke { display: inline-flex; }
+
+  /* 背景の動きを止めるボタン（フッター） */
+  .lab-motion { display: none; }
+  :root:has([data-lab-state='ready']) .lab-motion { display: inline-flex; }
+  @media (prefers-reduced-motion: reduce) {
+    .lab-motion, .lab-poke-motion { display: none !important; }
+  }
+  :root[data-lab-motion='off'] .lab-poke-motion { display: none !important; }
 }
 
 /* Scrollbar（控えめな線の色） */
