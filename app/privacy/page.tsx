@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
   const content = {
     ja: {
       title: 'プライバシーポリシー',
-      lastUpdated: '最終更新日: 2026年12月19日',
+      lastUpdated: '最終更新日: 2026年12月23日',
       sections: [
         {
           title: '収集する情報',
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: '各サービスでのデータ',
-          content: '• Rem bot: Discordサーバー内のコマンド使用履歴を一時保存（サーバー退出時に削除）\n• ブラウザ拡張機能: 下記「adalab shield」「Sumio」それぞれのプライバシーポリシーをご参照ください\n• モバイルアプリ（Navi）: 下記「Navi プライバシーポリシー」をご参照ください',
+          content: '• Rem bot: Discordサーバー内のコマンド使用履歴を一時保存（サーバー退出時に削除）\n• ブラウザ拡張機能: 下記「adalab shield」「Sumio」それぞれのプライバシーポリシーをご参照ください\n• モバイルアプリ（Navi、ポツ）: 下記それぞれのプライバシーポリシーをご参照ください',
         },
         {
           title: '第三者への提供',
@@ -74,6 +74,33 @@ export default function PrivacyPolicyPage() {
           content: '• activeTab / scripting: Sumio を開いた・要約を指示したページの本文を読み取り、要点の場所に印を付けるため（ページは書き換えません）\n• サイトへのアクセス（任意）: Chrome が読み取りを許可しない場合に、ボタンを押したときだけ許可を求めます。許可後も、読み取るのは要約などを指示したときだけです\n• sidePanel: 画面の横に表示するため\n• storage: 設定と履歴をローカルに保存するため\n• contextMenus: 右クリックの「要約」メニューのため',
         },
       ],
+      potsuTitle: 'おぼえるモールス信号 ポツ プライバシーポリシー',
+      potsuSections: [
+        {
+          title: '基本方針',
+          content: 'ポツは、モールス信号を学ぶ ADA Lab の Android アプリです。\n\n• 使う人の情報を ADA Lab に送ることはありません\n• アカウント登録は不要です\n• 広告も、使い方を調べる仕組みも入れていません',
+        },
+        {
+          title: '端末に保存されるもの',
+          content: '学習の記録、アプリの中で打った名前、設定を端末に保存します。端末のバックアップを使っている場合は、そこにも入ります。アプリを消すと、端末の記録も消えます。',
+        },
+        {
+          title: 'カードを送るとき',
+          content: '「きょうのひとこと」と「ひみつの手紙」は、端末の中で画像になります。画像と文は、自分で選んだアプリにだけ渡り、ADA Lab には届きません。画像は、しばらく端末の一時保存の場所に残ります。',
+        },
+        {
+          title: '読み上げ',
+          content: '「耳だけの練習」の答えは、端末に入っている読み上げの機能が声にします。渡るのは、アプリが選んだ文字や言葉だけです。',
+        },
+        {
+          title: '購入',
+          content: '合格パックの購入は Google Play が行います。支払いの情報を ADA Lab が受け取ることはありません。Google が扱う情報は、Google のプライバシーポリシーに従います。\nhttps://policies.google.com/privacy',
+        },
+        {
+          title: '使う権限',
+          content: '• 振動: 信号を手で感じるため\n• 画面の制御: 耳だけの練習中、ポケットの中で画面を消すため\n• 課金と通信: Google Play での購入のため',
+        },
+      ],
       naviTitle: 'Navi プライバシーポリシー',
       naviSections: [
         {
@@ -112,7 +139,7 @@ export default function PrivacyPolicyPage() {
     },
     en: {
       title: 'Privacy Policy',
-      lastUpdated: 'Last Updated: December 19, 2026',
+      lastUpdated: 'Last Updated: December 23, 2026',
       sections: [
         {
           title: 'Information We Collect',
@@ -124,7 +151,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'Data in Our Services',
-          content: '• Rem bot: Temporarily stores command usage history within Discord servers (deleted when bot leaves)\n• Browser extensions: See the "adalab shield" and "Sumio" privacy policies below\n• Mobile apps (Navi): See "Navi Privacy Policy" section below',
+          content: '• Rem bot: Temporarily stores command usage history within Discord servers (deleted when bot leaves)\n• Browser extensions: See the "adalab shield" and "Sumio" privacy policies below\n• Mobile apps (Navi, Potsu): See their privacy policies below',
         },
         {
           title: 'Third-Party Sharing',
@@ -171,6 +198,33 @@ export default function PrivacyPolicyPage() {
         {
           title: 'Permissions',
           content: '• activeTab / scripting: read the page you open Sumio on or ask it to summarize, and mark where the key points are (the page is not modified)\n• Site access (optional): requested only when you press the button after Chrome refuses to let Sumio read a page; even then a page is read only when you ask\n• sidePanel: show Sumio next to the page\n• storage: keep settings and history locally\n• contextMenus: the right-click "Summarize" menu',
+        },
+      ],
+      potsuTitle: 'Potsu: Learn Morse Code Privacy Policy',
+      potsuSections: [
+        {
+          title: 'Core Principles',
+          content: 'Potsu is an ADA Lab Android app for learning Morse code.\n\n• It does not send your information to ADA Lab\n• No account is needed\n• No ads and no analytics',
+        },
+        {
+          title: 'Stored on Your Device',
+          content: 'Your progress, the name you key in the app, and your settings are kept on your device. They are part of your device backup if you use one. Removing the app removes them from the device.',
+        },
+        {
+          title: 'Sharing Cards',
+          content: 'The line of the day and your secret letters are turned into pictures on your device. The picture and its text go only to the app you choose, never to ADA Lab. The picture stays in the app\'s temporary storage for a while.',
+        },
+        {
+          title: 'Spoken Answers',
+          content: 'In the ears only practice, the text to speech function of your device says the answers. It only gets the letters and words the app chose.',
+        },
+        {
+          title: 'Purchases',
+          content: 'Google Play handles the exam pack. ADA Lab never receives payment details. Google\'s own privacy policy covers what Google handles.\nhttps://policies.google.com/privacy',
+        },
+        {
+          title: 'Permissions',
+          content: '• Vibration: so you can feel the signal\n• Screen control: turns the screen off in a pocket during the ears only practice\n• Billing and network: purchases through Google Play',
         },
       ],
       naviTitle: 'Navi Privacy Policy',
@@ -262,6 +316,25 @@ export default function PrivacyPolicyPage() {
           </h2>
           <div className="space-y-10">
             {t.sumioSections.map((section, index) => (
+              <section key={index} className="border-t border-border pt-6">
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-4">
+                  {section.title}
+                </h3>
+                <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
+                  {section.content}
+                </p>
+              </section>
+            ))}
+          </div>
+        </div>
+
+        {/* Potsu Privacy Policy */}
+        <div id="potsu" className="mt-16">
+          <h2 className="text-2xl font-semibold mb-6">
+            {t.potsuTitle}
+          </h2>
+          <div className="space-y-10">
+            {t.potsuSections.map((section, index) => (
               <section key={index} className="border-t border-border pt-6">
                 <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-4">
                   {section.title}
