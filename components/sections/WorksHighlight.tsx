@@ -49,7 +49,7 @@ export function WorksHighlight() {
               <span className="text-[15px] leading-relaxed text-muted-foreground">{w.catch}</span>
               <span className="mt-auto inline-flex items-center gap-1 pt-2 font-mono text-[12px] text-muted-foreground group-hover:text-foreground">
                 {w.stack.slice(0, 3).join(' · ')}
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
               </span>
             </Link>
           </li>
