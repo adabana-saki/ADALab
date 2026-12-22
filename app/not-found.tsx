@@ -9,7 +9,7 @@ export default function NotFound() {
     <div className="min-h-screen bg-background flex flex-col">
       <header className="border-b border-border">
         <div className="container mx-auto flex h-[60px] items-center px-4">
-          <Link href="/" aria-label="ADA Lab ホーム">
+          <Link href="/" aria-label="ADA Lab ホーム" className="flex items-center">
             <Logo />
           </Link>
         </div>

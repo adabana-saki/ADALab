@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
+import { works, getWorkImages } from '@/lib/works';
+import { productShots } from '@/lib/product-shots';
 
 export const dynamic = 'force-static';
 
@@ -42,6 +44,18 @@ const STATIC_PAGES = [
   { path: '/tokushoho', changeFrequency: 'yearly' as const, priority: 0.3 },
 ] as const;
 
+// 画像検索向けに、ページごとの主な画像も載せる
+const PAGE_IMAGES: Record<string, string[]> = {
+  '/works': works.map((w) => w.cover.src),
+  ...Object.fromEntries(works.map((w) => [`/works/${w.slug}`, getWorkImages(w)])),
+  '/products': Object.values(productShots).map((p) => p.cover.src),
+  ...Object.fromEntries(
+    Object.entries(productShots)
+      .filter(([, p]) => p.shots.length > 0)
+      .map(([slug, p]) => [`/products/${slug}`, p.shots.map((s) => s.src)]),
+  ),
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date();
 
@@ -51,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: currentDate,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
+    ...(PAGE_IMAGES[page.path] ? { images: PAGE_IMAGES[page.path].map((src) => `${BASE_URL}${src}`) } : {}),
   }));
 
   // ブログ記事を取得（getAllPostsは既にメモリ効率的な実装）

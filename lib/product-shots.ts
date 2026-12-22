@@ -1,0 +1,190 @@
+// 製品一覧（/products）と各製品ページに出す画面の画像。
+// 実際の画面か、文字が正しく出る図だけを使う（AI で描いた画面は使わない）。
+export interface ProductShot {
+  src: string;
+  width: number;
+  height: number;
+  alt: { ja: string; en: string };
+  caption: { ja: string; en: string };
+  /** 図の中の文字が日本語だけのもの。英語表示では出さない */
+  jaOnly?: boolean;
+}
+
+interface ProductImages {
+  /** 製品一覧の画像 */
+  cover: ProductShot;
+  /** 製品ページの画像 */
+  shots: ProductShot[];
+}
+
+const nanashinokoeCover: ProductShot = {
+  src: '/images/works/cover-nanashinokoe.webp',
+  width: 1280,
+  height: 800,
+  alt: {
+    ja: 'ナナシノコエの PC とスマホの画面。「名前を出さずに、少しだけ話す」の見出しと「はじめる」ボタン',
+    en: 'Nanashinokoe on desktop and phone, with a single start button',
+  },
+  caption: { ja: 'PC でもスマホでも、ブラウザだけで使える', en: 'Runs in the browser on desktop and phone' },
+};
+
+const shieldStore: ProductShot = {
+  src: '/images/works/shield-store.webp',
+  width: 1280,
+  height: 800,
+  alt: {
+    ja: '拡張機能 adalab shield の画面。タイマーの残り時間と、ブロックするサイトの一覧',
+    en: 'The adalab shield popup with the timer and the list of blocked sites',
+  },
+  caption: { ja: 'タイマーと連動して、集中中だけサイトを止める', en: 'Blocks sites only while the focus timer runs' },
+};
+
+const sumioPanel: ProductShot = {
+  src: '/images/works/sumio-sidepanel.webp',
+  width: 1340,
+  height: 859,
+  alt: {
+    ja: '記事を開いたまま、右のサイドパネルで Sumio が要点を箇条書きにしている画面',
+    en: 'Sumio listing the key points of an article in the browser side panel',
+  },
+  caption: { ja: 'ページを見ながら、横のパネルで要約を読める（画面は簡易要約）', en: 'Read the summary next to the page (basic summary shown)' },
+};
+
+const remWorkflow: ProductShot = {
+  src: '/images/works/rembot-workflow.webp',
+  width: 1280,
+  height: 800,
+  alt: {
+    ja: 'Rem bot の管理画面のワークフローエディタ。ブロックをつないで毎日のチェックインを自動化している',
+    en: 'The Rem bot workflow editor with connected blocks that automate a daily check-in',
+  },
+  caption: { ja: 'ブロックをつないで自動化を組める管理画面（見本のデータ）', en: 'Build automations by connecting blocks (sample data)' },
+};
+
+const naviConcept: ProductShot = {
+  src: '/images/works/fig-navi.svg',
+  width: 560,
+  height: 350,
+  alt: {
+    ja: 'Navi の使い方の図。スマホの画面下部のトラックパッドを親指でなぞると、画面上のカーソルが動く',
+    en: 'Diagram of Navi: sliding a thumb on the trackpad at the bottom moves a cursor on the screen',
+  },
+  caption: { ja: '使い方のイメージ図', en: 'How it works (labels in Japanese)' },
+};
+
+const qraftCover: ProductShot = {
+  src: '/images/works/cover-qraft.webp',
+  width: 1280,
+  height: 800,
+  alt: {
+    ja: 'QRaft の3つの画面。ホーム、Wi-Fi の QR を作ったところ、あやしい URL の警告',
+    en: 'Three QRaft screens: home, a Wi-Fi QR code, and a warning for a suspicious link',
+  },
+  caption: { ja: '読み取り・作成・安全チェックの画面', en: 'Scan, create and safety check' },
+};
+
+export const productShots: Record<string, ProductImages> = {
+  adalabstudy: {
+    cover: {
+      src: '/images/works/cover-adalab-focus.webp',
+      width: 1280,
+      height: 800,
+      alt: {
+        ja: 'adalab focus の PC のトップ画面と、スマホのポモドーロ画面',
+        en: 'adalab focus on desktop, and the Pomodoro timer on a phone',
+      },
+      caption: { ja: 'PC のトップ画面と、スマホのポモドーロ', en: 'Desktop top page and phone timer' },
+    },
+    shots: [],
+  },
+  'adalab-shield': {
+    cover: shieldStore,
+    shots: [
+      shieldStore,
+      {
+        src: '/images/works/fig-focus-block.svg',
+        width: 560,
+        height: 322,
+        alt: {
+          ja: 'JavaScript で消す方式はページが一瞬見え、declarativeNetRequest はページを読み込む前に止まることを比べた図',
+          en: 'Comparison of hiding a page after it loads and stopping it before it loads',
+        },
+        caption: { ja: 'ページを読み込む前に止めるので、一瞬も見えない', en: 'Stopped before the page loads' },
+        jaOnly: true,
+      },
+    ],
+  },
+  nanashinokoe: {
+    cover: nanashinokoeCover,
+    shots: [
+      nanashinokoeCover,
+      {
+        src: '/images/works/fig-nanashinokoe-extend.svg',
+        width: 560,
+        height: 386,
+        alt: {
+          ja: '会話の流れ図。2人とも延長を押したときだけ名前・ID・年代が見え、押さなければ何も見えないまま終わる',
+          en: 'Flow of a conversation: names show only if both people extend',
+        },
+        caption: { ja: '通話は、2人とも延長したときだけお互いが見える', en: 'Names show only if both extend' },
+        jaOnly: true,
+      },
+    ],
+  },
+  sumio: {
+    cover: sumioPanel,
+    shots: [
+      sumioPanel,
+      {
+        src: '/images/works/fig-sumio-fallback.svg',
+        width: 560,
+        height: 386,
+        alt: {
+          ja: '内蔵 AI が使える PC では内蔵 AI で要約し、使えない PC では簡易要約に切り替えて理由と直し方を案内する図',
+          en: 'Uses the built-in AI when available, otherwise switches to a basic summary',
+        },
+        caption: { ja: '内蔵 AI が使えない PC でも止まらない', en: 'Works without the built-in AI too' },
+        jaOnly: true,
+      },
+    ],
+  },
+  rem: { cover: remWorkflow, shots: [remWorkflow] },
+  navi: { cover: naviConcept, shots: [naviConcept] },
+  qraft: {
+    cover: qraftCover,
+    shots: [
+      qraftCover,
+      {
+        src: '/images/works/fig-qraft-verify.svg',
+        width: 560,
+        height: 306,
+        alt: {
+          ja: 'QR を作った直後に端末の中で読み直し、中身が入力と同じなら「読み取り確認済み」と表示する流れの図',
+          en: 'A new QR code is read back on the device and marked as verified when it matches',
+        },
+        caption: { ja: '作ったその場で読み直して確かめる', en: 'Read back right after it is made' },
+        jaOnly: true,
+      },
+    ],
+  },
+  puzzme: {
+    cover: {
+      src: '/images/games/puzzme-thumbnail.webp',
+      width: 800,
+      height: 450,
+      alt: { ja: 'PuzzMe のパズルの画面', en: 'A puzzle in PuzzMe' },
+      caption: { ja: '写真をパズルにして遊べる', en: 'Turn photos into puzzles' },
+    },
+    shots: [],
+  },
+  boolshoot: {
+    cover: {
+      src: '/images/games/boolshoot-thumbnail.webp',
+      width: 800,
+      height: 450,
+      alt: { ja: 'BoolShoot のプレイ画面', en: 'BoolShoot gameplay' },
+      caption: { ja: '弾幕を吸収して撃ち返す', en: 'Absorb the bullets and fire back' },
+    },
+    shots: [],
+  },
+};

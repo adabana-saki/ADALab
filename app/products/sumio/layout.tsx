@@ -26,9 +26,11 @@ export const metadata: Metadata = {
     url: `${baseUrl}/products/sumio`,
     type: 'website',
     locale: 'ja_JP',
+    images: [{ url: '/images/og/works-sumio.png', width: 1200, height: 630, alt: 'Sumio | ADA Lab' }],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/images/og/works-sumio.png'],
     title: 'Sumio - AI要約アシスタント | ADA Lab',
     description:
       '閲覧中のWebページをChrome内蔵AIで要約。データは外に出ず無料のChrome拡張機能。',

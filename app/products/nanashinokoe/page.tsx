@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
+import { ProductShots } from '@/components/design/ProductShots';
 import { Mic, EyeOff, Trash2, Flag, ArrowLeft, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -172,6 +173,8 @@ export default function NanashinokoePage() {
                 </div>
               )}
             </div>
+
+            <ProductShots slug="nanashinokoe" language={language} />
 
             {/* Features */}
             <section className="mb-16">

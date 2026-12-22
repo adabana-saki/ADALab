@@ -114,7 +114,7 @@ export default function CareerPage() {
 
           <nav aria-label="関連ページ" className="mt-16 grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
             {[
-              { href: '/works', k: 'cd ../works', v: '代表作3つの設計と判断' },
+              { href: '/works', k: 'cd ../works', v: '代表作5つの設計と判断' },
               { href: '/company', k: 'cat profile.md', v: '自己紹介と AI との作り方' },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="group bg-background p-5 hover:bg-surface-2/50">

@@ -111,7 +111,7 @@ export function Footer() {
           <div
             className="col-span-2 md:col-span-1"
           >
-            <p className="mb-4">
+            <p className="mb-4 flex">
               <Logo />
             </p>
             <p className="mb-4 max-w-xs text-[13px] leading-[1.8] text-muted-foreground">
