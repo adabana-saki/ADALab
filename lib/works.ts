@@ -140,7 +140,6 @@ export const works: Work[] = [
     ],
     cover: { src: '/images/works/cover-nanashinokoe.webp', alt: 'ナナシノコエの PC とスマホの画面。「名前を出さずに、少しだけ話す」の見出しと「はじめる」ボタン', width: 1280, height: 800, caption: 'PC とスマホのトップ画面。最初に見えるのは「はじめる」だけにして、迷わせない' },
     shots: [
-      { src: '/images/works/nanashinokoe-mobile.webp', alt: 'ナナシノコエのスマホ画面。「はじめる」ボタンと、18歳以上限定・1対1で話す・名前は出ないという説明', width: 600, height: 1298, caption: 'スマホでもブラウザだけで使える' },
       { src: '/images/works/nanashinokoe-share.webp', alt: '「どのナナシで話す？」の文字のまわりに、いろいろな顔のキャラクターが並んだナナシノコエの画像', width: 1200, height: 630, caption: 'リンクを共有したときに出る画像' },
     ],
     architecture: [

@@ -64,7 +64,7 @@ const remWorkflow: ProductShot = {
 const naviConcept: ProductShot = {
   src: '/images/works/fig-navi.svg',
   width: 560,
-  height: 420,
+  height: 350,
   alt: {
     ja: 'Navi の使い方の図。スマホの画面下部のトラックパッドを親指でなぞると、画面上のカーソルが動く',
     en: 'Diagram of Navi: sliding a thumb on the trackpad at the bottom moves a cursor on the screen',
