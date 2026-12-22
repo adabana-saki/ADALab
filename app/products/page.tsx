@@ -103,7 +103,7 @@ export default function ProductsPage() {
     <section className="mt-12 first:mt-10 md:mt-16">
       <h2 className="mb-4 flex items-baseline justify-between font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">
         <span>{title}</span>
-        <span className="tnum">{String(items.length).padStart(2, '0')}</span>
+        <span className="tnum">{language === 'ja' ? `${items.length}件` : `${items.length} items`}</span>
       </h2>
       <div className="grid gap-3">
         {items.map((p, i) => (
@@ -130,8 +130,8 @@ export default function ProductsPage() {
           ]}
         />
         <div className="container mx-auto px-4">
-          <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
-            <ProductCubes list={list} className="h-[320px] lg:sticky lg:top-[60px] lg:h-[min(calc(100vh-60px),600px)]" />
+          <div className="lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
+            <ProductCubes list={list} className="h-[320px] lg:order-last lg:sticky lg:top-[60px] lg:h-[min(calc(100vh-60px),530px)]" />
             <div ref={list} className="min-w-0">
               <Group title={t.liveHead} items={live} start={1} />
               <Group title={t.devHead} items={dev} start={live.length + 1} />

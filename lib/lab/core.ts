@@ -203,9 +203,14 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
   let settled = false;
   let stuck = 0;
   const adapt = (raw: number) => {
-    // 1枚に0.2秒以上かかる状態が1.5秒続く端末では、あきらめて静止画に戻す
+    // 1枚に0.2秒以上かかる状態が1.5秒続いたら、まず解像度を半分にし、それでも遅ければ静止画に戻す
     stuck = raw > 0.2 ? stuck + Math.min(raw, 0.75) : 0;
-    if (stuck >= 1.5) fail();
+    if (stuck >= 1.5) {
+      if (shrink <= 0.5) return fail();
+      shrink = 0.5;
+      stuck = 0;
+      settled = true;
+    }
     if (settled || raw > 0.25) return;
     if (skip > 0) {
       skip--;
@@ -234,6 +239,16 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
   };
 
   let draw: ((f: Frame) => void) | null = null;
+
+  /** 前の1枚をグラフィック側が描き終えるまで、次を頼まない（遅い端末で仕事がたまり、ページごと固まるのを防ぐ） */
+  let fence: WebGLSync | null = null;
+  const busy = () => {
+    if (!fence) return false;
+    if (gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED) return true;
+    gl.deleteSync(fence);
+    fence = null;
+    return false;
+  };
 
   const paint = (now: number) => {
     if (!draw || dead) return;
@@ -281,6 +296,8 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
       canvas.height = h;
     }
     draw({ t, dt, w, h, cw, ch, scale, still, theme: theme(), pointer });
+    fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
     if (!ready) {
       ready = true;
       options.onReady();
@@ -292,6 +309,10 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
     raf = 0;
     if (dead || document.hidden || !visible) return;
     if (stopped() && !dirty) return;
+    if (busy()) {
+      raf = requestAnimationFrame(tick);
+      return;
+    }
     if (now - last >= gap || dirty) {
       dirty = false;
       paint(now);

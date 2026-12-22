@@ -312,6 +312,11 @@
     .lab-lines { height: 44px; background-size: 1000px 250px; }
   }
 
+  /* 製品一覧：いま立方体が組んでいる製品のカード */
+  @media (min-width: 1024px) {
+    .card-i[data-shown] { border-color: hsl(var(--accent) / 0.55); }
+  }
+
   /* 背景を動かすボタン */
   .lab-poke {
     display: none;
