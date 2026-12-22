@@ -1,11 +1,13 @@
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { labNotes } from '@/lib/lab-notes';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { ArrowUpRight } from 'lucide-react';
+import { ProductCubes } from '@/components/lab/ProductCubes';
 import { PageHeader } from '@/components/design/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { productsData, productStatus } from '@/lib/products';
@@ -15,6 +17,8 @@ import { Chip, ProductIcon, StatusChip } from '@/components/design/ProductBits';
 export default function ProductsPage() {
   const { language } = useLanguage();
   const products = productsData[language];
+
+  const list = useRef<HTMLDivElement>(null);
 
   const content = {
     ja: {
@@ -47,7 +51,7 @@ export default function ProductsPage() {
   const Row = ({ product, n }: { product: (typeof products)[number]; n: number }) => {
     const status = productStatus[product.slug];
     const cls =
-      'card-i group grid gap-5 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:items-center md:gap-8 md:p-6';
+      'card-i group grid gap-5 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:items-center md:gap-8 md:p-6 lg:grid-cols-1 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]';
     const cover = productShots[product.slug]?.cover;
     const inner = (
       <>
@@ -89,9 +93,9 @@ export default function ProductsPage() {
       </>
     );
     return product.externalUrl ? (
-      <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+      <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className={cls} data-slug={product.slug}>{inner}</a>
     ) : (
-      <Link href={`/products/${product.slug}`} className={cls}>{inner}</Link>
+      <Link href={`/products/${product.slug}`} className={cls} data-slug={product.slug}>{inner}</Link>
     );
   };
 
@@ -112,7 +116,7 @@ export default function ProductsPage() {
   return (
     <>
       <Navigation />
-      <main id="main-content" className="min-h-screen pb-16">
+      <main id="main-content" className="relative isolate min-h-screen pb-16">
         <PageHeader
           eyebrow="Work"
           en="Products"
@@ -126,8 +130,13 @@ export default function ProductsPage() {
           ]}
         />
         <div className="container mx-auto px-4">
-          <Group title={t.liveHead} items={live} start={1} />
-          <Group title={t.devHead} items={dev} start={live.length + 1} />
+          <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+            <ProductCubes list={list} className="h-[320px] lg:sticky lg:top-[60px] lg:h-[min(calc(100vh-60px),600px)]" />
+            <div ref={list} className="min-w-0">
+              <Group title={t.liveHead} items={live} start={1} />
+              <Group title={t.devHead} items={dev} start={live.length + 1} />
+            </div>
+          </div>
 
           {/* 試作・研究（製品ページを作っていないもの） */}
           <section aria-labelledby="lab-notes" className="mt-20 pb-24">

@@ -17,13 +17,14 @@ function hrefOf(p: ProductEntry) {
   return p.externalUrl ?? `/products/${p.slug}`;
 }
 
-function ProductLink({ p, className, children }: { p: ProductEntry; className: string; children: React.ReactNode }) {
+/** pin を付けたカードには、背景の回路が端子を付けてつながる */
+function ProductLink({ p, className, children, pin }: { p: ProductEntry; className: string; children: React.ReactNode; pin?: boolean }) {
   return p.externalUrl ? (
-    <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className={className} data-lab-pin={pin ? '' : undefined}>
       {children}
     </a>
   ) : (
-    <Link href={hrefOf(p)} className={className}>
+    <Link href={hrefOf(p)} className={className} data-lab-pin={pin ? '' : undefined}>
       {children}
     </Link>
   );
@@ -96,6 +97,7 @@ export function ProductIndex() {
             <ProductLink
               key={p.slug}
               p={p}
+              pin
               className="card-i group grid overflow-hidden sm:grid-cols-[1fr_220px] xl:grid-cols-[1fr_250px] sm:min-h-[300px] focus-visible:outline-offset-4"
             >
               <div className="flex flex-col p-6 md:p-7">

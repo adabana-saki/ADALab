@@ -5,6 +5,8 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { motion } from 'framer-motion';
+import { LabCanvas } from '@/components/lab/LabCanvas';
+import { PokeButton } from '@/components/lab/PokeButton';
 
 const techStack = {
   frontend: [
@@ -54,12 +56,12 @@ const techStack = {
       },
     },
     {
-      name: 'Three.js',
-      version: '0.170',
-      color: '#049EF4',
+      name: 'WebGL2 / GLSL',
+      version: '2.0',
+      color: '#2BD0DC',
       reason: {
-        ja: 'React Three Fiberによる3D背景エフェクト',
-        en: '3D background effects with React Three Fiber',
+        ja: 'トップ・製品・ゲーム・このページの動く背景。ライブラリを使わず、シェーダーから自作',
+        en: 'The moving backgrounds on Home, Products, Games and this page — shaders written from scratch, no library',
       },
     },
   ],
@@ -225,12 +227,16 @@ export default function TechStackPage() {
       subtitle: '使用技術スタック',
       version: 'バージョン',
       reason: '選定理由',
+      shape: '形を変える',
+      source: '背景に流れている文字は、この立体をいま描いているプログラムそのものです。',
     },
     en: {
       title: 'Tech Stack',
       subtitle: 'Technology Stack',
       version: 'Version',
       reason: 'Selection Reason',
+      shape: 'Change shape',
+      source: 'The characters in the background are the very program that is drawing this shape right now.',
     },
   };
 
@@ -238,7 +244,32 @@ export default function TechStackPage() {
     <>
       <Navigation />
       <main id="main-content" className="min-h-screen pb-16">
-        <PageHeader eyebrow="Tools" en="Stack" label={content[language].title} sub={content[language].subtitle} />
+        {/* 背景の文字は、この背景を描いているプログラム（lib/lab/code.ts）そのもの */}
+        <div className="relative isolate">
+          <PageHeader
+            eyebrow="Tools"
+            en="Stack"
+            label={content[language].title}
+            sub={content[language].subtitle}
+            stage={
+              <div className="hidden lg:flex lg:h-[400px] lg:items-end lg:justify-center">
+                <PokeButton>{content[language].shape}</PokeButton>
+              </div>
+            }
+          >
+            <p className="lab-when-ready mt-6 hidden max-w-[34em] border-l border-accent pl-4 text-sm leading-[1.8] text-muted-foreground lg:block">
+              {content[language].source}
+            </p>
+          </PageHeader>
+          <LabCanvas scene="code" className="relative mt-6 h-[330px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-[60px] lg:-z-10 lg:mt-0 lg:h-auto">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/lab/circuit-a.svg" alt="" width={900} height={880} className="lab-fallback absolute inset-0 m-auto h-3/4 w-auto lg:left-1/2 lg:h-3/5" />
+          </LabCanvas>
+          <div className="container mx-auto mt-4 px-4 lg:hidden">
+            <p className="lab-when-ready text-sm leading-[1.8] text-muted-foreground">{content[language].source}</p>
+            <PokeButton className="mt-3">{content[language].shape}</PokeButton>
+          </div>
+        </div>
         <div className="container mx-auto px-4 pt-12">
           <div className="max-w-5xl mx-auto">
 
@@ -267,7 +298,7 @@ export default function TechStackPage() {
                         <div className="flex flex-col md:flex-row md:items-center gap-4">
                           <div className="flex items-center gap-3 md:w-48">
                             <span
-                              className="w-3 h-3 rounded-full"
+                              className="h-3 w-3 rounded-full ring-1 ring-line-strong"
                               style={{ backgroundColor: tech.color }}
                             />
                             <span className="font-semibold">{tech.name}</span>

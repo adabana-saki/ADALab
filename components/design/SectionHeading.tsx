@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CircuitJog } from '@/components/lab/CircuitJog';
 
 interface SectionHeadingProps {
   /** 2桁の通し番号（例: '01'） */
@@ -14,7 +15,7 @@ interface SectionHeadingProps {
 }
 
 /**
- * セクションの見出し（02 計器）。mono の番号ラベル、見出し、説明文。下に 1px の線。
+ * セクションの見出し。mono の番号ラベル、見出し、説明文。下に 1px の線。
  */
 export function SectionHeading({ index, en, label, sub, action, className = '' }: SectionHeadingProps) {
   return (
@@ -23,6 +24,7 @@ export function SectionHeading({ index, en, label, sub, action, className = '' }
         <span className="tnum">{index}</span>
         <span aria-hidden="true" className="text-subtle">/</span>
         <span>{en}</span>
+        <CircuitJog className="ml-1" />
       </p>
       <div className="mt-3 flex items-end justify-between gap-6">
         <h2 className="text-2xl font-semibold leading-[1.35] tracking-[-0.01em]">{label}</h2>

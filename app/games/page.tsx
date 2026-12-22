@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { PageHeader } from '@/components/design/PageHeader';
 import Image from 'next/image';
+import { LabCanvas } from '@/components/lab/LabCanvas';
+import { PokeButton } from '@/components/lab/PokeButton';
 import { ArrowUpRight, Gamepad2, Play } from 'lucide-react';
 
 interface GameCard {
@@ -100,8 +102,23 @@ const cardClassName =
 
 export default function GamesPage() {
   return (
-    <main className="min-h-screen">
-      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど6タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12" />
+    <main className="relative isolate min-h-screen">
+      <LabCanvas scene="flask" className="absolute inset-x-0 -top-20 bottom-0 -z-10" />
+      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど6タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12"
+        stage={
+          <div className="flex flex-col items-center gap-4">
+            <div data-lab-flask className="flex h-[270px] w-full max-w-[300px] items-center justify-center lg:h-[380px] lg:max-w-none">
+              {/* 動く背景の準備ができるまでと、描けない端末用のフラスコ */}
+              <svg viewBox="-90 -106 180 212" className="lab-fallback h-full w-auto" fill="none" aria-hidden="true">
+                <path d="M-59 40H59L79 82c3 10-4 16-14 16H-65c-10 0-17-6-14-16z" fill="hsl(var(--accent-2) / 0.28)" />
+                <path d="M-24-98h48M-20-98v56L-79 82c-3 10 4 16 14 16H65c10 0 17-6 14-16L20-42v-56" stroke="hsl(var(--accent))" strokeWidth="2.5" strokeLinecap="round" />
+                <g fill="hsl(var(--accent) / 0.5)"><circle cx="-34" cy="76" r="13" /><circle cx="2" cy="70" r="15" /><circle cx="38" cy="78" r="12" /><circle cx="22" cy="48" r="8" /><circle cx="-14" cy="44" r="6" /></g>
+              </svg>
+            </div>
+            <PokeButton className="lab-poke-motion">フラスコを沸かす</PokeButton>
+          </div>
+        }
+      />
       <div className="container mx-auto px-4 pt-12 pb-16">
 
         {/* ゲーム一覧 */}
@@ -149,6 +166,7 @@ export default function GamesPage() {
                 href={game.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-lab-solid
                 className={cardClassName}
               >
                 {content}
@@ -157,6 +175,7 @@ export default function GamesPage() {
               <Link
                 key={game.id}
                 href={`/games/${game.id}`}
+                data-lab-solid
                 className={cardClassName}
               >
                 {content}
@@ -165,7 +184,7 @@ export default function GamesPage() {
           })}
 
           {/* Coming Soon カード */}
-          <div className="relative overflow-hidden rounded-panel border border-dashed border-border bg-card/50">
+          <div data-lab-solid className="relative overflow-hidden rounded-panel border border-dashed border-border bg-card">
             <div className="flex aspect-[16/10] items-center justify-center bg-muted/30">
               <Gamepad2 size={40} strokeWidth={1.6} className="text-subtle" />
             </div>

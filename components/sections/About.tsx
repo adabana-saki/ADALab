@@ -74,7 +74,7 @@ export function About() {
   };
 
   return (
-    <section id="about" className="py-16 md:py-20 bg-background relative overflow-hidden">
+    <section id="about" className="py-16 md:py-20 relative overflow-hidden">
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}

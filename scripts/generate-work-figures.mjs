@@ -10,18 +10,18 @@ const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'publi
 const W = 560;
 
 const C = {
-  bg: '#141518',
-  box: '#1B1D21',
-  line: '#33373D',
+  bg: '#0F1118',
+  box: '#161922',
+  line: '#303645',
   text: '#E6E7E9',
   muted: '#A4A8B0',
-  accent: '#E9A23B',
+  accent: '#2BD0DC',
   ok: '#5FB37E',
   ng: '#E57368',
 };
 const TONE = {
   base: { stroke: C.line, fill: C.box },
-  accent: { stroke: C.accent, fill: '#241E15' },
+  accent: { stroke: C.accent, fill: '#0E2226' },
   ok: { stroke: C.ok, fill: '#17211C' },
   ng: { stroke: C.ng, fill: '#241918' },
 };
@@ -358,7 +358,7 @@ save('fig-qraft-verify', {
   const px = 60, py = 24, pw = 190, ph = 302; // 全体を 16:10 にして、製品一覧で切れないようにする
   let b = `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="24" fill="#0D0E10" stroke="${C.line}" stroke-width="2.5"/>`;
   for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) b += `<rect x="${px + 24 + c * 52}" y="${py + 34 + r * 58}" width="38" height="38" rx="9" fill="${C.box}" stroke="${C.line}"/>`;
-  b += `<rect x="${px + 10}" y="${py + ph - 136}" width="${pw - 20}" height="124" rx="16" fill="#241E15" stroke="${C.accent}" stroke-width="2"/>`;
+  b += `<rect x="${px + 10}" y="${py + ph - 136}" width="${pw - 20}" height="124" rx="16" fill="#0E2226" stroke="${C.accent}" stroke-width="2"/>`;
   b += `<circle cx="${px + 118}" cy="${py + ph - 78}" r="17" fill="${C.accent}" fill-opacity="0.3" stroke="${C.accent}" stroke-width="2"/>`;
   b += `<path d="M${px + 78} ${py + ph - 58} Q${px + 88} ${py + ph - 86} ${px + 98} ${py + ph - 80}" fill="none" stroke="${C.accent}" stroke-width="2" stroke-dasharray="4 4"/>`;
   b += `<path d="M${px + 44} ${py + 52} l0 24 l6.5 -5.5 l4.5 10 l5 -2.2 l-4.5 -9.8 l8.5 -0.5 z" fill="${C.text}" stroke="#0D0E10" stroke-width="1.5"/>`;
