@@ -5,6 +5,8 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { motion } from 'framer-motion';
+import { LabCanvas } from '@/components/lab/LabCanvas';
+import { PokeButton } from '@/components/lab/PokeButton';
 
 const techStack = {
   frontend: [
@@ -54,12 +56,12 @@ const techStack = {
       },
     },
     {
-      name: 'Three.js',
-      version: '0.170',
-      color: '#049EF4',
+      name: 'WebGL2 / GLSL',
+      version: '2.0',
+      color: '#2BD0DC',
       reason: {
-        ja: 'React Three Fiberによる3D背景エフェクト',
-        en: '3D background effects with React Three Fiber',
+        ja: 'トップ・製品・ゲーム・このページの動く背景。ライブラリを使わず、シェーダーから自作',
+        en: 'The moving backgrounds on Home, Products, Games and this page — shaders written from scratch, no library',
       },
     },
   ],
@@ -225,12 +227,16 @@ export default function TechStackPage() {
       subtitle: '使用技術スタック',
       version: 'バージョン',
       reason: '選定理由',
+      shape: '形を変える',
+      source: '背景に流れている文字は、この立体をいま描いているプログラムそのものです。',
     },
     en: {
       title: 'Tech Stack',
       subtitle: 'Technology Stack',
       version: 'Version',
       reason: 'Selection Reason',
+      shape: 'Change shape',
+      source: 'The characters in the background are the very program that is drawing this shape right now.',
     },
   };
 
@@ -238,7 +244,26 @@ export default function TechStackPage() {
     <>
       <Navigation />
       <main id="main-content" className="min-h-screen pb-16">
-        <PageHeader eyebrow="Tools" en="Stack" label={content[language].title} sub={content[language].subtitle} />
+        {/* 背景の文字は、この背景を描いているプログラム（lib/lab/code.ts）そのもの */}
+        <div className="relative isolate">
+          <PageHeader
+            eyebrow="Tools"
+            en="Stack"
+            label={content[language].title}
+            sub={content[language].subtitle}
+            stage={
+              <div className="relative hidden lg:block lg:h-[380px]">
+                <PokeButton className="absolute bottom-0 right-0">{content[language].shape}</PokeButton>
+              </div>
+            }
+          >
+            <p className="mt-6 hidden max-w-[34em] border-l border-accent pl-4 text-sm leading-[1.8] text-muted-foreground lg:block">
+              {content[language].source}
+            </p>
+          </PageHeader>
+          <LabCanvas scene="code" className="relative mt-6 h-[330px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-[60px] lg:-z-10 lg:mt-0 lg:h-auto" />
+          <p className="container mx-auto mt-4 px-4 text-sm leading-[1.8] text-muted-foreground lg:hidden">{content[language].source}</p>
+        </div>
         <div className="container mx-auto px-4 pt-12">
           <div className="max-w-5xl mx-auto">
 

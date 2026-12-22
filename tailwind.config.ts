@@ -9,7 +9,7 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // 02 計器 / Quiet Instrument: IBM Plex Sans JP（本文・見出し）+ IBM Plex Mono（ラベル・数字・キー）
+      // IBM Plex Sans JP（本文・見出し）+ IBM Plex Mono（ラベル・数字・キー）
       fontFamily: {
         sans: ['var(--font-sans)'],
         mono: ['var(--font-mono)'],

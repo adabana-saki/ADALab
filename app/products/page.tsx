@@ -1,20 +1,52 @@
 'use client';
 
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { labNotes } from '@/lib/lab-notes';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { ArrowUpRight } from 'lucide-react';
+import { LabCanvas, type LabRef } from '@/components/lab/LabCanvas';
 import { PageHeader } from '@/components/design/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { productsData, productStatus } from '@/lib/products';
 import { productShots } from '@/lib/product-shots';
 import { Chip, ProductIcon, StatusChip } from '@/components/design/ProductBits';
 
+const images = productsData.ja.map((p) => p.image);
+
 export default function ProductsPage() {
   const { language } = useLanguage();
   const products = productsData[language];
+
+  // 立方体が組む製品。カードに触れたらその製品、スクロール中は画面の真ん中に近いカードの製品にする
+  const lab = useRef<LabRef>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(-1);
+  const point = useCallback((slug: string) => lab.current?.select(productsData.ja.findIndex((p) => p.slug === slug)), []);
+  useEffect(() => {
+    let timer = 0;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (window.innerWidth < 1024 || !list.current) return;
+        const middle = window.innerHeight / 2;
+        const cards = [...list.current.querySelectorAll<HTMLElement>('[data-slug]')];
+        const near = (e: HTMLElement) => {
+          const b = e.getBoundingClientRect();
+          return Math.abs((b.top + b.bottom) / 2 - middle);
+        };
+        const best = cards.sort((a, b) => near(a) - near(b))[0];
+        if (best?.dataset.slug) point(best.dataset.slug);
+      }, 90);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [point]);
 
   const content = {
     ja: {
@@ -47,7 +79,12 @@ export default function ProductsPage() {
   const Row = ({ product, n }: { product: (typeof products)[number]; n: number }) => {
     const status = productStatus[product.slug];
     const cls =
-      'card-i group grid gap-5 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:items-center md:gap-8 md:p-6';
+      'card-i group grid gap-5 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:items-center md:gap-8 md:p-6 lg:grid-cols-1 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]';
+    const touch = {
+      'data-slug': product.slug,
+      onPointerEnter: () => point(product.slug),
+      onFocus: () => point(product.slug),
+    };
     const cover = productShots[product.slug]?.cover;
     const inner = (
       <>
@@ -89,9 +126,9 @@ export default function ProductsPage() {
       </>
     );
     return product.externalUrl ? (
-      <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+      <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className={cls} {...touch}>{inner}</a>
     ) : (
-      <Link href={`/products/${product.slug}`} className={cls}>{inner}</Link>
+      <Link href={`/products/${product.slug}`} className={cls} {...touch}>{inner}</Link>
     );
   };
 
@@ -126,8 +163,24 @@ export default function ProductsPage() {
           ]}
         />
         <div className="container mx-auto px-4">
-          <Group title={t.liveHead} items={live} start={1} />
-          <Group title={t.devHead} items={dev} start={live.length + 1} />
+          <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+            {/* 製品のアイコンを立方体で組む。スマホでは上に置いて、順番に組み替える */}
+            <div className="relative h-[340px] lg:sticky lg:top-[60px] lg:h-[min(calc(100vh-60px),600px)]">
+              <LabCanvas ref={lab} scene="voxels" images={images} onShow={setShown} className="absolute inset-0 lg:-left-10" />
+              <p aria-hidden="true" className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-3 font-mono text-[12px] text-muted-foreground lg:bottom-6">
+                {shown >= 0 ? (
+                  <>
+                    <span className="text-accent tnum">{String(shown + 1).padStart(2, '0')}</span>
+                    {products[shown].name}
+                  </>
+                ) : null}
+              </p>
+            </div>
+            <div ref={list} className="min-w-0">
+              <Group title={t.liveHead} items={live} start={1} />
+              <Group title={t.devHead} items={dev} start={live.length + 1} />
+            </div>
+          </div>
 
           {/* 試作・研究（製品ページを作っていないもの） */}
           <section aria-labelledby="lab-notes" className="mt-20 pb-24">

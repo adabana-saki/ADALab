@@ -8,6 +8,7 @@ import { ScrollProgress } from '@/components/ScrollProgress';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { SkipToContent } from '@/components/SkipToContent';
 import { KeyboardShortcutsHelper } from '@/components/KeyboardShortcutsHelper';
+import { LabCanvas } from '@/components/lab/LabCanvas';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
 import { GamesHighlight } from '@/components/sections/GamesHighlight';
@@ -128,6 +129,7 @@ export function HomeContent({ latestPosts }: HomeContentProps) {
       <ScrollProgress />
       <Navigation />
       <main id="main-content" tabIndex={-1} className="focus:outline-none relative z-10">
+        <LabCanvas scene="circuit" />
         <Hero />
         <WorksHighlight />
         <ProductIndex />

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { PageHeader } from '@/components/design/PageHeader';
 import Image from 'next/image';
+import { LabCanvas } from '@/components/lab/LabCanvas';
+import { PokeButton } from '@/components/lab/PokeButton';
 import { ArrowUpRight, Gamepad2, Play } from 'lucide-react';
 
 interface GameCard {
@@ -100,8 +102,16 @@ const cardClassName =
 
 export default function GamesPage() {
   return (
-    <main className="min-h-screen">
-      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど6タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12" />
+    <main className="relative isolate min-h-screen">
+      <LabCanvas scene="flask" className="absolute inset-x-0 -top-20 bottom-0 -z-10" />
+      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど6タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12"
+        stage={
+          <div className="flex flex-col items-center gap-4">
+            <div data-lab-flask className="h-[270px] w-full max-w-[300px] lg:h-[380px] lg:max-w-none" />
+            <PokeButton>フラスコを沸かす</PokeButton>
+          </div>
+        }
+      />
       <div className="container mx-auto px-4 pt-12 pb-16">
 
         {/* ゲーム一覧 */}
@@ -149,6 +159,7 @@ export default function GamesPage() {
                 href={game.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-lab-solid
                 className={cardClassName}
               >
                 {content}
@@ -157,6 +168,7 @@ export default function GamesPage() {
               <Link
                 key={game.id}
                 href={`/games/${game.id}`}
+                data-lab-solid
                 className={cardClassName}
               >
                 {content}
@@ -165,7 +177,7 @@ export default function GamesPage() {
           })}
 
           {/* Coming Soon カード */}
-          <div className="relative overflow-hidden rounded-panel border border-dashed border-border bg-card/50">
+          <div data-lab-solid className="relative overflow-hidden rounded-panel border border-dashed border-border bg-card">
             <div className="flex aspect-[16/10] items-center justify-center bg-muted/30">
               <Gamepad2 size={40} strokeWidth={1.6} className="text-subtle" />
             </div>

@@ -8,7 +8,7 @@ const chipTone: Record<ProductStatus, string> = {
   dev: '',
 };
 
-/** 状態ラベル（ラベル + 小さな点）。琥珀は「いま審査中」のような進行中の状態だけ */
+/** 状態ラベル（ラベル + 小さな点）。水色は「いま審査中」のような進行中の状態だけ */
 export function StatusChip({ status, children }: { status: ProductStatus; children: React.ReactNode }) {
   return <span className={`chip chip-dot ${chipTone[status]}`}>{children}</span>;
 }

@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 /*
- * Design system: 02 計器 / Quiet Instrument
+ * Design system: 動く回路 / Lab Circuit
+ * - 背景はロゴと同じ濃紺。色はロゴの水色（--accent）と紫（--accent-2）の2色だけ
+ * - 水色は「いま・アクティブ」と、背景の回路・信号に使う
  * - 面の明るさと 1px の線で奥行きを出す（影はメニューだけ）
- * - 琥珀色（--accent）は「いま・アクティブ」にだけ使う
- * - 発光・グラデーション文字・点滅は使わない
+ * - 文字は光らせない。動くのは背景だけで、文字の下には動くものを置かない
  * 値は HSL の成分で持つ（hsl(var(--x) / 0.5) の形で透明度を付けられるように）
  */
 @layer base {
@@ -15,61 +16,63 @@
     --font-mono: 'IBM Plex Mono', 'IBM Plex Sans JP', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
     /* Dark（基本） */
-    --background: 220 10% 6%;        /* #0D0E10 base */
-    --foreground: 220 6% 91%;        /* #E6E7E9 text */
-    --card: 225 9% 9%;               /* #141518 surface */
-    --card-foreground: 220 6% 91%;
-    --surface-2: 220 10% 12%;        /* #1B1D21 raised */
-    --popover: 220 10% 12%;
-    --popover-foreground: 220 6% 91%;
-    --muted: 220 10% 12%;
-    --muted-foreground: 220 6% 63%;  /* #9A9EA6 secondary text */
-    --subtle: 220 6% 42%;            /* #666A72 tertiary（装飾・大きい文字だけ） */
-    --border: 218 10% 16%;           /* #24272C line */
-    --line-2: 216 9% 22%;            /* #33373D strong line */
-    --input: 216 9% 22%;
+    --background: 230 33% 4%;        /* #07080E base */
+    --foreground: 220 20% 93%;       /* text */
+    --card: 228 24% 7.5%;            /* surface */
+    --card-foreground: 220 20% 93%;
+    --surface-2: 228 22% 11%;        /* raised */
+    --popover: 228 22% 11%;
+    --popover-foreground: 220 20% 93%;
+    --muted: 228 22% 11%;
+    --muted-foreground: 223 14% 67%; /* secondary text */
+    --subtle: 224 12% 45%;           /* tertiary（装飾・大きい文字だけ） */
+    --border: 227 21% 15%;           /* line */
+    --line-2: 226 18% 23%;           /* strong line */
+    --input: 226 18% 23%;
 
     /* 主ボタンは文字色の面（白に近いボタン） */
-    --primary: 220 6% 91%;
-    --primary-foreground: 220 10% 6%;
-    --secondary: 220 10% 12%;
-    --secondary-foreground: 220 6% 91%;
+    --primary: 220 20% 93%;
+    --primary-foreground: 230 33% 4%;
+    --secondary: 228 22% 11%;
+    --secondary-foreground: 220 20% 93%;
 
-    /* 琥珀：いま・アクティブ */
-    --accent: 36 80% 57%;            /* #E9A23B */
-    --accent-foreground: 36 67% 6%;  /* #1A1205 */
+    /* ロゴの水色と紫 */
+    --accent: 184 72% 52%;           /* #2BD0DC */
+    --accent-foreground: 190 80% 6%;
+    --accent-2: 266 78% 68%;
     --ok: 142 35% 54%;               /* #5FB37E 公開中 */
     --danger: 4 70% 62%;
 
-    --ring: 36 80% 57%;
+    --ring: 184 72% 52%;
     --radius: 0.5rem;
     color-scheme: dark;
   }
 
   /* Light */
   .light {
-    --background: 60 9% 98%;         /* #FAFAF9 */
-    --foreground: 240 6% 10%;        /* #18181B */
-    --card: 60 5% 95%;               /* #F4F4F2 */
-    --card-foreground: 240 6% 10%;
-    --surface-2: 60 6% 92%;          /* #EDEDEA */
-    --popover: 60 9% 98%;
-    --popover-foreground: 240 6% 10%;
-    --muted: 60 6% 92%;
-    --muted-foreground: 225 4% 37%;  /* #5B5D63 */
-    --subtle: 225 3% 52%;
-    --border: 60 4% 89%;             /* #E4E4E2 */
-    --line-2: 60 4% 82%;             /* #D4D4D1 */
-    --input: 60 4% 82%;
-    --primary: 240 6% 10%;
-    --primary-foreground: 60 9% 98%;
-    --secondary: 60 6% 92%;
-    --secondary-foreground: 240 6% 10%;
-    --accent: 35 85% 39%;            /* #B8710F */
-    --accent-foreground: 60 9% 98%;
+    --background: 220 33% 98%;
+    --foreground: 230 24% 11%;
+    --card: 220 30% 95.5%;
+    --card-foreground: 230 24% 11%;
+    --surface-2: 220 26% 92%;
+    --popover: 220 33% 98%;
+    --popover-foreground: 230 24% 11%;
+    --muted: 220 26% 92%;
+    --muted-foreground: 225 12% 36%;
+    --subtle: 225 10% 52%;
+    --border: 220 20% 88%;
+    --line-2: 220 16% 80%;
+    --input: 220 16% 80%;
+    --primary: 230 24% 11%;
+    --primary-foreground: 220 33% 98%;
+    --secondary: 220 26% 92%;
+    --secondary-foreground: 230 24% 11%;
+    --accent: 188 90% 25%;           /* 白地の小さな文字でも AA を満たす濃い水色 */
+    --accent-foreground: 220 33% 98%;
+    --accent-2: 264 62% 48%;
     --ok: 142 45% 32%;
     --danger: 4 65% 45%;
-    --ring: 35 85% 39%;
+    --ring: 188 90% 25%;
     color-scheme: light;
   }
 }
@@ -91,6 +94,8 @@
   }
 
   body {
+    /* hidden だと body が独立したスクロール領域になり、position: sticky が効かない */
+    overflow-x: clip;
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
     font-feature-settings: 'palt' 1;
@@ -128,7 +133,7 @@
     will-change: opacity;
   }
 
-  /* キーボード操作のフォーカスは琥珀の 2px 線 */
+  /* キーボード操作のフォーカスは水色の 2px 線 */
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
@@ -268,6 +273,58 @@
     text-transform: uppercase;
     color: hsl(var(--muted-foreground));
   }
+
+  /* ---- 動く背景（components/lab, lib/lab） ---- */
+  .lab-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 600ms ease;
+  }
+  [data-lab-state='ready'] .lab-canvas { opacity: 1; }
+  /* 準備ができるまでと、描けない端末で見せる静止画 */
+  .lab-fallback { transition: opacity 600ms ease; }
+  [data-lab-state='ready'] .lab-fallback { opacity: 0; }
+
+  /* 動く背景がないページの見出しに敷く、動かない配線。文字のある左側と下は消す */
+  .lab-lines {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(62%, 1000px);
+    height: 100%;
+    pointer-events: none;
+    background: url('/images/lab/circuit-lines.svg') right top / 1200px 420px no-repeat;
+    opacity: 0.34;
+    -webkit-mask-image: linear-gradient(to left, #000 25%, transparent), linear-gradient(to top, transparent 42%, #000 78%);
+    mask-image: linear-gradient(to left, #000 25%, transparent), linear-gradient(to top, transparent 42%, #000 78%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  @media (max-width: 767px) {
+    /* スマホは見出しの上の余白だけに敷く */
+    .lab-lines { width: 78%; height: 102px; }
+  }
+
+  /* 背景を動かすボタン */
+  .lab-poke {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid hsl(var(--line-2));
+    border-radius: 999px;
+    background: hsl(var(--background) / 0.85);
+    font: 500 12px/1 var(--font-mono);
+    color: hsl(var(--muted-foreground));
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+  .lab-poke:hover { color: hsl(var(--foreground)); border-color: hsl(var(--accent)); }
+  [data-lab-state='ready'] .lab-poke { display: inline-flex; }
 }
 
 /* Scrollbar（控えめな線の色） */
@@ -284,12 +341,6 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--subtle));
-}
-
-/* ライトでは琥珀 #B8710F が白地の小さな文字で AA (4.5:1) に届かないため、
-   文字に使うときだけ同じ色相で少し暗くする（点・線・面はそのまま） */
-.light .text-accent {
-  color: hsl(35 85% 28%);
 }
 
 /* 旧クラスの互換（中身はすべて静かな表現に置き換え） */
@@ -689,7 +740,7 @@ p, li, dd {
   animation: powerup-collect 0.4s ease-out forwards;
 }
 
-/* Shield Effect（発光なし・琥珀の線だけ） */
+/* Shield Effect（発光なし・水色の線だけ） */
 .shield-active {
   border: 2px solid hsl(var(--accent));
 }
