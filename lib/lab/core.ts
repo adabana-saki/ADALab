@@ -18,8 +18,8 @@ export interface LabOptions {
   images?: string[];
   /** 最初の1枚を描いたときに呼ぶ */
   onReady: () => void;
-  /** 描けなくなったときに呼ぶ（代わりの静止画を出す） */
-  onFail: () => void;
+  /** 描けなくなったときに呼ぶ（代わりの静止画を出す）。retry は、あとで作り直せば描ける見込みがあるか */
+  onFail: (retry?: boolean) => void;
   /** 立方体：見せている製品が変わったときに呼ぶ */
   onShow?: (index: number) => void;
 }
@@ -159,7 +159,8 @@ const MAX_PIXELS = 6e6;
 export function createStage({ canvas, options, antialias = true, depth = false, maxDpr = 2, touchFps = 60, roam = false, setup }: StageConfig): LabHandle {
   const abort = new AbortController();
   const { signal } = abort;
-  const gl = canvas.getContext('webgl2', { antialias, depth, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
+  // 描画をソフトウェアで肩代わりしている端末では、動かすとページ全体が固まるので静止画にする
+  const gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: true, antialias, depth, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
   if (!gl) {
     options.onFail();
     return { dispose: () => undefined };
@@ -200,7 +201,16 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
   let count = 0;
   let before = 0;
   let settled = false;
+  let stuck = 0;
   const adapt = (raw: number) => {
+    // 1枚に0.2秒以上かかる状態が1.5秒続いたら、まず解像度を半分にし、それでも遅ければ静止画に戻す
+    stuck = raw > 0.2 ? stuck + Math.min(raw, 0.75) : 0;
+    if (stuck >= 1.5) {
+      if (shrink <= 0.5) return fail();
+      shrink = 0.5;
+      stuck = 0;
+      settled = true;
+    }
     if (settled || raw > 0.25) return;
     if (skip > 0) {
       skip--;
@@ -221,14 +231,24 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
     } else settled = true;
   };
 
-  const fail = () => {
+  const fail = (retry = false) => {
     if (dead) return;
     dead = true;
     cancelAnimationFrame(raf);
-    options.onFail();
+    options.onFail(retry);
   };
 
   let draw: ((f: Frame) => void) | null = null;
+
+  /** 前の1枚をグラフィック側が描き終えるまで、次を頼まない（遅い端末で仕事がたまり、ページごと固まるのを防ぐ） */
+  let fence: WebGLSync | null = null;
+  const busy = () => {
+    if (!fence) return false;
+    if (gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED) return true;
+    gl.deleteSync(fence);
+    fence = null;
+    return false;
+  };
 
   const paint = (now: number) => {
     if (!draw || dead) return;
@@ -239,6 +259,7 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
     if (!still) {
       t += dt;
       adapt(raw);
+      if (dead) return;
     }
     const k = 1 - Math.exp(-dt * 7);
     const px = pointer.x;
@@ -275,6 +296,8 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
       canvas.height = h;
     }
     draw({ t, dt, w, h, cw, ch, scale, still, theme: theme(), pointer });
+    fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
     if (!ready) {
       ready = true;
       options.onReady();
@@ -286,6 +309,10 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
     raf = 0;
     if (dead || document.hidden || !visible) return;
     if (stopped() && !dirty) return;
+    if (busy()) {
+      raf = requestAnimationFrame(tick);
+      return;
+    }
     if (now - last >= gap || dirty) {
       dirty = false;
       paint(now);
@@ -322,7 +349,7 @@ export function createStage({ canvas, options, antialias = true, depth = false, 
   document.addEventListener('visibilitychange', wake, { signal });
   motion.addEventListener('change', redraw, { signal });
   if (roam) window.addEventListener('scroll', () => { if (stopped()) redraw(); }, { passive: true, signal });
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail(); }, { signal });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail(true); }, { signal });
   const io = new IntersectionObserver((entries) => {
     visible = entries.some((e) => e.isIntersecting);
     if (visible) wake();

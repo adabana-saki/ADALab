@@ -19,6 +19,15 @@ export function ProductCubes({ list, className = '' }: { list: RefObject<HTMLEle
   const lab = useRef<LabRef>(null);
   const [shown, setShown] = useState(-1);
 
+  // 組んでいる製品のカードに印を付ける（広い画面だけ、枠が水色になる）
+  const show = (index: number) => {
+    setShown(index);
+    list.current?.querySelectorAll<HTMLElement>('[data-slug]').forEach((card) => {
+      if (index >= 0 && indexOf(card) === index) card.dataset.shown = '';
+      else delete card.dataset.shown;
+    });
+  };
+
   useEffect(() => {
     const cards = list.current;
     if (!cards) return;
@@ -61,7 +70,7 @@ export function ProductCubes({ list, className = '' }: { list: RefObject<HTMLEle
 
   return (
     <div className={`relative ${className}`}>
-      <LabCanvas ref={lab} scene="voxels" images={images} onShow={setShown} className="absolute -inset-x-4 -inset-y-10 -z-10 lg:-left-16 lg:-right-8 lg:-inset-y-16">
+      <LabCanvas ref={lab} scene="voxels" images={images} onShow={show} className="absolute -inset-x-4 -inset-y-10 -z-10 lg:-left-8 lg:-right-16 lg:-inset-y-16">
         <div className="lab-fallback flex h-full items-center justify-center">
           <div className="grid grid-cols-3 gap-4 opacity-80">
             {images.map((src) => (
@@ -70,7 +79,7 @@ export function ProductCubes({ list, className = '' }: { list: RefObject<HTMLEle
           </div>
         </div>
       </LabCanvas>
-      <p aria-hidden="true" className="absolute inset-x-0 bottom-0 text-center font-mono text-[12px] text-muted-foreground lg:bottom-6">
+      <p aria-hidden="true" className="absolute inset-x-0 bottom-0 text-center font-mono text-[12px] text-muted-foreground lg:bottom-14">
         {shown >= 0 ? productsData[language][shown].name : null}
       </p>
     </div>

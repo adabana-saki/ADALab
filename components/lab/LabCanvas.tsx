@@ -87,10 +87,10 @@ export function LabCanvas({ scene, images, onShow, className = 'absolute inset-0
             ready = true;
             parent.dataset.labState = 'ready';
           },
-          onFail: () => {
+          onFail: (retry) => {
             delete parent.dataset.labState;
             show.current?.(-1);
-            lost = ready;
+            lost = ready && retry === true;
           },
           onShow: (index) => show.current?.(index),
         });
