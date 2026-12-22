@@ -355,20 +355,20 @@ save('fig-qraft-verify', {
 
 /* ---------- Navi（製品ページ用のイメージ図） ---------- */
 {
-  const px = 60, py = 24, pw = 190, ph = 372;
+  const px = 60, py = 24, pw = 190, ph = 302; // 全体を 16:10 にして、製品一覧で切れないようにする
   let b = `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="24" fill="#0D0E10" stroke="${C.line}" stroke-width="2.5"/>`;
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) b += `<rect x="${px + 24 + c * 52}" y="${py + 34 + r * 58}" width="38" height="38" rx="9" fill="${C.box}" stroke="${C.line}"/>`;
-  b += `<rect x="${px + 10}" y="${py + ph - 146}" width="${pw - 20}" height="134" rx="16" fill="#241E15" stroke="${C.accent}" stroke-width="2"/>`;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) b += `<rect x="${px + 24 + c * 52}" y="${py + 34 + r * 58}" width="38" height="38" rx="9" fill="${C.box}" stroke="${C.line}"/>`;
+  b += `<rect x="${px + 10}" y="${py + ph - 136}" width="${pw - 20}" height="124" rx="16" fill="#241E15" stroke="${C.accent}" stroke-width="2"/>`;
   b += `<circle cx="${px + 118}" cy="${py + ph - 78}" r="17" fill="${C.accent}" fill-opacity="0.3" stroke="${C.accent}" stroke-width="2"/>`;
   b += `<path d="M${px + 78} ${py + ph - 58} Q${px + 88} ${py + ph - 86} ${px + 98} ${py + ph - 80}" fill="none" stroke="${C.accent}" stroke-width="2" stroke-dasharray="4 4"/>`;
   b += `<path d="M${px + 44} ${py + 52} l0 24 l6.5 -5.5 l4.5 10 l5 -2.2 l-4.5 -9.8 l8.5 -0.5 z" fill="${C.text}" stroke="#0D0E10" stroke-width="1.5"/>`;
   const tx = 300;
   b += `<line x1="${tx - 12}" y1="100" x2="${px + 76}" y2="${py + 68}" stroke="${C.muted}" stroke-width="1.5"/>`;
   b += text(tx, 98, 'カーソル', { size: 22, weight: 600 }) + text(tx, 126, '届かない上の方も', { size: 17, color: C.muted }) + text(tx, 151, '押せる', { size: 17, color: C.muted });
-  b += `<line x1="${tx - 12}" y1="306" x2="${px + pw - 6}" y2="306" stroke="${C.muted}" stroke-width="1.5"/>`;
-  b += text(tx, 304, 'トラックパッド', { size: 22, weight: 600, color: C.accent }) + text(tx, 332, '画面の下を親指で', { size: 17, color: C.muted }) + text(tx, 357, 'なぞって動かす', { size: 17, color: C.muted });
+  b += `<line x1="${tx - 12}" y1="246" x2="${px + pw - 6}" y2="246" stroke="${C.muted}" stroke-width="1.5"/>`;
+  b += text(tx, 244, 'トラックパッド', { size: 22, weight: 600, color: C.accent }) + text(tx, 272, '画面の下を親指で', { size: 17, color: C.muted }) + text(tx, 297, 'なぞって動かす', { size: 17, color: C.muted });
   save('fig-navi', {
-    h: 420,
+    h: 350,
     title: 'Navi の使い方のイメージ図',
     desc: 'スマホの画面下部がトラックパッドになり、親指でなぞると画面上のカーソルが動く。片手では届かない上の方も押せる。',
     body: b,

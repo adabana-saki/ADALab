@@ -119,7 +119,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             <div className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-12">
               {work.shots.map((shot) => {
                 const portrait = work.shots.filter((x) => x.height > x.width).length;
-                const wide = portrait === 1 ? 'md:col-span-9' : 'md:col-span-6';
+                const wide = portrait === 0 ? 'md:col-span-8' : 'md:col-span-6';
                 return (
                   <WorkFigure
                     key={shot.src}
