@@ -35,6 +35,10 @@ export default function PrivacyPolicyPage() {
           title: 'お問い合わせ',
           content: 'プライバシーに関するご質問は info.adalabtech@gmail.com までお気軽にどうぞ。',
         },
+        {
+          title: '運営者の氏名・住所・電話番号',
+          content: 'ADA Lab は個人で運営しています。運営者の氏名・住所・電話番号は、info.adalabtech@gmail.com までご請求いただければ、メールで遅滞なくお知らせします。このページで案内しているサービスとアプリに共通です。',
+        },
       ],
       shieldTitle: "adalab shield プライバシーポリシー",
       shieldSections: [
@@ -160,6 +164,10 @@ export default function PrivacyPolicyPage() {
         {
           title: 'Contact',
           content: 'Privacy questions? Email us at info.adalabtech@gmail.com.',
+        },
+        {
+          title: 'Operator Name, Address and Phone Number',
+          content: 'ADA Lab is run by an individual. Email info.adalabtech@gmail.com to request the operator\'s name, address and phone number, and we will send them by email without delay. This applies to every service and app covered on this page.',
         },
       ],
       shieldTitle: "adalab shield Privacy Policy",
