@@ -61,6 +61,14 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       features: ['トラックパッド操作', 'カーソル＆タップ', 'スクロール＆ドラッグ', '37種のアクション'],
     },
     {
+      slug: 'potsu',
+      name: 'おぼえるモールス信号 ポツ',
+      tagline: 'ロボットと話しておぼえるモールス信号',
+      description: '夜の木に一文字ずつ光を灯して、モールス信号をおぼえるAndroidアプリ。おぼえた文字だけで、海の底のロボット「ポツ」と信号で話せます。カナとA–Zの両方に対応',
+      image: '/images/products/potsu.webp',
+      features: ['見て、打って、聞き分ける', 'ポツとの会話', '耳だけの練習', '模擬試験'],
+    },
+    {
       slug: 'qraft',
       name: 'QRaft',
       tagline: '期限切れしない、だまされないQRコード',
@@ -139,6 +147,14 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       features: ['Trackpad Control', 'Cursor & Tap', 'Scroll & Drag', '37 Actions'],
     },
     {
+      slug: 'potsu',
+      name: 'Potsu: Learn Morse Code',
+      tagline: 'Learn Morse by talking to a robot',
+      description: 'An Android app for learning Morse code by lighting a night tree letter by letter. Use the letters you know to talk in signals with Potsu, a small robot on the seabed. Covers A–Z and Japanese kana',
+      image: '/images/products/potsu.webp',
+      features: ['See it, key it, hear it', 'Talk to Potsu', 'Ears-only practice', 'Mock exams'],
+    },
+    {
       slug: 'qraft',
       name: 'QRaft',
       tagline: 'QR codes that never expire, and never fool you',
@@ -178,6 +194,7 @@ export const productStatus: Record<string, ProductStatus> = {
   sumio: 'live',
   rem: 'dev',
   navi: 'dev',
+  potsu: 'dev',
   qraft: 'live',
   puzzme: 'live',
   boolshoot: 'live',
