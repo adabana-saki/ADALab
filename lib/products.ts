@@ -69,6 +69,14 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       features: ['見て、打って、聞き分ける', 'ポツとの会話', '耳だけの練習', '模擬試験'],
     },
     {
+      slug: 'kuzushiji',
+      name: 'くずし字ドリル',
+      tagline: 'のれんの字から始める、くずし字の練習',
+      description: '変体仮名286字と、古い本によく出る漢字150字を練習するAndroidアプリ。江戸時代の本から切り抜いた写真で読み、指で書いて採点します。読めない字は、書いて調べられます',
+      image: '/images/products/kuzushiji.webp',
+      features: ['江戸時代の本の写真', '変体仮名286字', '書いて調べる', '指で書いて採点'],
+    },
+    {
       slug: 'qraft',
       name: 'QRaft',
       tagline: '期限切れしない、だまされないQRコード',
@@ -155,6 +163,14 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       features: ['See it, key it, hear it', 'Talk to Potsu', 'Ears-only practice', 'Mock exams'],
     },
     {
+      slug: 'kuzushiji',
+      name: 'Kuzushiji Drill',
+      tagline: 'Read the cursive letters of old Japan',
+      description: 'An Android app for learning 286 hentaigana and 150 kanji common in old books. Read photos cut from Edo-period books, write with a finger, and look up letters you cannot read by drawing them. In Japanese',
+      image: '/images/products/kuzushiji.webp',
+      features: ['Photos of Edo-period books', '286 hentaigana', 'Look up by drawing', 'Scored writing'],
+    },
+    {
       slug: 'qraft',
       name: 'QRaft',
       tagline: 'QR codes that never expire, and never fool you',
@@ -195,6 +211,7 @@ export const productStatus: Record<string, ProductStatus> = {
   rem: 'dev',
   navi: 'dev',
   potsu: 'dev',
+  kuzushiji: 'dev',
   qraft: 'live',
   puzzme: 'live',
   boolshoot: 'live',

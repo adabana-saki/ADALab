@@ -12,6 +12,7 @@ const STATIC_PAGES = [
   { path: '/products/rem', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/products/navi', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/products/potsu', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/products/kuzushiji', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/company', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/tech-stack', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/news', changeFrequency: 'weekly', priority: 0.7 },
