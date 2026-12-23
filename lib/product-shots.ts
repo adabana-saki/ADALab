@@ -83,6 +83,17 @@ const potsuCover: ProductShot = {
   caption: { ja: '練習・夜の木・ポツとの交信の画面', en: 'Practice, the night tree and talking to Potsu' },
 };
 
+const kuzushijiCover: ProductShot = {
+  src: '/images/works/cover-kuzushiji.webp',
+  width: 1280,
+  height: 800,
+  alt: {
+    ja: 'くずし字ののれんと、くずし字ドリルの3つの画面。江戸時代の本の写真を読む問題、指で書いた字の採点、変体仮名の表',
+    en: 'A shop curtain in old letters above three Kuzushiji Drill screens: reading a photo, scored writing, and the hentaigana chart',
+  },
+  caption: { ja: '読む・書く・調べるの画面', en: 'Reading, writing and looking up' },
+};
+
 const qraftCover: ProductShot = {
   src: '/images/works/cover-qraft.webp',
   width: 1280,
@@ -163,6 +174,7 @@ export const productShots: Record<string, ProductImages> = {
   navi: { cover: naviConcept, shots: [naviConcept] },
   // 製品ページは縦長の画面を並べるので、page.tsx の中で出す
   potsu: { cover: potsuCover, shots: [] },
+  kuzushiji: { cover: kuzushijiCover, shots: [] },
   qraft: {
     cover: qraftCover,
     shots: [
