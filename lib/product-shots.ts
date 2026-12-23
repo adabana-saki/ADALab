@@ -72,6 +72,17 @@ const naviConcept: ProductShot = {
   caption: { ja: '使い方のイメージ図', en: 'How it works (labels in Japanese)' },
 };
 
+const potsuCover: ProductShot = {
+  src: '/images/works/cover-potsu.webp',
+  width: 1280,
+  height: 800,
+  alt: {
+    ja: 'ポツの3つの画面。文字を灯す練習、灯した文字が光る夜の木、ロボットのポツとの交信',
+    en: 'Three Potsu screens: lighting a letter, the night tree of learned letters, and talking to the robot',
+  },
+  caption: { ja: '練習・夜の木・ポツとの交信の画面', en: 'Practice, the night tree and talking to Potsu' },
+};
+
 const qraftCover: ProductShot = {
   src: '/images/works/cover-qraft.webp',
   width: 1280,
@@ -150,6 +161,8 @@ export const productShots: Record<string, ProductImages> = {
   },
   rem: { cover: remWorkflow, shots: [remWorkflow] },
   navi: { cover: naviConcept, shots: [naviConcept] },
+  // 製品ページは縦長の画面を並べるので、page.tsx の中で出す
+  potsu: { cover: potsuCover, shots: [] },
   qraft: {
     cover: qraftCover,
     shots: [

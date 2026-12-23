@@ -18,6 +18,7 @@ const STATIC_PAGES = [
   { path: '/products/qraft', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/products/rem', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/products/navi', changeFrequency: 'weekly' as const, priority: 0.8 },
+  { path: '/products/potsu', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/games', changeFrequency: 'weekly' as const, priority: 0.8 },
   { path: '/games/tetris', changeFrequency: 'monthly' as const, priority: 0.7 },
   { path: '/games/2048', changeFrequency: 'monthly' as const, priority: 0.7 },
