@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     longDescription:
       'Android専用アプリ。満員電車や荷物を持っている時など、両手が使えない状況でもスマートフォンを快適に操作できます。親指一本でカーソルを動かし、タップ、スワイプ、スクロールなど全ての操作が可能。アクセシビリティの向上にも貢献します。',
     category: 'mobile',
-    image: '/images/products/navi-v2.webp',
+    image: '/images/products/navi-v3.webp',
     technologies: ['Kotlin', 'Android', 'Jetpack Compose'],
     features: [
       'カーソルによる精密操作',
