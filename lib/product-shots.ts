@@ -202,6 +202,16 @@ export const productShots: Record<string, ProductImages> = {
     },
     shots: [],
   },
+  konosakiwana: {
+    cover: {
+      src: '/images/games/konosakiwana-thumbnail.webp',
+      width: 800,
+      height: 500,
+      alt: { ja: 'この先ワナありの部屋で、岩の罠にはね飛ばされた場面', en: 'A player knocked away by a rock trap in この先ワナあり' },
+      caption: { ja: '罠だらけの部屋から脱出する', en: 'Escape rooms full of traps' },
+    },
+    shots: [],
+  },
   boolshoot: {
     cover: {
       src: '/images/games/boolshoot-thumbnail.webp',

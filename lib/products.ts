@@ -95,6 +95,15 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       externalUrl: 'https://puzzme.adalabtech.com',
     },
     {
+      slug: 'konosakiwana',
+      name: 'この先ワナあり',
+      tagline: 'みんなで作る初見殺しゲーム',
+      description: '罠だらけの部屋から脱出する、初見殺しの死にゲー。自分で罠を仕掛けて、知らない人に遊んでもらうこともできます。無料・登録なしで、スマホでもパソコンでもブラウザからすぐ遊べます',
+      image: '/images/products/konosakiwana.webp',
+      features: ['初見殺し', '部屋を作って投稿', '無料・登録なし', 'PC・スマホ対応'],
+      externalUrl: 'https://konosakiwana.adalab.workers.dev/?f=a1',
+    },
+    {
       slug: 'boolshoot',
       name: 'BoolShoot',
       tagline: '弾幕を吸収して撃ち返す',
@@ -189,6 +198,15 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       externalUrl: 'https://puzzme.adalabtech.com',
     },
     {
+      slug: 'konosakiwana',
+      name: 'この先ワナあり',
+      tagline: 'Trap Ahead: rooms built to fool you',
+      description: 'A trap-filled escape game where your first try almost always ends badly. Set your own traps and let strangers walk into them. Free, no sign-up, plays in the browser on PC and phone. In Japanese',
+      image: '/images/products/konosakiwana.webp',
+      features: ['Hidden traps', 'Build & share rooms', 'Free, no sign-up', 'PC & mobile'],
+      externalUrl: 'https://konosakiwana.adalab.workers.dev/?f=a1',
+    },
+    {
       slug: 'boolshoot',
       name: 'BoolShoot',
       tagline: 'Absorb the bullet hell, fire it back',
@@ -214,5 +232,6 @@ export const productStatus: Record<string, ProductStatus> = {
   kuzushiji: 'dev',
   qraft: 'live',
   puzzme: 'live',
+  konosakiwana: 'live',
   boolshoot: 'live',
 };

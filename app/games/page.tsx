@@ -17,6 +17,15 @@ interface GameCard {
 
 const games: GameCard[] = [
   {
+    id: 'konosakiwana',
+    title: 'この先ワナあり',
+    description:
+      '罠だらけの部屋から脱出する初見殺しゲーム。自分で罠を仕掛けて、知らない人に遊んでもらうこともできます。',
+    thumbnail: '/images/games/konosakiwana-thumbnail.webp',
+    isNew: true,
+    externalUrl: 'https://konosakiwana.adalab.workers.dev/?f=a1',
+  },
+  {
     id: '2048-tetris',
     title: '2048 Tetris',
     description: '2048×テトリス。数字を合体させる落ちものパズル。オンライン対戦も！',
