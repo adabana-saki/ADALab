@@ -31,6 +31,7 @@ ADA Lab の公式 Web サイトです。ADA Lab は、自分が困ったもの�
 | [Sumio](https://adalabtech.com/products/sumio) | Chrome 拡張 | Chrome 内蔵 AI で読んでいるページを要約・質問・クイズ（端末内処理） | [Chrome ウェブストア](https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc)で公開中 |
 | [QRaft](https://qraft.adalabtech.com) | Web / PWA | 期限切れしない QR コードの読み取り・生成 | 公開中 |
 | [PuzzMe](https://puzzme.adalabtech.com) | Web ゲーム | 写真をスライド・ジグソーなど7種類のパズルに | 公開中 |
+| [この先ワナあり](https://konosakiwana.adalab.workers.dev) | Web ゲーム | 罠だらけの部屋を作り合い、脱出し合う初見殺しゲーム | 公開中 |
 | [BoolShoot](https://boolshoot.adalabtech.com) | Web ゲーム | 敵の弾幕を吸収してスキルで撃ち返す弾幕アクション | 公開中 |
 | [ナナシノコエ](https://adalabtech.com/products/nanashinokoe) | Web | 18歳以上向けの匿名の音声通話・チャット（ブラウザで完結） | 公開中 |
 | [Navi](https://adalabtech.com/products/navi) | Android | 片手操作トラックパッド | Google Play 公開準備中 |
