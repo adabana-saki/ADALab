@@ -1,0 +1,66 @@
+name: Contact worker
+
+# お問い合わせの受け口（workers/contact）の確認と本番への反映。
+# - PR: 型チェック ＋ ローカルで動かして送信の通し確認（test/contact-e2e.mjs）
+# - main へのマージ: 同じ確認を通ってから本番へ出す
+on:
+  pull_request:
+    paths: ['workers/contact/**', '.github/workflows/contact-worker.yml']
+  push:
+    branches: [main]
+    paths: ['workers/contact/**', '.github/workflows/contact-worker.yml']
+
+concurrency:
+  group: contact-worker-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/contact
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Type check
+        run: npx tsc --noEmit -p .
+      - name: Unit test
+        run: node --test test/contact-unit.mjs
+      - name: End-to-end (local worker, mail is simulated)
+        run: |
+          npx wrangler d1 execute adalab_db --local --file ../../db/schema.sql
+          npx wrangler dev --local --port 8788 > /tmp/wrangler.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:8788/ && break; sleep 1; done
+          node test/contact-e2e.mjs http://localhost:8788 || (tail -50 /tmp/wrangler.log; exit 1)
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/contact
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+      - name: Smoke check
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://adalabtech.com' https://adalab-contact.info-adalabtech.workers.dev/api/contact)
+          echo "preflight: $code"; test "$code" = 204
