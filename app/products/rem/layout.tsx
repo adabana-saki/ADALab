@@ -6,7 +6,7 @@ const baseUrl = 'https://adalabtech.com';
 export const metadata: Metadata = {
   title: 'Rem bot - Discord多機能Bot',
   description:
-    'Rem botは、リマインダー、投票、ロール管理、自動応答など多彩な機能を備えたDiscord Bot。無料で導入でき、サーバー管理を効率化します。',
+    'Rem botは、リマインダー、投票、ロール管理、自動応答など多彩な機能を備えたDiscord Bot。いまは公開の準備中です。',
   keywords: [
     'Discord Bot',
     'Rem bot',
