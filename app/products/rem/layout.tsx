@@ -6,7 +6,7 @@ const baseUrl = 'https://adalabtech.com';
 export const metadata: Metadata = {
   title: 'Rem Bot（レムボット）- 荒らし対策・チケット・予定をまとめるDiscord Bot',
   description:
-    'Rem Bot（RemBOT）は、荒らし対策、チケット、チャンネル権限の見直し、リマインダー、投票、読み上げをひとつにまとめたDiscord Bot。基本の機能は無料、管理者権限は不要、7言語対応。',
+    'Rem Bot（RemBOT）は、荒らし対策、チケット、チャンネル権限の見直し、リマインダー、投票、読み上げをひとつにまとめたDiscord Bot。基本の機能は無料、管理者権限は不要、7言語対応。いまは公開の準備中です。',
   keywords: [
     'Discord Bot',
     'Rem Bot',

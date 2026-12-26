@@ -116,22 +116,6 @@ export function StructuredData() {
         sameAs: 'https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc',
         author: { '@id': 'https://adalabtech.com/#person' },
       },
-      {
-        // 公式サイト（www.rem-bot.com）と同じ @id にして、同じ製品だと伝える
-        '@type': 'SoftwareApplication',
-        '@id': 'https://www.rem-bot.com/#app',
-        name: 'Rem Bot',
-        alternateName: ['RemBOT', 'レムボット'],
-        applicationCategory: 'CommunicationApplication',
-        operatingSystem: 'Discord',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
-        description:
-          '荒らし対策、チケット、チャンネル権限の見直し、リマインダー、投票、読み上げをひとつにまとめたDiscord Bot。基本の機能は無料、管理者権限は不要。7言語対応。',
-        url: 'https://www.rem-bot.com/',
-        sameAs: 'https://adalabtech.com/products/rem',
-        author: { '@id': 'https://adalabtech.com/#person' },
-        publisher: { '@id': 'https://adalabtech.com/#org' },
-      },
     ],
   };
 

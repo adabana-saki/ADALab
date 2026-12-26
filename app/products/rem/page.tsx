@@ -5,12 +5,10 @@ import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { ProductShots } from '@/components/design/ProductShots';
-import { ArrowLeft, Clock, ExternalLink, ShieldCheck, Table2, Ticket, Volume2, Workflow } from 'lucide-react';
+import { ArrowLeft, Clock, ShieldCheck, Table2, Ticket, Volume2, Workflow } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-// Rem Bot の公式サイト（www.rem-bot.com）に載っている機能だけを書く
-const OFFICIAL = { ja: 'https://www.rem-bot.com/ja', en: 'https://www.rem-bot.com/en' };
-
+// Rem Bot は公開の準備中。招待と公式サイトへのリンクは、公開の日に足す
 const featuresData = {
   ja: [
     {
@@ -94,7 +92,7 @@ const faqsData = {
     },
     {
       q: 'どうやって導入しますか？',
-      a: '公式サイトの「導入する」からDiscordサーバーに追加できます。設定はブラウザの管理画面でできます。',
+      a: 'いまは公開の準備中です。公開したら、このページから追加できるようにします。',
     },
     {
       q: 'サポートはありますか？',
@@ -116,7 +114,7 @@ const faqsData = {
     },
     {
       q: 'How do I add it?',
-      a: 'Add it from the official site, then set it up in the browser dashboard.',
+      a: 'It is not released yet. You will be able to add it from this page once it is.',
     },
     {
       q: 'Is there support?',
@@ -133,18 +131,14 @@ export default function RemPage() {
   const content = {
     ja: {
       backToProducts: '製品一覧に戻る',
-      tagline: '荒らし対策もチケットも予定も、ひとつのDiscord Bot',
-      official: '公式サイトを見る',
-      inviteBot: 'Botを招待',
+      tagline: '荒らし対策もチケットも予定も、ひとつのDiscord Bot（公開準備中）',
       supportServer: 'サポートサーバー',
       featuresTitle: '機能',
       faqTitle: 'よくある質問',
     },
     en: {
       backToProducts: 'Back to Products',
-      tagline: 'One Discord bot for moderation, tickets and schedules',
-      official: 'Visit the official site',
-      inviteBot: 'Invite Bot',
+      tagline: 'One Discord bot for moderation, tickets and schedules (coming soon)',
       supportServer: 'Support Server',
       featuresTitle: 'Features',
       faqTitle: 'FAQ',
@@ -181,19 +175,6 @@ export default function RemPage() {
                 {content[language].tagline}
               </p>
               <div className="flex flex-wrap gap-3">
-                <a href={OFFICIAL[language]} target="_blank" rel="noopener" className="btn btn-primary">
-                  {content[language].official}
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://discord.com/oauth2/authorize?client_id=1288117077237248072"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn"
-                >
-                  {content[language].inviteBot}
-                  <ExternalLink className="w-4 h-4" />
-                </a>
                 <a
                   href="https://discord.gg/qvEHyPJyEN"
                   target="_blank"
