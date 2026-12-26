@@ -20,22 +20,15 @@ const socialLinks = [
   { icon: FaDiscord, label: 'Discord', href: 'https://discord.gg/7Egm8uJPDs' },
 ];
 
-const inquiryTypesData = {
-  ja: [
-    'お仕事・開発のご相談',
-    'プロダクトに関するお問い合わせ',
-    'バグ報告・機能要望',
-    'パートナーシップ',
-    'その他',
-  ],
-  en: [
-    'Development request',
-    'Product Inquiry',
-    'Bug Report / Feature Request',
-    'Partnership',
-    'Other',
-  ],
-};
+// id は /?type=game#contact のように、種別を選んだ状態で開くリンクにも使う（変えると外のリンクが効かなくなる）
+const inquiryTypes = [
+  { id: 'work', ja: 'お仕事・開発のご相談', en: 'Development request' },
+  { id: 'product', ja: 'プロダクトに関するお問い合わせ', en: 'Product Inquiry' },
+  { id: 'game', ja: 'ゲームに関するお問い合わせ', en: 'Game Inquiry' },
+  { id: 'bug', ja: 'バグ報告・機能要望', en: 'Bug Report / Feature Request' },
+  { id: 'partnership', ja: 'パートナーシップ', en: 'Partnership' },
+  { id: 'other', ja: 'その他', en: 'Other' },
+];
 
 interface FormErrors {
   name?: string;
@@ -45,7 +38,6 @@ interface FormErrors {
 
 export function Contact() {
   const { language } = useLanguage();
-  const inquiryTypes = inquiryTypesData[language];
 
   const content = {
     ja: {
@@ -138,6 +130,20 @@ export function Contact() {
     setIsConfigured(!!(serviceId && templateId && publicKey));
   }, []);
 
+  // ?type=game のように指定されていたら、その種別を選んでおく
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get('type');
+    const hasType = inquiryTypes.some((t) => t.id === type);
+    if (hasType) {
+      setFormData(prev => ({ ...prev, inquiryType: type as string }));
+    }
+    // このセクションは後から読み込まれ、ブラウザの #contact への移動が効かないので、ここで動かす
+    if (window.location.hash === '#contact' && window.scrollY < 10) {
+      const target = document.getElementById(hasType ? 'contact-form' : 'contact');
+      target?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }, []);
+
   const validateField = (name: string, value: string): string | undefined => {
     const c = content[language];
     switch (name) {
@@ -198,7 +204,7 @@ export function Contact() {
       const params = {
         name: formData.name,
         email: formData.email,
-        inquiry_type: formData.inquiryType || '未選択',
+        inquiry_type: inquiryTypes.find((t) => t.id === formData.inquiryType)?.[language] ?? '未選択',
         message: formData.message,
         time: new Date().toLocaleString('ja-JP'),
       };
@@ -406,7 +412,7 @@ export function Contact() {
                 </div>
               </div>
             ) : (
-            <form onSubmit={handleSubmit} className="rounded-card border border-border bg-card p-8" noValidate>
+            <form id="contact-form" onSubmit={handleSubmit} className="scroll-mt-24 rounded-card border border-border bg-card p-8" noValidate>
               <div className="space-y-6">
                 {/* Name */}
                 <div>
@@ -474,8 +480,8 @@ export function Contact() {
                   >
                     <option value="">{content[language].selectPlaceholder}</option>
                     {inquiryTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
+                      <option key={type.id} value={type.id}>
+                        {type[language]}
                       </option>
                     ))}
                   </select>
