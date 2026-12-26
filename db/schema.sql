@@ -113,3 +113,15 @@ CREATE TABLE IF NOT EXISTS game_arcade_leaderboard (
 CREATE INDEX IF NOT EXISTS idx_arcade_leaderboard_game_score ON game_arcade_leaderboard(game, score DESC);
 CREATE INDEX IF NOT EXISTS idx_arcade_leaderboard_game_device ON game_arcade_leaderboard(game, device_id);
 CREATE INDEX IF NOT EXISTS idx_arcade_leaderboard_game_user ON game_arcade_leaderboard(game, user_id);
+
+-- お問い合わせの控え（workers/contact が書く。180日で消す）
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  type TEXT NOT NULL,
+  message TEXT NOT NULL,
+  notified INTEGER NOT NULL DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_contact_created ON contact_messages(created_at);

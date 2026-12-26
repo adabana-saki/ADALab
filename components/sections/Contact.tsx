@@ -30,6 +30,37 @@ const inquiryTypes = [
   { id: 'other', ja: 'その他', en: 'Other' },
 ];
 
+const CONTACT_WORKER_URL =
+  process.env.NEXT_PUBLIC_CONTACT_WORKER_URL || 'https://adalab-contact.info-adalabtech.workers.dev';
+
+/**
+ * お問い合わせを Worker（workers/contact）へ送る。
+ * notified: 通知まで届いた / stored: 控えだけ残った / failed: つながらない / rejected: 送りすぎや入力の誤りで断られた
+ */
+async function sendToWorker(inquiry: {
+  name: string;
+  email: string;
+  type: string;
+  message: string;
+}): Promise<'notified' | 'stored' | 'failed' | 'rejected'> {
+  try {
+    const res = await fetch(`${CONTACT_WORKER_URL}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(inquiry),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (res.status === 400 || res.status === 429) return 'rejected';
+    if (!res.ok) return 'failed';
+    const result = (await res.json()) as { stored: boolean; notified: boolean };
+    if (result.notified) return 'notified';
+    return result.stored ? 'stored' : 'failed';
+  } catch (error) {
+    console.error('Contact worker error:', error);
+    return 'failed';
+  }
+}
+
 interface FormErrors {
   name?: string;
   email?: string;
@@ -201,24 +232,41 @@ export function Contact() {
         throw new Error('EmailJS is not configured');
       }
 
+      const typeLabel = inquiryTypes.find((t) => t.id === formData.inquiryType)?.[language] ?? '未選択';
       const params = {
         name: formData.name,
         email: formData.email,
-        inquiry_type: inquiryTypes.find((t) => t.id === formData.inquiryType)?.[language] ?? '未選択',
+        inquiry_type: typeLabel,
         message: formData.message,
         time: new Date().toLocaleString('ja-JP'),
       };
-      // 通知メールと自動返信は独立して送る（片方が失敗しても、もう片方は届くように）
-      const templateIds = [templateId, process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID].filter(
-        (id): id is string => !!id
-      );
-      const results = await Promise.allSettled(
-        templateIds.map((id) => emailjs.send(serviceId, id, params, publicKey))
-      );
-      const failed = results.filter((r): r is PromiseRejectedResult => r.status === 'rejected');
-      failed.forEach((r) => console.error('EmailJS error:', r.reason));
-      if (failed.length === results.length) {
-        throw failed[0].reason;
+
+      // 運営者への通知は Worker から送る。送れなかったときだけ EmailJS で送り直す
+      const received = await sendToWorker({
+        name: formData.name,
+        email: formData.email,
+        type: typeLabel,
+        message: formData.message,
+      });
+      if (received === 'rejected') {
+        throw new Error('Contact worker rejected the inquiry');
+      }
+      if (received !== 'notified') {
+        try {
+          await emailjs.send(serviceId, templateId, params, publicKey);
+        } catch (error) {
+          // 控えが残っていれば内容は失われないので、受け付けたことにする
+          if (received !== 'stored') throw error;
+          console.error('EmailJS error:', error);
+        }
+      }
+
+      // 自動返信は届かなくても、お問い合わせは受け付けている
+      const autoReplyId = process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID;
+      if (autoReplyId) {
+        await emailjs
+          .send(serviceId, autoReplyId, params, publicKey)
+          .catch((error) => console.error('EmailJS error:', error));
       }
 
       setIsSubmitted(true);
@@ -423,6 +471,7 @@ export function Contact() {
                     id="name"
                     name="name"
                     type="text"
+                    maxLength={100}
                     required
                     value={formData.name}
                     onChange={handleChange}
@@ -501,6 +550,7 @@ export function Contact() {
                     onBlur={handleBlur}
                     placeholder={content[language].messagePlaceholder}
                     rows={5}
+                    maxLength={5000}
                     aria-invalid={!!errors.message}
                     aria-describedby={errors.message ? 'message-error' : undefined}
                     className={errors.message && touched.message ? 'border-danger/40 focus:ring-danger/40' : ''}
