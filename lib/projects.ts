@@ -101,11 +101,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '3',
-    title: 'Rem bot',
+    title: 'Rem Bot',
     description:
       'Discordの多機能管理Bot。リマインド、投票作成、読み上げ、サーバー管理、ゲームなど、これ一つで完結。',
     longDescription:
-      'Discordサーバーの運営に必要な機能をオールインワンで提供する多機能Bot。複数のBotを導入する必要がなく、Rem bot一つで様々なニーズに対応できます。シンプルなコマンドで直感的に操作でき、日本語対応で使いやすさを追求しています。',
+      'Discordサーバーの運営に必要な機能をオールインワンで提供する多機能Bot。複数のBotを導入する必要がなく、Rem Bot一つで様々なニーズに対応できます。シンプルなコマンドで直感的に操作でき、日本語対応で使いやすさを追求しています。',
     category: 'web',
     image: '/images/products/Rembot.webp',
     technologies: ['Python', 'discord.py', 'PostgreSQL', 'Railway'],

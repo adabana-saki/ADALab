@@ -4,26 +4,28 @@ import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData'
 const baseUrl = 'https://adalabtech.com';
 
 export const metadata: Metadata = {
-  title: 'Rem bot - Discord多機能Bot',
+  title: 'Rem Bot（レムボット）- 荒らし対策・チケット・予定をまとめるDiscord Bot',
   description:
-    'Rem botは、リマインダー、投票、ロール管理、自動応答など多彩な機能を備えたDiscord Bot。無料で導入でき、サーバー管理を効率化します。',
+    'Rem Bot（RemBOT）は、荒らし対策、チケット、チャンネル権限の見直し、リマインダー、投票、読み上げをひとつにまとめたDiscord Bot。基本の機能は無料、管理者権限は不要、7言語対応。',
   keywords: [
     'Discord Bot',
-    'Rem bot',
+    'Rem Bot',
+    'RemBOT',
+    'レムボット',
+    '荒らし対策',
+    'チケット',
     'リマインダー',
     '投票',
-    'ロール管理',
-    '自動応答',
+    '読み上げ',
     'サーバー管理',
-    '無料Bot',
   ],
   alternates: {
     canonical: `${baseUrl}/products/rem`,
   },
   openGraph: {
-    title: 'Rem bot - Discord多機能Bot | ADA Lab',
+    title: 'Rem Bot - 荒らし対策もチケットも予定も、ひとつのDiscord Bot',
     description:
-      'リマインダー、投票、ロール管理、自動応答など多彩な機能を備えた無料Discord Bot。',
+      '荒らし対策、チケット、チャンネル権限の見直し、リマインダー、投票、読み上げをひとつに。基本の機能は無料、管理者権限は不要。',
     url: `${baseUrl}/products/rem`,
     type: 'website',
     locale: 'ja_JP',
@@ -32,9 +34,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     images: ['/images/og/works-rem-bot.png'],
-    title: 'Rem bot - Discord多機能Bot | ADA Lab',
+    title: 'Rem Bot - 荒らし対策もチケットも予定も、ひとつのDiscord Bot',
     description:
-      'リマインダー、投票、ロール管理など多彩な機能を備えた無料Discord Bot。',
+      '荒らし対策、チケット、チャンネル権限の見直し、リマインダー、投票、読み上げをひとつに。基本の機能は無料、管理者権限は不要。',
   },
 };
 
@@ -44,7 +46,7 @@ export default function RemLayout({ children }: { children: React.ReactNode }) {
       <BreadcrumbStructuredData
         items={[
           { name: 'Products', path: '/products' },
-          { name: 'Rem bot', path: '/products/rem' },
+          { name: 'Rem Bot', path: '/products/rem' },
         ]}
       />
       {children}

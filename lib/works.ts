@@ -369,7 +369,7 @@ export const works: Work[] = [
     ],
     aiUsage:
       '実装の多くは AI（Claude Code）と進めています。リポジトリに作業の決まりを書いた指示ファイルを置き、テストとリンターを通すことを前提にしています。ワークフローの安全対策も AI に監査させましたが、どこまで制限するか、任意コードのブロックを捨てるかは、自分で使い方を考えて決めました。',
-    links: [{ label: '製品ページ', href: '/products/rem' }],
+    links: [{ label: '公式サイト', href: 'https://www.rem-bot.com/ja' }, { label: '製品ページ', href: '/products/rem' }],
     cover: { src: '/images/works/rembot-workflow.webp', alt: '管理画面のワークフローエディタ。左にブロックの一覧、右に「!checkin コマンド → 前回のチェックインを読む → 日付で分岐 → ポイントを加算して保存 → 完了メッセージ」とつながったブロックの図', width: 1280, height: 800, caption: 'ワークフローエディタ。テンプレートの「毎日チェックイン」を開いたところ（画面は手元で組み立てた見本のデータ）' },
     shots: [],
     architecture: [
