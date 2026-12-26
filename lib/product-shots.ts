@@ -55,8 +55,8 @@ const remWorkflow: ProductShot = {
   width: 1280,
   height: 800,
   alt: {
-    ja: 'Rem bot の管理画面のワークフローエディタ。ブロックをつないで毎日のチェックインを自動化している',
-    en: 'The Rem bot workflow editor with connected blocks that automate a daily check-in',
+    ja: 'Rem Bot の管理画面のワークフローエディタ。ブロックをつないで毎日のチェックインを自動化している',
+    en: 'The Rem Bot workflow editor with connected blocks that automate a daily check-in',
   },
   caption: { ja: 'ブロックをつないで自動化を組める管理画面（見本のデータ）', en: 'Build automations by connecting blocks (sample data)' },
 };

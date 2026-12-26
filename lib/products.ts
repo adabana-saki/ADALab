@@ -46,11 +46,11 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
     },
     {
       slug: 'rem',
-      name: 'Rem bot',
-      tagline: 'Discord多機能Bot',
-      description: 'リマインダー、投票、読み上げ、ゲーム、サーバー管理など、Discordライフを便利にする多機能Bot',
+      name: 'Rem Bot',
+      tagline: 'サーバー運営をまとめるDiscord Bot',
+      description: '荒らし対策、チケット、チャンネル権限の見直し、リマインダー、投票、読み上げを、ブラウザの管理画面ひとつで動かせるDiscord Bot',
       image: '/images/products/Rembot.webp',
-      features: ['リマインダー', '投票', '読み上げ（TTS）', 'ロール管理'],
+      features: ['荒らし対策', 'チケット', 'リマインダー・投票', '読み上げ（TTS）'],
     },
     {
       slug: 'navi',
@@ -149,11 +149,11 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
     },
     {
       slug: 'rem',
-      name: 'Rem bot',
-      tagline: 'Multi-functional Discord Bot',
-      description: 'A feature-rich bot for reminders, polls, text-to-speech, games, server management, and more to enhance your Discord experience',
+      name: 'Rem Bot',
+      tagline: 'One Discord bot to run your server',
+      description: 'Raid protection, tickets, channel permission checks, reminders, polls and text-to-speech in one Discord bot with a browser dashboard',
       image: '/images/products/Rembot.webp',
-      features: ['Reminders', 'Polls', 'Text-to-speech', 'Role Management'],
+      features: ['Raid protection', 'Tickets', 'Reminders & polls', 'Text-to-speech'],
     },
     {
       slug: 'navi',

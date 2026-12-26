@@ -5,52 +5,73 @@ import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { ProductShots } from '@/components/design/ProductShots';
-import { Clock, CheckSquare, Users, MessageSquare, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Clock, ShieldCheck, Table2, Ticket, Volume2, Workflow } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
+// Rem Bot は公開の準備中。招待と公式サイトへのリンクは、公開の日に足す
 const featuresData = {
   ja: [
     {
+      icon: ShieldCheck,
+      title: '荒らし対策',
+      description: '連投やメンションスパムのほか、乗っ取られた人による大量BANやチャンネル削除も見つけて止めます。',
+    },
+    {
+      icon: Ticket,
+      title: 'チケット',
+      description: 'ボタンを押すと、本人と運営だけが見られる部屋ができます。閉じると、会話はファイルで残ります。',
+    },
+    {
+      icon: Table2,
+      title: 'チャンネル権限の見直し',
+      description: 'だれがどこを見られるかを表で確かめて、まとめて変更。押す前に、変わるところを全部見せます。',
+    },
+    {
       icon: Clock,
-      title: 'リマインダー',
-      description: '相対・絶対・日付で時間を指定できるリマインダー。毎日・毎週などの繰り返し設定も可能。',
+      title: 'リマインダー・投票・イベント',
+      description: '毎日や曜日指定のくり返し、匿名投票、出欠表、参加者の管理まで。',
     },
     {
-      icon: CheckSquare,
-      title: '投票',
-      description: 'カスタム投票を作成・集計。匿名投票や締め切り前のリマインドにも対応。',
+      icon: Volume2,
+      title: '読み上げ',
+      description: 'メッセージの言語を見分けて、その言語の声でVCに届けます。',
     },
     {
-      icon: Users,
-      title: 'ロール管理',
-      description: 'リアクションロールや自動ロール付与など、メンバー管理を簡単に。',
-    },
-    {
-      icon: MessageSquare,
-      title: '自動応答',
-      description: 'カスタムコマンドや自動返信でサーバーを活性化。',
+      icon: Workflow,
+      title: 'ワークフロー',
+      description: 'RSS・Webhook・スケジュールを画面でつないで、自動化を組めます。コードは要りません。',
     },
   ],
   en: [
     {
+      icon: ShieldCheck,
+      title: 'Raid protection',
+      description: 'Stops message and mention spam, and spots mass bans or channel deletions by a hijacked account.',
+    },
+    {
+      icon: Ticket,
+      title: 'Tickets',
+      description: 'One button opens a room only the member and your staff can see. The conversation is kept as a file.',
+    },
+    {
+      icon: Table2,
+      title: 'Channel permission checks',
+      description: 'See who can view what in one table and change it in bulk, with every change shown first.',
+    },
+    {
       icon: Clock,
-      title: 'Reminders',
-      description: 'Set reminders by relative time, clock time or date. Supports daily, weekly and custom recurrence.',
+      title: 'Reminders, polls and events',
+      description: 'Daily or weekday repeats, anonymous polls, availability tables and event sign-ups.',
     },
     {
-      icon: CheckSquare,
-      title: 'Polls',
-      description: 'Create and tally custom polls, with anonymous voting and deadline reminders.',
+      icon: Volume2,
+      title: 'Text-to-speech',
+      description: 'Detects the language of each message and reads it in a matching voice.',
     },
     {
-      icon: Users,
-      title: 'Role Management',
-      description: 'Easily manage members with reaction roles and auto role assignment.',
-    },
-    {
-      icon: MessageSquare,
-      title: 'Auto Response',
-      description: 'Activate your server with custom commands and auto replies.',
+      icon: Workflow,
+      title: 'Workflows',
+      description: 'Connect RSS, webhooks and schedules on screen to automate your server. No code needed.',
     },
   ],
 };
@@ -59,7 +80,15 @@ const faqsData = {
   ja: [
     {
       q: '無料で使えますか？',
-      a: 'はい、基本機能はすべて無料でご利用いただけます。',
+      a: 'はい。基本の機能は無料です。お金がかかるのは、AIや読み上げなどをたくさん使うサーバーが、自分で有料プランに申し込んだときだけです。',
+    },
+    {
+      q: '管理者権限は必要ですか？',
+      a: '求めません。招待するときに求めるのは、実際に使う機能の分の権限だけです。',
+    },
+    {
+      q: '日本語以外でも使えますか？',
+      a: 'はい。日本語・英語・スペイン語・ポルトガル語・フランス語・ドイツ語・繁体字中国語の7言語に対応しています。',
     },
     {
       q: 'どうやって導入しますか？',
@@ -73,7 +102,15 @@ const faqsData = {
   en: [
     {
       q: 'Is it free to use?',
-      a: 'Yes, all basic features are free to use.',
+      a: 'Yes. The basic features are free. You only pay if your server uses a lot of things like AI or text-to-speech and you sign up for a paid plan yourself.',
+    },
+    {
+      q: 'Does it need Administrator permission?',
+      a: 'No. The invite asks only for the permissions its features actually use.',
+    },
+    {
+      q: 'Which languages does it support?',
+      a: 'Seven: Japanese, English, Spanish, Portuguese, French, German and Traditional Chinese.',
     },
     {
       q: 'How do I add it?',
@@ -94,14 +131,14 @@ export default function RemPage() {
   const content = {
     ja: {
       backToProducts: '製品一覧に戻る',
-      tagline: 'Discord多機能Bot（公開準備中）',
+      tagline: '荒らし対策もチケットも予定も、ひとつのDiscord Bot（公開準備中）',
       supportServer: 'サポートサーバー',
       featuresTitle: '機能',
       faqTitle: 'よくある質問',
     },
     en: {
       backToProducts: 'Back to Products',
-      tagline: 'Multi-functional Discord Bot (coming soon)',
+      tagline: 'One Discord bot for moderation, tickets and schedules (coming soon)',
       supportServer: 'Support Server',
       featuresTitle: 'Features',
       faqTitle: 'FAQ',
@@ -127,13 +164,13 @@ export default function RemPage() {
               <div className="icon-frame !w-20 !h-20 md:!w-24 md:!h-24 !rounded-[18px] mb-6">
                 <Image
                   src="/images/products/Rembot.webp"
-                  alt="Rem bot"
+                  alt="Rem Bot"
                   fill
                   className="object-cover"
                   priority
                 />
               </div>
-              <h1 className="text-[32px] md:text-[40px] font-semibold leading-[1.2] tracking-[-0.02em] mb-3">Rem bot</h1>
+              <h1 className="text-[32px] md:text-[40px] font-semibold leading-[1.2] tracking-[-0.02em] mb-3">Rem Bot</h1>
               <p className="text-base md:text-lg leading-[1.85] text-muted-foreground mb-8">
                 {content[language].tagline}
               </p>
