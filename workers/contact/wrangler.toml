@@ -1,0 +1,26 @@
+name = "adalab-contact"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# お問い合わせの控え（表は db/schema.sql の contact_messages）
+[[d1_databases]]
+binding = "DB"
+database_name = "adalab_db"
+database_id = "3b59394e-a0a8-4bf1-ad66-0295c72c7db8"
+
+# 運営者あての通知だけを送る。確認済みの宛先なので、無料プランの通数に数えられない
+[[send_email]]
+name = "EMAIL"
+destination_address = "info.adalabtech@gmail.com"
+
+# 同じ人からの連続送信を止める（1分に5通まで）
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "4101"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[vars]
+ALLOWED_ORIGINS = "https://adalabtech.com,http://localhost:3000"

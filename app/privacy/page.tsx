@@ -13,11 +13,11 @@ export default function PrivacyPolicyPage() {
   const content = {
     ja: {
       title: 'プライバシーポリシー',
-      lastUpdated: '最終更新日: 2026年12月24日',
+      lastUpdated: '最終更新日: 2026年12月26日',
       sections: [
         {
           title: '収集する情報',
-          content: 'お問い合わせフォームから送信されたメールアドレスや名前を収集することがあります。これらはお問い合わせへの返信にのみ使用します。',
+          content: 'お問い合わせフォームから送信された名前、メールアドレス、お問い合わせの種別と内容を受け取ります。これらはお問い合わせへの対応と返信にのみ使用します。控えは Cloudflare のデータベースに保存し、180日を過ぎたものは、次のお問い合わせを受け付けたときに削除します。運営者への通知は Cloudflare、自動返信と予備の通知は EmailJS を通して送り、Gmail で受け取ります。',
         },
         {
           title: 'アクセス解析',
@@ -170,11 +170,11 @@ export default function PrivacyPolicyPage() {
     },
     en: {
       title: 'Privacy Policy',
-      lastUpdated: 'Last Updated: December 24, 2026',
+      lastUpdated: 'Last Updated: December 26, 2026',
       sections: [
         {
           title: 'Information We Collect',
-          content: 'We may collect your email address and name when you use our contact form. This is only used to respond to your inquiry.',
+          content: 'When you use our contact form, we receive your name, email address, inquiry type and message. They are only used to handle and answer your inquiry. A copy is stored in a Cloudflare database; copies older than 180 days are deleted when the next inquiry arrives. Notifications to us are sent through Cloudflare, auto-replies and backup notifications through EmailJS, and we receive them in Gmail.',
         },
         {
           title: 'Analytics',
