@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { ProductShots } from '@/components/design/ProductShots';
-import { Clock, CheckSquare, Users, MessageSquare, ArrowLeft, ExternalLink } from 'lucide-react';
+import { Clock, CheckSquare, Users, MessageSquare, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const featuresData = {
@@ -63,7 +63,7 @@ const faqsData = {
     },
     {
       q: 'どうやって導入しますか？',
-      a: '「Botを招待」ボタンからDiscordサーバーに追加できます。',
+      a: 'いまは公開の準備中です。公開したら、このページから追加できるようにします。',
     },
     {
       q: 'サポートはありますか？',
@@ -77,7 +77,7 @@ const faqsData = {
     },
     {
       q: 'How do I add it?',
-      a: 'Click the "Invite Bot" button to add it to your Discord server.',
+      a: 'It is not released yet. You will be able to add it from this page once it is.',
     },
     {
       q: 'Is there support?',
@@ -94,16 +94,14 @@ export default function RemPage() {
   const content = {
     ja: {
       backToProducts: '製品一覧に戻る',
-      tagline: 'Discord多機能Bot',
-      inviteBot: 'Botを招待',
+      tagline: 'Discord多機能Bot（公開準備中）',
       supportServer: 'サポートサーバー',
       featuresTitle: '機能',
       faqTitle: 'よくある質問',
     },
     en: {
       backToProducts: 'Back to Products',
-      tagline: 'Multi-functional Discord Bot',
-      inviteBot: 'Invite Bot',
+      tagline: 'Multi-functional Discord Bot (coming soon)',
       supportServer: 'Support Server',
       featuresTitle: 'Features',
       faqTitle: 'FAQ',
@@ -140,15 +138,6 @@ export default function RemPage() {
                 {content[language].tagline}
               </p>
               <div className="flex flex-wrap gap-3">
-                <a
-                  href="https://discord.com/oauth2/authorize?client_id=1288117077237248072"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                >
-                  {content[language].inviteBot}
-                  <ExternalLink className="w-4 h-4" />
-                </a>
                 <a
                   href="https://discord.gg/qvEHyPJyEN"
                   target="_blank"
