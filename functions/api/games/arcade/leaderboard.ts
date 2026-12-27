@@ -10,6 +10,9 @@ interface Env {
 const GAMES: Record<string, { maxScore: number; detailKeys: string[] }> = {
   '2048-tetris': { maxScore: 50_000_000, detailKeys: ['max', 'chain'] },
   'typing-tetris': { maxScore: 10_000_000, detailKeys: ['lines', 'words', 'lang'] },
+  // 2分チャレンジ（エンドレスとは点数の出方が違うので分ける）
+  '2048-tetris-2m': { maxScore: 5_000_000, detailKeys: ['max', 'chain'] },
+  'typing-tetris-2m': { maxScore: 1_000_000, detailKeys: ['lines', 'words', 'combo', 'lang'] },
 };
 
 interface Body {

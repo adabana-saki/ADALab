@@ -2,7 +2,7 @@ import { BattleRoom, type BasePlayer, type RoomConfig } from '../framework/Battl
 
 /**
  * 2048テトリスの対戦部屋。
- * 2人に同じ乱数のタネを配り、制限時間内の点数で競う。
+ * 2人に同じ乱数のタネを配り、制限時間内の点数で競う。連鎖したり大きい数字を作ったりすると、相手に石を降らせる。
  * 盤面は毎回まるごと相手へ中継し、相手の画面をリアルタイムに見られるようにする。
  */
 
@@ -12,11 +12,16 @@ const ROWS = 7;
 const MAX_TILE = 2 ** 24;
 /** 中継の間隔の下限（ミリ秒）。速すぎる送信は間引く */
 const MIN_RELAY_GAP_MS = 40;
+/** 石の連打を防ぐ間隔と、1回に送れる上限 */
+const MIN_ATTACK_GAP_MS = 200;
+const MAX_ATTACK_STONES = 5;
 
 interface MergeDropPlayer extends BasePlayer {
   maxTile: number;
   bestChain: number;
+  sent: number;
   lastRelay: number;
+  lastAttack: number;
 }
 
 function isPowerOfTwoOrZero(v: unknown): v is number {
@@ -52,13 +57,15 @@ export class MergeDropRoom extends BattleRoom<MergeDropPlayer> {
   protected readonly config: RoomConfig = { maxPlayers: 2, countdownSeconds: 3, timeLimit: 120 };
 
   protected createPlayer(id: string, nickname: string): MergeDropPlayer {
-    return { id, nickname, isReady: false, isFinished: false, score: 0, maxTile: 0, bestChain: 0, lastRelay: 0 };
+    return { id, nickname, isReady: false, isFinished: false, score: 0, maxTile: 0, bestChain: 0, sent: 0, lastRelay: 0, lastAttack: 0 };
   }
 
   protected resetPlayer(p: MergeDropPlayer): void {
     p.maxTile = 0;
     p.bestChain = 0;
+    p.sent = 0;
     p.lastRelay = 0;
+    p.lastAttack = 0;
   }
 
   protected startPayload() {
@@ -66,7 +73,7 @@ export class MergeDropRoom extends BattleRoom<MergeDropPlayer> {
   }
 
   protected resultOf(p: MergeDropPlayer) {
-    return { id: p.id, nickname: p.nickname, score: p.score, maxTile: p.maxTile, bestChain: p.bestChain };
+    return { id: p.id, nickname: p.nickname, score: p.score, maxTile: p.maxTile, bestChain: p.bestChain, sent: p.sent };
   }
 
   /** 点数が同じなら、大きい数字を作った方を上にする */
@@ -97,6 +104,17 @@ export class MergeDropRoom extends BattleRoom<MergeDropPlayer> {
         score: p.score,
         chain: chain ?? 0,
       });
+      return;
+    }
+
+    if (msg.type === 'attack') {
+      const stones = cleanCount(msg.stones, MAX_ATTACK_STONES);
+      const now = Date.now();
+      if (!stones || now - p.lastAttack < MIN_ATTACK_GAP_MS) return;
+      p.lastAttack = now;
+      p.sent += stones;
+      // 石が落ちる列はサーバーが決める（送る側が都合のよい列を選べないように）
+      this.relayToOthers(p.id, { type: 'garbage', cols: Array.from({ length: stones }, () => Math.floor(Math.random() * COLS)) });
       return;
     }
 

@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'タイピングテトリス｜打つと落ちる、テトリス×タイピングの無料ブラウザゲーム',
   description:
-    'テトリスとタイピングを合わせたブラウザゲーム。表示された単語を打ち切ると、落ちてくるピースが一気に落ちて確定します。日本語（ローマ字）と英語に対応、登録なし・無料ですぐ遊べます。',
+    'テトリスとタイピングを合わせたブラウザゲーム。単語を打ち切るとピースが落ち、3語続けると下の段が吹き飛びます。オンライン対戦と CPU 対戦も。日本語（ローマ字）と英語に対応、登録なし・無料。',
   keywords: ['タイピングテトリス', 'テトリス タイピング', 'タイピングゲーム', 'テトリス', 'ブラウザゲーム', '無料', 'ADA Lab'],
   alternates: { canonical: `${SITE_CONFIG.url}/games/typing-tetris` },
   openGraph: {
@@ -43,7 +43,7 @@ export default function TypingTetrisPage() {
           eyebrow="Play"
           en="Typing Tetris"
           label="タイピングテトリス"
-          sub="テトリス×タイピング。単語を打ち切ると、ピースが一気に落ちて確定します。← → で動かし、↑ で回転。"
+          sub="単語を打つとピースが落ちる。続けて打つほど下の段が吹き飛んで、点数が伸びる2分間の勝負です。"
           topClassName="pt-8 md:pt-12"
         />
         <div className="container mx-auto px-4 pt-10 pb-20">

@@ -2,7 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArcadeBattleLobby, type ArcadeGameView } from '@/components/games/battle/ArcadeBattleLobby';
+import { ReviveOverlay, formatTime } from '@/components/games/arcade/ArcadeParts';
 import { TetrisField } from '@/components/games/typing-tetris/TetrisField';
+import { TypingPanel } from '@/components/games/typing-tetris/TypingPanel';
+import { createTypingCpu } from '@/lib/arcade-cpu';
 import { useTypingTetris } from '@/components/games/typing-tetris/useTypingTetris';
 import { createSeededRandom } from '@/lib/seededRandom';
 import { FIELD_COL, FIELD_ROW } from '@/lib/tetris-engine';
@@ -10,7 +13,8 @@ import { attackLines } from '@/lib/typing-tetris-attack';
 
 /**
  * タイピングテトリスのオンライン対戦。
- * 2人に同じ順番でピースと単語が配られ、3分間の点数で競う。2ライン以上消すと相手におじゃまラインを送る。
+ * 2人に同じ順番でピースと単語が配られ、3分間の点数で競う。続けて打つか2ライン以上消すと、相手におじゃまラインを送る。
+ * 積み上がっても終わらず、少し止まってから空の盤面で続ける。
  * 相手の盤面と入力中の単語はリアルタイムに横に出る。部屋・準備・決着は共通の土台が受け持つ。
  */
 
@@ -20,7 +24,6 @@ interface Opponent {
   typed: number;
   score: number;
   lines: number;
-  finished: boolean;
 }
 
 interface Incoming {
@@ -30,24 +33,13 @@ interface Incoming {
 }
 
 const EMPTY_FIELD = Array.from({ length: FIELD_ROW }, () => Array(FIELD_COL).fill(0));
-const EMPTY_OPPONENT: Opponent = { field: EMPTY_FIELD, word: '', typed: 0, score: 0, lines: 0, finished: false };
+const EMPTY_OPPONENT: Opponent = { field: EMPTY_FIELD, word: '', typed: 0, score: 0, lines: 0 };
 const SEND_GAP_MS = 100;
 
-function formatTime(sec: number | null) {
-  if (sec === null) return '–:––';
-  const s = Math.max(0, sec);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
+/** 対戦では、時間と点差の行のぶん盤面を少し低くする */
+const MY_WIDTH = 'min(44vw, 270px, calc((var(--vvh, 100dvh) - var(--play-top) - 84px) / 2))';
 
-function BattleView({
-  battle,
-  start,
-  live,
-  opponent,
-  incoming,
-  myFinished,
-  setMyFinished,
-}: ArcadeGameView & { opponent: Opponent; incoming: Incoming | null; myFinished: boolean; setMyFinished: (v: boolean) => void }) {
+function BattleView({ battle, start, live, opponent, incoming }: ArcadeGameView & { opponent: Opponent; incoming: Incoming | null }) {
   const rng = useRef(createSeededRandom(start.seed));
   const lastSent = useRef(0);
   const lastLocked = useRef('');
@@ -56,18 +48,14 @@ function BattleView({
 
   const game = useTypingTetris({
     lang: 'ja',
+    revive: true,
     random: () => rng.current.next(),
-    onLock: ({ rows, bonus }) => {
-      const n = attackLines(rows, bonus);
+    onLock: ({ rows, bonus, blast }) => {
+      const n = attackLines(rows, bonus, blast);
       if (n > 0) {
         battle.send({ type: 'attack', lines: n });
-        setSentFlash({ n, key: Date.now() });
+        setSentFlash({ n, key: performance.now() });
       }
-    },
-    onOver: (st) => {
-      setMyFinished(true);
-      battle.send({ type: 'state', field: st.field, word: '', typed: 0, score: st.score, lines: st.lines, words: st.typedWords, locked: true });
-      battle.send({ type: 'topped_out', score: st.score });
     },
   });
   const { st, view, typedLen, phase } = game;
@@ -76,7 +64,8 @@ function BattleView({
   useEffect(() => {
     rng.current = createSeededRandom(start.seed);
     lastLocked.current = '';
-    setMyFinished(false);
+    setSentFlash(null);
+    setGotFlash(null);
     game.start();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- タネが変わったときだけ始め直す
   }, [start.seed]);
@@ -98,7 +87,7 @@ function BattleView({
   // 自分の盤面と入力中の単語を相手へ送る
   useEffect(() => {
     if (!live || phase !== 'playing') return;
-    const lockedKey = `${st.lines}:${st.typedWords}:${st.score}:${st.misses}`;
+    const lockedKey = `${st.lines}:${st.typedWords}:${st.score}:${st.misses}:${st.knockouts}`;
     const locked = lockedKey !== lastLocked.current;
     const now = performance.now();
     if (!locked && now - lastSent.current < SEND_GAP_MS) return;
@@ -122,8 +111,8 @@ function BattleView({
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="mb-4 flex items-center justify-between gap-4 border-b border-border pb-3">
-        <div className="font-mono text-2xl font-semibold tnum" aria-label="残り時間">
+      <div className="mb-2 flex items-center justify-between gap-4 border-b border-border pb-2">
+        <div className="font-mono text-2xl font-semibold leading-tight tnum" aria-label="残り時間">
           {formatTime(battle.timeLeft)}
         </div>
         <p className={`text-sm tnum ${lead > 0 ? 'text-accent' : lead < 0 ? 'text-destructive' : 'text-muted-foreground'}`}>
@@ -131,112 +120,57 @@ function BattleView({
         </p>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)] items-start gap-4 sm:gap-8">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 md:gap-8">
         {/* 自分 */}
-        <div className="min-w-0">
-          <div className="mb-2 flex items-baseline justify-between gap-2">
-            <span className="truncate text-sm font-medium">{me?.nickname ?? 'あなた'}（あなた）</span>
-            <span className="text-xl font-semibold tnum">{st.score.toLocaleString()}</span>
+        <div style={{ width: MY_WIDTH }}>
+          <div className="mb-1 flex items-baseline justify-between gap-2 leading-tight">
+            <span className="truncate text-[13px] font-medium">{me?.nickname ?? 'あなた'}</span>
+            <span className="text-lg font-semibold tnum">{st.score.toLocaleString()}</span>
           </div>
           <div className="relative">
             <TetrisField
               view={view}
-              width="min(52vw, 260px)"
+              width="100%"
               label="自分の盤面"
-              overlay={
-                myFinished && live ? (
-                  <div className="absolute inset-0 flex items-center justify-center bg-background/80 p-3 text-center text-sm">
-                    積み上がりました。
-                    <br />
-                    相手の結果を待っています
-                  </div>
-                ) : null
-              }
+              effect={live ? game.effect : null}
+              onMove={live ? game.move : undefined}
+              onTap={game.rotate}
+              overlay={live && st.frozen > 0 ? <ReviveOverlay seconds={st.frozen} note="盤面を空にして再開" /> : null}
             />
             {gotFlash && (
-              <p key={gotFlash.key} className="pointer-events-none absolute inset-x-0 top-3 text-center font-mono text-sm font-bold text-destructive drop-shadow animate-[fade-up_900ms_ease-out_forwards]">
+              <p key={gotFlash.key} className="pointer-events-none absolute inset-x-0 bottom-3 text-center font-mono text-sm font-bold text-destructive opacity-0 drop-shadow animate-[fade-up_900ms_ease-out]">
                 おじゃま +{gotFlash.n}
               </p>
             )}
-            {sentFlash && (
-              <p key={sentFlash.key} className="pointer-events-none absolute inset-x-0 top-1/3 text-center font-mono text-sm font-bold text-accent drop-shadow animate-[fade-up_900ms_ease-out_forwards]">
-                {sentFlash.n} 段送った！
-              </p>
-            )}
-          </div>
-
-          <div className="mx-auto mt-3 max-w-[260px]">
-            <p className="text-2xl font-semibold tracking-wide" aria-live="polite">
-              {live && !myFinished ? (
-                <>
-                  <span className="text-accent">{st.word.text.slice(0, typedLen)}</span>
-                  <span>{st.word.text.slice(typedLen)}</span>
-                </>
-              ) : (
-                <span className="text-muted-foreground">—</span>
-              )}
-            </p>
-            {live && !myFinished && <p className="font-mono text-sm text-muted-foreground">{st.word.answer}</p>}
-            <input
-              ref={game.inputRef}
-              value={st.input}
-              onChange={(e) => game.onType(e.target.value)}
-              onKeyDown={game.onKeyDown}
-              disabled={!live || myFinished}
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              aria-label="ここに入力（半角英字）"
-              placeholder="ここに入力（半角英字）"
-              className="mt-2 w-full rounded border border-border bg-background px-3 py-2 font-mono text-lg outline-none focus:border-accent"
-            />
-            <div className="mt-2 flex gap-2 md:hidden">
-              {[
-                { label: '←', fn: () => game.move(-1), aria: '左へ' },
-                { label: '回転', fn: game.rotate, aria: '回転' },
-                { label: '→', fn: () => game.move(1), aria: '右へ' },
-              ].map((b) => (
-                <button
-                  key={b.aria}
-                  type="button"
-                  aria-label={b.aria}
-                  disabled={!live || myFinished}
-                  onClick={() => {
-                    b.fn();
-                    game.inputRef.current?.focus();
-                  }}
-                  className="flex-1 rounded border border-border py-2 font-mono disabled:opacity-40"
-                >
-                  {b.label}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
 
-        {/* 相手（リアルタイム） */}
-        <div className="min-w-0">
-          <div className="mb-2 flex items-baseline justify-between gap-2">
-            <span className="truncate text-sm text-muted-foreground">{them?.nickname ?? '相手'}</span>
-            <span className="font-semibold tnum">{opponent.score.toLocaleString()}</span>
+        <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,1fr)_150px] md:gap-6">
+          {/* 相手（リアルタイム）。スマホでは単語の上に小さく出す */}
+          <div className="flex min-w-0 items-start gap-2 md:order-2 md:block">
+            <div className="relative w-[max(44px,min(18vw,calc((var(--vvh,100dvh)-300px)/2)))] shrink-0 md:w-full">
+              <TetrisField view={opponent.field} width="100%" label={`${them?.nickname ?? '相手'}の盤面`} />
+              {sentFlash && (
+                <p key={sentFlash.key} className="pointer-events-none absolute inset-x-0 bottom-2 text-center font-mono text-[13px] font-bold text-accent opacity-0 drop-shadow animate-[fade-up_900ms_ease-out]">
+                  +{sentFlash.n} 段
+                </p>
+              )}
+            </div>
+            <div className="min-w-0 leading-tight md:mt-2">
+              <p className="truncate text-[12px] text-muted-foreground">{them?.nickname ?? '相手'}</p>
+              <p className="font-semibold tnum">{opponent.score.toLocaleString()}</p>
+              <p className="mt-1 truncate text-[13px]" aria-label="相手が入力中の単語">
+                <span className="text-accent">{opponent.word.slice(0, opponent.typed)}</span>
+                <span className="text-muted-foreground">{opponent.word.slice(opponent.typed)}</span>
+              </p>
+            </div>
           </div>
-          <TetrisField
-            view={opponent.field}
-            width="min(30vw, 160px)"
-            label={`${them?.nickname ?? '相手'}の盤面`}
-            overlay={
-              opponent.finished ? <div className="absolute inset-0 flex items-center justify-center bg-background/75 text-xs">積み上がり</div> : null
-            }
-          />
-          <p className="mt-3 truncate text-base font-semibold" aria-label="相手が入力中の単語">
-            <span className="text-accent">{opponent.word.slice(0, opponent.typed)}</span>
-            <span className="text-muted-foreground">{opponent.word.slice(opponent.typed)}</span>
-          </p>
-          <p className="mt-1 text-[12px] text-muted-foreground tnum">{opponent.lines} ライン</p>
-          <p className="mt-5 hidden text-[12px] leading-relaxed text-muted-foreground md:block">
-            ← → で移動・↑ で回転。単語を打ち切るとピースが落ちる。2ライン以上消すとおじゃまラインを送れます。
-          </p>
+          <div className="min-w-0">
+            <TypingPanel game={game} active={live && phase === 'playing'} />
+            <p className="mt-4 hidden text-[12px] leading-relaxed text-muted-foreground md:block">
+              ← → で移動・↑ で回転。続けて打つか、2ライン以上消すと、相手におじゃまラインを送れます。
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -246,7 +180,6 @@ function BattleView({
 export function TypingTetrisBattle() {
   const [opponent, setOpponent] = useState<Opponent>(EMPTY_OPPONENT);
   const [incoming, setIncoming] = useState<Incoming | null>(null);
-  const [myFinished, setMyFinished] = useState(false);
 
   const onMessage = useCallback((msg: { type: string } & Record<string, unknown>, fromMe: boolean) => {
     if (fromMe) return;
@@ -261,8 +194,6 @@ export function TypingTetrisBattle() {
       }));
     } else if (msg.type === 'garbage') {
       setIncoming({ lines: msg.lines as number, hole: msg.hole as number, key: Date.now() + Math.random() });
-    } else if (msg.type === 'player_finished') {
-      setOpponent((o) => ({ ...o, finished: true, word: '', typed: 0 }));
     }
   }, []);
 
@@ -270,8 +201,10 @@ export function TypingTetrisBattle() {
     <ArcadeBattleLobby
       game="typing-tetris"
       title="タイピングテトリス 対戦"
-      subtitle="相手の盤面と入力中の単語を見ながら、おじゃまラインを送り合う3分間"
+      subtitle="続けて打って、相手におじゃまラインを送り合う3分間"
       soloHref="/games/typing-tetris"
+      createCpu={createTypingCpu}
+      cpuTimeLimit={180}
       onMessage={onMessage}
       onGameStart={() => {
         setOpponent(EMPTY_OPPONENT);
@@ -281,10 +214,11 @@ export function TypingTetrisBattle() {
         <>
           <p className="font-medium text-foreground">ルール</p>
           <ul className="list-disc space-y-0.5 pl-5">
-            <li>2人に同じ順番でピースと単語が配られます（日本語・ローマ字入力）。制限時間は3分</li>
-            <li>2ライン消すと1段、3ラインで2段、4ラインで4段のおじゃまラインを相手に送ります。単語を打ち切って消すと1段おまけ</li>
-            <li>時間切れのとき点数が高い方の勝ち。積み上がったらその時点の点数で確定し、相手がそれを上回れば決着</li>
-            <li>相手の盤面と入力中の単語は右側にリアルタイムで表示されます</li>
+            <li>2人に同じ順番でピースと単語が配られます。ローマ字でも、かな（フリック）でも打てます。制限時間は3分</li>
+            <li>スマホは、盤面を左右になぞると移動、タップで回転</li>
+            <li>3語続けて打ち切ると、自分の一番下の段が吹き飛び、相手におじゃまラインを1段送ります</li>
+            <li>2ライン消すと1段、3ラインで2段、4ラインで4段。単語を打ち切って消すと1段おまけ</li>
+            <li>積み上がっても負けではありません。少し止まって、空の盤面で再開します。時間切れのとき点数が高い方の勝ち</li>
           </ul>
         </>
       }
@@ -293,7 +227,7 @@ export function TypingTetrisBattle() {
         const sent = r.sent as number | undefined;
         return [lines !== undefined ? `${lines} ライン` : '', sent ? `${sent} 段送った` : ''].filter(Boolean).join('・');
       }}
-      renderGame={(view) => <BattleView {...view} opponent={opponent} incoming={incoming} myFinished={myFinished} setMyFinished={setMyFinished} />}
+      renderGame={(view) => <BattleView {...view} opponent={opponent} incoming={incoming} />}
     />
   );
 }

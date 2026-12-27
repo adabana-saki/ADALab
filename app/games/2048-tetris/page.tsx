@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 export const metadata: Metadata = {
   title: '2048テトリス｜数字ブロックを落として合体させる無料パズル',
   description:
-    '2048とテトリスを合わせたブラウザゲーム。上から落ちてくる数字ブロックを左右に動かし、同じ数字の隣に落として合体させます。連鎖で一気に大きな数字に。登録なし・無料、スマホでもすぐ遊べます。',
+    '2048とテトリスを合わせたブラウザゲーム。上から落ちてくる数字ブロックを左右に動かし、同じ数字の隣に落として合体させます。2分間の点数でランクが決まり、オンライン対戦と CPU 対戦も。登録なし・無料、スマホでもすぐ遊べます。',
   keywords: ['2048テトリス', 'テトリス2048', '2048 テトリス', '数字 落ちもの パズル', 'ブラウザゲーム', '無料', 'ADA Lab'],
   alternates: { canonical: `${SITE_CONFIG.url}/games/2048-tetris` },
   openGraph: {
@@ -43,7 +43,7 @@ export default function Tetris2048Page() {
           eyebrow="Play"
           en="2048 Tetris"
           label="2048テトリス"
-          sub="2048×テトリス。落ちてくる数字を、同じ数字の隣に落として合体させよう。← → で動かし、スペースで落とす。オンライン対戦では相手の盤面がリアルタイムに見えます。"
+          sub="落ちてくる数字を、同じ数字の隣に落として合体。続けて合体させるほど点が倍になる、2分間の勝負です。"
           topClassName="pt-8 md:pt-12"
         />
         <div className="container mx-auto px-4 pt-10 pb-20">

@@ -1,185 +1,107 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { COLS, emptyGrid, fallSpeed, landingRow, maxValue, nextValue, place, type Grid } from '@/lib/merge-drop-engine';
+import { MergeRun, initialState, type MergeDropState, type MergeResult } from '@/lib/merge-drop-run';
+import { getSoundEngine } from '@/lib/sound-engine';
 
 /**
- * 2048テトリスの「遊んでいる最中」の状態と操作。ひとり用と対戦の両方で使う。
- * 盤面のルールは lib/merge-drop-engine.ts。ここは落下のタイマー・キー操作・合体の表示だけ。
+ * 2048テトリスを画面につなぐフック。ひとり用と対戦の両方で使う。
+ * ルールは lib/merge-drop-run.ts。ここは落下のタイマー・キー操作・音だけ。
  */
 
 export type Phase = 'ready' | 'playing' | 'over';
 
-export interface Falling {
-  col: number;
-  /** 上からの位置（行）。-1 は盤面の上の待機位置 */
-  y: number;
-  value: number;
-  /** 置ける列がないまま上で待っている秒数 */
-  stuck?: number;
-}
-
-export interface Flash {
-  key: number;
-  cells: string[];
-  text: string;
-}
-
-export interface MergeDropState {
-  grid: Grid;
-  falling: Falling | null;
-  next: number;
-  score: number;
-  maxTile: number;
-  chainBest: number;
-  /** 直近の着地で起きた連鎖の数（0 なら合体なし） */
-  lastChain: number;
-  flash: Flash | null;
-  over: boolean;
-}
-
-const SPAWN_COL = Math.floor(COLS / 2);
-const SOFT_DROP_SPEED = 14;
-
-function initial(): MergeDropState {
-  return { grid: emptyGrid(), falling: null, next: 2, score: 0, maxTile: 0, chainBest: 0, lastChain: 0, flash: null, over: false };
-}
-
 interface Options {
   /** 次の数字を決める乱数。対戦では2人に同じタネの乱数を渡す */
   random?: () => number;
-  /** ゲームが終わった（積み上がった） */
-  onOver?: (s: MergeDropState) => void;
+  /** 積み上がっても立て直して続ける */
+  revive: boolean;
   /** キー操作を受け付けるか（対戦の待機中などは止める） */
   keyboard?: boolean;
+  onOver?: (s: MergeDropState) => void;
+  /** ブロックが着地したとき（対戦で、相手へ石を送る） */
+  onLand?: (r: MergeResult) => void;
 }
 
-export function useMergeDrop({ random = Math.random, onOver, keyboard = true }: Options = {}) {
+export function useMergeDrop(options: Options) {
+  const { keyboard = true } = options;
   const [phase, setPhase] = useState<Phase>('ready');
-  const [st, setSt] = useState<MergeDropState>(initial);
+  const [st, setSt] = useState<MergeDropState>(initialState);
+  const run = useRef<MergeRun | null>(null);
   const phaseRef = useRef(phase);
   const softDrop = useRef(false);
-  const randomRef = useRef(random);
-  const onOverRef = useRef(onOver);
+  const opts = useRef(options);
   phaseRef.current = phase;
-  randomRef.current = random;
-  onOverRef.current = onOver;
+  opts.current = options;
 
-  const spawn = useCallback((s: MergeDropState): MergeDropState => {
-    const value = s.next;
-    return { ...s, falling: { col: SPAWN_COL, y: -1, value }, next: nextValue(Math.max(s.maxTile, value), randomRef.current) };
+  const act = useCallback((fn: (r: MergeRun) => void) => {
+    const r = run.current;
+    if (phaseRef.current !== 'playing' || !r) return;
+    fn(r);
+    setSt(r.st);
   }, []);
-
-  const land = useCallback(
-    (s: MergeDropState): MergeDropState => {
-      if (!s.falling) return s;
-      const result = place(s.grid, s.falling.col, s.falling.value);
-      if (!result) return { ...s, falling: null, over: true };
-      const chain = result.events.length;
-      const flash: Flash | null = chain
-        ? {
-            key: Date.now(),
-            cells: result.events.map((e) => `${e.at.row},${e.at.col}`),
-            text: chain >= 2 ? `${chain} 連鎖！ +${result.gained}` : `+${result.gained}`,
-          }
-        : s.flash;
-      return spawn({
-        ...s,
-        grid: result.grid,
-        falling: null,
-        score: s.score + result.gained,
-        maxTile: Math.max(s.maxTile, maxValue(result.grid)),
-        chainBest: Math.max(s.chainBest, chain),
-        lastChain: chain,
-        flash,
-      });
-    },
-    [spawn],
-  );
 
   const start = useCallback(() => {
+    const sound = getSoundEngine();
+    const r: MergeRun = new MergeRun({
+      random: () => (opts.current.random ?? Math.random)(),
+      revive: opts.current.revive,
+      onLand: (result) => {
+        if (result.chain >= 2) navigator.vibrate?.(30);
+        if (result.wild) sound.achievement();
+        else if (result.chain) sound.tileMerge(result.best);
+        else sound.tileMove();
+        opts.current.onLand?.(result);
+      },
+      onKnockout: () => sound.error(),
+      onOver: () => {
+        sound.gameOver();
+        phaseRef.current = 'over';
+        setPhase('over');
+        opts.current.onOver?.(r.st);
+      },
+    });
+    run.current = r;
     softDrop.current = false;
-    setSt(() => spawn({ ...initial(), next: nextValue(2, randomRef.current) }));
+    phaseRef.current = 'playing';
+    setSt(r.st);
     setPhase('playing');
-  }, [spawn]);
-
-  /** 外から止める（対戦の時間切れ・相手が抜けた など） */
-  const stop = useCallback(() => {
-    softDrop.current = false;
-    setPhase((p) => (p === 'playing' ? 'over' : p));
   }, []);
 
-  // 積み上がったら終わり
-  useEffect(() => {
-    if (!st.over || phase !== 'playing') return;
+  /** 外から止める（時間切れ・相手が抜けた など） */
+  const stop = useCallback(() => {
+    if (phaseRef.current !== 'playing') return;
+    softDrop.current = false;
+    phaseRef.current = 'over';
     setPhase('over');
-    onOverRef.current?.(st);
-  }, [st, phase]);
+  }, []);
 
-  // 落下
+  /** はじめる前の画面に戻す */
+  const reset = useCallback(() => {
+    run.current = null;
+    phaseRef.current = 'ready';
+    setSt(initialState());
+    setPhase('ready');
+  }, []);
+
   useEffect(() => {
     if (phase !== 'playing') return;
     let raf = 0;
     let prev = performance.now();
     const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - prev) / 1000);
+      const dt = Math.min(0.05, Math.max(0, now - prev) / 1000);
       prev = now;
-      setSt((s) => {
-        if (!s.falling || s.over || phaseRef.current !== 'playing') return s;
-        const target = landingRow(s.grid, s.falling.col);
-        if (target < 0) {
-          // 真下の列が埋まっている。少しだけ待って、ほかの列へ動かす時間をあげる
-          const stuck = (s.falling.stuck ?? 0) + dt;
-          if (stuck >= 1.5) return land(s);
-          return { ...s, falling: { ...s.falling, y: -1, stuck } };
-        }
-        const speed = softDrop.current ? SOFT_DROP_SPEED : fallSpeed(s.score);
-        const y = s.falling.y + speed * dt;
-        if (y >= target) return land({ ...s, falling: { ...s.falling, y: target } });
-        return { ...s, falling: { ...s.falling, y } };
-      });
+      act((r) => r.tick(dt, softDrop.current));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [phase, land]);
+  }, [phase, act]);
 
-  const move = useCallback((dir: -1 | 1) => {
-    if (phaseRef.current !== 'playing') return;
-    setSt((s) => {
-      if (!s.falling) return s;
-      const col = s.falling.col + dir;
-      if (col < 0 || col >= COLS) return s;
-      // 今ブロックがいる高さに、移動先の列のブロックがあれば動けない
-      const row = Math.ceil(s.falling.y);
-      if (row >= 0 && s.grid[row][col] !== 0) return s;
-      return { ...s, falling: { ...s.falling, col, stuck: 0 } };
-    });
-  }, []);
+  const move = useCallback((dir: -1 | 1) => act((r) => r.move(dir)), [act]);
+  const hardDrop = useCallback((col?: number) => act((r) => r.hardDrop(col)), [act]);
+  const addStones = useCallback((cols: number[]) => act((r) => r.addStones(cols)), [act]);
 
-  const hardDrop = useCallback(
-    (col?: number) => {
-      if (phaseRef.current !== 'playing') return;
-      setSt((s) => {
-        if (!s.falling) return s;
-        let c = s.falling.col;
-        if (col !== undefined) {
-          // タップした列まで、途中が塞がっていなければ動かす
-          const row = Math.ceil(s.falling.y);
-          const step = col > c ? 1 : -1;
-          while (c !== col) {
-            const nc = c + step;
-            if (row >= 0 && s.grid[row][nc] !== 0) break;
-            c = nc;
-          }
-        }
-        return land({ ...s, falling: { ...s.falling, col: c, y: landingRow(s.grid, c) } });
-      });
-    },
-    [land],
-  );
-
-  // キーボード
   useEffect(() => {
     if (!keyboard) return;
     const onDown = (e: KeyboardEvent) => {
@@ -194,8 +116,10 @@ export function useMergeDrop({ random = Math.random, onOver, keyboard = true }: 
       if (k === 'ArrowLeft' || k === 'a' || k === 'A') move(-1);
       else if (k === 'ArrowRight' || k === 'd' || k === 'D') move(1);
       else if (k === 'ArrowDown' || k === 's' || k === 'S') softDrop.current = true;
-      else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') hardDrop();
-      else return;
+      else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') {
+        // 押しっぱなしで次々に落ちないように
+        if (!e.repeat) hardDrop();
+      } else return;
       e.preventDefault();
     };
     const onUp = (e: KeyboardEvent) => {
@@ -209,5 +133,5 @@ export function useMergeDrop({ random = Math.random, onOver, keyboard = true }: 
     };
   }, [keyboard, move, hardDrop]);
 
-  return { phase, st, start, stop, move, hardDrop };
+  return { phase, st, start, stop, reset, move, hardDrop, addStones };
 }

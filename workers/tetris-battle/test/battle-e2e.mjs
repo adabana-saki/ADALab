@@ -63,6 +63,9 @@ async function main() {
   a.send({ type: 'state', grid: grid(8), falling: { col: 2, y: 1.5, value: 4 }, next: 2, score: 40, chain: 1 });
   const os = await b.wait('opponent_state');
   ok(os.grid[6][0] === 8 && os.falling.col === 2 && os.score === 40, '自分の盤面が相手にそのまま届く');
+  a.send({ type: 'attack', stones: 3 });
+  const st = await b.wait('garbage');
+  ok(st.cols.length === 3 && st.cols.every((c) => c >= 0 && c < 5), '石が相手に届く（列はサーバーが決める）');
   a.send({ type: 'state', grid: grid(7), score: 50 });
   a.send({ type: 'state', grid: [[1]], score: 60 });
   await sleep(300);

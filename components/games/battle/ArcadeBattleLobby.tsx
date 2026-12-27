@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Check, Copy, Home, Loader2, Swords, User, UserCheck, Users } from 'lucide-react';
+import { ArrowLeft, Bot, Check, Copy, Home, Loader2, Swords, User, UserCheck, Users } from 'lucide-react';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
 import { BattleConnectionLost } from '@/components/games/BattleConnectionLost';
 import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
 import { useArcadeBattle, type BattleResult, type GameStart } from '@/hooks/useArcadeBattle';
+import { usePlayLayout } from '@/components/games/arcade/usePlayLayout';
+import type { CpuLevel, CreateCpu } from '@/lib/arcade-cpu';
 
 /**
  * 共通の対戦ロビー。メニュー・クイックマッチ・部屋コード・準備・カウントダウン・結果・切断からの復帰を受け持つ。
@@ -29,6 +31,8 @@ interface Props {
   subtitle: string;
   soloHref: string;
   rules: ReactNode;
+  createCpu: CreateCpu;
+  cpuTimeLimit: number;
   renderGame: (view: ArcadeGameView) => ReactNode;
   describeResult?: (row: BattleResult['results'][number]) => string;
   /** 相手のメッセージ（opponent_state など）を受け取る */
@@ -38,6 +42,31 @@ interface Props {
 }
 
 const NICK_KEY = 'battle-nickname';
+/** この秒数待っても相手が来なければ、CPU 対戦をすすめる */
+const OFFER_CPU_SEC = 8;
+
+const CPU_LEVELS: [CpuLevel, string][] = [
+  ['easy', 'よわい'],
+  ['normal', 'ふつう'],
+  ['hard', 'つよい'],
+];
+
+function CpuButtons({ onPick }: { onPick: (level: CpuLevel) => void }) {
+  return (
+    <div className="grid grid-cols-3 gap-2">
+      {CPU_LEVELS.map(([level, label]) => (
+        <button
+          key={level}
+          type="button"
+          onClick={() => onPick(level)}
+          className="whitespace-nowrap rounded-lg border border-border bg-card px-2 py-3 text-sm font-medium hover:border-accent hover:bg-muted"
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 const REASONS: Record<BattleResult['reason'], string> = {
   time_up: '時間切れ',
@@ -46,16 +75,19 @@ const REASONS: Record<BattleResult['reason'], string> = {
   opponent_quit: '相手が抜けた',
 };
 
-export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, renderGame, describeResult, onMessage, onGameStart }: Props) {
+export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, createCpu, cpuTimeLimit, renderGame, describeResult, onMessage, onGameStart }: Props) {
   const [nickname, setNickname] = useState('');
   const [codeInput, setCodeInput] = useState('');
   const [joining, setJoining] = useState(false);
   const [copied, setCopied] = useState(false);
   const [start, setStart] = useState<GameStart | null>(null);
+  const [offerCpu, setOfferCpu] = useState(false);
   const nickRef = useRef<HTMLInputElement>(null);
 
   const battle = useArcadeBattle({
     game,
+    createCpu,
+    cpuTimeLimit,
     onGameStart: (st) => {
       onGameStart?.(st);
       setStart(st);
@@ -79,9 +111,19 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, rend
     }
   }, []);
 
-  // 画面が切り替わったら先頭へ
+  // 画面が切り替わったら先頭へ（対戦中は盤面に合わせる）
+  const playRef = usePlayLayout<HTMLDivElement>(status === 'playing');
   useEffect(() => {
-    window.scrollTo({ top: 0 });
+    if (status !== 'playing') window.scrollTo({ top: 0 });
+  }, [status]);
+
+  useEffect(() => {
+    if (status !== 'queueing') return;
+    const id = setTimeout(() => setOfferCpu(true), OFFER_CPU_SEC * 1000);
+    return () => {
+      clearTimeout(id);
+      setOfferCpu(false);
+    };
   }, [status]);
 
   const name = nickname.trim();
@@ -96,6 +138,12 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, rend
     battle.leave();
     setStart(null);
     setJoining(false);
+  };
+
+  const playCpu = (level: CpuLevel) => {
+    if (name) remember();
+    if (status === 'queueing') battle.leave();
+    battle.startCpu(name || 'あなた', level);
   };
 
   if (status === 'disconnected' && error === CONNECTION_LOST_MESSAGE) {
@@ -131,7 +179,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, rend
                   <span className="w-4 font-mono text-muted-foreground">{i + 1}</span>
                   <span className="min-w-0 flex-1 truncate">
                     {r.nickname}
-                    {r.id === myId ? '（あなた）' : ''}
+                    {r.id === myId && r.nickname !== 'あなた' ? '（あなた）' : ''}
                   </span>
                   {describeResult && <span className="text-[12px] text-muted-foreground">{describeResult(r)}</span>}
                   <span className="font-semibold tnum">{r.score.toLocaleString()}</span>
@@ -152,7 +200,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, rend
             </div>
           </div>
         )}
-        {renderGame({ battle, start, live: status === 'playing' })}
+        <div ref={playRef}>{renderGame({ battle, start, live: status === 'playing' })}</div>
       </div>
     );
   }
@@ -169,6 +217,12 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, rend
       <div className="space-y-6 text-center">
         <Loader2 className="mx-auto h-10 w-10 animate-spin text-accent" aria-hidden />
         <p className="text-lg font-semibold">{status === 'queueing' ? '対戦相手を探しています…' : '接続しています…'}</p>
+        {offerCpu && (
+          <div className="space-y-3 rounded-lg border border-border p-4">
+            <p className="text-sm text-muted-foreground">まだ相手が見つかりません。CPU と対戦しますか？</p>
+            <CpuButtons onPick={playCpu} />
+          </div>
+        )}
         <button type="button" onClick={back} className="btn h-9 px-4 text-sm">
           やめる
         </button>
@@ -328,6 +382,14 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, rend
           </form>
         )}
         {error && <p className="text-center text-sm text-destructive">{error}</p>}
+      </div>
+
+      <div className="space-y-2">
+        <h2 className="flex items-center gap-2 text-sm font-medium">
+          <Bot className="h-4 w-4 text-accent" aria-hidden />
+          CPU と対戦（ニックネームなしでOK）
+        </h2>
+        <CpuButtons onPick={playCpu} />
       </div>
 
       <div className="space-y-3 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">{rules}</div>
