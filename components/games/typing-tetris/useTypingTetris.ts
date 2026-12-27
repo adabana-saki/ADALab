@@ -1,9 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { matchPartialRomaji } from '@/lib/romaji-converter';
 import { getSoundEngine } from '@/lib/sound-engine';
-import { TypingRun, initialState, renderField, type Lang, type LockResult, type TypingTetrisState } from '@/lib/typing-tetris-run';
+import { TypingRun, hasKana, initialState, renderField, typedLength, type Lang, type LockResult, type TypingTetrisState } from '@/lib/typing-tetris-run';
 
 /**
  * タイピングテトリスを画面につなぐフック。ひとり用と対戦の両方で使う。
@@ -41,6 +40,7 @@ export function useTypingTetris(options: Options) {
   const idle = useRef(initialState());
   const phaseRef = useRef(phase);
   const inputRef = useRef<HTMLInputElement>(null);
+  const stale = useRef('');
   const opts = useRef(options);
   phaseRef.current = phase;
   opts.current = options;
@@ -61,6 +61,7 @@ export function useTypingTetris(options: Options) {
       random: () => (opts.current.random ?? Math.random)(),
       revive: opts.current.revive,
       onLock: (result) => {
+        if (result.blast) navigator.vibrate?.(40);
         if (result.blast) sound.levelUp();
         else if (result.rows) sound.tileMerge(64 * result.rows);
         else if (result.bonus) sound.typingWordComplete();
@@ -80,6 +81,7 @@ export function useTypingTetris(options: Options) {
       },
     });
     run.current = r;
+    stale.current = '';
     phaseRef.current = 'playing';
     setEffect(null);
     setPhase('playing');
@@ -114,7 +116,19 @@ export function useTypingTetris(options: Options) {
 
   const move = useCallback((dx: number) => act((r) => r.move(dx)), [act]);
   const rotate = useCallback(() => act((r) => r.rotate()), [act]);
-  const onType = useCallback((raw: string) => act((r) => r.type(raw)), [act]);
+  // スマホのキーボードは、入力欄を空にしても、打ち終えた文字を付けたまま次の文字を送ってくることがある。
+  // その分を取り除く（次の単語が本当に同じ文字で始まるときは残す）
+  const onType = useCallback(
+    (raw: string) =>
+      act((r) => {
+        const old = stale.current;
+        if (!raw.startsWith(old)) stale.current = '';
+        const words = r.st.typedWords;
+        r.type(old && !hasKana(raw) && raw.startsWith(old) && !r.st.word.text.startsWith(old) ? raw.slice(old.length) : raw);
+        if (r.st.typedWords > words) stale.current = raw;
+      }),
+    [act],
+  );
   const addGarbage = useCallback((count: number, hole: number) => act((r) => r.addGarbage(count, hole)), [act]);
 
   const onKeyDown = useCallback(
@@ -129,7 +143,7 @@ export function useTypingTetris(options: Options) {
   );
 
   const st = run.current?.st ?? idle.current;
-  const typedLen = options.lang === 'ja' ? matchPartialRomaji(st.word.text, st.input).confirmedChars : st.input.length;
+  const typedLen = typedLength(options.lang, st.word.text, st.input);
 
   return { phase, st, view: renderField(st), typedLen, effect, inputRef, start, stop, reset, move, rotate, onType, onKeyDown, addGarbage };
 }

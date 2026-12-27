@@ -29,6 +29,16 @@ describe('タイピングテトリスの進行', () => {
     expect(run.st.blasts).toBe(1);
   });
 
+  it('かな入力でも打てる。打ち途中の違う字では弾かない', () => {
+    const { run, locks } = make();
+    const word = run.st.word.text;
+    run.type(word.slice(0, 1) + 'か');
+    expect(run.st.input).toBe(word.slice(0, 1) + 'か');
+    run.type(word.slice(0, 1) + 'か' + word);
+    expect(locks[0].bonus).toBe(true);
+    expect(run.st.input).toBe('');
+  });
+
   it('打ち切る前に床に着くと、連続が 0 に戻る', () => {
     const { run, locks } = make();
     run.type(run.st.word.answer);

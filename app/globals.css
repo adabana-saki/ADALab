@@ -921,10 +921,11 @@ p, li, dd {
 }
 /* 遊んでいる間の、盤面の上の余白（components/games/arcade/usePlayLayout.ts） */
 :root { --play-top: 8px; }
-@media (min-width: 768px) {
+/* 高さ 480px 以下は横向きのスマホ */
+@media (min-width: 768px) and (min-height: 481px) {
   :root { --play-top: 76px; }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-height: 480px) {
   html[data-playing] header.fixed { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -72,7 +72,7 @@ export function MergeDropBoard({ grid, falling, flash, onColumn, overlay, showFl
       tabIndex={onColumn ? 0 : undefined}
       role={onColumn ? 'application' : 'img'}
       aria-label={label}
-      className={`relative overflow-hidden rounded-md border border-border bg-[#bbada0] outline-none focus-visible:ring-2 focus-visible:ring-accent ${small ? 'p-1' : 'p-1.5'}`}
+      className={`relative touch-manipulation select-none overflow-hidden rounded-md border border-border bg-[#bbada0] outline-none focus-visible:ring-2 focus-visible:ring-accent ${small ? 'p-1' : 'p-1.5'}`}
       style={{ aspectRatio: `${COLS} / ${ROWS + 1}` }}
     >
       <div className="relative h-full">

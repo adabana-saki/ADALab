@@ -19,13 +19,17 @@ export function usePlayLayout<T extends HTMLElement>(playing: boolean) {
     const fit = () => {
       root.style.setProperty('--vvh', `${Math.round(vv?.height ?? window.innerHeight)}px`);
       const top = parseFloat(getComputedStyle(root).getPropertyValue('--play-top')) || 0;
-      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - top, behavior: 'instant' });
+      // iPhone はキーボードを開くと見える範囲だけが下へずれる。そのぶん（offsetTop）も足して合わせる
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - top - (vv?.offsetTop ?? 0), behavior: 'instant' });
     };
     root.dataset.playing = '1';
     fit();
+    // キーボードが開き切ってから、もう一度合わせる
+    const again = setTimeout(fit, 400);
     vv?.addEventListener('resize', fit);
     window.addEventListener('resize', fit);
     return () => {
+      clearTimeout(again);
       vv?.removeEventListener('resize', fit);
       window.removeEventListener('resize', fit);
       delete root.dataset.playing;

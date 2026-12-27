@@ -57,6 +57,8 @@ export function TypingTetrisGame() {
           width={FIELD_WIDTH}
           label="テトリスの盤面"
           effect={playing ? game.effect : null}
+          onMove={playing ? game.move : undefined}
+          onTap={game.rotate}
           overlay={
             !playing ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/85 p-2 text-center md:p-4">
@@ -106,7 +108,7 @@ export function TypingTetrisGame() {
                   onClick={() => setLang(l)}
                   className={`whitespace-nowrap rounded border px-3 py-1 text-[13px] ${lang === l ? 'border-accent text-foreground' : 'border-border text-muted-foreground'}`}
                 >
-                  {l === 'ja' ? 'ローマ字' : 'English'}
+                  {l === 'ja' ? '日本語' : 'English'}
                 </button>
               ))}
             </div>
@@ -131,7 +133,7 @@ export function TypingTetrisGame() {
           <SoundButton />
         </div>
 
-        <TypingPanel game={game} active={playing} onEnter={start} />
+        <TypingPanel game={game} active={playing} placeholder={lang === 'en' ? 'type here' : undefined} onEnter={start} />
       </div>
 
       <div className="col-span-2 flex min-w-0 flex-col gap-5 md:col-span-1 md:col-start-2">
@@ -163,6 +165,7 @@ export function TypingTetrisGame() {
             <li>
               <span className="font-mono">← →</span> で移動、<span className="font-mono">↑</span> で回転。置きたい場所に合わせてから単語を打ち切ると、一気に落ちる
             </li>
+            <li>スマホは、盤面を左右になぞると移動、タップで回転。単語はローマ字でも、かな（フリック）でも打てる。縦向きがおすすめ</li>
             <li>{BLAST_EVERY}語続けて打ち切るたびに一番下の段が吹き飛び、点数の倍率も上がる（最大5倍）</li>
             <li>打ち切る前に床に着くと、連続は 0 に戻る</li>
             <li>8語ごとにレベルが上がり、落ちるのが速く、単語が長くなる</li>

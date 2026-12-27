@@ -52,7 +52,7 @@ export function MergeDropGame() {
   return (
     <div ref={root} className="mx-auto grid max-w-4xl grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[340px_minmax(0,1fr)]">
       {/* 盤面は 5:8。時間・目盛り・ボタンを入れても、見えている高さに収める */}
-      <div className="mx-auto w-full max-w-[min(340px,calc((var(--vvh,100dvh)-var(--play-top)-176px)*0.625))] md:max-w-[min(340px,calc((var(--vvh,100dvh)-var(--play-top)-116px)*0.625))]">
+      <div className="mx-auto w-full max-w-[min(340px,calc((var(--vvh,100dvh)-var(--play-top)-176px)*0.625))] md:max-w-[min(340px,calc((var(--vvh,100dvh)-var(--play-top)-116px)*0.625))] [@media(max-height:480px)]:!max-w-[calc((var(--vvh,100dvh)-var(--play-top)-104px)*0.625)]">
         <div className="mb-2 flex items-center gap-3">
           <div className="min-w-0 flex-1">
             {mode === 'challenge' && (
@@ -66,7 +66,7 @@ export function MergeDropGame() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[12px] text-muted-foreground">次</span>
+            <span className="text-[12px] text-muted-foreground [@media(max-height:480px)]:hidden">次</span>
             <div className={`flex h-11 w-11 items-center justify-center rounded font-bold tnum ${tileFont(st.next)}`} style={phase === 'ready' ? undefined : tileStyle(st.next)}>
               {phase === 'ready' ? '' : tileLabel(st.next)}
             </div>
@@ -87,7 +87,8 @@ export function MergeDropGame() {
           onColumn={(c) => hardDrop(c)}
           overlay={
             !playing ? (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/85 p-4 text-center">
+              // はじめる前は、小さいスマホでもボタンが見えるように上へ寄せる
+              <div className={`absolute inset-0 flex flex-col items-center gap-2 bg-background/85 p-4 text-center ${phase === 'ready' ? 'justify-start md:justify-center' : 'justify-center'}`}>
                 {phase === 'over' ? (
                   <SoloResult game="2048-tetris" mode={mode} score={st.score} best={newBest} detail={`最大 ${st.maxTile}・最大 ${st.chainBest} 連鎖`} />
                 ) : (
@@ -110,7 +111,7 @@ export function MergeDropGame() {
         />
 
         {/* スマホ用の操作 */}
-        <div className="mt-2 grid grid-cols-3 gap-2 md:hidden">
+        <div className="mt-2 grid grid-cols-3 gap-2 md:hidden [@media(max-height:480px)]:hidden">
           {(
             [
               ['←', () => move(-1), '左へ'],
@@ -168,7 +169,8 @@ export function MergeDropGame() {
           <ul className="mt-1 list-disc space-y-0.5 pl-5">
             <li>← → （A / D）で列を動かす</li>
             <li>↓ （S）を押している間は速く落ちる</li>
-            <li>スペース・↑ ですぐ落とす。列をクリック／タップしてもその列に落とせる</li>
+            <li>スペース・↑ ですぐ落とす</li>
+            <li>スマホは、落としたい列をタップするだけ。下のボタンでも動かせる</li>
           </ul>
           <p className="mt-3 font-medium text-foreground">ルール</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-5">

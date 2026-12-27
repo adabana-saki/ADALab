@@ -8,13 +8,15 @@ import type { useTypingTetris } from './useTypingTetris';
 
 interface Props {
   game: ReturnType<typeof useTypingTetris>;
+  /** 入力欄に薄く出す文字 */
+  placeholder?: string;
   /** 今打てるか */
   active: boolean;
   /** 遊んでいないときに Enter を押した */
   onEnter?: () => void;
 }
 
-export function TypingPanel({ game, active, onEnter }: Props) {
+export function TypingPanel({ game, active, placeholder = 'かなでもOK', onEnter }: Props) {
   const { st, typedLen, inputRef } = game;
   const left = BLAST_EVERY - (st.combo % BLAST_EVERY);
   const word = active && !st.frozen;
@@ -47,8 +49,9 @@ export function TypingPanel({ game, active, onEnter }: Props) {
           autoCapitalize="off"
           spellCheck={false}
           inputMode="text"
-          aria-label="ここに入力（半角英字）"
-          placeholder={active ? '半角英字で入力' : ''}
+          enterKeyHint="done"
+          aria-label="ここに入力（ローマ字・かな）"
+          placeholder={active ? placeholder : ''}
           className="mt-2 w-full rounded border border-border bg-background px-3 py-2 font-mono text-base outline-none focus:border-accent md:text-lg"
         />
       </div>

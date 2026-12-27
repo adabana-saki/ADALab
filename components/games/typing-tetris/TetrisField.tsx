@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useRef, type PointerEvent, type ReactNode } from 'react';
 import { FIELD_COL } from '@/lib/tetris-engine';
 import type { Effect } from './useTypingTetris';
 
@@ -16,15 +16,46 @@ interface Props {
   label: string;
   overlay?: ReactNode;
   effect?: Effect | null;
+  /** 盤面を左右になぞったとき（1マスごと）。渡したときだけ、なぞる・タップの操作を受け付ける */
+  onMove?: (dx: number) => void;
+  onTap?: () => void;
 }
 
 /** 自分の盤面の幅。盤面の縦は幅の2倍なので、見えている高さに収まるように決める */
 export const FIELD_WIDTH = 'min(46vw, 300px, calc((var(--vvh, 100dvh) - var(--play-top) - 12px) / 2))';
 
-export function TetrisField({ view, width, label, overlay, effect }: Props) {
+export function TetrisField({ view, width, label, overlay, effect, onMove, onTap }: Props) {
+  // なぞり始めた位置。1マス動くたびに、そこを新しい始まりにする
+  const drag = useRef<{ x: number; moved: boolean } | null>(null);
+  const touch = onMove && {
+    onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
+      // 入力欄からフォーカスを奪わない（スマホのキーボードが閉じてしまうため）
+      e.preventDefault();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      drag.current = { x: e.clientX, moved: false };
+    },
+    onPointerMove: (e: PointerEvent<HTMLDivElement>) => {
+      const d = drag.current;
+      if (!d) return;
+      const cell = e.currentTarget.clientWidth / FIELD_COL;
+      const steps = Math.trunc((e.clientX - d.x) / cell);
+      for (let i = 0; i < Math.abs(steps); i++) onMove(Math.sign(steps));
+      if (steps) drag.current = { x: d.x + steps * cell, moved: true };
+    },
+    onPointerUp: () => {
+      if (drag.current && !drag.current.moved) onTap?.();
+      drag.current = null;
+    },
+    onPointerCancel: () => {
+      drag.current = null;
+    },
+    // pointerdown を止めても、マウスの押下でフォーカスが外れるブラウザがある
+    onMouseDown: (e: React.MouseEvent) => e.preventDefault(),
+  };
   return (
     <div
-      className="relative mx-auto grid self-start gap-px rounded border border-border bg-border p-px"
+      {...touch}
+      className={`relative mx-auto grid self-start gap-px rounded border border-border bg-border p-px ${onMove ? 'touch-none select-none' : ''}`}
       style={{ gridTemplateColumns: `repeat(${FIELD_COL}, 1fr)`, width }}
       role="img"
       aria-label={label}

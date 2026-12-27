@@ -1,5 +1,5 @@
 import { FIELD_COL, FIELD_ROW, SPAWN_X, collides, clearFullLines, getPieceMatrix, tryRotatePiece, type Matrix } from '@/lib/tetris-engine';
-import { getFirstRomajiPattern, matchPartialRomaji } from '@/lib/romaji-converter';
+import { getFirstRomajiPattern, katakanaToHiragana, matchPartialRomaji } from '@/lib/romaji-converter';
 import { EN_WORDS, JA_WORDS, WordDeck, tierForLevel } from '@/lib/typing-tetris-words';
 
 /**
@@ -99,6 +99,22 @@ export function levelFor(words: number, lines: number): number {
   return 1 + Math.floor(Math.max(words, lines) / 8);
 }
 
+const KANA = /[\u3041-\u3096\u30a1-\u30f6]/;
+
+/** かな入力（スマホのフリックなど）か */
+export function hasKana(input: string): boolean {
+  return KANA.test(input);
+}
+
+/** 単語のうち、何文字目まで打てているか。かな入力は、入力の終わりが単語の頭と重なっている長さ */
+export function typedLength(lang: Lang, word: string, input: string): number {
+  if (lang === 'en') return input.length;
+  if (!hasKana(input)) return matchPartialRomaji(word, input).confirmedChars;
+  let n = Math.min(word.length, input.length);
+  while (n > 0 && !input.endsWith(word.slice(0, n))) n--;
+  return n;
+}
+
 /** 確定済みの盤面へ、落下中のピースと着地位置（負の値）を重ねる */
 export function renderField(st: TypingTetrisState): number[][] {
   const view = st.field.map((r) => [...r]);
@@ -172,6 +188,13 @@ export class TypingRun {
   type(raw: string): void {
     const st = this.st;
     if (!this.active) return;
+    // かな入力は「か」→「が」のように打ち途中で違う字になるので、弾かずに受け取り、終わりが単語と同じになったら正解にする。
+    // 打ち間違えても、消さずに打ち直せる
+    if (this.o.lang === 'ja' && hasKana(raw)) {
+      st.input = katakanaToHiragana(raw.trim());
+      if (st.input.endsWith(st.word.text)) this.drop();
+      return;
+    }
     const next = raw.toLowerCase().replace(/[^a-z\-']/g, '');
     if (this.o.lang === 'en') {
       if (!st.word.text.startsWith(next)) return;

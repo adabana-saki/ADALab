@@ -47,6 +47,7 @@ export function useMergeDrop(options: Options) {
       random: () => (opts.current.random ?? Math.random)(),
       revive: opts.current.revive,
       onLand: (result) => {
+        if (result.chain >= 2) navigator.vibrate?.(30);
         if (result.wild) sound.achievement();
         else if (result.chain) sound.tileMerge(result.best);
         else sound.tileMove();

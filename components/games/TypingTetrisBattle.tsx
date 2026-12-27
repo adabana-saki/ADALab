@@ -133,6 +133,8 @@ function BattleView({ battle, start, live, opponent, incoming }: ArcadeGameView 
               width="100%"
               label="自分の盤面"
               effect={live ? game.effect : null}
+              onMove={live ? game.move : undefined}
+              onTap={game.rotate}
               overlay={live && st.frozen > 0 ? <ReviveOverlay seconds={st.frozen} note="盤面を空にして再開" /> : null}
             />
             {gotFlash && (
@@ -212,7 +214,8 @@ export function TypingTetrisBattle() {
         <>
           <p className="font-medium text-foreground">ルール</p>
           <ul className="list-disc space-y-0.5 pl-5">
-            <li>2人に同じ順番でピースと単語が配られます（日本語・ローマ字入力）。制限時間は3分</li>
+            <li>2人に同じ順番でピースと単語が配られます。ローマ字でも、かな（フリック）でも打てます。制限時間は3分</li>
+            <li>スマホは、盤面を左右になぞると移動、タップで回転</li>
             <li>3語続けて打ち切ると、自分の一番下の段が吹き飛び、相手におじゃまラインを1段送ります</li>
             <li>2ライン消すと1段、3ラインで2段、4ラインで4段。単語を打ち切って消すと1段おまけ</li>
             <li>積み上がっても負けではありません。少し止まって、空の盤面で再開します。時間切れのとき点数が高い方の勝ち</li>
