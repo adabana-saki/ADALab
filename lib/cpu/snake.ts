@@ -84,6 +84,7 @@ export class SnakeCpu extends CpuSocket {
   private all: Snake[] = [];
   private food: Pos = { x: 0, y: 0 };
   private dazed = 0;
+  private turns: Dir[] = [];
 
   constructor(nickname: string, level: CpuLevel, private readonly settings: { gridSize: number; timeLimit: number }, random?: () => number) {
     super(nickname, level, random);
@@ -107,6 +108,7 @@ export class SnakeCpu extends CpuSocket {
       make(CPU, 1, 'left', [6, 5, 4].map((n) => ({ x: g - n, y: g - 6 }))),
     ];
     this.dazed = 0;
+    this.turns = [];
     this.food = this.newFood();
     this.emit({ type: 'game_start', gridSize: g, players: this.all, food: this.food });
     this.every(TICK_MS, () => this.tick());
@@ -121,7 +123,11 @@ export class SnakeCpu extends CpuSocket {
   }
 
   protected receive(msg: Msg): void {
-    if (msg.type === 'direction_change') this.all[0].nextDirection = msg.direction as Dir;
+    if (msg.type !== 'direction_change') return;
+    // すばやい2回の曲がりを取りこぼさないよう、2つまで順番に覚える（対戦サーバーと同じ）
+    const dir = msg.direction as Dir;
+    const last = this.turns.at(-1) ?? this.all[0].direction;
+    if (dir !== last && dir !== OPPOSITE[last] && this.turns.length < 2) this.turns.push(dir);
   }
 
   private newFood(): Pos {
@@ -145,25 +151,27 @@ export class SnakeCpu extends CpuSocket {
     else if (this.random() < DAZE[this.level]) this.dazed = 3 + Math.floor(this.random() * 4);
     else cpu.nextDirection = snakeDir(cpu, me, this.food, g, this.level);
 
-    for (const s of this.all) {
-      if (!s.isAlive) continue;
-      if (s.nextDirection !== OPPOSITE[s.direction]) s.direction = s.nextDirection;
-      const to = ahead(s, s.direction);
-      const other = s === me ? cpu : me;
-      if (to.x < 0 || to.y < 0 || to.x >= g || to.y >= g) this.die(s, 'wall');
-      else if (s.snake.some((p) => same(p, to))) this.die(s, 'self');
-      else if (other.isAlive && same(to, ahead(other, other.nextDirection))) {
-        this.die(s, 'opponent');
-        this.die(other, 'opponent');
-      } else if (other.snake.some((p) => same(p, to))) this.die(s, 'opponent_body');
-      else {
-        s.snake.unshift(to);
-        if (same(to, this.food)) {
-          s.score += 10;
-          this.food = this.newFood();
-        } else s.snake.pop();
-      }
-    }
+    me.nextDirection = this.turns.shift() ?? me.direction;
+
+    // 2人を同時に動かす（対戦サーバーと同じ）
+    for (const s of this.all) if (s.nextDirection !== OPPOSITE[s.direction]) s.direction = s.nextDirection;
+    const to = this.all.map((s) => ahead(s, s.direction));
+    const deaths = this.all.map((s, i) => {
+      const p = to[i];
+      if (p.x < 0 || p.y < 0 || p.x >= g || p.y >= g) return 'wall';
+      if (s.snake.some((q) => same(p, q))) return 'self';
+      if (same(p, to[1 - i])) return 'opponent';
+      return this.all[1 - i].snake.some((q) => same(p, q)) ? 'opponent_body' : null;
+    });
+    this.all.forEach((s, i) => {
+      const killedBy = deaths[i];
+      if (killedBy) return this.die(s, killedBy);
+      s.snake.unshift(to[i]);
+      if (same(to[i], this.food)) {
+        s.score += 10;
+        this.food = this.newFood();
+      } else s.snake.pop();
+    });
 
     const alive = this.all.filter((s) => s.isAlive);
     if (alive.length === 2) this.emit({ type: 'game_state', players: this.all, food: this.food });

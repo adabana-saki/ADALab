@@ -72,7 +72,7 @@ export type Game2048ServerMessage =
   | { type: 'opponent_game_over'; id: string; score: number; forceEndIn?: number }
   | { type: 'receive_attack'; attackType: Attack2048Type; data?: { position?: number; duration?: number } }
   | { type: 'opponent_attacked'; attackerId: string; attackType: Attack2048Type }
-  | { type: 'game_end'; winner: string; winnerNickname: string; reason: 'reached_target' | 'time_up' | 'opponent_quit' | 'higher_score'; results: { id: string; nickname: string; score: number; maxTile: number }[] }
+  | { type: 'game_end'; winner: string; winnerNickname: string; reason: 'reached_target' | 'time_up' | 'opponent_quit' | 'higher_score' | 'draw'; results: { id: string; nickname: string; score: number; maxTile: number }[] }
   | { type: 'error'; message: string }
   | { type: 'pong' };
 
@@ -607,11 +607,16 @@ export class Game2048Room extends DurableObject<Env> {
       if (a.score !== b.score) return b.score - a.score;
       return b.maxTile - a.maxTile;
     });
-    const winner = players[0];
-    this.endGame(winner.id, 'higher_score');
+    const [first, second] = players;
+    if (second && first.score === second.score && first.maxTile === second.maxTile) {
+      // 完全に同点なら引き分け（以前は部屋に先に入った側が勝ちになっていた）
+      this.endGame('', 'draw');
+      return;
+    }
+    this.endGame(first.id, 'higher_score');
   }
 
-  private endGame(winnerId: string, reason: 'reached_target' | 'time_up' | 'opponent_quit' | 'higher_score'): void {
+  private endGame(winnerId: string, reason: 'reached_target' | 'time_up' | 'opponent_quit' | 'higher_score' | 'draw'): void {
     if (this.roomState.gameStatus === 'finished') return;
 
     this.roomState.gameStatus = 'finished';

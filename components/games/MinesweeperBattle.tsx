@@ -11,8 +11,8 @@ import {
   revealFrom,
   getChordTargets,
 } from '@/lib/minesweeper-board';
+import { BATTLE_STAGE, isPhone, isYoko, useBattleStage } from '@/components/games/battle/useBattleStage';
 import { NextGames } from '@/components/games/NextGames';
-import { myLabel } from '@/lib/cpu/my-label';
 
 interface MinesweeperBattleProps {
   nickname: string;
@@ -57,6 +57,7 @@ export function MinesweeperBattle({
   const totalNonMines = totalCells - mines;
 
   // Game state
+  useBattleStage(!winner);
   const [board, setBoard] = useState<Cell[][]>([]);
   const [gameStatus, setGameStatus] = useState<'playing' | 'won' | 'lost'>('playing');
   const [revealedCount, setRevealedCount] = useState(0);
@@ -135,8 +136,7 @@ export function MinesweeperBattle({
   );
 
   const toggleFlag = useCallback(
-    (x: number, y: number, e?: React.MouseEvent) => {
-      e?.preventDefault();
+    (x: number, y: number) => {
       if (gameStatus !== 'playing' || board.length === 0) return;
       const cell = board[y]?.[x];
       if (!cell || cell.isRevealed) return;
@@ -207,12 +207,16 @@ export function MinesweeperBattle({
 
   useEffect(() => {
     const calculateCellSize = () => {
-      const maxWidth = Math.min(window.innerWidth, 600) - 32;
-      const maxHeight = window.innerHeight - 280;
-      // タッチ端末では押しやすさを優先し、はみ出す分は盤面の中で横スクロール
-      const minSize = window.matchMedia('(pointer: coarse)').matches ? 24 : 14;
-      const size = Math.max(minSize, Math.floor(Math.min(maxWidth / width, maxHeight / height, 24)));
-      setCellSize(size);
+      const phone = isPhone();
+      // マスの間の線（1px）と外枠の分を先に引く
+      const fitWidth = Math.floor((Math.min(window.innerWidth - (isYoko() ? 268 : 0), 600) - (phone ? 16 : 32) - 2 + 1) / width) - 1;
+      const fitHeight = Math.floor((window.innerHeight - (phone ? 220 : 280)) / height) - 1;
+      if (window.matchMedia('(pointer: coarse)').matches) {
+        // タッチ端末は押しやすさを優先する。横に収まるなら全体を見せ、小さくなりすぎるなら盤面の中で横スクロール
+        setCellSize(fitWidth >= 20 ? Math.max(20, Math.min(fitWidth, Math.max(fitHeight, 24), 34)) : 24);
+      } else {
+        setCellSize(Math.max(14, Math.min(fitWidth, fitHeight, 24)));
+      }
     };
 
     calculateCellSize();
@@ -239,17 +243,18 @@ export function MinesweeperBattle({
 
   // Result screen
   if (winner) {
-    const isWinner = winner.id === myPlayerId;
+    const isDraw = !winner.id; // 時間切れで、開いた数も同じ
+    const isWinner = !isDraw && winner.id === myPlayerId;
     const myResult = results.find((r) => r.id === myPlayerId);
     const opponentResult = results.find((r) => r.id !== myPlayerId);
 
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-md space-y-6 text-center">
-          <div className={`text-6xl ${isWinner ? 'text-yellow-500' : 'text-muted-foreground'}`}>{isWinner ? '🏆' : '😢'}</div>
+          <div className={`text-6xl ${isWinner ? 'text-yellow-500' : 'text-muted-foreground'}`}>{isDraw ? '🤝' : isWinner ? '🏆' : '😢'}</div>
           <div>
-            <h2 className={`text-3xl font-bold mb-2 ${isWinner ? 'text-yellow-500' : 'text-foreground'}`}>{isWinner ? 'WIN!' : 'LOSE...'}</h2>
-            <p className="text-muted-foreground">勝者: {winner.nickname}</p>
+            <h2 className={`text-3xl font-bold mb-2 ${isWinner ? 'text-yellow-500' : 'text-foreground'}`}>{isDraw ? 'DRAW' : isWinner ? 'WIN!' : 'LOSE...'}</h2>
+            <p className="text-muted-foreground">{isDraw ? '引き分け（時間切れ・同じ数）' : `勝者: ${winner.nickname}`}</p>
           </div>
 
           {myResult && opponentResult && (
@@ -257,7 +262,7 @@ export function MinesweeperBattle({
               <h3 className="font-medium mb-3">結果</h3>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div className="text-left">
-                  <div className="font-medium">{myLabel(nickname)}</div>
+                  <div className="font-medium">あなた</div>
                   <div className={myResult.status === 'won' ? 'text-green-500' : 'text-red-500'}>
                     {myResult.status === 'won' ? `${myResult.time !== null ? `${myResult.time.toFixed(1)}秒 ` : ''}🏆` : myResult.status === 'lost' ? '💀 地雷を踏んだ' : '⏰ タイムアップ'}
                   </div>
@@ -287,10 +292,10 @@ export function MinesweeperBattle({
   }
 
   return (
-    <div className="flex flex-col items-center min-h-screen p-4">
+    <div className={`${BATTLE_STAGE} flex min-h-screen flex-col items-center p-4 phone:p-2 yoko:grid yoko:grid-cols-[16rem_1fr] yoko:grid-rows-[auto_auto_1fr] yoko:items-start yoko:gap-x-3`}>
       {/* Header */}
-      <div className="w-full max-w-lg mb-4">
-        <div className="flex items-center justify-between mb-4">
+      <div className="w-full max-w-lg mb-4 phone:mb-2">
+        <div className="flex items-center justify-between mb-4 phone:mb-2">
           <button onClick={onLeave} className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
             <ArrowLeft className="w-4 h-4" />
             退出
@@ -302,7 +307,7 @@ export function MinesweeperBattle({
         </div>
 
         {/* Progress comparison */}
-        <div className="bg-card border border-border rounded-lg p-4 space-y-3">
+        <div className="bg-card border border-border rounded-lg p-4 space-y-3 phone:space-y-1.5 phone:p-2.5">
           {/* 自分の進捗 */}
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
@@ -417,9 +422,9 @@ export function MinesweeperBattle({
       </div>
 
       {/* Board */}
-      <div className="max-w-full overflow-x-auto">
+      <div className="max-w-full shrink-0 overflow-x-auto yoko:col-start-2 yoko:row-span-3 yoko:row-start-1 yoko:justify-self-center">
       <div
-        className="grid gap-[1px] bg-border p-[1px] rounded-lg select-none [touch-action:manipulation]"
+        className="grid gap-[1px] bg-border p-[1px] rounded-lg select-none [-webkit-touch-callout:none] [touch-action:manipulation]"
         style={{
           gridTemplateColumns: `repeat(${width}, ${cellSize}px)`,
         }}
@@ -432,7 +437,12 @@ export function MinesweeperBattle({
               style={{ width: cellSize, height: cellSize, fontSize: Math.max(cellSize - 6, 8) }}
               onClick={() => handleCellClick(x, y)}
               onDoubleClick={() => handleCellDoubleClick(x, y)}
-              onContextMenu={(e) => toggleFlag(x, y, e)}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                // Android は長押しで contextmenu も出す。指で立てた旗をもう一度切り替えて消さない
+                if (longPressTimerRef.current || longPressFiredRef.current) return;
+                toggleFlag(x, y);
+              }}
               onTouchStart={() => handleTouchStart(x, y)}
               onTouchEnd={handleTouchEnd}
               onTouchMove={handleTouchEnd}
@@ -453,7 +463,7 @@ export function MinesweeperBattle({
       </div>
 
       {/* Instructions */}
-      <div className="mt-4 text-xs text-muted-foreground text-center">
+      <div className="mt-4 phone:mt-2 text-xs text-muted-foreground text-center">
         <p>タップ/クリックで開く・右クリック/長押しで旗・開いた数字をタップで周囲を開く</p>
       </div>
     </div>

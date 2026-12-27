@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, RotateCcw, Timer } from 'lucide-react';
 import type { Board, CellState } from '@/lib/othello-ai';
 import type { GameResult } from '@/hooks/useOthelloBattle';
+import { BATTLE_STAGE, isYoko, useBattleStage } from '@/components/games/battle/useBattleStage';
 import { NextGames } from '@/components/games/NextGames';
 
 interface OthelloBattleProps {
@@ -51,6 +52,7 @@ export function OthelloBattle({
 }: OthelloBattleProps) {
   const isMyTurn = currentPlayer === myColor;
   const isFinished = !!winner;
+  useBattleStage(true);
 
   const validMoveSet = useMemo(
     () => new Set(validMoves.map(([r, c]) => `${r}-${c}`)),
@@ -68,7 +70,8 @@ export function OthelloBattle({
     const boardPadding = 16;
     const gaps = 7 * 2;
     const availableWidth = Math.min(window.innerWidth, 500) - containerPadding - boardPadding - gaps;
-    const maxCellSize = Math.floor(availableWidth / 8);
+    // 横向きのスマホでは高さに合わせる
+    const maxCellSize = Math.floor((isYoko() ? window.innerHeight - 24 - gaps : availableWidth) / 8);
     return Math.min(Math.max(maxCellSize, 28), 48);
   };
 
@@ -107,7 +110,7 @@ export function OthelloBattle({
     : { background: 'radial-gradient(circle at 35% 35%, #555, #111)' };
 
   return (
-    <div className="flex flex-col items-center gap-3 p-2 sm:p-4 min-h-screen">
+    <div className={`${BATTLE_STAGE} flex min-h-screen flex-col items-center gap-3 p-2 sm:p-4 phone:p-2 yoko:grid yoko:grid-cols-[17rem_1fr] yoko:grid-rows-[auto_auto_1fr]`}>
       {/* Header */}
       <div className="flex items-center justify-between w-full max-w-md">
         <button
@@ -128,7 +131,7 @@ export function OthelloBattle({
       {/* プレイヤー情報 */}
       <div className="flex items-center justify-between w-full max-w-md bg-gray-800 rounded-lg p-2 sm:p-3">
         {/* 自分 */}
-        <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${
+        <div className={`flex items-center gap-2 px-3 py-1.5 yoko:px-1.5 rounded-lg transition-colors ${
           isMyTurn && !isFinished ? 'bg-green-900/50 ring-2 ring-green-400' : ''
         }`}>
           <div className="rounded-full" style={{ width: 18, height: 18, ...myPieceStyle }} />
@@ -136,7 +139,7 @@ export function OthelloBattle({
             <div className="text-white font-bold text-sm sm:text-base">
               {myColor === 1 ? blackCount : whiteCount}
             </div>
-            <div className="text-gray-400 text-xs truncate max-w-[60px] sm:max-w-[80px]">
+            <div className="text-gray-400 text-xs truncate max-w-[60px] sm:max-w-[80px] yoko:!max-w-[56px]">
               {nickname}
             </div>
           </div>
@@ -149,7 +152,7 @@ export function OthelloBattle({
               {isDraw ? '引き分け' : isWinner ? 'WIN!' : 'LOSE'}
             </span>
           ) : (
-            <span className={`text-sm font-medium ${
+            <span className={`whitespace-nowrap text-sm font-medium ${
               isMyTurn ? 'text-green-400' : 'text-gray-400'
             }`}>
               {isMyTurn ? 'あなたの番' : '相手の番'}
@@ -158,14 +161,14 @@ export function OthelloBattle({
         </div>
 
         {/* 相手 */}
-        <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${
+        <div className={`flex items-center gap-2 px-3 py-1.5 yoko:px-1.5 rounded-lg transition-colors ${
           !isMyTurn && !isFinished ? 'bg-green-900/50 ring-2 ring-green-400' : ''
         }`}>
           <div className="text-right">
             <div className="text-white font-bold text-sm sm:text-base">
               {myColor === 1 ? whiteCount : blackCount}
             </div>
-            <div className="text-gray-400 text-xs truncate max-w-[60px] sm:max-w-[80px]">
+            <div className="text-gray-400 text-xs truncate max-w-[60px] sm:max-w-[80px] yoko:!max-w-[56px]">
               {opponentNickname}
             </div>
           </div>
@@ -189,7 +192,7 @@ export function OthelloBattle({
 
       {/* ゲーム盤 */}
       <div
-        className="rounded-lg shadow-lg overflow-hidden"
+        className="overflow-hidden rounded-lg shadow-lg yoko:col-start-2 yoko:row-span-3 yoko:row-start-1 yoko:justify-self-center"
         style={{
           display: 'grid',
           gridTemplateColumns: `repeat(8, ${cellSize}px)`,
@@ -269,13 +272,13 @@ export function OthelloBattle({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 z-50 flex overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-card border border-border rounded-2xl p-6 w-full max-w-sm text-center"
+              className="m-auto w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center phone:p-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="text-6xl mb-4">

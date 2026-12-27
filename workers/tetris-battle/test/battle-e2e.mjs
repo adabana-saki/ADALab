@@ -167,6 +167,41 @@ async function main() {
     k1.ws.close(); k2.ws.close();
   }
 
+  // スネーク・2048・マインスイーパーを、部屋を作って2人で始める
+  const duel = async (game, settings) => {
+    const c = await post(`/api/battle/${game}/create`, { nickname: 'D1' });
+    const a = client(c.wsUrl); await a.opened; a.send({ type: 'create_room', nickname: 'D1', settings }); await a.wait('room_joined');
+    const b = client((await post(`/api/battle/${game}/join`, { roomCode: c.roomCode, nickname: 'D2' })).wsUrl); await b.opened;
+    b.send({ type: 'join', nickname: 'D2', roomCode: c.roomCode }); await b.wait('room_joined');
+    a.send({ type: 'ready' }); b.send({ type: 'ready' });
+    const starts = await Promise.all([a.wait('game_start', () => true, 8000), b.wait('game_start', () => true, 8000)]);
+    return { a, b, start: starts[0], close: () => { a.ws.close(); b.ws.close(); } };
+  };
+  {
+    const { a, b, close } = await duel('snake', { gridSize: 30 });
+    // 右へ進んでいるヘビに、間を空けずに「上」「左」を送る。どちらも効いて、上がってから左へ曲がる
+    a.send({ type: 'direction_change', direction: 'up' }); a.send({ type: 'direction_change', direction: 'left' });
+    const seen = [];
+    for (let i = 0; i < 4; i++) seen.push((await a.wait('game_state')).players.find((p) => p.nickname === 'D1').direction);
+    ok(seen.includes('up') && seen.at(-1) === 'left', 'スネーク: すばやい2回の曲がりが両方効く');
+    ok((await b.wait('game_end', () => true, 9000)).winnerNickname === 'D2', 'スネーク: 壁に当たった方の負け');
+    close();
+  }
+  {
+    const { a, b, close } = await duel('2048');
+    for (const p of [a, b]) p.send({ type: 'game_over', score: 676, maxTile: 64, moves: 80 });
+    const end = await a.wait('game_end', () => true, 8000);
+    ok(end.reason === 'draw' && end.winner === '', '2048: 点数も最大タイルも同じなら引き分け');
+    close();
+  }
+  {
+    const { a, b, close } = await duel('minesweeper');
+    b.send({ type: 'finished', time: 42 });
+    const end = await a.wait('game_end');
+    ok(end.winnerNickname === 'D2' && end.results.find((r) => r.nickname === 'D2').status === 'won', 'マインスイーパー: 先にクリアした時点で決着する');
+    close();
+  }
+
   // 7. クイックマッチ
   const q1 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q1', playerId: 'p-' + Date.now() + '-1' });
   const q2 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q2', playerId: 'p-' + Date.now() + '-2' });

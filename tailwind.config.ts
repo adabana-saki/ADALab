@@ -1,3 +1,4 @@
+import plugin from 'tailwindcss/plugin';
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
@@ -128,7 +129,13 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // スマホ（縦・横）。対戦中の画面を1画面に収めるために使う（components/games/battle/useBattleStage.ts と同じ条件）
+    plugin(({ addVariant }) => {
+      addVariant('phone', '@media (max-width: 639px), (max-height: 500px)');
+      addVariant('yoko', '@media (min-width: 500px) and (max-height: 500px)');
+    }),
+    ],
 };
 
 export default config;

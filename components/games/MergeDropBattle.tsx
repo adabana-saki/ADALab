@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LeaveButton } from './battle/LeaveButton';
 import { ArcadeBattleLobby, type ArcadeGameView } from '@/components/games/battle/ArcadeBattleLobby';
 import { Gauge, ReviveOverlay, formatTime } from '@/components/games/arcade/ArcadeParts';
 import { MergeDropBoard, tileFont, tileLabel, tileStyle } from '@/components/games/merge-drop/MergeDropBoard';
@@ -35,7 +36,7 @@ const EMPTY_OPPONENT: Opponent = { grid: emptyGrid(), falling: null, next: 0, sc
 /** 落下中の動きを送る間隔（合体や着地はすぐ送る） */
 const SEND_GAP_MS = 80;
 
-function BattleView({ battle, start, live, opponent, incoming }: ArcadeGameView & { opponent: Opponent; incoming: Incoming | null }) {
+function BattleView({ battle, start, live, onLeave, opponent, incoming }: ArcadeGameView & { opponent: Opponent; incoming: Incoming | null }) {
   const rng = useRef(createSeededRandom(start.seed));
   const lastSent = useRef(0);
   const lastGrid = useRef<Grid | null>(null);
@@ -103,6 +104,7 @@ function BattleView({ battle, start, live, opponent, incoming }: ArcadeGameView 
   return (
     <div className="mx-auto max-w-[600px]">
       <div className="mb-2 flex items-center justify-between gap-4 border-b border-border pb-2">
+        {live && <LeaveButton onLeave={onLeave} />}
         <div className="font-mono text-2xl font-semibold leading-tight tnum" aria-label="残り時間">
           {formatTime(battle.timeLeft)}
         </div>
@@ -111,7 +113,7 @@ function BattleView({ battle, start, live, opponent, incoming }: ArcadeGameView 
         </p>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start justify-center gap-3 sm:grid-cols-[min(330px,calc((var(--vvh,100dvh)-var(--play-top)-140px)*0.625))_190px] sm:gap-8">
+      <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start justify-center gap-3 sm:grid-cols-[min(330px,calc((var(--vvh,100dvh)-var(--play-top)-140px)*0.625))_190px] sm:gap-8 yoko:!grid-cols-[calc((var(--vvh,100dvh)-136px)*0.7)_calc((var(--vvh,100dvh)-136px)*0.45)] yoko:justify-start yoko:gap-5">
         {/* 自分 */}
         <div>
           <div className="mb-2 flex items-baseline justify-between gap-2">
@@ -133,7 +135,7 @@ function BattleView({ battle, start, live, opponent, incoming }: ArcadeGameView 
           <div className="mt-2">
             <Gauge value={st.gauge} max={WILD_EVERY} label={`あと${WILD_EVERY - st.gauge}回で★${st.combo >= 2 ? `・×${comboMultiplier(st.combo)}` : ''}`} />
           </div>
-          <div className="mt-2 grid grid-cols-3 gap-2 md:hidden">
+          <div className="mt-2 grid grid-cols-3 gap-2 yoko:fixed yoko:bottom-4 yoko:right-4 yoko:z-10 yoko:w-60 [@media(min-width:768px)_and_(min-height:501px)]:hidden">
             {(
               [
                 ['←', () => game.move(-1), '左へ'],

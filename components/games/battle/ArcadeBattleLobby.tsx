@@ -26,6 +26,8 @@ export interface ArcadeGameView {
   start: GameStart;
   /** 対戦中か（終わったら false。盤面は残す） */
   live: boolean;
+  /** 対戦をやめてロビーへ戻る（左上の「退出」） */
+  onLeave: () => void;
 }
 
 interface Props {
@@ -175,7 +177,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
             <NextGames from={game} className="mt-5 max-w-md" />
           </div>
         )}
-        <div ref={playRef}>{renderGame({ battle, start, live: status === 'playing' })}</div>
+        <div ref={playRef}>{renderGame({ battle, start, live: status === 'playing', onLeave: back })}</div>
       </div>
     );
   }

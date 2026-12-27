@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LeaveButton } from './battle/LeaveButton';
 import { ArcadeBattleLobby, type ArcadeGameView } from '@/components/games/battle/ArcadeBattleLobby';
 import { ReviveOverlay, formatTime } from '@/components/games/arcade/ArcadeParts';
 import { TetrisField } from '@/components/games/typing-tetris/TetrisField';
@@ -39,7 +40,7 @@ const SEND_GAP_MS = 100;
 /** 対戦では、時間と点差の行のぶん盤面を少し低くする */
 const MY_WIDTH = 'min(44vw, 270px, calc((var(--vvh, 100dvh) - var(--play-top) - 84px) / 2))';
 
-function BattleView({ battle, start, live, opponent, incoming }: ArcadeGameView & { opponent: Opponent; incoming: Incoming | null }) {
+function BattleView({ battle, start, live, onLeave, opponent, incoming }: ArcadeGameView & { opponent: Opponent; incoming: Incoming | null }) {
   const rng = useRef(createSeededRandom(start.seed));
   const lastSent = useRef(0);
   const lastLocked = useRef('');
@@ -112,6 +113,7 @@ function BattleView({ battle, start, live, opponent, incoming }: ArcadeGameView 
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-2 flex items-center justify-between gap-4 border-b border-border pb-2">
+        {live && <LeaveButton onLeave={onLeave} />}
         <div className="font-mono text-2xl font-semibold leading-tight tnum" aria-label="残り時間">
           {formatTime(battle.timeLeft)}
         </div>

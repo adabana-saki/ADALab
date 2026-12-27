@@ -200,7 +200,9 @@ export class Game2048Cpu extends CpuSocket {
   private byScore(): void {
     const cpu = { score: this.score, maxTile: maxOf(this.grid) };
     const me = this.mine;
-    this.end(me.score !== cpu.score ? (me.score > cpu.score ? ME : CPU) : me.maxTile >= cpu.maxTile ? ME : CPU, 'higher_score');
+    const diff = me.score - cpu.score || me.maxTile - cpu.maxTile;
+    if (diff === 0) this.end('', 'draw');
+    else this.end(diff > 0 ? ME : CPU, 'higher_score');
   }
 
   private end(winner: string, reason: string): void {
