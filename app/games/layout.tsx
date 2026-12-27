@@ -40,6 +40,9 @@ export default function GamesLayout({
         {children}
       </div>
       <FocusCta />
+      <p className="mx-auto max-w-3xl px-4 pb-6 text-center text-[11px] leading-relaxed text-muted-foreground">
+        ADA Lab のゲームは個人が作ったもので、公式のゲームや権利者とは関係ありません。「テトリス」などの名称は、各権利者の商標または登録商標です。
+      </p>
       <Footer />
     </>
   );
