@@ -22,6 +22,8 @@ import { OnlineIndicator } from '@/components/OnlineIndicator';
 import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
 import { BattleConnectionLost } from './BattleConnectionLost';
 import { battlePhase, useGameTracking, useQueueTracking } from '@/hooks/useGameTracking';
+import { CpuMenu, CpuOffer } from '@/components/games/battle/CpuButtons';
+import type { CpuLevel } from '@/lib/arcade-cpu';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -45,6 +47,7 @@ export function TypingBattleLobby() {
   });
   const [opponentProgress, setOpponentProgress] = useState<OpponentProgress | null>(null);
   const [showRules, setShowRules] = useState(false);
+  const [cpuLevel, setCpuLevel] = useState<CpuLevel | null>(null);
   const [finalResults, setFinalResults] = useState<GameResult[]>([]);
 
   const {
@@ -60,6 +63,7 @@ export function TypingBattleLobby() {
     createRoom,
     joinRoom,
     quickMatch,
+    startCpu,
     setReady,
     rematch,
     sendInputUpdate,
@@ -116,6 +120,13 @@ export function TypingBattleLobby() {
     quickMatch(nickname, localSettings);
   };
 
+  const handlePlayCpu = (level: CpuLevel) => {
+    if (nickname.trim()) saveNickname(nickname);
+    setCpuLevel(level);
+    setLobbyMode('create');
+    startCpu(nickname.trim() || 'あなた', level, localSettings);
+  };
+
   const handleCreateRoom = () => {
     if (!nickname.trim()) return;
     saveNickname(nickname);
@@ -146,6 +157,7 @@ export function TypingBattleLobby() {
 
   const handleBack = () => {
     leave();
+    setCpuLevel(null);
     setLobbyMode('menu');
     setIsReady(false);
     setOpponentProgress(null);
@@ -167,11 +179,11 @@ export function TypingBattleLobby() {
   // 通信が途切れて切断された（対戦中の画面を残さない）
   // 画面（メニュー・待機室・対戦・結果）が切り替わったらページの先頭へ戻す。
   // 待機室で下までスクロールして「準備完了」を押すと、盤面の上半分が画面外のまま対戦が始まっていた。
-  useGameTracking('typing', 'online', battlePhase(gameStatus));
+  useGameTracking('typing', cpuLevel ? `cpu_${cpuLevel}` : 'online', battlePhase(gameStatus));
   useQueueTracking(
     'typing',
     lobbyMode === 'quickmatch' && (gameStatus === 'connecting' || gameStatus === 'waiting') && players.length < 2,
-    players.length >= 2 ? 'matched' : 'cancel',
+    cpuLevel ? 'cpu' : players.length >= 2 ? 'matched' : 'cancel',
   );
   const screenKey = `${lobbyMode}:${gameStatus}`;
   useEffect(() => {
@@ -202,7 +214,7 @@ export function TypingBattleLobby() {
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
             <h1 className="text-3xl font-semibold text-foreground mb-2">タイピング オンライン対戦</h1>
-            <p className="text-muted-foreground">オンライン対戦モード</p>
+            <p className="text-muted-foreground">相手がいなくても、CPU とすぐ遊べます</p>
           </div>
 
           {/* Online users */}
@@ -350,6 +362,8 @@ export function TypingBattleLobby() {
             </div>
           </div>
 
+          <CpuMenu onPick={handlePlayCpu} />
+
           {/* Rules and solo mode link */}
           <div className="pt-4 border-t border-border space-y-2">
             <button
@@ -387,7 +401,7 @@ export function TypingBattleLobby() {
                   <div>
                     <h4 className="font-semibold text-foreground mb-2">基本ルール</h4>
                     <p className="text-muted-foreground">
-                      同じ単語リストを使って、先にすべての単語を打ち終えた方が勝ちです。
+                      同じ単語が同じ順番で出ます。正しく打てた単語が多い方の勝ちです。同じ数なら、先に打ち終えた方が勝ちます。
                       速さと正確さの両方が求められます。
                     </p>
                   </div>
@@ -418,7 +432,7 @@ export function TypingBattleLobby() {
                   <div>
                     <h4 className="font-semibold text-foreground mb-2">勝利条件</h4>
                     <p className="text-muted-foreground">
-                      先にすべての単語を打ち終えたプレイヤーが勝利！
+                      正しく打てた単語が多い方が勝利！同じ数なら、先に打ち終えた方の勝ちです。
                     </p>
                   </div>
                 </div>
@@ -496,6 +510,8 @@ export function TypingBattleLobby() {
             </h2>
             <p className="text-muted-foreground">しばらくお待ちください</p>
           </div>
+
+          {lobbyMode === 'quickmatch' && <CpuOffer onPick={handlePlayCpu} />}
 
           <button
             onClick={handleBack}
@@ -647,7 +663,7 @@ export function TypingBattleLobby() {
   if (gameStatus === 'playing' || lobbyMode === 'playing') {
     return (
       <TypingBattle
-        nickname={nickname}
+        nickname={players.find((p) => p.id === myPlayerId)?.nickname ?? nickname}
         seed={gameSeed}
         settings={gameSettings}
         opponentProgress={opponentProgress}

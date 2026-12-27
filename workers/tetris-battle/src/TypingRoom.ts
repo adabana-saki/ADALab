@@ -612,12 +612,17 @@ export class TypingRoom extends DurableObject<Env> {
     this.roomState.gameStatus = 'finished';
 
     // Determine winner
-    // Priority: 1. Finished player wins over non-finished
+    // Priority: 0. 正しく打てた単語が多い人が上（でたらめに飛ばして先に終わっても勝てない）。
+    //              相手が打ち終えると、残った人は5秒後に打ち切られる。
+    //              その時間は自分の打ち始めから数えるので、時間だけで比べると、
+    //              遅く打ち始めて途中で打ち切られた人が、打ち終えた人に勝つことがあった
+    //           1. Finished player wins over non-finished
     //           2. Faster finish time wins
     //           3. Higher WPM wins if tie
     //           4. Higher accuracy wins if still tie
     const players = Array.from(this.roomState.players.values());
     players.sort((a, b) => {
+      if (a.correctWords !== b.correctWords) return b.correctWords - a.correctWords;
       // If one finished and the other didn't, finisher wins
       if (a.finishTime && !b.finishTime) return -1;
       if (!a.finishTime && b.finishTime) return 1;

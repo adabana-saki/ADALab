@@ -3,9 +3,11 @@ import { MinesweeperGame } from '@/components/games/MinesweeperGame';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
 import { GamePageHeader } from '@/components/games/GamePageHeader';
+import { ArcadeGuide } from '@/components/games/arcade/ArcadeGuide';
+import { MINESWEEPER_GUIDE } from '@/lib/arcade-guides';
 
 export const metadata: Metadata = {
-  title: 'マインスイーパー オンライン対戦｜無料・登録なしでブラウザで遊べる',
+  title: 'マインスイーパー｜ブラウザで無料・登録なし【CPU・オンライン対戦】',
   description:
     'クラシックなマインスイーパーゲーム。地雷を避けてすべてのセルを開けよう！初級・中級・上級の3つの難易度でプレイ可能。',
   keywords: ['マインスイーパー', 'Minesweeper', 'ブラウザゲーム', '無料', 'パズル', 'ADA Lab'],
@@ -46,6 +48,7 @@ export default function MinesweeperPage() {
             description="地雷を避けてすべてのセルを開けよう！"
             page="minesweeper"
             battleHref="/games/minesweeper/battle"
+            cpu
           />
 
           {/* ゲーム本体 */}
@@ -70,10 +73,12 @@ export default function MinesweeperPage() {
                 <li>• 論理だけで解ける盤面を生成（上級はまれに例外あり）</li>
                 <li>• 数字と旗を照らし合わせて推理</li>
                 <li>• 難易度を上げると地雷が増える</li>
-                <li>• 対戦モードで友達と競おう</li>
+                <li>• 対戦モードで、友達や CPU と競おう</li>
               </ul>
             </div>
           </div>
+
+          <ArcadeGuide name="マインスイーパー" guide={MINESWEEPER_GUIDE} />
         </div>
       </main>
     </>

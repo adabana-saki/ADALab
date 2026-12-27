@@ -128,3 +128,46 @@ export function getBattleConnection(): BattleConnectionState {
 export function getDefaultBattleConnection(): BattleConnectionState {
   return DEFAULT_CONNECTION;
 }
+
+/**
+ * クイックマッチの待ち行列に並ぶ。見つかるまで1秒ごとに聞き直す。
+ * 返り値を呼ぶと、並ぶのをやめて待ち行列からも名前を消す
+ * （消さないと、次に来た人が、もういない相手と組まされる）
+ */
+export function joinQueue<T extends { wsUrl: string }>(
+  url: string,
+  body: Record<string, unknown>,
+  handlers: { onMatch: (data: T) => void; onError: (message?: string) => void }
+): () => void {
+  let live = true;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const post = (to: string, keepalive = false) =>
+    fetch(to, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive });
+
+  const ask = async (first: boolean) => {
+    let data: (T & { success?: boolean; matched?: boolean; error?: string }) | null = null;
+    try {
+      data = await (await post(url)).json();
+    } catch {
+      // 途中の一時的な失敗は、次で聞き直す
+    }
+    if (!live) return;
+    if (data?.success && data.matched) {
+      live = false;
+      handlers.onMatch(data);
+    } else if (first && !data?.success) {
+      live = false;
+      handlers.onError(data?.error);
+    } else {
+      timer = setTimeout(() => ask(false), 1000);
+    }
+  };
+  ask(true);
+
+  return () => {
+    if (!live) return;
+    live = false;
+    clearTimeout(timer);
+    post(`${url}/cancel`, true).catch(() => {});
+  };
+}

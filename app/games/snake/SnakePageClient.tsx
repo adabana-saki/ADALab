@@ -2,6 +2,8 @@
 
 import { SnakeGame } from '@/components/games/SnakeGame';
 import { GamePageHeader } from '@/components/games/GamePageHeader';
+import { ArcadeGuide } from '@/components/games/arcade/ArcadeGuide';
+import { SNAKE_GUIDE } from '@/lib/arcade-guides';
 
 export function SnakePageClient() {
   return (
@@ -12,6 +14,7 @@ export function SnakePageClient() {
           description="クラシックなスネークゲーム。エサを食べて長くなろう！"
           page="snake"
           battleHref="/games/snake/battle"
+          cpu
         />
 
         {/* ゲーム本体 */}
@@ -36,10 +39,12 @@ export function SnakePageClient() {
               <li>• 画面の端に追い詰められないように注意</li>
               <li>• 長くなるとスピードが上がる</li>
               <li>• 効率的な動きでハイスコアを目指そう</li>
-              <li>• 対戦モードで友達と競おう</li>
+              <li>• 対戦モードで、友達や CPU と競おう</li>
             </ul>
           </div>
         </div>
+
+        <ArcadeGuide name="スネークゲーム" guide={SNAKE_GUIDE} />
       </div>
     </main>
   );

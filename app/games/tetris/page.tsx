@@ -4,18 +4,20 @@ import { TetrisGame } from '@/components/games/TetrisGame';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
 import { GamePageHeader } from '@/components/games/GamePageHeader';
+import { ArcadeGuide } from '@/components/games/arcade/ArcadeGuide';
+import { TETRIS_GUIDE } from '@/lib/arcade-guides';
 
 export const metadata: Metadata = {
-  title: 'テトリス オンライン対戦｜無料・登録なしでブラウザで遊べる',
+  title: 'テトリス｜ブラウザで無料・登録なし【CPU・オンライン対戦】',
   description:
-    '登録なし・無料でブラウザから遊べるテトリス。エンドレス、40ライン、タイムアタックの3モードに、CPU 対戦と友達とのオンライン対戦。ホールド・T-Spin・ランキングつきで、PCでもスマホでも遊べます。',
-  keywords: ['テトリス', 'Tetris', 'ブラウザゲーム', '無料', 'パズルゲーム', 'ADA Lab'],
+    'ブラウザを開くだけで遊べる無料のテトリス。登録もダウンロードもいりません。エンドレス・40ライン・2分の3モードに、強さを選べる CPU 対戦と、友達とのオンライン対戦。パソコンでもスマホでも。',
+  keywords: ['テトリス', 'Tetris', 'テトリス ブラウザ', 'テトリス web', 'ブラウザゲーム', '無料', 'パズルゲーム', 'ADA Lab'],
   alternates: {
     canonical: `${SITE_CONFIG.url}/games/tetris`,
   },
   openGraph: {
-    title: 'テトリス オンライン対戦 | ADA Lab Games',
-    description: 'ブラウザで遊べるクラシックテトリス。T-Spin、Back-to-Backボーナス搭載。',
+    title: 'テトリス｜ブラウザで無料・登録なし【CPU・オンライン対戦】',
+    description: 'ブラウザを開くだけで遊べる無料のテトリス。登録もダウンロードもいりません。エンドレス・40ライン・2分の3モードに、強さを選べる CPU 対戦と、友達とのオンライン対戦。パソコンでもスマホでも。',
     url: `${SITE_CONFIG.url}/games/tetris`,
     images: ['/images/games/tetris-thumbnail.png'],
     type: 'website',
@@ -23,8 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'テトリス オンライン対戦 | ADA Lab Games',
-    description: 'ブラウザで遊べるクラシックテトリス',
+    title: 'テトリス｜ブラウザで無料・登録なし【CPU・オンライン対戦】',
+    description: 'ブラウザを開くだけで遊べる無料のテトリス。登録もダウンロードもいりません。エンドレス・40ライン・2分の3モードに、強さを選べる CPU 対戦と、友達とのオンライン対戦。パソコンでもスマホでも。',
     images: ['/images/games/tetris-thumbnail.png'],
   },
 };
@@ -51,7 +53,7 @@ export default function TetrisPage() {
     <>
       <GameStructuredData
         name="テトリス"
-        description="ブラウザで遊べるクラシックテトリス。キーボードまたはタッチ操作で楽しめます。T-Spin、Back-to-Backボーナス、ランキング機能搭載。"
+        description="ブラウザを開くだけで遊べる無料のテトリス。登録もダウンロードもいりません。エンドレス・40ライン・2分の3モードに、強さを選べる CPU 対戦と、友達とのオンライン対戦。パソコンでもスマホでも。"
         url={`${SITE_CONFIG.url}/games/tetris`}
         image={`${SITE_CONFIG.url}/images/games/tetris-thumbnail.webp`}
         genre={['Puzzle', 'Arcade']}
@@ -138,6 +140,8 @@ export default function TetrisPage() {
             </ul>
           </div>
         </section>
+
+        <ArcadeGuide name="テトリス" guide={TETRIS_GUIDE} />
       </div>
     </main>
     </>

@@ -2,7 +2,9 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
-import { BATTLE_PING_INTERVAL_MS, CONNECTION_LOST_MESSAGE, battleErrorMessage, closeSocket, resolveMyId, setBattleConnection, watchSocket } from './battleSocket';
+import type { CpuLevel } from '@/lib/arcade-cpu';
+import { TypingCpu } from '@/lib/cpu/typing';
+import { BATTLE_PING_INTERVAL_MS, CONNECTION_LOST_MESSAGE, battleErrorMessage, closeSocket, joinQueue, resolveMyId, setBattleConnection, watchSocket } from './battleSocket';
 
 // Streak attack types
 export type TypingAttackType = 'blurWord' | 'scrambleWord' | 'addExtraWord' | 'speedUpTimer' | 'hideLetters';
@@ -92,6 +94,7 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
   const [opponentInput, setOpponentInput] = useState<OpponentInput | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
+  const cancelQueueRef = useRef<(() => void) | null>(null);
   // 回線の状態（自分の通信が不安定 / 相手の通信が不安定）
   const stopWatchRef = useRef<(() => void) | null>(null);
   const [connectionUnstable, setConnectionUnstable] = useState(false);
@@ -119,6 +122,8 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
   }, [options]);
 
   const cleanup = useCallback(() => {
+    cancelQueueRef.current?.();
+    cancelQueueRef.current = null;
     closeSocket(wsRef.current);
     wsRef.current = null;
     stopWatchRef.current?.();
@@ -396,64 +401,28 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
   }, [connectToRoom]);
 
   // Quick match
-  const quickMatch = useCallback(async (nickname: string, matchSettings?: Partial<GameSettings>) => {
+  const quickMatch = useCallback((nickname: string, matchSettings?: Partial<GameSettings>) => {
+    cleanup();
     setGameStatus('connecting');
     setError(null);
-    const playerId = getDeviceId();
-
-    // マッチング用の設定を準備
-    const settingsForMatch = matchSettings ? {
-      wordCount: matchSettings.wordCount,
-      language: matchSettings.language,
-      difficulty: matchSettings.difficulty,
-    } : undefined;
-
-    try {
-      const response = await fetch(`${BATTLE_WORKER_URL}/api/battle/typing/queue`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nickname, playerId, settings: settingsForMatch }),
-      });
-
-      const data = await response.json();
-
-      if (data.success && data.matched) {
-        // マッチした場合はjoinモードで接続（ルームは既にサーバーで初期化済み）
-        await connectToRoom(data.wsUrl, nickname, false, data.settings || matchSettings);
-      } else if (data.success && !data.matched) {
-        // ポーリング開始
-        const pollForMatch = async () => {
-          try {
-            const pollResponse = await fetch(`${BATTLE_WORKER_URL}/api/battle/typing/queue`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ nickname, playerId, settings: settingsForMatch }),
-            });
-
-            const pollData = await pollResponse.json();
-
-            if (pollData.success && pollData.matched) {
-              // マッチした場合はjoinモードで接続（ルームは既にサーバーで初期化済み）
-              await connectToRoom(pollData.wsUrl, nickname, false, pollData.settings || matchSettings);
-            } else {
-              reconnectTimeoutRef.current = setTimeout(pollForMatch, 1000);
-            }
-          } catch {
-            reconnectTimeoutRef.current = setTimeout(pollForMatch, 1000);
-          }
-        };
-
-        reconnectTimeoutRef.current = setTimeout(pollForMatch, 500);
-      } else {
-        setError(battleErrorMessage(data.error || 'Matchmaking failed'));
+    cancelQueueRef.current = joinQueue<{ wsUrl: string; settings?: Partial<GameSettings> }>(`${BATTLE_WORKER_URL}/api/battle/typing/queue`, { nickname, playerId: getDeviceId(), settings: matchSettings }, {
+      onMatch: ({ wsUrl, settings }) => connectToRoom(wsUrl, nickname, false, settings || matchSettings),
+      onError: (message) => {
+        setError(battleErrorMessage(message || 'Matchmaking failed'));
         setGameStatus('disconnected');
-      }
-    } catch (e) {
-      console.error('Quick match error:', e);
-      setError(battleErrorMessage('Matchmaking failed'));
-      setGameStatus('disconnected');
-    }
-  }, [connectToRoom]);
+      },
+    });
+  }, [cleanup, connectToRoom]);
+
+  /** CPU と対戦する。サーバーにはつながず、ブラウザの中の部屋（lib/cpu）とやりとりする */
+  const startCpu = useCallback((nickname: string, level: CpuLevel, settings: GameSettings) => {
+    cleanup();
+    setError(null);
+    const room = new TypingCpu(nickname, level, settings);
+    room.onmessage = (e) => handleMessage(e as MessageEvent);
+    wsRef.current = room as unknown as WebSocket;
+    room.open();
+  }, [cleanup, handleMessage]);
 
   // Set ready status
   const setReady = useCallback((ready: boolean) => {
@@ -475,6 +444,8 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
 
   // Send word complete event
   const sendWordComplete = useCallback((wordIndex: number, correct: boolean, wpm: number, accuracy: number, correctChars: number, totalChars: number) => {
+    // 画面の描画の途中で呼ばれることがあるので、済んでから数える
+    queueMicrotask(() => setMyStreak(prev => (correct ? prev + 1 : 0)));
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({
         type: 'word_complete',
@@ -558,6 +529,7 @@ export function useTypingBattle(options: UseTypingBattleOptions = {}) {
     createRoom,
     joinRoom,
     quickMatch,
+    startCpu,
     setReady,
     sendInputUpdate,
     sendWordComplete,

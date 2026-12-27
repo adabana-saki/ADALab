@@ -9,6 +9,7 @@ import { matchPartialRomaji, getFirstRomajiPattern } from '@/lib/romaji-converte
 import { evaluateTypingInput, normalizeTypingInput } from '@/lib/typing-engine';
 import { useImeSafeInput } from '@/hooks/useImeSafeInput';
 import { NextGames } from '@/components/games/NextGames';
+import { myLabel } from '@/lib/cpu/my-label';
 
 interface TypingBattleProps {
   nickname: string;
@@ -355,7 +356,7 @@ export function TypingBattle({
                 <div className="text-center font-medium">最大連続</div>
                 <div className="text-center font-medium">攻撃</div>
 
-                <div className="text-left font-medium">{nickname} (あなた)</div>
+                <div className="text-left font-medium">{myLabel(nickname)}</div>
                 <div className="text-center text-primary font-bold">{myResult?.wpm || wpm}</div>
                 <div className="text-center">{myResult?.accuracy || accuracy}%</div>
                 <div className="text-center">
@@ -436,7 +437,7 @@ export function TypingBattle({
         {/* My progress */}
         <div className="space-y-1">
           <div className="flex justify-between text-sm">
-            <span className="font-medium text-primary">{nickname} (あなた)</span>
+            <span className="font-medium text-primary">{myLabel(nickname)}</span>
             <span className="text-muted-foreground">{gameState.currentWordIndex}/{gameState.words.length}</span>
           </div>
           <div className="h-4 bg-muted rounded-full overflow-hidden">

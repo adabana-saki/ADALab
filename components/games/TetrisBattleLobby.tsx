@@ -4,11 +4,10 @@ import { useState, useEffect, useRef } from 'react';
 import { useTetrisBattle, OpponentState } from '@/hooks/useTetrisBattle';
 import { battlePhase, useGameTracking, useQueueTracking } from '@/hooks/useGameTracking';
 import type { CpuLevel } from '@/lib/arcade-cpu';
-import { CpuButtons, OFFER_CPU_SEC } from './battle/CpuButtons';
+import { CpuMenu, CpuOffer } from './battle/CpuButtons';
 import { NextGames } from './NextGames';
 import { TetrisBattle } from './TetrisBattle';
 import {
-  Bot,
   Users,
   Swords,
   Copy,
@@ -41,7 +40,6 @@ export function TetrisBattleLobby() {
   const [pendingGarbage, setPendingGarbage] = useState(0);
   const [showRules, setShowRules] = useState(false);
   const [cpuLevel, setCpuLevel] = useState<CpuLevel | null>(null);
-  const [offerCpu, setOfferCpu] = useState(false);
 
   const {
     gameStatus,
@@ -177,16 +175,6 @@ export function TetrisBattleLobby() {
   useGameTracking('tetris', cpuLevel ? `cpu_${cpuLevel}` : 'online', battlePhase(gameStatus));
   useQueueTracking('tetris', queueing, cpuLevel ? 'cpu' : players.length >= 2 ? 'matched' : 'cancel');
 
-  // しばらく相手が見つからなければ、CPU 対戦をすすめる
-  useEffect(() => {
-    if (!queueing) return;
-    const id = setTimeout(() => setOfferCpu(true), OFFER_CPU_SEC * 1000);
-    return () => {
-      clearTimeout(id);
-      setOfferCpu(false);
-    };
-  }, [queueing]);
-
   // 通信が途切れて切断された（対戦中の画面を残さない）
   // 画面（メニュー・待機室・対戦・結果）が切り替わったらページの先頭へ戻す。
   // 待機室で下までスクロールして「準備完了」を押すと、盤面の上半分が画面外のまま対戦が始まっていた。
@@ -277,13 +265,7 @@ export function TetrisBattleLobby() {
             </div>
           </div>
 
-          <div className="space-y-2">
-            <h2 className="flex items-center gap-2 text-sm font-medium">
-              <Bot className="h-4 w-4 text-accent" aria-hidden="true" />
-              CPU と対戦（ニックネームなしでOK）
-            </h2>
-            <CpuButtons onPick={handlePlayCpu} />
-          </div>
+          <CpuMenu onPick={handlePlayCpu} />
 
           {/* ルール説明・ソロモードへのリンク */}
           <div className="pt-4 border-t border-border space-y-2">
@@ -498,12 +480,7 @@ export function TetrisBattleLobby() {
             <p className="text-muted-foreground">しばらくお待ちください</p>
           </div>
 
-          {offerCpu && (
-            <div className="space-y-3 rounded-lg border border-border p-4" role="status">
-              <p className="text-sm text-muted-foreground">まだ相手が見つかりません。CPU と対戦しますか？</p>
-              <CpuButtons onPick={handlePlayCpu} />
-            </div>
-          )}
+          {lobbyMode === 'quickmatch' && <CpuOffer onPick={handlePlayCpu} />}
 
           <button
             onClick={handleBack}

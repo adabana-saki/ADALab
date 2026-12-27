@@ -3,9 +3,11 @@ import { Game2048 } from '@/components/games/Game2048';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
 import { GamePageHeader } from '@/components/games/GamePageHeader';
+import { ArcadeGuide } from '@/components/games/arcade/ArcadeGuide';
+import { GAME_2048_GUIDE } from '@/lib/arcade-guides';
 
 export const metadata: Metadata = {
-  title: '2048 オンライン対戦｜無料・登録なしでブラウザで遊べる',
+  title: '2048｜ブラウザで無料・登録なし【CPU・オンライン対戦】',
   description:
     'ブラウザで遊べる2048パズルゲーム。数字タイルをスライドして合体させ、2048を目指そう！アンドゥ機能付き。',
   keywords: ['2048', 'パズル', 'ブラウザゲーム', '無料', '数字パズル', 'ADA Lab'],
@@ -46,6 +48,7 @@ export default function Game2048Page() {
             description="数字タイルをスライドして合体させ、2048タイルを作ろう！"
             page="2048"
             battleHref="/games/2048/battle"
+            cpu
           />
 
           {/* ゲーム本体 */}
@@ -74,6 +77,8 @@ export default function Game2048Page() {
               </ul>
             </div>
           </div>
+
+          <ArcadeGuide name="2048" guide={GAME_2048_GUIDE} />
         </div>
       </main>
     </>

@@ -164,3 +164,25 @@ export function pickSeededStart(width: number, height: number, random: () => num
   const y = marginY + Math.floor(random() * Math.max(1, height - marginY * 2));
   return [x, y];
 }
+
+// Mulberry32（useMinesweeperGame.ts と同じ乱数）
+export function mulberry32(seed: number) {
+  return function () {
+    let t = (seed += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * 対戦の盤面。初手のセルもシードで決め、両者とも最初から開いた状態で始める
+ * （初手で地雷を踏むことがなく、両者とも同じ条件になる）
+ */
+export function createBattleBoard(seed: number, width: number, height: number, mines: number): { board: BoardCell[][]; revealed: number } {
+  const random = mulberry32(seed);
+  const [sx, sy] = pickSeededStart(width, height, random);
+  // 時間ではなく試行回数で打ち切るので、どの端末でも同じ盤面になる
+  const { board } = generateBoard(width, height, mines, sx, sy, random, { timeBudgetMs: Number.POSITIVE_INFINITY, maxAttempts: 30 });
+  return { board, revealed: revealFrom(board, [[sx, sy]]).revealed };
+}

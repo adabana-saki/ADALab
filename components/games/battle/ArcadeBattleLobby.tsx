@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Bot, Check, Copy, Home, Loader2, Swords, User, UserCheck, Users } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Home, Loader2, Swords, User, UserCheck, Users } from 'lucide-react';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
 import { BattleConnectionLost } from '@/components/games/BattleConnectionLost';
 import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
 import { useArcadeBattle, type BattleResult, type GameStart } from '@/hooks/useArcadeBattle';
 import { usePlayLayout } from '@/components/games/arcade/usePlayLayout';
-import { CpuButtons, OFFER_CPU_SEC } from '@/components/games/battle/CpuButtons';
+import { CpuMenu, CpuOffer } from '@/components/games/battle/CpuButtons';
 import { NextGames } from '@/components/games/NextGames';
 import { battlePhase, useGameTracking, useQueueTracking } from '@/hooks/useGameTracking';
 import type { CpuLevel, CreateCpu } from '@/lib/arcade-cpu';
@@ -59,7 +59,6 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
   const [joining, setJoining] = useState(false);
   const [copied, setCopied] = useState(false);
   const [start, setStart] = useState<GameStart | null>(null);
-  const [offerCpu, setOfferCpu] = useState(false);
   const [cpuLevel, setCpuLevel] = useState<CpuLevel | null>(null);
   const nickRef = useRef<HTMLInputElement>(null);
 
@@ -97,15 +96,6 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
   const playRef = usePlayLayout<HTMLDivElement>(status === 'playing');
   useEffect(() => {
     if (status !== 'playing') window.scrollTo({ top: 0 });
-  }, [status]);
-
-  useEffect(() => {
-    if (status !== 'queueing') return;
-    const id = setTimeout(() => setOfferCpu(true), OFFER_CPU_SEC * 1000);
-    return () => {
-      clearTimeout(id);
-      setOfferCpu(false);
-    };
   }, [status]);
 
   const name = nickname.trim();
@@ -202,12 +192,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
       <div className="space-y-6 text-center">
         <Loader2 className="mx-auto h-10 w-10 animate-spin text-accent" aria-hidden />
         <p className="text-lg font-semibold">{status === 'queueing' ? '対戦相手を探しています…' : '接続しています…'}</p>
-        {offerCpu && (
-          <div className="space-y-3 rounded-lg border border-border p-4">
-            <p className="text-sm text-muted-foreground">まだ相手が見つかりません。CPU と対戦しますか？</p>
-            <CpuButtons onPick={playCpu} />
-          </div>
-        )}
+        {status === 'queueing' && <CpuOffer onPick={playCpu} />}
         <button type="button" onClick={back} className="btn h-9 px-4 text-sm">
           やめる
         </button>
@@ -369,13 +354,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
         {error && <p className="text-center text-sm text-destructive">{error}</p>}
       </div>
 
-      <div className="space-y-2">
-        <h2 className="flex items-center gap-2 text-sm font-medium">
-          <Bot className="h-4 w-4 text-accent" aria-hidden />
-          CPU と対戦（ニックネームなしでOK）
-        </h2>
-        <CpuButtons onPick={playCpu} />
-      </div>
+      <CpuMenu onPick={playCpu} />
 
       <div className="space-y-3 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">{rules}</div>
 
