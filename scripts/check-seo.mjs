@@ -15,6 +15,13 @@ const files = fs
 const toPath = (f) => (f === 'index.html' ? '/' : `/${f.replaceAll(path.sep, '/').replace(/\.html$/, '')}`);
 const pages = new Map(files.map((f) => [toPath(f), fs.readFileSync(path.join(OUT, f), 'utf8')]));
 
+const blogFiles = new Map(
+  fs
+    .readdirSync('content/blog', { recursive: true })
+    .map(String)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => [path.basename(f, '.md'), fs.readFileSync(path.join('content/blog', f), 'utf8').replace(/```[\s\S]*?```/g, '')]),
+);
 const titles = new Map();
 const descriptions = new Map();
 const pick = (html, re) => html.match(re)?.[1] ?? '';
@@ -54,6 +61,15 @@ for (const [page, html] of pages) {
   if (h1 !== 1) fail(page, `h1 が ${h1} 個ある`);
   const main = pick(body, /<main[^>]*>([\s\S]*)<\/main>/).replace(/<[^>]*>/g, '').replace(/\s+/g, '');
   if (main.length < 60) fail(page, `<main> の本文が静的 HTML にほとんどない（${main.length}文字）`);
+
+  // 記事の画像が、代わりの文つきで本文に出ているか
+  if (/^\/blog\/.+/.test(page)) {
+    const md = blogFiles.get(page.slice(6));
+    const want = [...(md?.matchAll(/^!\[([^\]]*)\]\(/gm) ?? [])];
+    const got = body.match(/<figure[^>]*><img[^>]*>/g)?.length ?? 0;
+    if (want.length !== got) fail(page, `記事の画像 ${want.length} 枚のうち ${got} 枚しか出ていない`);
+    if (want.some(([, alt]) => !alt)) fail(page, '記事の画像に説明の文がない');
+  }
 
   const need = /^\/blog\/.+/.test(page) ? ['BlogPosting', 'BreadcrumbList']
     : /^\/products\/.+/.test(page) ? ['BreadcrumbList']

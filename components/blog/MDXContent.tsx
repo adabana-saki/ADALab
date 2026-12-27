@@ -11,6 +11,7 @@ import { Callout } from './Callout';
 import { parseCodeMeta, parseCalloutType } from './markdown-utils';
 import { Details } from './Details';
 import { MermaidDiagram } from './MermaidDiagram';
+import { getImageSize } from '@/lib/image-size';
 
 interface MDXContentProps {
   content: string;
@@ -120,7 +121,13 @@ export function MDXContent({ content }: MDXContentProps) {
               </h4>
             );
           },
-          p: ({ children }) => {
+          p: ({ node, children }) => {
+            // 画像だけの段落は、段落で包まずにそのまま出す（<p> の中に <figure> は置けない）
+            const parts = node?.children.filter((c) => c.type !== 'text' || c.value.trim()) ?? [];
+            if (parts.length && parts.every((c) => c.type === 'element' && c.tagName === 'img')) {
+              return <>{children}</>;
+            }
+
             // カスタムコンポーネントのプレースホルダーをチェック
             const text = extractText(children);
 
@@ -213,8 +220,10 @@ export function MDXContent({ content }: MDXContentProps) {
           img: ({ src, alt }) => {
             if (!src || typeof src !== 'string') return null;
             const isExternal = src.startsWith('http');
+            const { width, height } = (!isExternal && getImageSize(src)) || { width: 800, height: 450 };
             return (
-              <figure className="my-6">
+              // スマホの画面写真のような縦長（と正方形）の画像は、本文の幅まで広げない
+              <figure className={height >= width ? 'my-10 !mx-auto max-w-[300px]' : 'my-10'}>
                 {isExternal ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -228,8 +237,8 @@ export function MDXContent({ content }: MDXContentProps) {
                   <Image
                     src={src}
                     alt={alt || ''}
-                    width={800}
-                    height={450}
+                    width={width}
+                    height={height}
                     className="rounded-panel max-w-full h-auto "
                     loading="lazy"
                     placeholder="blur"
