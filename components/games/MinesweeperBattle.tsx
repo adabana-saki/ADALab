@@ -12,6 +12,7 @@ import {
   getChordTargets,
   pickSeededStart,
 } from '@/lib/minesweeper-board';
+import { NextGames } from '@/components/games/NextGames';
 
 // Mulberry32 seeded random (must match useMinesweeperGame.ts)
 function mulberry32(seed: number) {
@@ -297,6 +298,7 @@ export function MinesweeperBattle({
               ロビーに戻る
             </button>
           </div>
+          <NextGames from="minesweeper" className="mt-5" />
         </div>
       </div>
     );

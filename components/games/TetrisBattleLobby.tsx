@@ -2,8 +2,13 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useTetrisBattle, OpponentState } from '@/hooks/useTetrisBattle';
+import { battlePhase, useGameTracking, useQueueTracking } from '@/hooks/useGameTracking';
+import type { CpuLevel } from '@/lib/arcade-cpu';
+import { CpuButtons, OFFER_CPU_SEC } from './battle/CpuButtons';
+import { NextGames } from './NextGames';
 import { TetrisBattle } from './TetrisBattle';
 import {
+  Bot,
   Users,
   Swords,
   Copy,
@@ -35,6 +40,8 @@ export function TetrisBattleLobby() {
   const [opponentAlive, setOpponentAlive] = useState(true);
   const [pendingGarbage, setPendingGarbage] = useState(0);
   const [showRules, setShowRules] = useState(false);
+  const [cpuLevel, setCpuLevel] = useState<CpuLevel | null>(null);
+  const [offerCpu, setOfferCpu] = useState(false);
 
   const {
     gameStatus,
@@ -48,6 +55,7 @@ export function TetrisBattleLobby() {
     createRoom,
     joinRoom,
     quickMatch,
+    startCpu,
     setReady,
     rematch,
     leave,
@@ -106,6 +114,13 @@ export function TetrisBattleLobby() {
     quickMatch(nickname);
   };
 
+  const handlePlayCpu = (level: CpuLevel) => {
+    if (nickname.trim()) saveNickname(nickname);
+    setCpuLevel(level);
+    setLobbyMode('create');
+    startCpu(nickname.trim() || 'あなた', level);
+  };
+
   const handleCreateRoom = () => {
     if (!nickname.trim()) return;
     saveNickname(nickname);
@@ -137,6 +152,7 @@ export function TetrisBattleLobby() {
   const handleBack = () => {
     leave();
     // すべての状態をリセット
+    setCpuLevel(null);
     setLobbyMode('menu');
     setIsReady(false);
     setOpponent(null);
@@ -156,6 +172,20 @@ export function TetrisBattleLobby() {
     setGameSeed(0);
   };
 
+
+  const queueing = lobbyMode === 'quickmatch' && (gameStatus === 'connecting' || gameStatus === 'waiting') && players.length < 2;
+  useGameTracking('tetris', cpuLevel ? `cpu_${cpuLevel}` : 'online', battlePhase(gameStatus));
+  useQueueTracking('tetris', queueing, cpuLevel ? 'cpu' : players.length >= 2 ? 'matched' : 'cancel');
+
+  // しばらく相手が見つからなければ、CPU 対戦をすすめる
+  useEffect(() => {
+    if (!queueing) return;
+    const id = setTimeout(() => setOfferCpu(true), OFFER_CPU_SEC * 1000);
+    return () => {
+      clearTimeout(id);
+      setOfferCpu(false);
+    };
+  }, [queueing]);
 
   // 通信が途切れて切断された（対戦中の画面を残さない）
   // 画面（メニュー・待機室・対戦・結果）が切り替わったらページの先頭へ戻す。
@@ -189,7 +219,7 @@ export function TetrisBattleLobby() {
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
             <h1 className="text-3xl font-semibold text-foreground mb-2">テトリス オンライン対戦</h1>
-            <p className="text-muted-foreground">オンライン対戦モード</p>
+            <p className="text-muted-foreground">相手がいなくても、CPU とすぐ遊べます</p>
           </div>
 
           {/* オンライン人数 */}
@@ -245,6 +275,14 @@ export function TetrisBattleLobby() {
                 部屋に参加
               </button>
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <h2 className="flex items-center gap-2 text-sm font-medium">
+              <Bot className="h-4 w-4 text-accent" aria-hidden="true" />
+              CPU と対戦（ニックネームなしでOK）
+            </h2>
+            <CpuButtons onPick={handlePlayCpu} />
           </div>
 
           {/* ルール説明・ソロモードへのリンク */}
@@ -460,6 +498,13 @@ export function TetrisBattleLobby() {
             <p className="text-muted-foreground">しばらくお待ちください</p>
           </div>
 
+          {offerCpu && (
+            <div className="space-y-3 rounded-lg border border-border p-4" role="status">
+              <p className="text-sm text-muted-foreground">まだ相手が見つかりません。CPU と対戦しますか？</p>
+              <CpuButtons onPick={handlePlayCpu} />
+            </div>
+          )}
+
           <button
             onClick={handleBack}
             className="px-6 py-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -604,7 +649,7 @@ export function TetrisBattleLobby() {
       <TetrisBattle
         roomId={roomId || 'unknown'}
         roomCode={roomCode}
-        nickname={nickname}
+        nickname={players.find((p) => p.id === myPlayerId)?.nickname ?? nickname}
         myPlayerId={myPlayerId}
         opponentNickname={players.find((p) => p.id !== myPlayerId)?.nickname}
         seed={gameSeed}
@@ -664,6 +709,7 @@ export function TetrisBattleLobby() {
               ロビーに戻る
             </button>
           </div>
+          <NextGames from="tetris" />
         </div>
       </div>
     );

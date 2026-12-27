@@ -26,6 +26,7 @@ import type { GameAchievement } from '@/lib/game-achievements';
 import { getSoundEngine } from '@/lib/sound-engine';
 import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
+import { useGameTracking } from '@/hooks/useGameTracking';
 
 // 遅延読み込みコンポーネント
 const AchievementToast = dynamic(
@@ -203,6 +204,8 @@ export function MinesweeperGame({ showBattleButton = false }: MinesweeperGamePro
     soundEngineRef.current?.gameOver();
     recordAchievementGameOver();
   }
+
+  useGameTracking('minesweeper', difficulty, gameStatus === 'idle' ? 'ready' : gameStatus === 'playing' ? 'playing' : 'over');
 
   // ゲーム開始時の処理
   useEffect(() => {

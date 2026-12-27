@@ -8,7 +8,7 @@ import { GamePageHeader } from '@/components/games/GamePageHeader';
 export const metadata: Metadata = {
   title: 'テトリス オンライン対戦｜無料・登録なしでブラウザで遊べる',
   description:
-    '登録なし・無料でブラウザから遊べるテトリス。エンドレス、40ライン、タイムアタックの3モードと、友達とのオンライン対戦。ホールド・T-Spin・ランキングつきで、PCでもスマホでも遊べます。',
+    '登録なし・無料でブラウザから遊べるテトリス。エンドレス、40ライン、タイムアタックの3モードに、CPU 対戦と友達とのオンライン対戦。ホールド・T-Spin・ランキングつきで、PCでもスマホでも遊べます。',
   keywords: ['テトリス', 'Tetris', 'ブラウザゲーム', '無料', 'パズルゲーム', 'ADA Lab'],
   alternates: {
     canonical: `${SITE_CONFIG.url}/games/tetris`,
@@ -34,6 +34,7 @@ const MODES = [
   { name: 'スプリント', body: '40ラインを消すまでの速さを競います。' },
   { name: 'タイムアタック', body: '2分間で、どれだけ点数を取れるかを競います。' },
   { name: 'オンライン対戦', body: '相手を自動で探すか、部屋を作って6文字のルームコードを友達に送ると始められます。登録はいりません。' },
+  { name: 'CPU 対戦', body: '相手がいなくても、よわい・ふつう・つよいの3段階の CPU とすぐ対戦できます。ルールはオンライン対戦と同じで、ニックネームもいりません。' },
 ];
 
 const CONTROLS = [
@@ -63,6 +64,7 @@ export default function TetrisPage() {
           description="クラシックなテトリスをブラウザで。ブロックを回転させてラインを消そう！"
           page="tetris"
           battleHref="/games/tetris/battle"
+          cpu
         />
 
         {/* ゲーム本体 */}
@@ -94,7 +96,7 @@ export default function TetrisPage() {
 
         <section className="mx-auto mt-10 max-w-2xl space-y-8">
           <div>
-            <h2 className="text-xl font-semibold">3つのモードとオンライン対戦</h2>
+            <h2 className="text-xl font-semibold">3つのモードと、CPU・オンライン対戦</h2>
             <dl className="mt-4 border-b border-border text-sm leading-[1.8]">
               {MODES.map((m) => (
                 <div key={m.name} className="grid gap-1 border-t border-border py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">

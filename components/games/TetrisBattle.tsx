@@ -2,9 +2,11 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { isShareableRoomCode } from '@/hooks/battleSocket';
-import { AttackType, OpponentState } from '@/hooks/useTetrisBattle';
+import { OpponentState } from '@/hooks/useTetrisBattle';
+import { attackLines as attackLinesOf, generateBag, pushGarbage, seededRandom, type AttackType } from '@/lib/tetris-battle-rules';
 import { TetrisOpponentField } from './TetrisOpponentField';
 import { TetrisGarbageMeter } from './TetrisGarbageMeter';
+import { NextGames } from './NextGames';
 import { ArrowLeft, ArrowRight, ArrowDown, RotateCw, RotateCcw, ChevronsDown, Square, Volume2, VolumeX } from 'lucide-react';
 
 import {
@@ -33,18 +35,6 @@ const COLORS = [
   '#1a1a2e', '#06b6d4', '#f97316', '#3b82f6', '#a855f7', '#eab308', '#ef4444', '#22c55e', '#6b7280'
 ];
 
-// 攻撃テーブル
-const ATTACK_TABLE: Record<string, number> = {
-  single: 0,
-  double: 1,
-  triple: 2,
-  tetris: 4,
-  tspinSingle: 2,
-  tspinDouble: 4,
-  tspinTriple: 6,
-  perfectClear: 10,
-};
-
 export interface TetrisBattleProps {
   roomId: string;
   /** 表示用のルームコード（6 桁） */
@@ -58,7 +48,7 @@ export interface TetrisBattleProps {
   onRematch: () => void;
   sendFieldUpdate: (field: number[][], score: number, lines: number, level: number) => void;
   sendAttack: (attackType: AttackType, combo: number, b2b: boolean) => void;
-  consumeGarbage: (lines: number) => void;
+  consumeGarbage: (lines: number, landed: boolean) => void;
   sendGameOver: () => void;
   pendingGarbageFromServer: number;
   opponentFromServer: OpponentState | null;
@@ -67,25 +57,6 @@ export interface TetrisBattleProps {
 }
 
 type TetroType = number[][];
-
-// シード付き乱数生成
-function seededRandom(seed: number) {
-  let s = seed;
-  return () => {
-    s = (s * 1103515245 + 12345) & 0x7fffffff;
-    return s / 0x7fffffff;
-  };
-}
-
-// 7-bag生成
-function generateBag(random: () => number): number[] {
-  const bag = [1, 2, 3, 4, 5, 6, 7];
-  for (let i = bag.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [bag[i], bag[j]] = [bag[j], bag[i]];
-  }
-  return bag;
-}
 
 export function TetrisBattle({
   roomId: _roomId,
@@ -138,6 +109,9 @@ export function TetrisBattle({
   });
 
   const [localPendingGarbage, setLocalPendingGarbage] = useState(0);
+  // 固定の処理は最初の描画の版が使われ続けるので、おじゃまの残りは ref で読む。
+  // state を読むと、一気に落としたときにいつも 0 に見えて、おじゃまが積まれなかった
+  const pendingRef = useRef(0);
   const [, forceUpdate] = useState({});
   const [nextPieces, setNextPieces] = useState<number[]>([]);
   const [holdPieceDisplay, setHoldPieceDisplay] = useState<number | null>(null);
@@ -172,6 +146,7 @@ export function TetrisBattle({
 
   // サーバーからのpendingGarbageを同期
   useEffect(() => {
+    pendingRef.current = pendingGarbageFromServer;
     setLocalPendingGarbage(pendingGarbageFromServer);
   }, [pendingGarbageFromServer]);
 
@@ -393,27 +368,30 @@ export function TetrisBattle({
       sendAttack(attackType, state.combo, state.b2b);
 
       // おじゃま相殺
-      const attackLines = ATTACK_TABLE[attackType] + (state.combo > 1 ? state.combo - 1 : 0) + (state.b2b ? 1 : 0);
-      if (localPendingGarbage > 0 && attackLines > 0) {
-        const offset = Math.min(localPendingGarbage, attackLines);
-        const remaining = localPendingGarbage - offset;
+      const attackLines = attackLinesOf(attackType, state.combo, state.b2b);
+      const pending = pendingRef.current;
+      if (pending > 0 && attackLines > 0) {
+        const offset = Math.min(pending, attackLines);
+        const remaining = pending - offset;
+        pendingRef.current = 0;
         setLocalPendingGarbage(0);
-        consumeGarbage(offset);
+        consumeGarbage(offset, false);
         // 相殺後に残ったお邪魔を即座に追加
         if (remaining > 0) {
-          addGarbageLines(remaining);
-          consumeGarbage(remaining);
+          pushGarbage(state.field, remaining, state.random);
+          consumeGarbage(remaining, true);
         }
       }
     } else {
       state.combo = 0;
 
       // おじゃまブロック追加
-      if (localPendingGarbage > 0) {
-        const linesToAdd = localPendingGarbage;  // 先に値を保存
-        addGarbageLines(linesToAdd);
+      const pending = pendingRef.current;
+      if (pending > 0) {
+        pushGarbage(state.field, pending, state.random);
+        pendingRef.current = 0;
         setLocalPendingGarbage(0);
-        consumeGarbage(linesToAdd);  // 保存した値を使用
+        consumeGarbage(pending, true);
       }
     }
 
@@ -430,25 +408,7 @@ export function TetrisBattle({
     // 次のピース
     spawnPiece();
     forceUpdate({});
-  }, [sendAttack, sendFieldUpdate, consumeGarbage, spawnPiece, localPendingGarbage, sendGameOver]);
-
-  // おじゃまブロック追加（ぷよテト仕様: 70%で同じ穴位置を継続）
-  const addGarbageLines = useCallback((lines: number) => {
-    const state = gameStateRef.current;
-    let holePos = Math.floor(state.random() * FIELD_COL);
-
-    for (let i = 0; i < lines; i++) {
-      state.field.shift();
-      const garbageLine = Array(FIELD_COL).fill(8); // 8 = garbage color
-      garbageLine[holePos] = 0;
-      state.field.push(garbageLine);
-
-      // ぷよテト仕様: 70%の確率で同じ穴位置、30%で変更
-      if (state.random() > 0.7) {
-        holePos = Math.floor(state.random() * FIELD_COL);
-      }
-    }
-  }, []);
+  }, [sendAttack, sendFieldUpdate, consumeGarbage, spawnPiece, sendGameOver]);
 
   // ホールド
   const holdPiece = useCallback(() => {
@@ -627,11 +587,12 @@ export function TetrisBattle({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isPlaying, movePiece, rotatePiece, hardDrop, holdPiece]);
 
-  // 自動落下
+  // 自動落下（レベルが上がるたびに速くなる）
+  const level = gameStateRef.current.level;
   useEffect(() => {
     if (!isPlaying || gameStateRef.current.gameOver) return;
 
-    const speed = LEVEL_SPEEDS[Math.min(gameStateRef.current.level - 1, LEVEL_SPEEDS.length - 1)];
+    const speed = LEVEL_SPEEDS[Math.min(level - 1, LEVEL_SPEEDS.length - 1)];
     const interval = setInterval(() => {
       if (!movePiece(0, 1)) {
         // 接地
@@ -652,7 +613,7 @@ export function TetrisBattle({
     }, speed);
 
     return () => clearInterval(interval);
-  }, [isPlaying, movePiece, checkCollision, lockPiece]);
+  }, [isPlaying, level, movePiece, checkCollision, lockPiece]);
 
   // 描画
   useEffect(() => {
@@ -840,9 +801,9 @@ export function TetrisBattle({
 
   // 勝敗表示（ニックネームが同じでも判定できるよう ID で比較）
   const resultOverlay = winnerFromServer && (
-    <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[110] p-4">
-      <div className="text-center space-y-6 w-full max-w-xs">
-        <div className="text-6xl">{isWinner ? '🏆' : '😢'}</div>
+    <div className="fixed inset-0 z-[110] flex touch-auto overflow-y-auto bg-black/80 p-4">
+      <div className="m-auto w-full max-w-xs space-y-6 text-center [@media(max-height:480px)]:space-y-3">
+        <div className="text-6xl [@media(max-height:480px)]:hidden">{isWinner ? '🏆' : '😢'}</div>
         <h2 className={`text-4xl font-bold ${isWinner ? 'text-yellow-500' : 'text-white'}`}>
           {isWinner ? 'WIN!' : 'LOSE'}
         </h2>
@@ -861,6 +822,7 @@ export function TetrisBattle({
             ロビーに戻る
           </button>
         </div>
+        <NextGames from="tetris" className="[&>p]:text-gray-300" />
       </div>
     </div>
   );
@@ -1122,7 +1084,7 @@ export function TetrisBattle({
             height={FIELD_ROW * BLOCK_SIZE}
           />
           <div className="flex flex-col items-center gap-2">
-            <div className="max-w-[16rem] truncate text-lg font-bold" title={nickname}>{nickname} (あなた)</div>
+            <div className="max-w-[16rem] truncate text-lg font-bold" title={nickname}>{nickname === 'あなた' ? nickname : `${nickname} (あなた)`}</div>
             <canvas
               ref={canvasRef}
               className="border-4 border-primary rounded-lg"

@@ -44,7 +44,7 @@ const games: GameCard[] = [
   {
     id: 'tetris',
     title: 'テトリス',
-    description: 'クラシックなテトリス。ブロックを回転させてラインを消そう！',
+    description: 'クラシックなテトリス。3段階のCPUとも、オンラインでも対戦できる！',
     thumbnail: '/images/games/tetris-thumbnail.webp',
     isNew: false,
   },
@@ -110,7 +110,7 @@ const games: GameCard[] = [
 
 /** 早見表。操作と特徴は、各ゲームのページに書いてあることだけにする */
 const quickGuide = [
-  { href: '/games/tetris', name: 'テトリス', solo: '一人用', controls: 'キーボード・タッチ', point: 'ホールド、次のピースの表示、T-Spin、ランキング。キー割り当ても変えられる' },
+  { href: '/games/tetris', name: 'テトリス', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・タッチ', point: 'ホールド、次のピースの表示、T-Spin、ランキング。キー割り当ても変えられる' },
   { href: '/games/2048-tetris', name: '2048テトリス', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・タッチ', point: '落ちてくる数字を同じ数字の隣に落として合体。8回合体すると、何とでも合体する★が出る' },
   { href: '/games/typing-tetris', name: 'タイピングテトリス', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・タッチ', point: '単語を打ち切るとピースが落ち、3語続けると下の段が吹き飛ぶ。日本語（ローマ字）と英語に対応' },
   { href: '/games/2048', name: '2048', solo: '一人用', controls: 'キーボード・スワイプ', point: '3回まで1手戻せる。2048を作ったあとも続けられる' },

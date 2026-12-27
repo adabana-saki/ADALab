@@ -8,6 +8,7 @@ import { OpponentProgress, OpponentInput, GameSettings, GameResult, StreakAttack
 import { matchPartialRomaji, getFirstRomajiPattern } from '@/lib/romaji-converter';
 import { evaluateTypingInput, normalizeTypingInput } from '@/lib/typing-engine';
 import { useImeSafeInput } from '@/hooks/useImeSafeInput';
+import { NextGames } from '@/components/games/NextGames';
 
 interface TypingBattleProps {
   nickname: string;
@@ -401,6 +402,7 @@ export function TypingBattle({
               ロビーに戻る
             </button>
           </div>
+          <NextGames from="typing" className="mt-5" />
         </div>
       </div>
     );

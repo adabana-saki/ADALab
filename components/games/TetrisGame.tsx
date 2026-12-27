@@ -50,6 +50,8 @@ import {
   clearFullLines,
   isTSpinPosition,
 } from '@/lib/tetris-engine';
+import { useGameTracking } from '@/hooks/useGameTracking';
+import { NextGames } from '@/components/games/NextGames';
 
 // ゲーム設定
 const BLOCK_SIZE = 28;
@@ -1575,6 +1577,8 @@ export function TetrisGame() {
     return labels[mode];
   };
 
+  useGameTracking('tetris', gameMode, gameOver ? 'over' : isStarted ? 'playing' : 'ready');
+
   // モバイルの全画面プレイ（カウントダウン〜ゲーム中）
   const mobilePlay = isTouch && (countdown !== null || (isStarted && !gameOver));
   const landscape = viewport.w > viewport.h;
@@ -1953,6 +1957,7 @@ export function TetrisGame() {
           </motion.button>
         </div>
         )}
+        {gameOver && !mobilePlay && <NextGames from="tetris" className="mt-2 max-w-sm" />}
       </div>
 
       {/* 右サイドパネル */}

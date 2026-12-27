@@ -12,6 +12,8 @@ import { TypingPanel } from '@/components/games/typing-tetris/TypingPanel';
 import { useTypingTetris } from '@/components/games/typing-tetris/useTypingTetris';
 import { CHALLENGE_SEC } from '@/lib/arcade-rank';
 import { BLAST_EVERY, type Lang } from '@/lib/typing-tetris-run';
+import { useGameTracking } from '@/hooks/useGameTracking';
+import { NextGames } from '@/components/games/NextGames';
 
 /**
  * タイピング × テトリス（ひとり用）。
@@ -31,6 +33,8 @@ export function TypingTetrisGame() {
   const playing = phase === 'playing';
   const root = usePlayLayout<HTMLDivElement>(playing);
   const timeLeft = useChallengeTimer(playing && mode === 'challenge', CHALLENGE_SEC, stop);
+
+  useGameTracking('typing-tetris', mode, phase);
 
   useEffect(() => setBest(readBest(bestKey(mode))), [mode]);
   useEffect(() => {
@@ -137,6 +141,7 @@ export function TypingTetrisGame() {
       </div>
 
       <div className="col-span-2 flex min-w-0 flex-col gap-5 md:col-span-1 md:col-start-2">
+        {phase === 'over' && <NextGames from="typing-tetris" className="max-w-md" />}
         <Link
           href="/games/typing-tetris/battle"
           className="flex items-center justify-between rounded-md border border-border p-4 transition-colors hover:border-accent"

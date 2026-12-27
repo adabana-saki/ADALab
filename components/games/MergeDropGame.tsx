@@ -11,6 +11,8 @@ import { MergeDropBoard, tileFont, tileLabel, tileStyle } from '@/components/gam
 import { useMergeDrop } from '@/components/games/merge-drop/useMergeDrop';
 import { CHALLENGE_SEC } from '@/lib/arcade-rank';
 import { WILD_EVERY, comboMultiplier } from '@/lib/merge-drop-run';
+import { useGameTracking } from '@/hooks/useGameTracking';
+import { NextGames } from '@/components/games/NextGames';
 
 /**
  * 2048テトリス（ひとり用）。落ちてくる数字を同じ数字の隣に落として合体させる。
@@ -29,6 +31,8 @@ export function MergeDropGame() {
   const playing = phase === 'playing';
   const root = usePlayLayout<HTMLDivElement>(playing);
   const timeLeft = useChallengeTimer(playing && mode === 'challenge', CHALLENGE_SEC, stop);
+
+  useGameTracking('2048-tetris', mode, phase);
 
   useEffect(() => setBest(readBest(bestKey(mode))), [mode]);
   useEffect(() => {
@@ -131,6 +135,7 @@ export function MergeDropGame() {
             </button>
           ))}
         </div>
+        {phase === 'over' && <NextGames from="2048-tetris" className="mt-4" />}
       </div>
 
       <div className="flex min-w-0 flex-col gap-5">

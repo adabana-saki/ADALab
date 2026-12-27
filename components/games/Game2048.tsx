@@ -30,6 +30,8 @@ import { getSoundEngine } from '@/lib/sound-engine';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useGameTracking } from '@/hooks/useGameTracking';
+import { NextGames } from '@/components/games/NextGames';
 
 const DIRECTION_LABELS: Record<Direction, string> = {
   up: '上へ',
@@ -272,6 +274,8 @@ export function Game2048() {
       }
     },
   });
+
+  useGameTracking('2048', 'solo', gameOver ? 'over' : moves > 0 ? 'playing' : 'ready');
 
   // 移動（効果音付き）
   const move = useCallback((direction: Direction) => {
@@ -591,6 +595,8 @@ export function Game2048() {
           )}
         </AnimatePresence>
       </div>
+
+      {gameOver && <NextGames from="2048" className="max-w-sm" />}
 
       {/* 方向ボタン（モバイル用） */}
       <div className="flex flex-col items-center gap-2 sm:hidden">

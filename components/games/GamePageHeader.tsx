@@ -11,6 +11,8 @@ interface GamePageHeaderProps {
   page: string;
   /** オンライン対戦ページへのパス */
   battleHref: string;
+  /** CPU とも対戦できるか */
+  cpu?: boolean;
 }
 
 /**
@@ -18,7 +20,7 @@ interface GamePageHeaderProps {
  * 盤面がなるべく 1 画面に収まるよう、戻るリンク・人数を 1 行、
  * タイトル・説明・オンライン対戦を 1 行にまとめる。
  */
-export function GamePageHeader({ title, description, page, battleHref }: GamePageHeaderProps) {
+export function GamePageHeader({ title, description, page, battleHref, cpu }: GamePageHeaderProps) {
   return (
     <div className="mb-3 sm:mb-5">
       <div className="mb-2 flex min-h-[1.75rem] items-center justify-between gap-4">
@@ -40,7 +42,7 @@ export function GamePageHeader({ title, description, page, battleHref }: GamePag
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:px-4 sm:py-2"
         >
           <Swords className="h-4 w-4" aria-hidden="true" />
-          オンライン対戦
+          {cpu ? '対戦（CPU・オンライン）' : 'オンライン対戦'}
         </Link>
       </div>
     </div>

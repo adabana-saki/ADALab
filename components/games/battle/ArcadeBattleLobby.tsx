@@ -8,7 +8,11 @@ import { BattleConnectionLost } from '@/components/games/BattleConnectionLost';
 import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
 import { useArcadeBattle, type BattleResult, type GameStart } from '@/hooks/useArcadeBattle';
 import { usePlayLayout } from '@/components/games/arcade/usePlayLayout';
+import { CpuButtons, OFFER_CPU_SEC } from '@/components/games/battle/CpuButtons';
+import { NextGames } from '@/components/games/NextGames';
+import { battlePhase, useGameTracking, useQueueTracking } from '@/hooks/useGameTracking';
 import type { CpuLevel, CreateCpu } from '@/lib/arcade-cpu';
+import type { GameId } from '@/lib/next-games';
 
 /**
  * 共通の対戦ロビー。メニュー・クイックマッチ・部屋コード・準備・カウントダウン・結果・切断からの復帰を受け持つ。
@@ -26,7 +30,7 @@ export interface ArcadeGameView {
 
 interface Props {
   /** サーバーの URL の名前（例: '2048-tetris'） */
-  game: string;
+  game: GameId;
   title: string;
   subtitle: string;
   soloHref: string;
@@ -42,32 +46,6 @@ interface Props {
 }
 
 const NICK_KEY = 'battle-nickname';
-/** この秒数待っても相手が来なければ、CPU 対戦をすすめる */
-const OFFER_CPU_SEC = 8;
-
-const CPU_LEVELS: [CpuLevel, string][] = [
-  ['easy', 'よわい'],
-  ['normal', 'ふつう'],
-  ['hard', 'つよい'],
-];
-
-function CpuButtons({ onPick }: { onPick: (level: CpuLevel) => void }) {
-  return (
-    <div className="grid grid-cols-3 gap-2">
-      {CPU_LEVELS.map(([level, label]) => (
-        <button
-          key={level}
-          type="button"
-          onClick={() => onPick(level)}
-          className="whitespace-nowrap rounded-lg border border-border bg-card px-2 py-3 text-sm font-medium hover:border-accent hover:bg-muted"
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 const REASONS: Record<BattleResult['reason'], string> = {
   time_up: '時間切れ',
   all_finished: '2人とも積み上がった',
@@ -82,6 +60,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
   const [copied, setCopied] = useState(false);
   const [start, setStart] = useState<GameStart | null>(null);
   const [offerCpu, setOfferCpu] = useState(false);
+  const [cpuLevel, setCpuLevel] = useState<CpuLevel | null>(null);
   const nickRef = useRef<HTMLInputElement>(null);
 
   const battle = useArcadeBattle({
@@ -97,6 +76,9 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
   const { status, roomCode, players, myId, countdown, result, error } = battle;
   const me = players.find((p) => p.id === myId);
   const opponent = players.find((p) => p.id !== myId);
+
+  useGameTracking(game, cpuLevel ? `cpu_${cpuLevel}` : 'online', battlePhase(status));
+  useQueueTracking(game, status === 'queueing', cpuLevel ? 'cpu' : status === 'connecting' || status === 'waiting' ? 'matched' : 'cancel');
 
   // 読み込み前に打った名前を取りこぼさない
   useEffect(() => {
@@ -136,6 +118,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
   };
   const back = () => {
     battle.leave();
+    setCpuLevel(null);
     setStart(null);
     setJoining(false);
   };
@@ -143,6 +126,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
   const playCpu = (level: CpuLevel) => {
     if (name) remember();
     if (status === 'queueing') battle.leave();
+    setCpuLevel(level);
     battle.startCpu(name || 'あなた', level);
   };
 
@@ -198,6 +182,7 @@ export function ArcadeBattleLobby({ game, title, subtitle, soloHref, rules, crea
                 メニューへ
               </button>
             </div>
+            <NextGames from={game} className="mt-5 max-w-md" />
           </div>
         )}
         <div ref={playRef}>{renderGame({ battle, start, live: status === 'playing' })}</div>

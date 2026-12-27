@@ -128,6 +128,27 @@ async function main() {
     t1.ws.close(); t2.ws.close();
   }
 
+  // テトリス: 積まれ終わったおじゃまは、次の攻撃を打ち消さない
+  {
+    const c = await post('/api/battle/create', { nickname: 'N1' });
+    const n1 = client(c.wsUrl); await n1.opened; n1.send({ type: 'create_room', nickname: 'N1' }); await n1.wait('room_joined');
+    const n2 = client((await post('/api/battle/join', { roomCode: c.roomCode, nickname: 'N2' })).wsUrl); await n2.opened;
+    n2.send({ type: 'join', nickname: 'N2', roomCode: c.roomCode }); await n2.wait('room_joined');
+    n1.send({ type: 'ready' }); n2.send({ type: 'ready' });
+    await Promise.all([n1.wait('game_start', () => true, 8000), n2.wait('game_start', () => true, 8000)]);
+    n1.send({ type: 'attack', attackType: 'tetris', combo: 1, b2b: false });
+    ok((await n2.wait('receive_garbage')).lines === 4, 'テトリス: 4ライン消しで4段届く');
+    n2.send({ type: 'attack', attackType: 'triple', combo: 1, b2b: false });
+    await sleep(200);
+    ok(!n1.inbox.some((m) => m.type === 'receive_garbage'), 'テトリス: まだ積まれていない分は、消した分だけ打ち消す');
+    n2.send({ type: 'receive_garbage_done', lines: 2 });
+    n2.send({ type: 'attack', attackType: 'double', combo: 1, b2b: false });
+    ok((await n1.wait('receive_garbage')).lines === 1, 'テトリス: 積まれた後の攻撃は、そのまま届く');
+    n2.send({ type: 'game_over' });
+    ok((await n1.wait('game_end')).winnerNickname === 'N1', 'テトリス: 相手が積み上がったら勝ち');
+    n1.ws.close(); n2.ws.close();
+  }
+
   // 7. クイックマッチ
   const q1 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q1', playerId: 'p-' + Date.now() + '-1' });
   const q2 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q2', playerId: 'p-' + Date.now() + '-2' });

@@ -1,5 +1,8 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
+import { TetrisCpuRoom } from '@/lib/tetris-cpu';
+import type { CpuLevel } from '@/lib/arcade-cpu';
+import type { AttackType } from '@/lib/tetris-battle-rules';
 import { BATTLE_PING_INTERVAL_MS, CONNECTION_LOST_MESSAGE, battleErrorMessage, closeSocket, resolveMyId, setBattleConnection, watchSocket } from './battleSocket';
 
 // Types matching the server
@@ -20,15 +23,7 @@ export interface OpponentState {
 
 export type GameStatus = 'disconnected' | 'connecting' | 'waiting' | 'countdown' | 'playing' | 'finished';
 
-export type AttackType =
-  | 'single'
-  | 'double'
-  | 'triple'
-  | 'tetris'
-  | 'tspinSingle'
-  | 'tspinDouble'
-  | 'tspinTriple'
-  | 'perfectClear';
+export type { AttackType };
 
 interface UseTetrisBattleOptions {
   onGameStart?: (seed: number) => void;
@@ -56,6 +51,11 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
   const [myPlayerId, setMyPlayerId] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
+  /** CPU 対戦の部屋（サーバーにはつながない） */
+  const cpuRef = useRef<TetrisCpuRoom | null>(null);
+  /** 相手を探しているか。やめたあとに届いた返事で部屋に入らないよう、番号も変える */
+  const queueingRef = useRef(false);
+  const queueRun = useRef(0);
   // 回線の状態（自分の通信が不安定 / 相手の通信が不安定）
   const stopWatchRef = useRef<(() => void) | null>(null);
   const [connectionUnstable, setConnectionUnstable] = useState(false);
@@ -95,6 +95,19 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
   }, [gameStatus]);
 
   const cleanup = useCallback(() => {
+    queueRun.current++;
+    if (queueingRef.current) {
+      queueingRef.current = false;
+      // 待ち行列に名前が残ると、次に来た人が、いない相手と組まされる
+      fetch(`${BATTLE_WORKER_URL}/api/battle/queue/cancel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ playerId: getDeviceId() }),
+        keepalive: true,
+      }).catch(() => {});
+    }
+    cpuRef.current?.close();
+    cpuRef.current = null;
     closeSocket(wsRef.current);
     wsRef.current = null;
     stopWatchRef.current?.();
@@ -111,10 +124,8 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
     }
   }, []);
 
-  const handleMessage = useCallback((event: MessageEvent) => {
-    try {
-      const data = JSON.parse(event.data);
-
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- サーバーと CPU の部屋から届く、形の違うメッセージ
+  const handleData = useCallback((data: any) => {
       switch (data.type) {
         case 'player_connection':
           // サーバーから: 相手の通信が途切れている / 回復した
@@ -214,10 +225,15 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
           // Heartbeat response received
           break;
       }
+  }, []);
+
+  const handleMessage = useCallback((event: MessageEvent) => {
+    try {
+      handleData(JSON.parse(event.data));
     } catch (e) {
       console.error('Failed to parse message:', e);
     }
-  }, []);
+  }, [handleData]);
 
   const connect = useCallback((wsUrl: string, nickname: string, action: 'create' | 'join', roomCodeToJoin?: string) => {
     cleanup();
@@ -314,6 +330,8 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
   const quickMatch = useCallback(async (nickname: string) => {
     setGameStatus('connecting');
     setError(null);
+    const run = ++queueRun.current;
+    queueingRef.current = true;
 
     try {
       const playerId = getDeviceId();
@@ -324,32 +342,34 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
       });
 
       const data = await response.json();
+      if (run !== queueRun.current) return;
       if (data.success) {
         if (data.matched) {
           // Matched! Connect to room
+          queueingRef.current = false;
           connect(data.wsUrl, nickname, 'join');
         } else {
           // Still waiting, poll for match
           setGameStatus('waiting');
-          pollForMatch(nickname, playerId);
+          pollForMatch(nickname, playerId, run);
         }
       } else {
+        queueingRef.current = false;
         setError(battleErrorMessage(data.error || 'Matchmaking failed'));
         setGameStatus('disconnected');
       }
     } catch (e) {
+      if (run !== queueRun.current) return;
+      queueingRef.current = false;
       setError(battleErrorMessage('Matchmaking failed'));
       setGameStatus('disconnected');
     }
   }, [connect]);
 
   // Poll for matchmaking result (1秒間隔でポーリング)
-  const pollForMatch = useCallback((nickname: string, playerId: string) => {
+  const pollForMatch = useCallback((nickname: string, playerId: string, run: number) => {
     const poll = async () => {
-      // Use ref to get latest gameStatus (avoids stale closure)
-      if (gameStatusRef.current !== 'waiting') {
-        return;
-      }
+      if (run !== queueRun.current) return;
 
       try {
         const response = await fetch(`${BATTLE_WORKER_URL}/api/battle/queue`, {
@@ -359,13 +379,15 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
         });
 
         const data = await response.json();
+        if (run !== queueRun.current) return;
         if (data.success && data.matched) {
+          queueingRef.current = false;
           connect(data.wsUrl, nickname, 'join');
-        } else if (gameStatusRef.current === 'waiting') {
+        } else {
           reconnectTimeoutRef.current = setTimeout(poll, 1000);
         }
       } catch (e) {
-        if (gameStatusRef.current === 'waiting') {
+        if (run === queueRun.current) {
           reconnectTimeoutRef.current = setTimeout(poll, 1000);
         }
       }
@@ -374,6 +396,17 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
     // 最初のポーリングを即座に開始
     reconnectTimeoutRef.current = setTimeout(poll, 500);
   }, [connect]);
+
+  /** CPU と対戦する。サーバーにはつながず、同じ形のメッセージをブラウザの中で受け取る */
+  const startCpu = useCallback((nickname: string, level: CpuLevel) => {
+    cleanup();
+    setError(null);
+    setWinner(null);
+    setOpponent(null);
+    const room = new TetrisCpuRoom(nickname, level, handleData);
+    cpuRef.current = room;
+    room.open();
+  }, [cleanup, handleData]);
 
   // Send ready status
   const setReady = useCallback((ready: boolean) => {
@@ -397,6 +430,7 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
 
   // Send attack to opponent
   const sendAttack = useCallback((attackType: AttackType, combo: number, b2b: boolean) => {
+    cpuRef.current?.attack(attackType, combo, b2b);
     if (wsRef.current?.readyState === WebSocket.OPEN && gameStatus === 'playing') {
       wsRef.current.send(JSON.stringify({
         type: 'attack',
@@ -407,13 +441,20 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
     }
   }, [gameStatus]);
 
-  // Consume pending garbage (after adding to field)
-  const consumeGarbage = useCallback((lines: number) => {
+  // Consume pending garbage。landed は、相殺ではなく盤面に積まれたとき。
+  // 伝えないと、送る側が「まだ受けていない分」と数え続けて、次の攻撃がその分だけ消える
+  const consumeGarbage = useCallback((lines: number, landed: boolean) => {
     setPendingGarbage(prev => Math.max(0, prev - lines));
+    if (!landed) return;
+    cpuRef.current?.landed(lines);
+    if (wsRef.current?.readyState === WebSocket.OPEN) {
+      wsRef.current.send(JSON.stringify({ type: 'receive_garbage_done', lines }));
+    }
   }, []);
 
   // Send game over
   const sendGameOver = useCallback(() => {
+    cpuRef.current?.gameOver();
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ type: 'game_over' }));
     }
@@ -425,6 +466,7 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
     setWinner(null);
     setOpponent(null);
     setPendingGarbage(0);
+    cpuRef.current?.countdown();
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ type: 'unready' }));
     }
@@ -469,6 +511,7 @@ export function useTetrisBattle(options: UseTetrisBattleOptions = {}) {
     createRoom,
     joinRoom,
     quickMatch,
+    startCpu,
     setReady,
     sendFieldUpdate,
     sendAttack,
