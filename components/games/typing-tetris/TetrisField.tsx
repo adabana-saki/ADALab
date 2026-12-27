@@ -7,6 +7,7 @@ import { FIELD_COL } from '@/lib/tetris-engine';
 
 export const PIECE_COLORS = ['', '#5EC8D8', '#E9A23B', '#7C8CF8', '#C9D36A', '#E6E7E9', '#E2736B', '#9BCF8B', '#6B6F76'];
 
+// self-start がないと、隣の列が長いときに盤面が縦に伸び、マス（正方形）が横にもはみ出す
 interface Props {
   /** 正の値はブロック、負の値はゴースト（着地位置） */
   view: number[][];
@@ -18,7 +19,7 @@ interface Props {
 export function TetrisField({ view, width, label, overlay }: Props) {
   return (
     <div
-      className="relative mx-auto grid gap-px rounded border border-border bg-border p-px"
+      className="relative mx-auto grid self-start gap-px rounded border border-border bg-border p-px"
       style={{ gridTemplateColumns: `repeat(${FIELD_COL}, 1fr)`, width }}
       role="img"
       aria-label={label}

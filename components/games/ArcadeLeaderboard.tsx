@@ -41,7 +41,7 @@ export function ArcadeLeaderboard({ game, finished, describe }: Props) {
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch(`${API}?game=${game}&limit=10`);
+      const r = await fetch(`${API}?game=${game}&limit=10`, { cache: 'no-store' });
       if (!r.ok) throw new Error(String(r.status));
       const data = (await r.json()) as { leaderboard?: Entry[] };
       setEntries(data.leaderboard ?? []);

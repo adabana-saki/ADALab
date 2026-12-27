@@ -125,3 +125,50 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_contact_created ON contact_messages(created_at);
+
+-- テトリスとタイピングの記録（2026-12-28〜）
+-- 前の表（tetris_leaderboard / typing_leaderboard）は、作ったときの CHECK 制約で
+-- タイムアタックや難易度つきの記録を入れられない。SQLite は制約だけを外せないので、新しい表に移した。
+-- 入れてよい mode は functions/api/games/*/leaderboard.ts で調べる。前の表は控えとして残し、読み書きしない
+CREATE TABLE IF NOT EXISTS tetris_scores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nickname TEXT NOT NULL,
+  score INTEGER NOT NULL,
+  lines INTEGER NOT NULL,
+  level INTEGER NOT NULL,
+  date TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  time INTEGER,
+  device_id TEXT,
+  user_id INTEGER,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_tetris_scores_mode_score ON tetris_scores(mode, score DESC);
+CREATE INDEX IF NOT EXISTS idx_tetris_scores_device ON tetris_scores(device_id, mode);
+CREATE INDEX IF NOT EXISTS idx_tetris_scores_user ON tetris_scores(user_id, mode);
+
+CREATE TABLE IF NOT EXISTS typing_scores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nickname TEXT NOT NULL,
+  wpm INTEGER NOT NULL,
+  accuracy REAL NOT NULL,
+  mode TEXT NOT NULL,
+  language TEXT NOT NULL,
+  words_typed INTEGER NOT NULL,
+  time_seconds REAL,
+  date TEXT NOT NULL,
+  device_id TEXT,
+  user_id INTEGER,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_typing_scores_mode_lang ON typing_scores(mode, language, wpm DESC);
+CREATE INDEX IF NOT EXISTS idx_typing_scores_device ON typing_scores(device_id);
+CREATE INDEX IF NOT EXISTS idx_typing_scores_user ON typing_scores(user_id);
+
+-- 前の記録を写す。このファイルは db/ を変えるたびに流れるので、新しい表が空のときだけ
+INSERT INTO tetris_scores (id, nickname, score, lines, level, date, mode, time, device_id, user_id, created_at)
+SELECT id, nickname, score, lines, level, date, mode, time, device_id, user_id, created_at
+FROM tetris_leaderboard WHERE NOT EXISTS (SELECT 1 FROM tetris_scores);
+INSERT INTO typing_scores (id, nickname, wpm, accuracy, mode, language, words_typed, time_seconds, date, device_id, user_id, created_at)
+SELECT id, nickname, wpm, accuracy, mode, language, words_typed, time_seconds, date, device_id, user_id, created_at
+FROM typing_leaderboard WHERE NOT EXISTS (SELECT 1 FROM typing_scores);

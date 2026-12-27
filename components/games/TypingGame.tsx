@@ -274,15 +274,15 @@ export function TypingGame() {
     return (
       <div className="flex flex-col items-center gap-6 w-full max-w-lg mx-auto p-4">
         {/* High scores */}
-        <div className="w-full flex gap-4 justify-center">
-          <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted">
+        <div className="w-full flex flex-wrap gap-2 justify-center sm:gap-4">
+          <div className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-muted">
             <Zap size={18} className="text-yellow-500" />
-            <span className="text-sm">ベスト WPM:</span>
+            <span className="whitespace-nowrap text-sm">ベスト WPM:</span>
             <span className="font-bold">{highWpm}</span>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted">
             <Target size={18} className="text-green-500" />
-            <span className="text-sm">最高正確率:</span>
+            <span className="whitespace-nowrap text-sm">最高正確率:</span>
             <span className="font-bold">{bestAccuracy}%</span>
           </div>
         </div>
@@ -291,7 +291,7 @@ export function TypingGame() {
         <div className="w-full flex gap-2">
           <button
             onClick={() => setShowLeaderboard(true)}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+            className="flex-1 flex items-center justify-center gap-2 whitespace-nowrap px-2 sm:px-4 py-3 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
           >
             <Trophy size={18} className="text-yellow-500" />
             ランキング
@@ -338,7 +338,7 @@ export function TypingGame() {
                 <button
                   key={lang}
                   onClick={() => setLanguage(lang)}
-                  className={`flex items-center justify-center gap-2 px-4 py-2 rounded-lg border transition-colors ${
+                  className={`flex flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-lg border px-1 py-2 text-sm transition-colors sm:flex-row sm:gap-2 sm:px-4 sm:text-base ${
                     language === lang
                       ? 'border-primary bg-primary/10 text-primary'
                       : 'border-border hover:border-primary/50'
@@ -359,7 +359,7 @@ export function TypingGame() {
                 <button
                   key={d}
                   onClick={() => setDifficulty(d)}
-                  className={`px-4 py-2 rounded-lg border transition-colors ${
+                  className={`whitespace-nowrap px-2 py-2 sm:px-4 rounded-lg border transition-colors ${
                     difficulty === d
                       ? 'border-primary bg-primary/10 text-primary'
                       : 'border-border hover:border-primary/50'
@@ -399,7 +399,7 @@ export function TypingGame() {
           {inputType === 'word' && (
             <div>
               <label className="block text-sm font-medium mb-2">単語の種類</label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
                 {([
                   ['general', '一般の単語'],
                   ['programming', 'プログラミング用語'],
@@ -407,7 +407,7 @@ export function TypingGame() {
                   <button
                     key={cat}
                     onClick={() => setWordCategory(cat)}
-                    className={`px-4 py-2 rounded-lg border transition-colors ${
+                    className={`whitespace-nowrap px-2 py-2 text-sm sm:px-4 sm:text-base rounded-lg border transition-colors ${
                       wordCategory === cat
                         ? 'border-primary bg-primary/10 text-primary'
                         : 'border-border hover:border-primary/50'

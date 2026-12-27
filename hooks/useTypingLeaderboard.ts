@@ -122,7 +122,7 @@ export function useTypingLeaderboard(
     setError(null);
 
     try {
-      const response = await fetch(`${API_BASE}?mode=${encodeURIComponent(modeKey)}&language=${language}&limit=100`);
+      const response = await fetch(`${API_BASE}?mode=${encodeURIComponent(modeKey)}&language=${language}&limit=100`, { cache: 'no-store' });
       if (response.ok) {
         const data = await response.json();
         const entries = data.leaderboard as TypingLeaderboardEntry[];
@@ -224,8 +224,7 @@ export function useTypingLeaderboard(
       // 0 点・読み込み中・ランキングに接続できないときは「ランキング入り」を出さない
       if (wpm <= 0 || isLoading || error) return false;
       if (leaderboard.length < 10) return true;
-      const minWpm = leaderboard[leaderboard.length - 1]?.wpm || 0;
-      return wpm > minWpm;
+      return wpm > leaderboard[9].wpm;
     },
     [leaderboard, isLoading, error]
   );

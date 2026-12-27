@@ -26,7 +26,7 @@ export function TypingTetrisGame() {
   );
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-[auto_1fr]">
+    <div className="mx-auto grid max-w-4xl grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[auto_minmax(0,1fr)]">
       {/* 盤面 */}
       <TetrisField
         view={view}

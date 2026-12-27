@@ -92,7 +92,7 @@ export function useMinesweeperLeaderboard(initialDifficulty: Difficulty = 'begin
     setError(null);
 
     try {
-      const response = await fetch(`/api/games/minesweeper/leaderboard?difficulty=${targetDifficulty}`);
+      const response = await fetch(`/api/games/minesweeper/leaderboard?difficulty=${targetDifficulty}&limit=100`, { cache: 'no-store' });
 
       if (response.ok) {
         const data = await response.json();
@@ -193,7 +193,7 @@ export function useMinesweeperLeaderboard(initialDifficulty: Difficulty = 'begin
   }, [period, difficulty, filterByPeriod, getLocalLeaderboard]);
 
   return {
-    leaderboard,
+    leaderboard: leaderboard.slice(0, 10),
     isLoading,
     error,
     period,

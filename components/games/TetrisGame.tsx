@@ -391,6 +391,8 @@ export function TetrisGame() {
   const [countdown, setCountdown] = useState<number | null>(null);
   const [lineClearAnim, setLineClearAnim] = useState<LineClearAnimation | null>(null);
   const [gameComplete, setGameComplete] = useState(false);
+  // ライン消去とタイマーは handleGameOver より前に作られるので、ref ごしに呼ぶ
+  const finishRef = useRef<(cleared?: boolean) => void>(() => {});
 
   // モバイル（タッチ）レイアウト用
   const [isTouch, setIsTouch] = useState(false);
@@ -559,8 +561,9 @@ export function TetrisGame() {
       score: pendingScore.score,
       lines: pendingScore.lines,
       level: pendingScore.level,
-      date: new Date().toISOString().split('T')[0],
-      mode: gameState.current.mode as 'endless' | 'sprint',
+      // 日付だけにすると UTC の日付になり、日本の朝9時までの記録が「今日」に出ない
+      date: new Date().toISOString(),
+      mode: gameState.current.mode,
       time: pendingScore.time,
     };
     try {
@@ -843,10 +846,7 @@ export function TetrisGame() {
 
       // スプリントモードクリア判定
       if (mode === 'sprint' && stats.lines >= SPRINT_LINES) {
-        saveHighScore(stats);
-        gameState.current.gameOver = true;
-        setGameOver(true);
-        setGameComplete(true);
+        finishRef.current(true);
       }
     } else {
       if (stats.combo > 0) {
@@ -882,10 +882,14 @@ export function TetrisGame() {
     }
   }, [spawnTetro]);
 
-  const handleGameOver = useCallback(() => {
+  /** ゲームの終わり。cleared はスプリントとタイムアタックを最後までやりきったとき */
+  const handleGameOver = useCallback((cleared = false) => {
+    if (gameState.current.gameOver) return;
     gameState.current.gameOver = true;
     setGameOver(true);
-    soundEngine.gameOver();
+    setGameComplete(cleared);
+    if (cleared) soundEngine.levelUp();
+    else soundEngine.gameOver();
     soundEngine.stopBgm();
 
     const finalStats = gameState.current.stats;
@@ -917,8 +921,10 @@ export function TetrisGame() {
     });
 
     const finalScore = finalStats.score;
-    // ライン 0 のゲーム（ハードドロップ点だけ）はランキング入りにしない
-    if (finalStats.lines > 0 && isRankingScore(finalScore)) {
+    // ライン 0 のゲーム（ハードドロップ点だけ）はランキング入りにしない。
+    // スプリントは速さを競うので、クリアしたときだけ
+    const eligible = finalStats.lines > 0 && (gameState.current.mode !== 'sprint' || cleared);
+    if (eligible && isRankingScore(finalScore, finalStats.playTime)) {
       setPendingScore({
         score: finalScore,
         lines: finalStats.lines,
@@ -928,6 +934,7 @@ export function TetrisGame() {
       setShowNicknameInput(true);
     }
   }, [isRankingScore, updateStats, checkAchievements, gameStats]);
+  finishRef.current = handleGameOver;
 
   const hardDrop = useCallback(() => {
     const ghostY = getGhostY();
@@ -1459,12 +1466,7 @@ export function TetrisGame() {
       if (gameState.current.mode === 'timeAttack') {
         const elapsedSeconds = Math.floor(elapsed / 1000);
         if (elapsedSeconds >= TIME_ATTACK_DURATION) {
-          saveHighScore(gameState.current.stats);
-          setStats({ ...gameState.current.stats });
-          gameState.current.gameOver = true;
-          setGameOver(true);
-          setGameComplete(true);
-          soundEngine.stopBgm();
+          finishRef.current(true);
         }
       }
     }, 1000);
@@ -2176,7 +2178,7 @@ export function TetrisGame() {
             </div>
             <p className="text-muted-foreground mb-4">
               スコア: <span className="text-primary font-bold">{pendingScore?.score.toLocaleString()}</span>
-              {pendingScore?.time && <span className="ml-2">({formatTime(pendingScore.time)})</span>}
+              {!!pendingScore?.time && <span className="ml-2">({formatTime(pendingScore.time)})</span>}
             </p>
 
             {user ? (
@@ -2251,7 +2253,12 @@ export function TetrisGame() {
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <Medal className="w-6 h-6 text-yellow-500" />
-                  <h3 className="text-xl font-bold">ランキング</h3>
+                  <div>
+                    <h3 className="text-xl font-bold">ランキング</h3>
+                    <p className="text-xs text-muted-foreground">
+                      {{ endless: 'エンドレス', sprint: `スプリント（${SPRINT_LINES}ラインの速さ）`, timeAttack: 'タイムアタック' }[gameMode]}
+                    </p>
+                  </div>
                 </div>
                 <button
                   aria-label="閉じる"
@@ -2264,7 +2271,7 @@ export function TetrisGame() {
               </div>
 
               {/* 期間フィルター */}
-              <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
+              <div className="flex shrink-0 gap-2 mb-4 overflow-x-auto pb-2">
                 {(Object.keys(LEADERBOARD_PERIOD_LABELS) as LeaderboardPeriod[]).map(p => (
                   <button
                     key={p}
@@ -2318,12 +2325,12 @@ export function TetrisGame() {
                         <p className="font-medium truncate">{entry.nickname}</p>
                         <p className="text-xs text-muted-foreground">
                           Lv.{entry.level} / {entry.lines}ライン
-                          {entry.time && ` / ${formatTime(entry.time)}`}
+                          {gameMode === 'sprint' ? ` / ${entry.score.toLocaleString()}点` : entry.time ? ` / ${formatTime(entry.time)}` : ''}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-bold text-primary">
-                          {entry.score.toLocaleString()}
+                        <p className="font-bold text-primary tabular-nums">
+                          {gameMode === 'sprint' ? formatTime(entry.time ?? 0) : entry.score.toLocaleString()}
                         </p>
                       </div>
                     </div>

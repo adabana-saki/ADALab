@@ -71,7 +71,7 @@ export function LeaderboardModal({
             </div>
 
             {/* 期間フィルター */}
-            <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
+            <div className="flex shrink-0 gap-2 mb-4 overflow-x-auto pb-2">
               {(Object.keys(LEADERBOARD_PERIOD_LABELS) as LeaderboardPeriod[]).map((p) => (
                 <button
                   key={p}

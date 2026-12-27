@@ -148,7 +148,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       `SELECT id, nickname, score, max_tile, moves, date, created_at, user_id
        FROM game_2048_leaderboard
        ORDER BY score DESC
-       LIMIT 10`
+       LIMIT 100`
     )
       .all();
 
