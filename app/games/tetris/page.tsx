@@ -54,7 +54,6 @@ export default function TetrisPage() {
         url={`${SITE_CONFIG.url}/games/tetris`}
         image={`${SITE_CONFIG.url}/images/games/tetris-thumbnail.webp`}
         genre={['Puzzle', 'Arcade']}
-        playMode="SinglePlayer"
         applicationCategory="Game"
       />
       <main id="main-content" className="min-h-screen">

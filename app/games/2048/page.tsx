@@ -37,7 +37,6 @@ export default function Game2048Page() {
         url={`${SITE_CONFIG.url}/games/2048`}
         image={`${SITE_CONFIG.url}/images/games/2048-thumbnail.webp`}
         genre={['Puzzle']}
-        playMode="SinglePlayer"
         applicationCategory="Game"
       />
       <main id="main-content" className="min-h-screen">

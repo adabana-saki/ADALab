@@ -37,7 +37,6 @@ export default function MinesweeperPage() {
         url={`${SITE_CONFIG.url}/games/minesweeper`}
         image={`${SITE_CONFIG.url}/images/games/minesweeper-thumbnail.webp`}
         genre={['Puzzle']}
-        playMode="SinglePlayer"
         applicationCategory="Game"
       />
       <main id="main-content" className="min-h-screen">

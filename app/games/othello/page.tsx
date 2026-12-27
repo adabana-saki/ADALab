@@ -7,7 +7,7 @@ import { GamePageHeader } from '@/components/games/GamePageHeader';
 export const metadata: Metadata = {
   title: 'リバーシ（オセロ）AI対戦・オンライン対戦｜無料ブラウザゲーム',
   description:
-    'AIと対戦できるリバーシ（オセロ）ゲーム。かんたん・ふつう・むずかしいの3つの難易度でプレイ可能。',
+    '無料・登録なしでブラウザから遊べるリバーシ（オセロ）。かんたん・ふつう・むずかしいの3段階の AI と対戦でき、部屋を作れば友達とのオンライン対戦もできます。パソコンでもスマホでも。',
   keywords: ['リバーシ', 'オセロ', 'Reversi', 'Othello', 'ブラウザゲーム', '無料', 'AI対戦', 'ADA Lab'],
   alternates: {
     canonical: `${SITE_CONFIG.url}/games/othello`,
@@ -37,7 +37,6 @@ export default function OthelloPage() {
         url={`${SITE_CONFIG.url}/games/othello`}
         image={`${SITE_CONFIG.url}/images/games/othello-thumbnail.webp`}
         genre={['Board', 'Strategy']}
-        playMode="SinglePlayer"
         applicationCategory="Game"
       />
       <main id="main-content" className="min-h-screen">

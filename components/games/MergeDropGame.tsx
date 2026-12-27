@@ -163,6 +163,7 @@ export function MergeDropGame() {
           finished={finished}
           describe={(d) => [d.max ? `最大 ${d.max}` : '', d.chain ? `${d.chain} 連鎖` : ''].filter(Boolean).join('・')}
         />
+        {mode === 'challenge' && <ArcadeLeaderboard game="2048-tetris" title="ランキング（エンドレス）" finished={null} describe={(d) => (d.max ? `最大 ${d.max}` : '')} />}
 
         <div className="text-[13px] leading-relaxed text-muted-foreground">
           <p className="font-medium text-foreground">操作</p>

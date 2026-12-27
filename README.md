@@ -36,7 +36,7 @@ ADA Lab の公式 Web サイトです。ADA Lab は、自分が困ったもの�
 | [ナナシノコエ](https://adalabtech.com/products/nanashinokoe) | Web | 18歳以上向けの匿名の音声通話・チャット（ブラウザで完結） | 公開中 |
 | [Navi](https://adalabtech.com/products/navi) | Android | 片手操作トラックパッド | Google Play 公開準備中 |
 | [Rem bot](https://adalabtech.com/products/rem) | Discord Bot | リマインダー・投票・読み上げなどの多機能 Bot | 開発中 |
-| [Games](https://adalabtech.com/games) | Web | テトリス・2048・Snake・Typing・マインスイーパー・リバーシ（オンライン対戦対応） | 公開中 |
+| [Games](https://adalabtech.com/games) | Web | [2048テトリス](https://adalabtech.com/games/2048-tetris)・[タイピングテトリス](https://adalabtech.com/games/typing-tetris)・テトリス・2048・Snake・Typing・マインスイーパー・リバーシ（オンライン対戦対応） | 公開中 |
 
 開発の裏側は [ブログ](https://adalabtech.com/blog) の連載（adalab focus 開発記、Sumio 開発記、リバーシ開発の舞台裏）で書いています。
 

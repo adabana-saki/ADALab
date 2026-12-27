@@ -158,6 +158,7 @@ export function TypingTetrisGame() {
           finished={finished}
           describe={(d) => [d.words !== undefined ? `${d.words} 語` : '', d.combo ? `${d.combo} 連続` : '', d.lang === 'en' ? '英語' : ''].filter(Boolean).join('・')}
         />
+        {mode === 'challenge' && <ArcadeLeaderboard game="typing-tetris" title="ランキング（エンドレス）" finished={null} describe={(d) => (d.words !== undefined ? `${d.words} 語` : '')} />}
 
         <div className="text-[13px] leading-relaxed text-muted-foreground">
           <p className="font-medium text-foreground">遊び方</p>

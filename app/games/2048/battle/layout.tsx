@@ -3,8 +3,8 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 // 対戦ロビーはゲーム本体と同じ検索語を狙うので、正規URLは本体に寄せる
 export const metadata: Metadata = {
-  title: '2048 オンライン対戦',
-  description: '2048のオンライン対戦モード。クイックマッチや部屋を作って友達と対戦できます。',
+  title: '2048 オンライン対戦｜先に2048を作った方の勝ち',
+  description: '2048 のオンライン対戦。先に 2048 を作るか、3分後に点数が高い方の勝ちです。クイックマッチで相手を探すか、部屋を作ってコードを友達に送るだけ。登録なし・無料。',
   alternates: { canonical: `${SITE_CONFIG.url}/games/2048` },
 };
 
