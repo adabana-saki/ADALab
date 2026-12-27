@@ -1,0 +1,15 @@
+# カテゴリー: 制作日記
+# 作ったもののまわりで起きたことを書く。使い方や技術の解説は、ほかのカテゴリーへ
+
+name: "制作日記"
+slug: "diary"
+description: "ゲームやアプリを作っている間に起きた、小さな話"
+color: "#e0af68"  # カテゴリーカラー（Yellow）
+icon: "pencil"
+order: 0
+
+defaultTags:
+  - 制作日記
+
+relatedCategories:
+  - programming

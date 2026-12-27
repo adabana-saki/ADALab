@@ -22,6 +22,23 @@ const blogFiles = new Map(
     .filter((f) => f.endsWith('.md'))
     .map((f) => [path.basename(f, '.md'), fs.readFileSync(path.join('content/blog', f), 'utf8').replace(/```[\s\S]*?```/g, '')]),
 );
+// 公開してはいけないものが、記事（予約中も含む）に入っていないか。線引きは content/blog/_README.md
+// CI のログも公開なので、見つけた中身は出さず、種類だけを出す
+const SECRETS = {
+  'メールアドレス': /(?<![\w.+-]|:\/\/)[\w.+-]+@(?!(?:[\w-]+\.)*example\.(?:com|org|net|jp)\b)[\w-]+\.[a-z]{2,}(?!\w)/gi,
+  '電話番号': /(?<![\d.-])0\d{1,3}-(?!1234-5678|9876-5432)\d{2,4}-\d{4}(?!\d)|(?<!\d)0[789]0\d{8}(?!\d)/g,
+  '郵便番号': /〒\s*\d{3}/g,
+  '鍵やトークン': /-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|rk)_live_\w{8,}|\bsk-[\w-]{20,}|\bgh[pousr]_\w{20,}|\bgithub_pat_\w{20,}|\bAIza[\w-]{30,}|\bAKIA[A-Z\d]{16}\b|\bxox[abp]-[\w-]{10,}|\beyJ[\w-]{15,}\.eyJ[\w-]{10,}/g,
+  '端末の中の場所': /\/(?:home|Users)\/(?!(?:user|username|you|yourname|runner)\b)[a-z][\w-]*\/|[A-Z]:\\Users\\/g,
+};
+for (const f of fs.readdirSync('content/blog', { recursive: true }).map(String).filter((f) => f.endsWith('.md'))) {
+  const raw = fs.readFileSync(path.join('content/blog', f), 'utf8');
+  for (const [kind, re] of Object.entries(SECRETS)) {
+    const lines = [...raw.matchAll(re)].map((m) => raw.slice(0, m.index).split('\n').length);
+    if (lines.length) fail(`content/blog/${f}`, `${kind}らしいものがある（${lines.join('、')}行目）`);
+  }
+}
+
 const titles = new Map();
 const descriptions = new Map();
 const pick = (html, re) => html.match(re)?.[1] ?? '';
