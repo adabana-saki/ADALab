@@ -31,6 +31,8 @@ import type { GameAchievement } from '@/lib/game-achievements';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useGameTracking } from '@/hooks/useGameTracking';
+import { NextGames } from '@/components/games/NextGames';
 
 const DIRECTION_LABELS: Record<Direction, string> = {
   up: '上へ',
@@ -94,6 +96,9 @@ export function SnakeGame() {
     changeDirection,
     getPlayTimeSeconds,
   } = useSnakeGame();
+
+  // 一時停止の間は、続きとして数える
+  useGameTracking('snake', 'solo', gameOver ? 'over' : isPaused ? null : 'playing');
 
   // スコア変更時の効果音
   useEffect(() => {
@@ -568,6 +573,8 @@ export function SnakeGame() {
           </AnimatePresence>
         </div>
       </div>
+
+      {gameOver && <NextGames from="snake" className="max-w-sm" />}
 
       {/* 方向ボタン（モバイル用） */}
       <div className="flex flex-col items-center gap-2 sm:hidden">

@@ -31,6 +31,8 @@ import { TypingLeaderboardModal } from '@/components/games/TypingLeaderboardModa
 import type { GameAchievement } from '@/lib/game-achievements';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
+import { useGameTracking } from '@/hooks/useGameTracking';
+import { NextGames } from '@/components/games/NextGames';
 
 const MODE_INFO: Record<GameMode, { icon: React.ReactNode; name: string; description: string }> = {
   time: {
@@ -183,6 +185,8 @@ export function TypingGame() {
       }
     },
   });
+
+  useGameTracking('typing', mode, isFinished ? 'over' : isStarted ? 'playing' : 'ready');
 
   // IME（日本語入力）対策
   const { inputProps: imeInputProps, showImeHint } = useImeSafeInput({
@@ -778,6 +782,8 @@ export function TypingGame() {
                 設定
               </motion.button>
             </div>
+
+            <NextGames from="typing" className="mx-auto mt-8 max-w-sm" />
           </div>
         )}
       </div>

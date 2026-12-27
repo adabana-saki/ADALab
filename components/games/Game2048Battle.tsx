@@ -6,6 +6,7 @@ import { ArrowLeft, Timer, Trophy, Target } from 'lucide-react';
 import { createSeededRandom } from '@/lib/seededRandom';
 import { OpponentState, GameSettings, GameResult } from '@/hooks/use2048Battle';
 import { getSoundEngine } from '@/lib/sound-engine';
+import { NextGames } from '@/components/games/NextGames';
 
 // Types
 export type Direction = 'up' | 'down' | 'left' | 'right';
@@ -557,6 +558,7 @@ export function Game2048Battle({
               ロビーに戻る
             </button>
           </div>
+          <NextGames from="2048" className="mt-5" />
         </div>
       </div>
     );

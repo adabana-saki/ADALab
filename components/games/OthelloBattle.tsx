@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, RotateCcw, Timer } from 'lucide-react';
 import type { Board, CellState } from '@/lib/othello-ai';
 import type { GameResult } from '@/hooks/useOthelloBattle';
+import { NextGames } from '@/components/games/NextGames';
 
 interface OthelloBattleProps {
   nickname: string;
@@ -360,6 +361,7 @@ export function OthelloBattle({
                   ロビーに戻る
                 </button>
               </div>
+              <NextGames from="othello" className="mt-5" />
             </motion.div>
           </motion.div>
         )}

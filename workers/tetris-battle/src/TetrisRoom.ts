@@ -152,6 +152,14 @@ export class TetrisRoom extends DurableObject<Env> {
         await this.handleAttack(session, data);
         break;
 
+      case 'receive_garbage_done': {
+        // 盤面に積まれたおじゃまは、もう相殺に使わない（残すと、次の攻撃がその分だけ消える）
+        const player = this.roomState.players.get(session.playerId);
+        const lines = Math.floor(Number(data.lines)) || 0;
+        if (player && lines > 0) player.pendingGarbage = Math.max(0, player.pendingGarbage - lines);
+        break;
+      }
+
       case 'game_over':
         await this.handleGameOver(session);
         break;

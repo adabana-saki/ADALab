@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
   const content = {
     ja: {
       title: 'プライバシーポリシー',
-      lastUpdated: '最終更新日: 2026年12月26日',
+      lastUpdated: '最終更新日: 2026年12月28日',
       sections: [
         {
           title: '収集する情報',
@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'アクセス解析',
-          content: '当サイトではアクセス状況の把握に Google Analytics（GA4）を使用しています。GA4 は Cookie を使ってアクセスを計測しますが、氏名や連絡先などの個人を特定する情報は取得しません。計測はブラウザの設定や Google のオプトアウト機能で無効化できます。',
+          content: '当サイトではアクセス状況の把握に Google Analytics（GA4）を使用しています。GA4 は Cookie を使ってアクセスを計測しますが、氏名や連絡先などの個人を特定する情報は取得しません。ゲームのページでは、どのゲームを始めたか、最後まで遊んだか、対戦相手を待った時間なども計測します（ニックネームや点数は送りません）。計測はブラウザの設定や Google のオプトアウト機能で無効化できます。',
         },
         {
           title: '各サービスでのデータ',
@@ -170,7 +170,7 @@ export default function PrivacyPolicyPage() {
     },
     en: {
       title: 'Privacy Policy',
-      lastUpdated: 'Last Updated: December 26, 2026',
+      lastUpdated: 'Last Updated: December 28, 2026',
       sections: [
         {
           title: 'Information We Collect',
@@ -178,7 +178,7 @@ export default function PrivacyPolicyPage() {
         },
         {
           title: 'Analytics',
-          content: 'This site uses Google Analytics (GA4) to understand traffic. GA4 uses cookies to measure visits but does not collect personally identifiable information such as your name or contact details. You can opt out via your browser settings or Google\'s opt-out tools.',
+          content: 'This site uses Google Analytics (GA4) to understand traffic. GA4 uses cookies to measure visits but does not collect personally identifiable information such as your name or contact details. On game pages we also measure events such as which game was started, whether it was finished, and how long players waited for an opponent (nicknames and scores are not sent). You can opt out via your browser settings or Google\'s opt-out tools.',
         },
         {
           title: 'Data in Our Services',

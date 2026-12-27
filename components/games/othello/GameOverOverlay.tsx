@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Share2, Twitter, Link as LinkIcon, Check } from 'lucide-react';
 import { useState } from 'react';
 import type { GameStatus, Difficulty } from '@/hooks/useOthelloGame';
+import { NextGames } from '@/components/games/NextGames';
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   easy: 'かんたん',
@@ -60,14 +61,14 @@ export function GameOverOverlay({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm flex overflow-y-auto z-50 p-4"
           onClick={() => {}}
         >
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
-            className="bg-card border border-border rounded-2xl p-6 w-full max-w-sm text-center"
+            className="bg-card border border-border rounded-2xl p-6 m-auto w-full max-w-sm text-center"
             onClick={(e) => e.stopPropagation()}
           >
             {gameStatus === 'won' ? (
@@ -150,6 +151,8 @@ export function GameOverOverlay({
                 )}
               </div>
             </div>
+
+            <NextGames from="othello" className="mt-6" />
           </motion.div>
         </motion.div>
       )}

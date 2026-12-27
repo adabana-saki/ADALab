@@ -8,6 +8,7 @@ import { useOthelloGame, Difficulty, CellState } from '@/hooks/useOthelloGame';
 import { useOthelloAchievements } from '@/hooks/useOthelloAchievements';
 import type { GameAchievement } from '@/lib/game-achievements';
 import { getSoundEngine } from '@/lib/sound-engine';
+import { useGameTracking } from '@/hooks/useGameTracking';
 
 const AchievementToast = dynamic(
   () => import('./AchievementToast').then((m) => ({ default: m.AchievementToast })),
@@ -106,6 +107,8 @@ export function OthelloGame() {
     onLose: handleLose,
     onDraw: handleDraw,
   });
+
+  useGameTracking('othello', difficulty, gameStatus === 'idle' ? 'ready' : gameStatus === 'playing' ? 'playing' : 'over');
 
   // difficulty の ref を最新に保つ
   difficultyRef.current = difficulty;

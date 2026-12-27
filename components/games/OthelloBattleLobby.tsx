@@ -23,6 +23,7 @@ import Link from 'next/link';
 import { OnlineIndicator } from '@/components/OnlineIndicator';
 import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
 import { BattleConnectionLost } from './BattleConnectionLost';
+import { battlePhase, useGameTracking, useQueueTracking } from '@/hooks/useGameTracking';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -172,6 +173,12 @@ export function OthelloBattleLobby() {
   // 通信が途切れて切断された（対戦中の画面を残さない）
   // 画面（メニュー・待機室・対戦・結果）が切り替わったらページの先頭へ戻す。
   // 待機室で下までスクロールして「準備完了」を押すと、盤面の上半分が画面外のまま対戦が始まっていた。
+  useGameTracking('othello', 'online', battlePhase(gameStatus));
+  useQueueTracking(
+    'othello',
+    lobbyMode === 'quickmatch' && (gameStatus === 'connecting' || gameStatus === 'waiting') && players.length < 2,
+    players.length >= 2 ? 'matched' : 'cancel',
+  );
   const screenKey = `${lobbyMode}:${gameStatus}`;
   useEffect(() => {
     window.scrollTo({ top: 0 });

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Timer, Skull, Swords, ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BattlePlayerState, GameSettings, GameResult, Position, Direction, PlayerDiedInfo } from '@/hooks/useSnakeBattle';
+import { NextGames } from '@/components/games/NextGames';
 
 interface SnakeBattleProps {
   nickname: string;
@@ -268,6 +269,7 @@ export function SnakeBattle({
               ロビーに戻る
             </button>
           </div>
+          <NextGames from="snake" className="mt-5" />
         </div>
       </div>
     );
