@@ -43,7 +43,6 @@ export default function Page() {
         url={`${SITE_CONFIG.url}/games/typing`}
         image={`${SITE_CONFIG.url}/images/games/typing-thumbnail.webp`}
         genre={['Educational', 'Casual']}
-        playMode="SinglePlayer"
         applicationCategory="Game"
       />
       <TypingPageClient />

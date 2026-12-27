@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/design/PageHeader';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { TypingTetrisGame } from '@/components/games/TypingTetrisGame';
+import { ArcadeGuide } from '@/components/games/arcade/ArcadeGuide';
+import { TYPING_GUIDE } from '@/lib/arcade-guides';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -35,7 +37,6 @@ export default function TypingTetrisPage() {
         url={`${SITE_CONFIG.url}/games/typing-tetris`}
         image={`${SITE_CONFIG.url}/images/games/typing-tetris-thumbnail.webp`}
         genre={['Puzzle', 'Educational']}
-        playMode="SinglePlayer"
         applicationCategory="Game"
       />
       <main className="min-h-screen">
@@ -48,6 +49,7 @@ export default function TypingTetrisPage() {
         />
         <div className="container mx-auto px-4 pt-10 pb-20">
           <TypingTetrisGame />
+          <ArcadeGuide name="タイピングテトリス" guide={TYPING_GUIDE} />
         </div>
       </main>
     </>

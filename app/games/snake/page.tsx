@@ -45,7 +45,6 @@ export default function Page() {
         url={`${SITE_CONFIG.url}/games/snake`}
         image={`${SITE_CONFIG.url}/images/games/snake-thumbnail.webp`}
         genre={['Arcade', 'Action']}
-        playMode="SinglePlayer"
         applicationCategory="Game"
       />
       <SnakePageClient />

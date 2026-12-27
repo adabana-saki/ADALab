@@ -8,7 +8,6 @@ interface GameStructuredDataProps {
   url: string;
   image: string;
   genre?: string[];
-  playMode?: 'SinglePlayer' | 'MultiPlayer';
   applicationCategory?: string;
 }
 
@@ -18,7 +17,6 @@ export function GameStructuredData({
   url,
   image,
   genre = ['Puzzle'],
-  playMode = 'SinglePlayer',
   applicationCategory = 'Game',
 }: GameStructuredDataProps) {
   const gameSchema = {
@@ -30,7 +28,8 @@ export function GameStructuredData({
     url,
     image,
     genre,
-    playMode: `https://schema.org/${playMode}`,
+    // どのゲームも、ひとりでもオンライン対戦でも遊べる
+    playMode: ['https://schema.org/SinglePlayer', 'https://schema.org/MultiPlayer'],
     applicationCategory,
     gamePlatform: ['Web Browser'],
     operatingSystem: 'Any',

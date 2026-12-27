@@ -9,6 +9,18 @@ export const dynamic = 'force-static';
 
 const STATUS: Record<string, string> = { live: '公開中', beta: 'ベータ', review: '審査中', dev: '公開準備中' };
 
+/** ゲームの一覧（名前・URL の末尾・内容） */
+const GAMES: [string, string, string][] = [
+  ['タイピングテトリス', 'typing-tetris', '単語を打つとピースが落ち、3語続けると一番下の段が吹き飛ぶ、テトリス×タイピング。ローマ字・かな・英語に対応。2分チャレンジ、オンライン対戦、CPU 対戦（3段階）'],
+  ['2048テトリス', '2048-tetris', '落ちてくる数字を同じ数字の隣に落として合体させる、2048×テトリス。連鎖、何とでも合体する★、2分チャレンジ、オンライン対戦、CPU 対戦（3段階）'],
+  ['テトリス', 'tetris', 'エンドレス・40ライン・2分のタイムアタックと、おじゃまを送り合うオンライン対戦'],
+  ['2048', '2048', '数字をスライドして合体させるパズル。1手戻す機能とオンライン対戦'],
+  ['タイピングゲーム', 'typing', '日本語・英語・プログラミング用語で WPM と正確さを測る。オンライン対戦'],
+  ['スネークゲーム', 'snake', 'エサを食べて伸びる定番ゲーム。同じフィールドで戦うオンライン対戦'],
+  ['マインスイーパー', 'minesweeper', '初級・中級・上級。同じ盤面で速さを競うオンライン対戦'],
+  ['リバーシ（オセロ）', 'othello', '3段階の AI 対戦とオンライン対戦'],
+];
+
 /**
  * llms.txt（https://llmstxt.org）。AI のツールがサイトの全体像をつかむための目次。
  * Google 検索は使わないと明言しているので、検索順位のためではなく、読みに来る AI ツール向け。
@@ -43,6 +55,7 @@ export function GET() {
     '## ゲーム',
     '',
     `- [無料ブラウザゲーム一覧](${base}/games): テトリス・2048・タイピング・スネーク・マインスイーパー・リバーシなど。登録なし、8タイトルがオンライン対戦に対応`,
+    ...GAMES.map(([name, slug, body]) => `- [${name}](${base}/games/${slug}): ${body}（無料・登録なし・スマホ対応）`),
     ...getAllCategories().flatMap((category) => {
       const inCategory = posts.filter((post) => post.category === category.slug);
       if (inCategory.length === 0) return [];

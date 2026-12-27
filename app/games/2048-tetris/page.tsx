@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/design/PageHeader';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { MergeDropGame } from '@/components/games/MergeDropGame';
+import { ArcadeGuide } from '@/components/games/arcade/ArcadeGuide';
+import { MERGE_GUIDE } from '@/lib/arcade-guides';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -35,7 +37,6 @@ export default function Tetris2048Page() {
         url={`${SITE_CONFIG.url}/games/2048-tetris`}
         image={`${SITE_CONFIG.url}/images/games/2048-tetris-thumbnail.png`}
         genre={['Puzzle']}
-        playMode="SinglePlayer"
         applicationCategory="Game"
       />
       <main className="min-h-screen">
@@ -48,6 +49,7 @@ export default function Tetris2048Page() {
         />
         <div className="container mx-auto px-4 pt-10 pb-20">
           <MergeDropGame />
+          <ArcadeGuide name="2048テトリス" guide={MERGE_GUIDE} />
         </div>
       </main>
     </>
