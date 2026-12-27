@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { PageHeader } from '@/components/design/PageHeader';
 import Image from 'next/image';
+import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { ItemListStructuredData } from '@/components/seo/ItemListStructuredData';
 import { LabCanvas } from '@/components/lab/LabCanvas';
 import { PokeButton } from '@/components/lab/PokeButton';
 import { ArrowUpRight, Gamepad2, Play } from 'lucide-react';
@@ -27,21 +29,21 @@ const games: GameCard[] = [
   },
   {
     id: '2048-tetris',
-    title: '2048 Tetris',
+    title: '2048テトリス',
     description: '2048×テトリス。数字を合体させる落ちものパズル。オンライン対戦も！',
     thumbnail: '/images/games/2048-tetris-thumbnail.webp',
     isNew: true,
   },
   {
     id: 'typing-tetris',
-    title: 'Typing Tetris',
+    title: 'タイピングテトリス',
     description: 'テトリス×タイピング。単語を打ち切るとピースが落ちる。オンライン対戦も！',
     thumbnail: '/images/games/typing-tetris-thumbnail.webp',
     isNew: true,
   },
   {
     id: 'tetris',
-    title: 'Tetris',
+    title: 'テトリス',
     description: 'クラシックなテトリス。ブロックを回転させてラインを消そう！',
     thumbnail: '/images/games/tetris-thumbnail.webp',
     isNew: false,
@@ -55,7 +57,7 @@ const games: GameCard[] = [
   },
   {
     id: 'snake',
-    title: 'Snake',
+    title: 'スネークゲーム',
     description:
       'スネークを操作してエサを食べよう！壁や自分にぶつからないように！',
     thumbnail: '/images/games/snake-thumbnail.webp',
@@ -63,7 +65,7 @@ const games: GameCard[] = [
   },
   {
     id: 'typing',
-    title: 'Typing',
+    title: 'タイピングゲーム',
     description:
       'タイピング速度を測定！日本語・英語・プログラミング用語モード搭載。',
     thumbnail: '/images/games/typing-thumbnail.webp',
@@ -71,7 +73,7 @@ const games: GameCard[] = [
   },
   {
     id: 'minesweeper',
-    title: 'Minesweeper',
+    title: 'マインスイーパー',
     description:
       '地雷を避けてすべてのセルを開けよう！初級・中級・上級の3難易度。',
     thumbnail: '/images/games/minesweeper-thumbnail.webp',
@@ -79,7 +81,7 @@ const games: GameCard[] = [
   },
   {
     id: 'othello',
-    title: 'Reversi',
+    title: 'リバーシ（オセロ）',
     description: 'AIと対戦できるリバーシ。3つの難易度で頭脳バトル！',
     thumbnail: '/images/games/othello-thumbnail.webp',
     isNew: false,
@@ -106,14 +108,31 @@ const games: GameCard[] = [
   },
 ];
 
+/** 早見表。操作と特徴は、各ゲームのページに書いてあることだけにする */
+const quickGuide = [
+  { href: '/games/tetris', name: 'テトリス', solo: '一人用', controls: 'キーボード・タッチ', point: 'ホールド、次のピースの表示、T-Spin、ランキング。キー割り当ても変えられる' },
+  { href: '/games/2048-tetris', name: '2048テトリス', solo: '一人用', controls: 'キーボード・タッチ', point: '落ちてくる数字を同じ数字の隣に落として合体。連鎖で大きな数字を作る' },
+  { href: '/games/typing-tetris', name: 'タイピングテトリス', solo: '一人用', controls: 'キーボード', point: '単語を打ち切るとピースが落ちる。日本語（ローマ字）と英語に対応' },
+  { href: '/games/2048', name: '2048', solo: '一人用', controls: 'キーボード・スワイプ', point: '3回まで1手戻せる。2048を作ったあとも続けられる' },
+  { href: '/games/typing', name: 'タイピングゲーム', solo: '一人用', controls: 'キーボード', point: '日本語・英語・プログラミング用語で、速さ（WPM）と正確さを測る' },
+  { href: '/games/snake', name: 'スネークゲーム', solo: '一人用', controls: 'キーボード・スワイプ', point: 'エサを食べて長くなる。長くなるほど速くなる' },
+  { href: '/games/minesweeper', name: 'マインスイーパー', solo: '一人用', controls: 'マウス・タッチ', point: '初級・中級・上級。運に頼らず論理だけで解ける盤面を作る（上級はまれに例外あり）' },
+  { href: '/games/othello', name: 'リバーシ（オセロ）', solo: 'AI対戦（3段階）', controls: 'マウス・タッチ', point: '「むずかしい」は AI が先読みする' },
+];
+
 const cardClassName =
   'card-i group relative flex h-full flex-col overflow-hidden';
 
 export default function GamesPage() {
   return (
-    <main className="relative isolate min-h-screen">
+    <main id="main-content" className="relative isolate min-h-screen">
+      <BreadcrumbStructuredData items={[{ name: 'ゲーム', path: '/games' }]} />
+      <ItemListStructuredData
+        name="ADA Lab の無料ブラウザゲーム"
+        items={games.map((g) => ({ name: g.title, href: g.externalUrl?.split('?')[0] ?? `/games/${g.id}` }))}
+      />
       <LabCanvas scene="flask" className="absolute inset-x-0 -top-20 bottom-0 -z-10" />
-      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど6タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12"
+      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど8タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12"
         stage={
           <div className="flex flex-col items-center gap-4">
             <div data-lab-flask className="flex h-[270px] w-full max-w-[300px] items-center justify-center lg:h-[380px] lg:max-w-none">
@@ -207,6 +226,42 @@ export default function GamesPage() {
             </div>
           </div>
         </div>
+
+        {/* 早見表 */}
+        <section data-lab-solid aria-labelledby="quick-guide" className="mt-20">
+          <h2 id="quick-guide" className="text-2xl font-semibold">オンライン対戦できる8タイトルの早見表</h2>
+          <p className="mt-3 max-w-3xl text-base leading-[1.85] text-muted-foreground">
+            どれも無料で、会員登録もインストールもいりません。対戦は、相手を自動で探すか、部屋を作って友達を呼ぶかを選べます。
+          </p>
+          <div className="mt-6 overflow-x-auto rounded-panel border border-border bg-card">
+            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border text-muted-foreground">
+                  <th scope="col" className="px-4 py-3 font-medium">ゲーム</th>
+                  <th scope="col" className="px-4 py-3 font-medium">一人で</th>
+                  <th scope="col" className="px-4 py-3 font-medium">対戦</th>
+                  <th scope="col" className="px-4 py-3 font-medium">操作</th>
+                  <th scope="col" className="px-4 py-3 font-medium">特徴</th>
+                </tr>
+              </thead>
+              <tbody>
+                {quickGuide.map((g) => (
+                  <tr key={g.href} className="border-b border-border last:border-0">
+                    <th scope="row" className="whitespace-nowrap px-4 py-3 font-semibold">
+                      <Link href={g.href} className="transition-colors hover:text-primary">{g.name}</Link>
+                    </th>
+                    <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{g.solo}</td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      <Link href={`${g.href}/battle`} className="underline underline-offset-4 transition-colors hover:text-primary">オンライン対戦</Link>
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{g.controls}</td>
+                    <td className="min-w-[17rem] px-4 py-3 leading-relaxed text-muted-foreground">{g.point}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </main>
   );

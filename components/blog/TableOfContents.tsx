@@ -122,9 +122,12 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
     }
   }, [activeId, variant]);
 
-  const scrollToHeading = useCallback((id: string) => {
+  const scrollToHeading = useCallback((event: React.MouseEvent, id: string) => {
     const element = document.getElementById(id);
     if (element) {
+      event.preventDefault();
+      // Next.js が差し替えた replaceState は画面遷移を起こすので、元の関数を直接呼ぶ（useBlogFilters と同じ）
+      Object.getPrototypeOf(window.history).replaceState.call(window.history, window.history.state, '', `#${encodeURIComponent(id)}`);
       const offset = 100;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - offset;
@@ -198,8 +201,9 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
                       }`}
                     />
 
-                    <button
-                      onClick={() => scrollToHeading(heading.id)}
+                    <a
+                      href={`#${heading.id}`}
+                      onClick={(e) => scrollToHeading(e, heading.id)}
                       className={`text-left w-full py-1.5 pr-2 transition-all duration-200 line-clamp-2 text-xs leading-relaxed rounded-r ${
                         isActive
                           ? 'text-primary font-medium bg-primary/5 pl-4'
@@ -210,7 +214,7 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
                       style={{ paddingLeft: `${(heading.level - 1) * 12 + 16}px` }}
                     >
                       {heading.text}
-                    </button>
+                    </a>
                   </li>
                 );
               })}
@@ -272,8 +276,9 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
 
             return (
               <li key={`${heading.id}-${index}`}>
-                <button
-                  onClick={() => scrollToHeading(heading.id)}
+                <a
+                  href={`#${heading.id}`}
+                  onClick={(e) => scrollToHeading(e, heading.id)}
                   className={`text-left w-full py-1.5 pr-2 rounded transition-all duration-200 line-clamp-1 ${
                     isActive
                       ? 'text-primary font-medium bg-primary/10'
@@ -284,7 +289,7 @@ export function TableOfContents({ content, variant = 'inline' }: TableOfContents
                   style={{ paddingLeft: `${(heading.level - 1) * 12 + 8}px` }}
                 >
                   {heading.text}
-                </button>
+                </a>
               </li>
             );
           })}

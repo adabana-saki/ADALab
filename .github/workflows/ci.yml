@@ -73,6 +73,9 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
+      - name: Check SEO (static HTML)
+        run: npm run check:seo
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:

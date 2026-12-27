@@ -38,7 +38,7 @@ export default function Page() {
   return (
     <>
       <GameStructuredData
-        name="Typing"
+        name="タイピングゲーム"
         description="ブラウザで遊べるタイピングゲーム。日本語・英語・プログラミング用語モードで速さと正確さを測定。オンライン対戦機能付き。"
         url={`${SITE_CONFIG.url}/games/typing`}
         image={`${SITE_CONFIG.url}/images/games/typing-thumbnail.webp`}

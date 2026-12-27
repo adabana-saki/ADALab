@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { ProductStructuredData } from '@/components/seo/ProductStructuredData';
 
 const baseUrl = 'https://adalabtech.com';
 const title = 'くずし字ドリル - 変体仮名・古文書の字の練習アプリ';
@@ -34,10 +35,11 @@ export default function KuzushijiLayout({ children }: { children: React.ReactNod
     <>
       <BreadcrumbStructuredData
         items={[
-          { name: 'Products', path: '/products' },
+          { name: 'プロダクト', path: '/products' },
           { name: 'くずし字ドリル', path: '/products/kuzushiji' },
         ]}
       />
+      <ProductStructuredData slug="kuzushiji" />
       {children}
     </>
   );

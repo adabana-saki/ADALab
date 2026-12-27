@@ -1,6 +1,7 @@
 ---
 title: "【開発者必見】Omarchyが他のLinuxと決定的に違う5つの理由 - なぜDHHはこのOSを作ったのか"
 date: "2025-11-30"
+updated: "2026-12-27"
 description: "Ruby on Rails創設者DHHが開発したOmarchyの開発者目線での強みを初心者にもわかりやすく解説。インストール直後から開発を始められる理由、他のLinuxとの違いを徹底解説します。"
 tags: ["Omarchy", "Linux", "開発環境", "DHH", "プログラミング", "初心者向け"]
 author: "Adabana Saki"
@@ -130,20 +131,20 @@ Omarchyは、DHHの趣味で作られたものではありません。
 Omarchyでは、**ワンクリックで全てのアプリのテーマが統一**されます。
 
 ```text
-Super + Ctrl + Shift + Space
+Super + Ctrl + T
 ↓
 テーマを選択
 ↓
 ターミナル、エディタ、ロック画面まで全て統一！
 ```
 
-14種類以上のテーマが用意されています：
+20種類以上のテーマが用意されています：
 
 | テーマ名 | 特徴 |
 |----------|------|
 | Tokyo Night | 夜の東京をイメージしたダーク系 |
 | Catppuccin | パステルカラーのモダン系 |
-| Dracula | 定番の人気ダークテーマ |
+| Gruvbox | レトロで目にやさしいテーマ |
 | Rose Pine | エレガントで落ち着いた雰囲気 |
 | Nord | 北欧風のクールなデザイン |
 
@@ -178,7 +179,7 @@ Super + Ctrl + Shift + Space
 |------|------|------|
 | アプリを起動 | `Super + Space` | 何でも検索して起動 |
 | ターミナルを開く | `Super + Return` | 一瞬で開く |
-| ウィンドウを閉じる | `Super + Q` | マウス不要 |
+| ウィンドウを閉じる | `Super + W` | マウス不要 |
 | 画面を分割 | 自動 | ウィンドウが勝手に整列 |
 | 作業スペース切替 | `Super + 1〜9` | 瞬時に切替 |
 
@@ -324,5 +325,5 @@ DHHが数年かけて最適化した環境を、**インストールするだけ
 ## 参考リンク
 
 - [Omarchy公式サイト](https://omarchy.org/)
-- [GitHubリポジトリ](https://github.com/basecamp/omarchy)
+- [GitHubリポジトリ](https://github.com/omacom/omarchy)
 - [DHHのブログ - Linuxへの移行について](https://world.hey.com/dhh)

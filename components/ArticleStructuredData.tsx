@@ -1,12 +1,13 @@
-import Script from 'next/script';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { ORG_ID, PERSON_ID, WEBSITE_ID, toIsoJst } from '@/lib/seo';
 
 interface ArticleStructuredDataProps {
   title: string;
   description: string;
   slug: string;
   date: string;
-  updatedAt?: string;
-  author?: string;
+  updated?: string;
+  category?: string;
   tags?: string[];
 }
 
@@ -15,76 +16,46 @@ export function ArticleStructuredData({
   description,
   slug,
   date,
-  updatedAt,
-  author = 'Adabana Saki',
+  updated,
+  category,
   tags = [],
 }: ArticleStructuredDataProps) {
   const baseUrl = 'https://adalabtech.com';
-
-  const combinedSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        headline: title,
-        description: description,
-        image: `${baseUrl}/og/${slug}/og-image.png`,
-        datePublished: date,
-        dateModified: updatedAt || date,
-        author: {
-          '@type': 'Person',
-          name: author,
-          url: `${baseUrl}/company`,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'ADA Lab',
-          logo: {
-            '@type': 'ImageObject',
-            url: `${baseUrl}/logo.png`,
-          },
-        },
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': `${baseUrl}/blog/${slug}`,
-        },
-        keywords: tags.join(', '),
-        articleSection: 'Technology',
-        inLanguage: 'ja-JP',
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: baseUrl,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Blog',
-            item: `${baseUrl}/blog`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: title,
-            item: `${baseUrl}/blog/${slug}`,
-          },
-        ],
-      },
-    ],
-  };
+  const url = `${baseUrl}/blog/${slug}`;
 
   return (
-    <Script
+    <JsonLd
       id="article-structured-data"
-      type="application/ld+json"
-      strategy="afterInteractive"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(combinedSchema),
+      data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BlogPosting',
+            '@id': `${url}#article`,
+            headline: title,
+            description,
+            url,
+            image: `${baseUrl}/og/${slug}/og-image.png`,
+            datePublished: toIsoJst(date),
+            dateModified: toIsoJst(updated || date),
+            // 共通の構造化データ（StructuredData）の人物・組織と同じ ID で結びつける
+            author: { '@type': 'Person', '@id': PERSON_ID, name: 'Adabana Saki', url: `${baseUrl}/company` },
+            publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'ADA Lab', url: baseUrl },
+            mainEntityOfPage: url,
+            isPartOf: { '@id': WEBSITE_ID },
+            keywords: tags,
+            ...(category ? { articleSection: category } : {}),
+            inLanguage: 'ja-JP',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+              { '@type': 'ListItem', position: 2, name: 'ブログ', item: `${baseUrl}/blog` },
+              { '@type': 'ListItem', position: 3, name: title, item: url },
+            ],
+          },
+        ],
       }}
     />
   );

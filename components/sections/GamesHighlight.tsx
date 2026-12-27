@@ -48,7 +48,7 @@ export function GamesHighlight() {
           index="02"
           en="Games"
           label="ゲーム"
-          sub="ブラウザで、すぐ遊べる。テトリス・2048・タイピングなど6タイトルはオンライン対戦にも対応。"
+          sub="ブラウザで、すぐ遊べる。テトリス・2048・タイピングなど8タイトルはオンライン対戦にも対応。"
           className="!mb-4"
         />
         <div className="mb-6 flex items-center justify-between gap-4">

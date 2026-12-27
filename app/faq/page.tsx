@@ -4,73 +4,25 @@ import { PageHeader } from '@/components/design/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { FAQStructuredData } from '@/components/FAQStructuredData';
-
-interface FAQItem {
-  question: string;
-  answer: string;
-}
+import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { faqData } from '@/lib/faq';
 
 export default function FAQPage() {
   const { language } = useLanguage();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const content = {
     ja: {
       title: 'よくある質問',
-      subtitle: 'ADA Lab の活動や、adalab focus についてよくいただく質問をまとめました。',
-      faqs: [
-        {
-          question: 'ADA Lab はどんなことをしていますか？',
-          answer: 'ADA Lab は Adabana Saki が運営する個人開発ラボです。自分が困ったものを自分で使う形にして、adalab focus・ナナシノコエ・Sumio などを公開しています。\n\n作っている人については「プロフィール」、代表作の設計は「制作事例」にまとめています。',
-        },
-        {
-          question: 'adalab focus は無料で使えますか？',
-          answer: 'はい、無料で使えます。ブラウザからそのまま使えるアプリ（PWA）で、study.adalabtech.com から始められます。',
-        },
-        {
-          question: 'PC とスマホでデータは同期できますか？',
-          answer: 'はい。Google ログインをすると、TODO・ポモドーロ・学習記録などが PC とスマホで自動同期します。',
-        },
-        {
-          question: 'アカウントやデータを削除したいときは？',
-          answer: 'アプリ内の設定から削除できます。うまくいかないときは info.adalabtech@gmail.com までご連絡ください。',
-        },
-        {
-          question: 'お仕事や開発の相談はできますか？',
-          answer: '可能です。遠慮なくご相談ください。トップページのお問い合わせフォーム、メール（info.adalabtech@gmail.com）、X（@adasaki_159tech）から受け付けています。',
-        },
-      ] as FAQItem[],
+      subtitle: 'ADA Lab の活動、アプリ、ゲームについてよくいただく質問をまとめました。',
+      faqs: faqData.ja,
     },
     en: {
       title: 'Frequently Asked Questions',
-      subtitle: 'Common questions about ADA Lab and adalab focus.',
-      faqs: [
-        {
-          question: 'What does ADA Lab do?',
-          answer: 'ADA Lab is the personal development lab run by Adabana Saki. I turn problems I have into tools I use myself, such as adalab focus, Nanashinokoe and Sumio.\n\nSee the Profile page for who I am, and the Case Studies for how the main products were designed.',
-        },
-        {
-          question: 'Is adalab focus free to use?',
-          answer: 'Yes, it\'s free. It\'s a web app (PWA) that runs right in your browser. Get started at study.adalabtech.com.',
-        },
-        {
-          question: 'Can I sync data between my PC and phone?',
-          answer: 'Yes. Sign in with Google and your to-dos, Pomodoro sessions and study logs sync automatically between PC and phone.',
-        },
-        {
-          question: 'How do I delete my account or data?',
-          answer: 'You can delete it from the in-app settings. If anything goes wrong, email info.adalabtech@gmail.com.',
-        },
-        {
-          question: 'Can I contact you about work or a project?',
-          answer: 'Yes. Feel free to get in touch through the contact form on the home page, by email (info.adalabtech@gmail.com) or on X (@adasaki_159tech).',
-        },
-      ] as FAQItem[],
+      subtitle: 'Common questions about ADA Lab, its apps and games.',
+      faqs: faqData.en,
     },
   };
 
@@ -79,51 +31,27 @@ export default function FAQPage() {
   return (
     <>
       <FAQStructuredData faqs={t.faqs} />
+      <BreadcrumbStructuredData items={[{ name: t.title, path: '/faq' }]} />
       <Navigation />
-      <div className="min-h-screen bg-background">
+      <main id="main-content" className="min-h-screen bg-background">
         <PageHeader eyebrow="Help" en="FAQ" label={t.title} sub={t.subtitle} />
 
         <div className="container mx-auto px-4 pt-12 pb-24">
 
 
-        {/* FAQ Accordion */}
+        {/* 答えは閉じていても HTML に入れておく（ページ内検索や、JS を動かさないクローラーでも読めるように） */}
         <div>
           {t.faqs.map((faq, index) => (
-            <div
-              key={index}
-              className="border-t border-border last:border-b"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                aria-expanded={openIndex === index}
-                className="group w-full py-6 md:py-7 flex items-center gap-5 text-left"
-              >
-                <span className="font-mono text-sm text-primary w-8 shrink-0">Q{index + 1}</span>
-                <span className="flex-1 text-lg md:text-xl font-semibold leading-snug [word-break:auto-phrase] transition-colors group-hover:text-primary">{faq.question}</span>
-                <motion.div
-                  animate={{ rotate: openIndex === index ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <ChevronDown className="w-5 h-5 text-primary flex-shrink-0" />
-                </motion.div>
-              </button>
-
-              <AnimatePresence>
-                {openIndex === index && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pb-7 pl-[3.25rem] pr-8">
-                      <div className="max-w-3xl whitespace-pre-line text-base md:text-[17px] text-muted-foreground leading-[1.9]">{faq.answer}</div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            <details key={faq.question} open={index === 0} className="group border-t border-border last:border-b">
+              <summary className="flex w-full cursor-pointer list-none items-center gap-5 py-6 text-left md:py-7 [&::-webkit-details-marker]:hidden">
+                <span className="w-8 shrink-0 font-mono text-sm text-primary">Q{index + 1}</span>
+                <h2 className="flex-1 text-lg font-semibold leading-snug transition-colors [word-break:auto-phrase] group-hover:text-primary md:text-xl">{faq.question}</h2>
+                <ChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="pb-7 pl-[3.25rem] pr-8">
+                <div className="max-w-3xl whitespace-pre-line text-base leading-[1.9] text-muted-foreground md:text-[17px]">{faq.answer}</div>
+              </div>
+            </details>
           ))}
         </div>
 
@@ -148,7 +76,7 @@ export default function FAQPage() {
         </div>
 
         </div>
-      </div>
+      </main>
       <Footer />
     </>
   );

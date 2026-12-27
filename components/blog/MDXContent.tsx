@@ -63,9 +63,25 @@ function parseCustomSyntax(content: string): string {
   return result;
 }
 
+function Heading2({ children }: { children?: React.ReactNode }) {
+  const text = extractText(children);
+  const id = generateId(text);
+  return (
+    <h2
+      id={id}
+      className="group text-[1.6rem] md:text-[1.95rem] font-semibold leading-snug tracking-[-0.015em] mt-16 mb-6 pt-6 border-t border-border scroll-mt-24"
+    >
+      <a href={`#${id}`} className="anchor-link">
+        {children}
+      </a>
+    </h2>
+  );
+}
+
 export function MDXContent({ content }: MDXContentProps) {
   // カスタム記法をパース
-  const parsedContent = parseCustomSyntax(content);
+  // 先頭の「# タイトル」はページの h1 と重なるので出さない（h1 は1ページに1つにする）
+  const parsedContent = parseCustomSyntax(content.replace(/^\s*#\s+.+\n/, ''));
 
   return (
     <div className="prose prose-invert max-w-none blog-content">
@@ -74,34 +90,8 @@ export function MDXContent({ content }: MDXContentProps) {
         // 記事の :::note / :::details は <callout> などのタグに変換してから渡すので、rehype-raw で要素として読む
         rehypePlugins={[rehypeRaw, [rehypeKatex, { strict: false }]]}
         components={{
-          h1: ({ children }) => {
-            const text = extractText(children);
-            const id = generateId(text);
-            return (
-              <h1
-                id={id}
-                className="group text-3xl font-semibold mt-10 mb-4 pb-3 border-b border-border scroll-mt-24"
-              >
-                <a href={`#${id}`} className="anchor-link">
-                  {children}
-                </a>
-              </h1>
-            );
-          },
-          h2: ({ children }) => {
-            const text = extractText(children);
-            const id = generateId(text);
-            return (
-              <h2
-                id={id}
-                className="group text-[1.6rem] md:text-[1.95rem] font-semibold leading-snug tracking-[-0.015em] mt-16 mb-6 pt-6 border-t border-border scroll-mt-24"
-              >
-                <a href={`#${id}`} className="anchor-link">
-                  {children}
-                </a>
-              </h2>
-            );
-          },
+          h1: Heading2,
+          h2: Heading2,
           h3: ({ children }) => {
             const text = extractText(children);
             const id = generateId(text);

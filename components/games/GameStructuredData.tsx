@@ -1,4 +1,5 @@
-import Script from 'next/script';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { ORG_ID } from '@/lib/seo';
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
 
 interface GameStructuredDataProps {
@@ -22,7 +23,8 @@ export function GameStructuredData({
 }: GameStructuredDataProps) {
   const gameSchema = {
     '@context': 'https://schema.org',
-    '@type': 'VideoGame',
+    // Google は VideoGame だけだとアプリとして扱わないので、2つの型を並べる
+    '@type': ['VideoGame', 'WebApplication'],
     name,
     description,
     url,
@@ -38,16 +40,9 @@ export function GameStructuredData({
       priceCurrency: 'JPY',
       availability: 'https://schema.org/InStock',
     },
-    author: {
-      '@type': 'Organization',
-      name: 'ADA Lab',
-      url: 'https://adalabtech.com',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'ADA Lab',
-      url: 'https://adalabtech.com',
-    },
+    inLanguage: 'ja-JP',
+    author: { '@type': 'Organization', '@id': ORG_ID, name: 'ADA Lab', url: 'https://adalabtech.com' },
+    publisher: { '@id': ORG_ID },
   };
 
   const path = new URL(url).pathname;
@@ -56,18 +51,11 @@ export function GameStructuredData({
     <>
       <BreadcrumbStructuredData
         items={[
-          { name: 'Games', path: '/games' },
+          { name: 'ゲーム', path: '/games' },
           { name, path },
         ]}
       />
-      <Script
-        id="game-structured-data"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(gameSchema),
-        }}
-      />
+      <JsonLd id="game-structured-data" data={gameSchema} />
     </>
   );
 }

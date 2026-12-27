@@ -205,7 +205,7 @@ export function Game2048BattleLobby() {
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
-            <h1 className="text-3xl font-semibold text-foreground mb-2">2048 Battle</h1>
+            <h1 className="text-3xl font-semibold text-foreground mb-2">2048 オンライン対戦</h1>
             <p className="text-muted-foreground">オンライン対戦モード</p>
           </div>
 

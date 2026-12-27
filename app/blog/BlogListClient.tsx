@@ -73,7 +73,8 @@ export function BlogListClient({ posts, categories = [] }: BlogListClientProps) 
   // カテゴリー一覧をフィルターバー用に整形
   const categoryOptions = useMemo(() => {
     return categories.map((cat) => ({
-      name: cat.name,
+      slug: cat.slug,
+      label: cat.name,
       count: categoryCounts[cat.slug.toLowerCase()] || 0,
     }));
   }, [categories, categoryCounts]);
@@ -107,13 +108,14 @@ export function BlogListClient({ posts, categories = [] }: BlogListClientProps) 
         </label>
 
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {[{ name: null as string | null, label: 'すべて', count: posts.length }, ...categoryOptions.map((c) => ({ name: c.name as string | null, label: c.name, count: c.count }))].map((c) => {
-            const active = (selectedCategory ?? null) === c.name;
+          {/* 絞り込みは表示名ではなく slug で行う（記事が持っているのは slug のため） */}
+          {[{ slug: null as string | null, label: 'すべて', count: posts.length }, ...categoryOptions].map((c) => {
+            const active = selectedCategory === c.slug;
             return (
               <button
                 key={c.label}
                 type="button"
-                onClick={() => setSelectedCategory(c.name === selectedCategory ? null : c.name)}
+                onClick={() => setSelectedCategory(c.slug === selectedCategory ? null : c.slug)}
                 aria-pressed={active}
                 className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition-colors ${
                   active

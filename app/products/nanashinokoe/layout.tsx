@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { ProductStructuredData } from '@/components/seo/ProductStructuredData';
 
 const baseUrl = 'https://adalabtech.com';
 
@@ -34,10 +35,11 @@ export default function NanashinokoeLayout({ children }: { children: React.React
     <>
       <BreadcrumbStructuredData
         items={[
-          { name: 'Products', path: '/products' },
+          { name: 'プロダクト', path: '/products' },
           { name: 'ナナシノコエ', path: '/products/nanashinokoe' },
         ]}
       />
+      <ProductStructuredData slug="nanashinokoe" />
       {children}
     </>
   );

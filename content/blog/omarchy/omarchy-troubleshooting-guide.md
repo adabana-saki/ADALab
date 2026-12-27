@@ -1,6 +1,7 @@
 ---
 title: "【2025年版】Omarchyトラブルシューティング集 - よくある問題と解決法"
 date: "2025-12-05"
+updated: "2026-12-27"
 publishDate: "2025-12-05"
 description: "Omarchyで発生しやすい問題と解決方法を初心者にもわかりやすく解説。インストール、起動、ディスプレイ、日本語入力、アップデートなどのトラブルを網羅します。"
 tags: ["Omarchy", "Linux", "トラブルシューティング", "問題解決", "初心者向け"]
@@ -39,7 +40,7 @@ Omarchyを使っていると、様々な問題に遭遇することがありま�
 
 #### 1. Secure Bootが有効になっている
 
-OmarchyはSecure Bootに対応していません。
+インストール用のUSBは、Secure Bootが有効だと起動できません。いったん無効にしてください。インストールが終わったあとに、Omarchyのメニュー（Setup → Security → Secure Boot）から設定することはできます。
 
 ```
 【解決方法】
@@ -50,14 +51,14 @@ OmarchyはSecure Bootに対応していません。
 5. 保存して再起動
 ```
 
-#### 2. TPMが有効になっている
+#### 2. TPMを無効にしている
 
-TPMも無効化が必要な場合があります。
+公式の手順では、**TPM 2.0は有効のまま**にします。以前この記事では「無効化が必要な場合がある」と書いていましたが、誤りでした。無効にした人は、有効に戻してください。
 
 ```
 【解決方法】
 1. BIOS/UEFIで「Security」メニューを探す
-2. 「TPM」または「Trusted Platform Module」を「Disabled」に
+2. 「TPM」または「Trusted Platform Module」を「Enabled」に
 3. 保存して再起動
 ```
 
@@ -477,7 +478,7 @@ Hyprland --config ~/.config/hypr/hyprland.conf
 
 ```bash
 # テーマを再適用
-# Super + Alt + Space → Appearance → Theme
+# Super + Space → Appearance → Theme
 
 # または手動で適用
 omarchy-theme apply テーマ名
@@ -542,8 +543,8 @@ journalctl -xe | tail -50
 
 | 場所 | URL | 用途 |
 |------|-----|------|
-| **GitHub Discussions** | github.com/basecamp/omarchy/discussions | 質問・相談 |
-| **GitHub Issues** | github.com/basecamp/omarchy/issues | バグ報告 |
+| **GitHub Discussions** | github.com/omacom/omarchy/discussions | 質問・相談 |
+| **GitHub Issues** | github.com/omacom/omarchy/issues | バグ報告 |
 | **Discord** | （公式サイトから参加） | リアルタイムの相談 |
 
 ### 質問のテンプレート
@@ -599,7 +600,7 @@ Omarchyはまだ新しいプロジェクトなので、問題に遭遇するこ�
 
 ## 参考リンク
 
-- [Omarchy GitHub](https://github.com/basecamp/omarchy)
+- [Omarchy GitHub](https://github.com/omacom/omarchy)
 - [Omarchy公式マニュアル](https://learn.omacom.io/)
 - [Arch Wiki](https://wiki.archlinux.org/)
 - [Hyprland Wiki](https://wiki.hypr.land/)

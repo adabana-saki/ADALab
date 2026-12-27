@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { TetrisGame } from '@/components/games/TetrisGame';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
@@ -7,7 +8,7 @@ import { GamePageHeader } from '@/components/games/GamePageHeader';
 export const metadata: Metadata = {
   title: 'テトリス オンライン対戦｜無料・登録なしでブラウザで遊べる',
   description:
-    'ブラウザで遊べるクラシックテトリス。キーボードまたはタッチ操作で楽しめます。T-Spin、Back-to-Backボーナス、ランキング機能搭載。',
+    '登録なし・無料でブラウザから遊べるテトリス。エンドレス、40ライン、タイムアタックの3モードと、友達とのオンライン対戦。ホールド・T-Spin・ランキングつきで、PCでもスマホでも遊べます。',
   keywords: ['テトリス', 'Tetris', 'ブラウザゲーム', '無料', 'パズルゲーム', 'ADA Lab'],
   alternates: {
     canonical: `${SITE_CONFIG.url}/games/tetris`,
@@ -28,11 +29,27 @@ export const metadata: Metadata = {
   },
 };
 
+const MODES = [
+  { name: 'エンドレス', body: 'ゲームオーバーになるまで続けて、点数を競います。10ライン消すごとにレベルが上がり、落ちるのが速くなります。' },
+  { name: 'スプリント', body: '40ラインを消すまでの速さを競います。' },
+  { name: 'タイムアタック', body: '2分間で、どれだけ点数を取れるかを競います。' },
+  { name: 'オンライン対戦', body: '相手を自動で探すか、部屋を作って6文字のルームコードを友達に送ると始められます。登録はいりません。' },
+];
+
+const CONTROLS = [
+  { action: '左右に動かす', pc: '← →', touch: '左右にスワイプ / 下のボタン' },
+  { action: '回転', pc: '↑ または X（右回り）、Z（左回り）', touch: '盤面をタップ / 下のボタン' },
+  { action: 'ゆっくり落とす', pc: '↓', touch: '下のボタン' },
+  { action: '一気に落とす', pc: 'スペース', touch: '下にスワイプ / 下のボタン' },
+  { action: 'ホールド', pc: 'C または Shift', touch: '下のボタン' },
+  { action: 'ポーズ', pc: 'P', touch: '画面のボタン' },
+];
+
 export default function TetrisPage() {
   return (
     <>
       <GameStructuredData
-        name="Tetris"
+        name="テトリス"
         description="ブラウザで遊べるクラシックテトリス。キーボードまたはタッチ操作で楽しめます。T-Spin、Back-to-Backボーナス、ランキング機能搭載。"
         url={`${SITE_CONFIG.url}/games/tetris`}
         image={`${SITE_CONFIG.url}/images/games/tetris-thumbnail.webp`}
@@ -43,7 +60,7 @@ export default function TetrisPage() {
       <main id="main-content" className="min-h-screen">
       <div className="container mx-auto px-4 py-4">
         <GamePageHeader
-          title="Tetris"
+          title="テトリス"
           description="クラシックなテトリスをブラウザで。ブロックを回転させてラインを消そう！"
           page="tetris"
           battleHref="/games/tetris/battle"
@@ -75,6 +92,51 @@ export default function TetrisPage() {
             </ul>
           </div>
         </div>
+
+        <section className="mx-auto mt-10 max-w-2xl space-y-8">
+          <div>
+            <h2 className="text-xl font-semibold">3つのモードとオンライン対戦</h2>
+            <dl className="mt-4 border-b border-border text-sm leading-[1.8]">
+              {MODES.map((m) => (
+                <div key={m.name} className="grid gap-1 border-t border-border py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                  <dt className="font-semibold">{m.name}</dt>
+                  <dd className="text-muted-foreground">{m.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold">操作方法</h2>
+            <div className="mt-4 overflow-x-auto rounded-panel border border-border bg-card">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border text-muted-foreground">
+                    <th scope="col" className="px-4 py-3 font-medium">動き</th>
+                    <th scope="col" className="px-4 py-3 font-medium">パソコン</th>
+                    <th scope="col" className="px-4 py-3 font-medium">スマホ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {CONTROLS.map((c) => (
+                    <tr key={c.action} className="border-b border-border last:border-0">
+                      <th scope="row" className="px-4 py-3 font-semibold">{c.action}</th>
+                      <td className="px-4 py-3 text-muted-foreground">{c.pc}</td>
+                      <td className="px-4 py-3 text-muted-foreground">{c.touch}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">パソコンのキーは、設定で好きなキーに変えられます（ゴーストの切り替えを除く）。</p>
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold">作り方の記事</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-[1.8] text-muted-foreground marker:text-primary">
+              <li><Link href="/blog/tetris-srs-rotation-wall-kick" className="underline underline-offset-4 hover:text-primary">回転と壁蹴り（SRS）の仕組み</Link></li>
+              <li><Link href="/blog/tetris-7bag-algorithm-and-random-sync" className="underline underline-offset-4 hover:text-primary">ピースの順番を決める 7-bag と、対戦での同期</Link></li>
+            </ul>
+          </div>
+        </section>
       </div>
     </main>
     </>

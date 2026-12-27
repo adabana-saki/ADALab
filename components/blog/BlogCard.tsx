@@ -1,9 +1,11 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Calendar, Clock, Eye, Heart, ArrowRight, ArrowUpRight, Tag } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { BlogMeta } from '@/lib/blog';
+import { formatDotDate } from '@/lib/seo';
 import { SpotlightCard } from '@/components/effects/SpotlightCard';
 
 interface BlogCardProps {
@@ -32,13 +34,6 @@ function formatDate(dateString: string): string {
     month: 'short',
     day: 'numeric',
   });
-}
-
-// 2026.12.11 形式
-function formatDotDate(dateString: string): string {
-  const d = new Date(dateString);
-  if (Number.isNaN(d.getTime())) return dateString;
-  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 
 // 相対日付
@@ -85,17 +80,15 @@ export function BlogCard({
   variant = 'default',
 }: BlogCardProps) {
   const categoryColor = categoryColors[post.category?.toLowerCase() || 'default'] || categoryColors.default;
-  const isNewPost = isNew(post.date);
+  // 「New」は見る日によって変わるので、表示したあとに決める（ビルド時の HTML と食い違わせない）
+  const [isNewPost, setIsNewPost] = useState(false);
+  useEffect(() => setIsNewPost(isNew(post.date)), [post.date]);
 
   // フィーチャード（最新記事）: カードではなく大きな文字で見せる
   if (variant === 'featured') {
     return (
       <Link href={`/blog/${post.slug}`} className="group block">
-        <motion.article
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.2 }}
+        <article
           className="relative border-y border-border py-10 md:py-14"
         >
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono uppercase tracking-[0.06em] text-muted-foreground">
@@ -129,7 +122,7 @@ export function BlogCard({
               </span>
             )}
           </div>
-        </motion.article>
+        </article>
       </Link>
     );
   }

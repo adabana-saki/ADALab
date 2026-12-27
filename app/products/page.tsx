@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { labNotes } from '@/lib/lab-notes';
 import { Navigation } from '@/components/Navigation';
+import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { ItemListStructuredData } from '@/components/seo/ItemListStructuredData';
 import { Footer } from '@/components/Footer';
 import { ArrowUpRight } from 'lucide-react';
 import { ProductCubes } from '@/components/lab/ProductCubes';
@@ -115,6 +117,11 @@ export default function ProductsPage() {
 
   return (
     <>
+      <BreadcrumbStructuredData items={[{ name: 'プロダクト', path: '/products' }]} />
+      <ItemListStructuredData
+        name="ADA Lab のプロダクト一覧"
+        items={productsData.ja.map((p) => ({ name: p.name, href: p.externalUrl ?? `/products/${p.slug}` }))}
+      />
       <Navigation />
       <main id="main-content" className="relative isolate min-h-screen pb-16">
         <PageHeader

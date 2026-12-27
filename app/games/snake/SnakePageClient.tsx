@@ -8,7 +8,7 @@ export function SnakePageClient() {
     <main id="main-content" className="min-h-screen">
       <div className="container mx-auto px-4 py-4">
         <GamePageHeader
-          title="Snake"
+          title="スネークゲーム"
           description="クラシックなスネークゲーム。エサを食べて長くなろう！"
           page="snake"
           battleHref="/games/snake/battle"

@@ -1,0 +1,40 @@
+name: IndexNow
+
+# 記事やページが変わったことを、Bing などの検索エンジンに知らせる。
+# ChatGPT や Copilot の検索は Bing などの索引も使うので、AI 検索に早く載せるためでもある。
+
+on:
+  push:
+    branches: ['main']
+  schedule:
+    # 予約投稿のビルド（scheduled-deploy.yml、UTC 0:00）が終わったころ
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: '全ページを送る（ふだんは直近3日に変わったページだけ）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Cloudflare Pages の反映を待つ
+        if: github.event_name == 'push'
+        run: sleep 420
+      - name: Submit
+        env:
+          ALL: ${{ inputs.all && '--all' || '' }}
+        run: node scripts/indexnow.mjs $ALL

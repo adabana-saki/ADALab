@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
 import { works, getWorkImages } from '@/lib/works';
 import { productShots } from '@/lib/product-shots';
+import { newsData } from '@/lib/news';
+import { toIsoJst } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -59,39 +61,32 @@ const PAGE_IMAGES: Record<string, string[]> = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date();
+  // 記事の最終更新日。直した記事は updated、そうでなければ公開日
+  const posts = getAllPosts();
+  const postDates = posts.map((post) => toIsoJst(post.updated || post.date));
+
+  // 静的ページの更新日は、確かに分かるものだけ書く。
+  // 毎日のビルドの日時を入れると「毎日更新」と嘘をつくことになり、Google に lastmod ごと無視される。
+  const lastModified: Record<string, string | undefined> = {
+    '/blog': [...postDates].sort().at(-1),
+    '/news': newsData.ja[0] ? toIsoJst(newsData.ja[0].date) : undefined,
+  };
 
   // 静的ページを生成
   const staticPages: MetadataRoute.Sitemap = STATIC_PAGES.map((page) => ({
     url: `${BASE_URL}${page.path}`,
-    lastModified: currentDate,
+    ...(lastModified[page.path] ? { lastModified: lastModified[page.path] } : {}),
     changeFrequency: page.changeFrequency,
     priority: page.priority,
     ...(PAGE_IMAGES[page.path] ? { images: PAGE_IMAGES[page.path].map((src) => `${BASE_URL}${src}`) } : {}),
   }));
 
-  // ブログ記事を取得（getAllPostsは既にメモリ効率的な実装）
-  // 大量記事対策: 必要最小限のフィールドのみ使用
-  let blogPages: MetadataRoute.Sitemap = [];
-
-  try {
-    const posts = getAllPosts();
-
-    // 記事数が多い場合のパフォーマンス警告
-    if (posts.length > 1000) {
-      console.warn(`Sitemap: Large number of posts (${posts.length}), consider pagination`);
-    }
-
-    blogPages = posts.map((post) => ({
-      url: `${BASE_URL}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    }));
-  } catch (error) {
-    // ブログ記事の取得に失敗しても静的ページは返す
-    console.error('Sitemap: Failed to fetch blog posts', error);
-  }
+  const blogPages: MetadataRoute.Sitemap = posts.map((post, i) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: postDates[i],
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
 
   return [...staticPages, ...blogPages];
 }

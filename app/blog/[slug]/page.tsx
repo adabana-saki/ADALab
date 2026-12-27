@@ -1,4 +1,4 @@
-import { getPostBySlug, getAllSlugs, getAllPosts, getSeriesForPost } from '@/lib/blog';
+import { getPostBySlug, getAllSlugs, getAllPosts, getAllCategories, getSeriesForPost } from '@/lib/blog';
 import { MDXContent } from '@/components/blog/MDXContent';
 import { JaPhrase } from '@/components/design/JaPhrase';
 import { TableOfContents } from '@/components/blog/TableOfContents';
@@ -16,6 +16,7 @@ import { Calendar, Clock, Tag, ArrowLeft, User, BookOpen } from 'lucide-react';
 import type { Metadata } from 'next';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
+import { formatDotDate, toIsoJst } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -40,7 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.description,
       type: 'article',
-      publishedTime: post.date,
+      url: `${baseUrl}/blog/${slug}`,
+      siteName: 'ADA Lab',
+      locale: 'ja_JP',
+      publishedTime: toIsoJst(post.date),
+      modifiedTime: toIsoJst(post.updated || post.date),
+      authors: [`${baseUrl}/company`],
       tags: post.tags,
       images: [
         {
@@ -84,11 +90,12 @@ export default async function BlogPostPage({ params }: Props) {
         description={post.description}
         slug={post.slug}
         date={post.date}
-        author={post.author}
+        updated={post.updated}
+        category={getAllCategories().find((c) => c.slug === post.category)?.name}
         tags={post.tags}
       />
       <Navigation />
-      <main className="min-h-screen bg-background pb-16">
+      <main id="main-content" className="min-h-screen bg-background pb-16">
         {/* 記事ヘッダー（全幅） */}
         <header className="relative overflow-hidden pt-28 md:pt-36">
           <div className="container relative mx-auto px-4">
@@ -119,7 +126,13 @@ export default async function BlogPostPage({ params }: Props) {
               <dl className="md:col-span-5 grid grid-cols-2 sm:grid-cols-[auto_auto_1fr] gap-x-6 gap-y-4 self-end">
                 <div className="border-l border-border pl-4">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">Date</dt>
-                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.date.slice(0, 10).replaceAll('-', '.')}</dd>
+                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><Calendar size={13} className="mr-1 inline -mt-0.5 opacity-60" /><time dateTime={toIsoJst(post.date)}>{formatDotDate(post.date)}</time>
+                    {post.updated && (
+                      <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                        更新 <time dateTime={toIsoJst(post.updated)}>{formatDotDate(post.updated)}</time>
+                      </span>
+                    )}
+                  </dd>
                 </div>
                 <div className="border-l border-border pl-4">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">Read</dt>
@@ -127,7 +140,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
                 <div className="col-span-2 sm:col-span-1 border-l border-border pl-4">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-muted-foreground">Author</dt>
-                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" />{post.author || 'Adabana Saki'}</dd>
+                  <dd className="mt-1 whitespace-nowrap text-sm font-medium tnum"><User size={13} className="mr-1 inline -mt-0.5 opacity-60" /><Link href="/company" rel="author" className="transition-colors hover:text-primary">{post.author || 'Adabana Saki'}</Link></dd>
                 </div>
               </dl>
             </div>
@@ -201,6 +214,18 @@ export default async function BlogPostPage({ params }: Props) {
                   prev={seriesInfo.prev}
                   next={seriesInfo.next}
                 />
+              )}
+
+              {/* この記事の要点。答えを先に読めるようにする */}
+              {post.summary && post.summary.length > 0 && (
+                <section aria-labelledby="summary" className="mb-8 rounded-panel border border-border bg-card p-5 md:p-6">
+                  <h2 id="summary" className="text-base font-semibold">この記事の要点</h2>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-[1.85] text-muted-foreground marker:text-primary">
+                    {post.summary.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
               )}
 
               {/* モバイル用目次 */}

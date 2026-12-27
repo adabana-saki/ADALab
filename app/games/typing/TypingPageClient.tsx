@@ -8,7 +8,7 @@ export function TypingPageClient() {
     <main id="main-content" className="min-h-screen">
       <div className="container mx-auto px-4 py-4">
         <GamePageHeader
-          title="Typing"
+          title="タイピングゲーム"
           description="タイピングスキルを磨こう！速さと正確さを競おう。"
           page="typing"
           battleHref="/games/typing/battle"
