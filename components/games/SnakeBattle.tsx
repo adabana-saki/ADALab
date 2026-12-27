@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Timer, Skull, Swords, ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BattlePlayerState, GameSettings, GameResult, Position, Direction, PlayerDiedInfo } from '@/hooks/useSnakeBattle';
 import { NextGames } from '@/components/games/NextGames';
+import { myLabel } from '@/lib/cpu/my-label';
 
 interface SnakeBattleProps {
   nickname: string;
@@ -216,8 +217,8 @@ export function SnakeBattle({
     const opponentResult = results.find(r => r.id !== myPlayerId);
 
     const reasonText: Record<string, string> = {
-      'player_died': '相手がゲームオーバー',
-      'opponent_died': '相手がゲームオーバー',
+      'player_died': isWinner ? '相手がゲームオーバー' : 'あなたがゲームオーバー',
+      'opponent_died': isWinner ? '相手がゲームオーバー' : 'あなたがゲームオーバー',
       'time_up': '時間切れ',
       'opponent_quit': '相手が退出',
       'draw': '引き分け',
@@ -244,7 +245,7 @@ export function SnakeBattle({
                 <div className="text-center font-medium">スコア</div>
                 <div className="text-center font-medium">長さ</div>
 
-                <div className="text-left font-medium">{nickname} (あなた)</div>
+                <div className="text-left font-medium">{myLabel(nickname)}</div>
                 <div className="text-center text-primary font-bold">{myResult.score}</div>
                 <div className="text-center">{myResult.length}</div>
 
@@ -300,7 +301,7 @@ export function SnakeBattle({
       <div className="grid grid-cols-2 gap-4 mb-4">
         {(() => { const myStyle = getColorStyle(myPlayer?.color || '#22c55e'); return (
         <div className={`border rounded-lg p-3 text-center ${myStyle.bg} ${myStyle.border}`}>
-          <p className="text-xs text-muted-foreground mb-1">{nickname} (あなた)</p>
+          <p className="text-xs text-muted-foreground mb-1">{myLabel(nickname)}</p>
           <p className={`text-2xl font-bold ${myStyle.text}`}>
             {myPlayer?.score ?? 0}
           </p>

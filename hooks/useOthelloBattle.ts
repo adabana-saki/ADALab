@@ -2,7 +2,9 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getDeviceId } from './useDeviceId';
-import { BATTLE_PING_INTERVAL_MS, CONNECTION_LOST_MESSAGE, battleErrorMessage, closeSocket, resolveMyId, setBattleConnection, watchSocket } from './battleSocket';
+import type { CpuLevel } from '@/lib/arcade-cpu';
+import { OthelloCpu } from '@/lib/cpu/othello';
+import { BATTLE_PING_INTERVAL_MS, CONNECTION_LOST_MESSAGE, battleErrorMessage, closeSocket, joinQueue, resolveMyId, setBattleConnection, watchSocket } from './battleSocket';
 import type { Board, CellState } from '@/lib/othello-ai';
 
 export interface PlayerInfo {
@@ -56,6 +58,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
   const [lastMove, setLastMove] = useState<{ row: number; col: number; player: CellState; flips: [number, number][] } | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
+  const cancelQueueRef = useRef<(() => void) | null>(null);
   // 回線の状態（自分の通信が不安定 / 相手の通信が不安定）
   const stopWatchRef = useRef<(() => void) | null>(null);
   const [connectionUnstable, setConnectionUnstable] = useState(false);
@@ -85,6 +88,8 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
   }, [gameStatus]);
 
   const cleanup = useCallback(() => {
+    cancelQueueRef.current?.();
+    cancelQueueRef.current = null;
     closeSocket(wsRef.current);
     wsRef.current = null;
     stopWatchRef.current?.();
@@ -310,54 +315,28 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
     }
   }, [connectToRoom]);
 
-  const quickMatch = useCallback(async (nickname: string) => {
+  const quickMatch = useCallback((nickname: string) => {
+    cleanup();
     setGameStatus('connecting');
     setError(null);
-    const playerId = getDeviceId();
-
-    try {
-      const response = await fetch(`${BATTLE_WORKER_URL}/api/battle/othello/queue`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nickname, playerId }),
-      });
-
-      const data = await response.json();
-
-      if (data.success && data.matched) {
-        await connectToRoom(data.wsUrl, nickname, false);
-      } else if (data.success && !data.matched) {
-        const pollForMatch = async () => {
-          try {
-            const pollResponse = await fetch(`${BATTLE_WORKER_URL}/api/battle/othello/queue`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ nickname, playerId }),
-            });
-
-            const pollData = await pollResponse.json();
-
-            if (pollData.success && pollData.matched) {
-              await connectToRoom(pollData.wsUrl, nickname, false);
-            } else {
-              reconnectTimeoutRef.current = setTimeout(pollForMatch, 1000);
-            }
-          } catch {
-            reconnectTimeoutRef.current = setTimeout(pollForMatch, 1000);
-          }
-        };
-
-        reconnectTimeoutRef.current = setTimeout(pollForMatch, 500);
-      } else {
-        setError(battleErrorMessage(data.error || 'マッチメイキングに失敗しました'));
+    cancelQueueRef.current = joinQueue(`${BATTLE_WORKER_URL}/api/battle/othello/queue`, { nickname, playerId: getDeviceId() }, {
+      onMatch: ({ wsUrl }) => connectToRoom(wsUrl, nickname, false),
+      onError: (message) => {
+        setError(battleErrorMessage(message || 'Matchmaking failed'));
         setGameStatus('disconnected');
-      }
-    } catch (e) {
-      console.error('Quick match error:', e);
-      setError('マッチメイキングに失敗しました');
-      setGameStatus('disconnected');
-    }
-  }, [connectToRoom]);
+      },
+    });
+  }, [cleanup, connectToRoom]);
+
+  /** CPU と対戦する。サーバーにはつながず、ブラウザの中の部屋（lib/cpu）とやりとりする */
+  const startCpu = useCallback((nickname: string, level: CpuLevel) => {
+    cleanup();
+    setError(null);
+    const room = new OthelloCpu(nickname, level);
+    room.onmessage = (e) => handleMessage(e as MessageEvent);
+    wsRef.current = room as unknown as WebSocket;
+    room.open();
+  }, [cleanup, handleMessage]);
 
   const setReady = useCallback((ready: boolean) => {
     if (wsRef.current?.readyState === WebSocket.OPEN) {
@@ -436,6 +415,7 @@ export function useOthelloBattle(options: UseOthelloBattleOptions = {}) {
     createRoom,
     joinRoom,
     quickMatch,
+    startCpu,
     setReady,
     sendMove,
     rematch,

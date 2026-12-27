@@ -2,6 +2,8 @@
 
 import { TypingGame } from '@/components/games/TypingGame';
 import { GamePageHeader } from '@/components/games/GamePageHeader';
+import { ArcadeGuide } from '@/components/games/arcade/ArcadeGuide';
+import { TYPING_GAME_GUIDE } from '@/lib/arcade-guides';
 
 export function TypingPageClient() {
   return (
@@ -12,6 +14,7 @@ export function TypingPageClient() {
           description="タイピングスキルを磨こう！速さと正確さを競おう。"
           page="typing"
           battleHref="/games/typing/battle"
+          cpu
         />
 
         {/* ゲーム本体 */}
@@ -36,10 +39,12 @@ export function TypingPageClient() {
               <li>• ホームポジションを意識する</li>
               <li>• 速さより正確さを優先</li>
               <li>• 毎日練習で上達</li>
-              <li>• 対戦モードで友達と競おう</li>
+              <li>• 対戦モードで、友達や CPU と競おう</li>
             </ul>
           </div>
         </div>
+
+        <ArcadeGuide name="タイピングゲーム" guide={TYPING_GAME_GUIDE} />
       </div>
     </main>
   );

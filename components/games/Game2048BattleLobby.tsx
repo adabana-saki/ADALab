@@ -24,6 +24,8 @@ import { OnlineIndicator } from '@/components/OnlineIndicator';
 import { CONNECTION_LOST_MESSAGE, isShareableRoomCode } from '@/hooks/battleSocket';
 import { BattleConnectionLost } from './BattleConnectionLost';
 import { battlePhase, useGameTracking, useQueueTracking } from '@/hooks/useGameTracking';
+import { CpuMenu, CpuOffer } from '@/components/games/battle/CpuButtons';
+import type { CpuLevel } from '@/lib/arcade-cpu';
 
 type LobbyMode = 'menu' | 'quickmatch' | 'create' | 'join' | 'playing';
 
@@ -40,6 +42,7 @@ export function Game2048BattleLobby() {
   });
   const [opponentState, setOpponentState] = useState<OpponentState | null>(null);
   const [showRules, setShowRules] = useState(false);
+  const [cpuLevel, setCpuLevel] = useState<CpuLevel | null>(null);
   const [finalResults, setFinalResults] = useState<GameResult[]>([]);
   const [endReason, setEndReason] = useState<string>('');
 
@@ -57,6 +60,7 @@ export function Game2048BattleLobby() {
     createRoom,
     joinRoom,
     quickMatch,
+    startCpu,
     setReady,
     rematch,
     sendMoveUpdate,
@@ -119,6 +123,13 @@ export function Game2048BattleLobby() {
     quickMatch(nickname);
   };
 
+  const handlePlayCpu = (level: CpuLevel) => {
+    if (nickname.trim()) saveNickname(nickname);
+    setCpuLevel(level);
+    setLobbyMode('create');
+    startCpu(nickname.trim() || 'あなた', level, settings);
+  };
+
   const handleCreateRoom = () => {
     if (!nickname.trim()) return;
     saveNickname(nickname);
@@ -149,6 +160,7 @@ export function Game2048BattleLobby() {
 
   const handleBack = () => {
     leave();
+    setCpuLevel(null);
     setLobbyMode('menu');
     setIsReady(false);
     setOpponentState(null);
@@ -178,11 +190,11 @@ export function Game2048BattleLobby() {
   // 通信が途切れて切断された（対戦中の画面を残さない）
   // 画面（メニュー・待機室・対戦・結果）が切り替わったらページの先頭へ戻す。
   // 待機室で下までスクロールして「準備完了」を押すと、盤面の上半分が画面外のまま対戦が始まっていた。
-  useGameTracking('2048', 'online', battlePhase(gameStatus));
+  useGameTracking('2048', cpuLevel ? `cpu_${cpuLevel}` : 'online', battlePhase(gameStatus));
   useQueueTracking(
     '2048',
     lobbyMode === 'quickmatch' && (gameStatus === 'connecting' || gameStatus === 'waiting') && players.length < 2,
-    players.length >= 2 ? 'matched' : 'cancel',
+    cpuLevel ? 'cpu' : players.length >= 2 ? 'matched' : 'cancel',
   );
   const screenKey = `${lobbyMode}:${gameStatus}`;
   useEffect(() => {
@@ -213,7 +225,7 @@ export function Game2048BattleLobby() {
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
             <h1 className="text-3xl font-semibold text-foreground mb-2">2048 オンライン対戦</h1>
-            <p className="text-muted-foreground">オンライン対戦モード</p>
+            <p className="text-muted-foreground">相手がいなくても、CPU とすぐ遊べます</p>
           </div>
 
           <div className="flex justify-center">
@@ -267,6 +279,8 @@ export function Game2048BattleLobby() {
               </button>
             </div>
           </div>
+
+          <CpuMenu onPick={handlePlayCpu} />
 
           <div className="pt-4 border-t border-border space-y-2">
             <button
@@ -400,6 +414,8 @@ export function Game2048BattleLobby() {
             </h2>
             <p className="text-muted-foreground">しばらくお待ちください</p>
           </div>
+
+          {lobbyMode === 'quickmatch' && <CpuOffer onPick={handlePlayCpu} />}
 
           <button
             onClick={handleBack}
@@ -547,7 +563,7 @@ export function Game2048BattleLobby() {
 
     return (
       <Game2048Battle
-        nickname={nickname}
+        nickname={players.find((p) => p.id === myPlayerId)?.nickname ?? nickname}
         seed={gameSeed}
         settings={gameSettings}
         opponentState={activeOpponentState}

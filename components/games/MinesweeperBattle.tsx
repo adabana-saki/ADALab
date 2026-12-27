@@ -7,22 +7,12 @@ import { Difficulty, DIFFICULTIES, Cell } from '@/hooks/useMinesweeperGame';
 import { OpponentProgress, GameResult } from '@/hooks/useMinesweeperBattle';
 import {
   cloneBoard,
-  generateBoard,
+  createBattleBoard,
   revealFrom,
   getChordTargets,
-  pickSeededStart,
 } from '@/lib/minesweeper-board';
 import { NextGames } from '@/components/games/NextGames';
-
-// Mulberry32 seeded random (must match useMinesweeperGame.ts)
-function mulberry32(seed: number) {
-  return function () {
-    let t = (seed += 0x6d2b79f5);
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { myLabel } from '@/lib/cpu/my-label';
 
 interface MinesweeperBattleProps {
   nickname: string;
@@ -78,17 +68,9 @@ export function MinesweeperBattle({
   const longPressFiredRef = useRef(false);
   const [flagMode, setFlagMode] = useState(false);
 
-  // シードから盤面を生成。初手のセルもシードで決め、両者とも最初から開いた状態で始める
-  // （初手で地雷を踏むことがなく、両者とも同じ条件になる）
+  // シードから盤面を生成（CPU 対戦の CPU も同じ盤面を開ける）
   useEffect(() => {
-    const random = mulberry32(seed);
-    const [sx, sy] = pickSeededStart(width, height, random);
-    // 時間ではなく試行回数で打ち切るので、どの端末でも同じ盤面になる
-    const { board: generated } = generateBoard(width, height, mines, sx, sy, random, {
-      timeBudgetMs: Number.POSITIVE_INFINITY,
-      maxAttempts: 30,
-    });
-    const { revealed } = revealFrom(generated, [[sx, sy]]);
+    const { board: generated, revealed } = createBattleBoard(seed, width, height, mines);
     setBoard(generated);
     setRevealedCount(revealed);
     setFlagCount(0);
@@ -275,15 +257,15 @@ export function MinesweeperBattle({
               <h3 className="font-medium mb-3">結果</h3>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div className="text-left">
-                  <div className="font-medium">{nickname} (あなた)</div>
+                  <div className="font-medium">{myLabel(nickname)}</div>
                   <div className={myResult.status === 'won' ? 'text-green-500' : 'text-red-500'}>
-                    {myResult.status === 'won' ? `${myResult.time?.toFixed(1)}秒 🏆` : myResult.status === 'lost' ? '💀 地雷を踏んだ' : '⏰ タイムアップ'}
+                    {myResult.status === 'won' ? `${myResult.time !== null ? `${myResult.time.toFixed(1)}秒 ` : ''}🏆` : myResult.status === 'lost' ? '💀 地雷を踏んだ' : '⏰ タイムアップ'}
                   </div>
                 </div>
                 <div className="text-right">
                   <div className="font-medium text-muted-foreground">{opponentResult.nickname}</div>
                   <div className={opponentResult.status === 'won' ? 'text-green-500' : 'text-red-500'}>
-                    {opponentResult.status === 'won' ? `${opponentResult.time?.toFixed(1)}秒 🏆` : opponentResult.status === 'lost' ? '💀 地雷を踏んだ' : '⏰ タイムアップ'}
+                    {opponentResult.status === 'won' ? `${opponentResult.time !== null ? `${opponentResult.time.toFixed(1)}秒 ` : ''}🏆` : opponentResult.status === 'lost' ? '💀 地雷を踏んだ' : '⏰ タイムアップ'}
                   </div>
                 </div>
               </div>
@@ -325,7 +307,7 @@ export function MinesweeperBattle({
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
               <span className="font-medium">{nickname}</span>
-              <span className="text-xs text-muted-foreground">(あなた)</span>
+              {nickname !== 'あなた' && <span className="text-xs text-muted-foreground">(あなた)</span>}
               {gameStatus === 'lost' && <Skull className="w-3.5 h-3.5 text-red-500" />}
               {gameStatus === 'won' && <Trophy className="w-3.5 h-3.5 text-yellow-500" />}
             </div>

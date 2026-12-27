@@ -7,6 +7,7 @@ import { attackLines as attackLinesOf, generateBag, pushGarbage, seededRandom, t
 import { TetrisOpponentField } from './TetrisOpponentField';
 import { TetrisGarbageMeter } from './TetrisGarbageMeter';
 import { NextGames } from './NextGames';
+import { myLabel } from '@/lib/cpu/my-label';
 import { ArrowLeft, ArrowRight, ArrowDown, RotateCw, RotateCcw, ChevronsDown, Square, Volume2, VolumeX } from 'lucide-react';
 
 import {
@@ -1084,7 +1085,7 @@ export function TetrisBattle({
             height={FIELD_ROW * BLOCK_SIZE}
           />
           <div className="flex flex-col items-center gap-2">
-            <div className="max-w-[16rem] truncate text-lg font-bold" title={nickname}>{nickname === 'あなた' ? nickname : `${nickname} (あなた)`}</div>
+            <div className="max-w-[16rem] truncate text-lg font-bold" title={nickname}>{myLabel(nickname)}</div>
             <canvas
               ref={canvasRef}
               className="border-4 border-primary rounded-lg"

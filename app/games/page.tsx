@@ -28,6 +28,13 @@ const games: GameCard[] = [
     externalUrl: 'https://konosakiwana.adalab.workers.dev/?f=a1',
   },
   {
+    id: 'tetris',
+    title: 'テトリス',
+    description: 'クラシックなテトリス。3段階のCPUとも、オンラインでも対戦できる！',
+    thumbnail: '/images/games/tetris-thumbnail.webp',
+    isNew: false,
+  },
+  {
     id: '2048-tetris',
     title: '2048テトリス',
     description: '連鎖で大きな数字を作る2分勝負。オンライン・CPU対戦も！',
@@ -40,13 +47,6 @@ const games: GameCard[] = [
     description: '続けて打つと下の段が吹き飛ぶ2分勝負。オンライン・CPU対戦も！',
     thumbnail: '/images/games/typing-tetris-thumbnail.webp',
     isNew: true,
-  },
-  {
-    id: 'tetris',
-    title: 'テトリス',
-    description: 'クラシックなテトリス。3段階のCPUとも、オンラインでも対戦できる！',
-    thumbnail: '/images/games/tetris-thumbnail.webp',
-    isNew: false,
   },
   {
     id: '2048',
@@ -113,10 +113,10 @@ const quickGuide = [
   { href: '/games/tetris', name: 'テトリス', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・タッチ', point: 'ホールド、次のピースの表示、T-Spin、ランキング。キー割り当ても変えられる' },
   { href: '/games/2048-tetris', name: '2048テトリス', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・タッチ', point: '落ちてくる数字を同じ数字の隣に落として合体。8回合体すると、何とでも合体する★が出る' },
   { href: '/games/typing-tetris', name: 'タイピングテトリス', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・タッチ', point: '単語を打ち切るとピースが落ち、3語続けると下の段が吹き飛ぶ。日本語（ローマ字）と英語に対応' },
-  { href: '/games/2048', name: '2048', solo: '一人用', controls: 'キーボード・スワイプ', point: '3回まで1手戻せる。2048を作ったあとも続けられる' },
-  { href: '/games/typing', name: 'タイピングゲーム', solo: '一人用', controls: 'キーボード', point: '日本語・英語・プログラミング用語で、速さ（WPM）と正確さを測る' },
-  { href: '/games/snake', name: 'スネークゲーム', solo: '一人用', controls: 'キーボード・スワイプ', point: 'エサを食べて長くなる。長くなるほど速くなる' },
-  { href: '/games/minesweeper', name: 'マインスイーパー', solo: '一人用', controls: 'マウス・タッチ', point: '初級・中級・上級。運に頼らず論理だけで解ける盤面を作る（上級はまれに例外あり）' },
+  { href: '/games/2048', name: '2048', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・スワイプ', point: '3回まで1手戻せる。2048を作ったあとも続けられる' },
+  { href: '/games/typing', name: 'タイピングゲーム', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード', point: '日本語・英語・プログラミング用語で、速さ（WPM）と正確さを測る' },
+  { href: '/games/snake', name: 'スネークゲーム', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・スワイプ', point: 'エサを食べて長くなる。長くなるほど速くなる' },
+  { href: '/games/minesweeper', name: 'マインスイーパー', solo: '一人用・CPU対戦（3段階）', controls: 'マウス・タッチ', point: '初級・中級・上級。運に頼らず論理だけで解ける盤面を作る（上級はまれに例外あり）' },
   { href: '/games/othello', name: 'リバーシ（オセロ）', solo: 'AI対戦（3段階）', controls: 'マウス・タッチ', point: '「むずかしい」は AI が先読みする' },
 ];
 
@@ -132,7 +132,7 @@ export default function GamesPage() {
         items={games.map((g) => ({ name: g.title, href: g.externalUrl?.split('?')[0] ?? `/games/${g.id}` }))}
       />
       <LabCanvas scene="flask" className="absolute inset-x-0 -top-20 bottom-0 -z-10" />
-      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど8タイトルはオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12"
+      <PageHeader eyebrow="Play" en="Games" label={'ゲーム'} sub={'ブラウザですぐ遊べるミニゲーム。テトリス・2048・タイピングなど8タイトルは、CPU 対戦とオンライン対戦にも対応。'} topClassName="pt-8 md:pt-12"
         stage={
           <div className="flex flex-col items-center gap-4">
             <div data-lab-flask className="flex h-[270px] w-full max-w-[300px] items-center justify-center lg:h-[380px] lg:max-w-none">
@@ -231,7 +231,7 @@ export default function GamesPage() {
         <section data-lab-solid aria-labelledby="quick-guide" className="mt-20">
           <h2 id="quick-guide" className="text-2xl font-semibold">オンライン対戦できる8タイトルの早見表</h2>
           <p className="mt-3 max-w-3xl text-base leading-[1.85] text-muted-foreground">
-            どれも無料で、会員登録もインストールもいりません。対戦は、相手を自動で探すか、部屋を作って友達を呼ぶかを選べます。
+            どれも無料で、会員登録もインストールもいりません。対戦は、相手を自動で探すか、部屋を作って友達を呼ぶかを選べます。相手がいないときは、どのゲームも3段階の強さの CPU とすぐ対戦できます。
           </p>
           <div className="mt-6 overflow-x-auto rounded-panel border border-border bg-card">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">

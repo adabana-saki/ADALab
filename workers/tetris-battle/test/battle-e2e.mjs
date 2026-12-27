@@ -149,11 +149,40 @@ async function main() {
     n1.ws.close(); n2.ws.close();
   }
 
+  // タイピング: 正しく打てた単語が多い方の勝ち（途中で打ち切られた人の時間が短くても、でたらめに飛ばしても勝てない）
+  {
+    const c = await post('/api/battle/typing/create', { nickname: 'K1' });
+    const k1 = client(c.wsUrl); await k1.opened; k1.send({ type: 'create_room', nickname: 'K1', settings: { wordCount: 10 } }); await k1.wait('room_joined');
+    const k2 = client((await post('/api/battle/typing/join', { roomCode: c.roomCode, nickname: 'K2' })).wsUrl); await k2.opened;
+    k2.send({ type: 'join', nickname: 'K2', roomCode: c.roomCode }); await k2.wait('room_joined');
+    k1.send({ type: 'ready' }); k2.send({ type: 'ready' });
+    await Promise.all([k1.wait('game_start', () => true, 8000), k2.wait('game_start', () => true, 8000)]);
+    const word = (i, correct) => ({ type: 'word_complete', wordIndex: i, correct, wpm: 60, accuracy: 100, correctChars: 5, totalChars: 5 });
+    for (let i = 0; i < 10; i++) k1.send(word(i, true));
+    k1.send({ type: 'game_finished', finalWpm: 60, finalAccuracy: 100, finishTime: 30000 });
+    k2.send(word(0, true));
+    for (let i = 1; i < 10; i++) k2.send(word(i, false));
+    k2.send({ type: 'game_finished', finalWpm: 60, finalAccuracy: 100, finishTime: 5000 });
+    ok((await k1.wait('game_end')).winnerNickname === 'K1', 'タイピング: 正しく打てた単語が多い方の勝ち');
+    k1.ws.close(); k2.ws.close();
+  }
+
   // 7. クイックマッチ
   const q1 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q1', playerId: 'p-' + Date.now() + '-1' });
   const q2 = await post('/api/battle/2048-tetris/queue', { nickname: 'Q2', playerId: 'p-' + Date.now() + '-2' });
   const matched = q2.matched ? q2 : q1;
   ok(matched.matched && /^\/ws\/2048-tetris\//.test(matched.wsUrl), 'クイックマッチで同じ部屋に入る');
+
+  // マインスイーパー: クイックマッチで、選んだ難しさどうしが組まれ、その広さの部屋になる
+  {
+    const q = (id, difficulty) => post('/api/battle/minesweeper/queue', { nickname: id, playerId: `${id}-${Date.now()}`, settings: { difficulty } });
+    await q('mA', 'expert');
+    ok(!(await q('mB', 'intermediate')).matched, 'マインスイーパー: 難しさが違う人とは組まない');
+    const m = await q('mC', 'intermediate');
+    const mc = client(m.wsUrl); await mc.opened; mc.send({ type: 'join', nickname: 'mC' });
+    ok((await mc.wait('room_joined')).settings.difficulty === 'intermediate', 'マインスイーパー: 選んだ難しさの部屋に入る');
+    mc.ws.close();
+  }
 
   // 8. 既存の対戦（2048）が今までどおり動く
   const old = await post('/api/battle/2048/create', { nickname: 'old' });

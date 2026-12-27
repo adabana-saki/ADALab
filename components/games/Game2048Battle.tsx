@@ -7,6 +7,7 @@ import { createSeededRandom } from '@/lib/seededRandom';
 import { OpponentState, GameSettings, GameResult } from '@/hooks/use2048Battle';
 import { getSoundEngine } from '@/lib/sound-engine';
 import { NextGames } from '@/components/games/NextGames';
+import { myLabel } from '@/lib/cpu/my-label';
 
 // Types
 export type Direction = 'up' | 'down' | 'left' | 'right';
@@ -533,7 +534,7 @@ export function Game2048Battle({
                 <div className="text-center font-medium">スコア</div>
                 <div className="text-center font-medium">最大タイル</div>
 
-                <div className="text-left font-medium">{nickname} (あなた)</div>
+                <div className="text-left font-medium">{myLabel(nickname)}</div>
                 <div className="text-center text-primary font-bold">{myResult?.score || score}</div>
                 <div className="text-center">{myResult?.maxTile || maxTile}</div>
 
@@ -590,7 +591,7 @@ export function Game2048Battle({
       {/* Score comparison */}
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="bg-primary/10 border border-primary/20 rounded-lg p-3 text-center">
-          <p className="text-xs text-muted-foreground mb-1">{nickname} (あなた)</p>
+          <p className="text-xs text-muted-foreground mb-1">{myLabel(nickname)}</p>
           <motion.p
             key={score}
             initial={{ scale: 1.1 }}

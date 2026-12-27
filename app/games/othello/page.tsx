@@ -3,6 +3,8 @@ import { OthelloGame } from '@/components/games/OthelloGame';
 import { GameStructuredData } from '@/components/games/GameStructuredData';
 import { SITE_CONFIG } from '@/lib/constants';
 import { GamePageHeader } from '@/components/games/GamePageHeader';
+import { ArcadeGuide } from '@/components/games/arcade/ArcadeGuide';
+import { OTHELLO_GUIDE } from '@/lib/arcade-guides';
 
 export const metadata: Metadata = {
   title: 'リバーシ（オセロ）AI対戦・オンライン対戦｜無料ブラウザゲーム',
@@ -46,6 +48,7 @@ export default function OthelloPage() {
             description="AIと対戦！相手より多くの駒を自分の色にしよう！"
             page="othello"
             battleHref="/games/othello/battle"
+            cpu
           />
 
           {/* ゲーム本体 */}
@@ -74,6 +77,8 @@ export default function OthelloPage() {
               </ul>
             </div>
           </div>
+
+          <ArcadeGuide name="リバーシ" guide={OTHELLO_GUIDE} />
         </div>
       </main>
     </>

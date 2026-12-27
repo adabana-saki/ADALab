@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { SnakePageClient } from './SnakePageClient';
 
 export const metadata: Metadata = {
-  title: 'スネークゲーム オンライン対戦｜無料・登録なしでブラウザで遊べる',
+  title: 'スネークゲーム｜ブラウザで無料・登録なし【CPU・オンライン対戦】',
   description:
     'ブラウザで遊べるクラシックなスネークゲーム。エサを食べて長くなろう。キーボード・スワイプ操作対応、オンライン対戦機能付き。',
   keywords: [
