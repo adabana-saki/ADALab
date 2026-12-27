@@ -24,11 +24,12 @@ const appMeta: Record<string, AppMeta> = {
   navi: { type: 'MobileApplication', category: 'UtilitiesApplication', os: 'Android 8.0+' },
   potsu: { type: 'MobileApplication', category: 'EducationalApplication', os: 'Android 8.0+' },
   kuzushiji: { type: 'MobileApplication', category: 'EducationalApplication', os: 'Android 8.0+' },
+  konosakiwana: { type: 'WebApplication', category: 'GameApplication', os: 'Web' },
   qraft: { type: 'WebApplication', category: 'UtilitiesApplication', os: 'Web' },
 };
 
 /** 無料で公開中と製品ページに書いてあるものだけ、価格 0 円を出す */
-const FREE_AND_LIVE = ['sumio', 'qraft'];
+const FREE_AND_LIVE = ['sumio', 'qraft', 'konosakiwana'];
 
 export function ProductStructuredData({ slug }: { slug: string }) {
   const product = productsData.ja.find((p) => p.slug === slug);

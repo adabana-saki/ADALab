@@ -23,7 +23,7 @@ category: "プログラミング"
 
 JavaScriptは、Webの世界で最も広く使われているプログラミング言語です。ブラウザさえあれば動かせる手軽さと、フロントエンドからバックエンドまでカバーできる汎用性で、多くの開発者に愛されています。
 
-この記事では、JavaScriptとは何か、AI時代における立ち位置、そしてあなたが今から学ぶべきかどうかを、現役エンジニアの視点からお伝えします。
+この記事では、JavaScriptとは何か、AI時代における立ち位置、そしてあなたが今から学ぶべきかどうかをお伝えします。
 
 ## JavaScriptとは何か？超やさしく説明
 
@@ -182,7 +182,7 @@ AI時代においても、ユーザー体験を設計し、適切なUI/UXを判�
 - [Javaとは？AI時代に学ぶ価値と将来性](/blog/java-review-ai-era)
 - [C#とは？AI時代に学ぶ価値と将来性](/blog/csharp-review-ai-era)
 - [Rubyとは？AI時代に学ぶ価値と将来性](/blog/ruby-review-ai-era)
-- [オブジェクト指向とは？AI時代のエンジニアに必要な設計思考](/blog/object-oriented-programming-ai-era)
+- [オブジェクト指向とは？対戦ゲーム8本のコードで分かる、使いどころ](/blog/object-oriented-programming-ai-era)
 
 ## 参考リンク
 

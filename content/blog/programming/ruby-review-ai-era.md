@@ -23,7 +23,7 @@ category: "プログラミング"
 
 Rubyは、日本人エンジニアまつもとゆきひろ氏（Matz）が開発した「プログラマーの幸福」を重視するプログラミング言語です。Ruby on Railsというフレームワークとともに、Web開発の世界に革命を起こしました。
 
-この記事では、Rubyとは何か、なぜ「楽しい言語」と呼ばれるのか、AI時代における立ち位置を、現役エンジニアの視点からお伝えします。
+この記事では、Rubyとは何か、なぜ「楽しい言語」と呼ばれるのか、AI時代における立ち位置をお伝えします。
 
 ## Rubyとは何か？超やさしく説明
 
@@ -209,7 +209,7 @@ Rubyは、その判断力を養うのに適した言語です。「楽しく」�
 - [Rustとは？AI時代に学ぶ価値と将来性](/blog/rust-review-ai-era)
 - [Javaとは？AI時代に学ぶ価値と将来性](/blog/java-review-ai-era)
 - [C#とは？AI時代に学ぶ価値と将来性](/blog/csharp-review-ai-era)
-- [オブジェクト指向とは？AI時代のエンジニアに必要な設計思考](/blog/object-oriented-programming-ai-era)
+- [オブジェクト指向とは？対戦ゲーム8本のコードで分かる、使いどころ](/blog/object-oriented-programming-ai-era)
 
 ## 参考リンク
 

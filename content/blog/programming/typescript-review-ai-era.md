@@ -23,7 +23,7 @@ category: "プログラミング"
 
 TypeScriptは、JavaScriptに「型」という安全装置を追加した言語です。現代のWeb開発では事実上の標準となりつつあり、React、Vue、Next.jsなど主要なフレームワークのほとんどがTypeScriptでの開発を推奨しています。
 
-この記事では、TypeScriptとは何か、なぜ必要なのか、AI時代における価値を、現役エンジニアの視点からお伝えします。
+この記事では、TypeScriptとは何か、なぜ必要なのか、AI時代における価値をお伝えします。
 
 ## TypeScriptとは何か？超やさしく説明
 
@@ -213,7 +213,7 @@ JavaScriptが書けるなら、TypeScriptへの移行は難しくありません
 - [Javaとは？AI時代に学ぶ価値と将来性](/blog/java-review-ai-era)
 - [C#とは？AI時代に学ぶ価値と将来性](/blog/csharp-review-ai-era)
 - [Rubyとは？AI時代に学ぶ価値と将来性](/blog/ruby-review-ai-era)
-- [オブジェクト指向とは？AI時代のエンジニアに必要な設計思考](/blog/object-oriented-programming-ai-era)
+- [オブジェクト指向とは？対戦ゲーム8本のコードで分かる、使いどころ](/blog/object-oriented-programming-ai-era)
 
 ## 参考リンク
 

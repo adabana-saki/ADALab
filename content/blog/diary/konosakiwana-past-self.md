@@ -64,4 +64,4 @@ image: "/images/blog/diary/self-all.webp"
 
 はじめて遊ぶときは、短い練習版から始まります。こちらは1回目の出口から油断できません。
 
-[この先ワナあり](https://konosakiwana.adalab.workers.dev/)から、無料で遊べます。看板の話は[こちらの日記](/blog/konosakiwana-kanban)に書きました。
+[この先ワナあり](https://konosakiwana.adalab.workers.dev/?f=a1)から、無料で遊べます。看板の話は[こちらの日記](/blog/konosakiwana-kanban)に書きました。

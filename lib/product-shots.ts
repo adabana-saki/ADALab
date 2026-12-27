@@ -210,7 +210,29 @@ export const productShots: Record<string, ProductImages> = {
       alt: { ja: 'この先ワナありの部屋で、岩の罠にはね飛ばされた場面', en: 'A player knocked away by a rock trap in この先ワナあり' },
       caption: { ja: '罠だらけの部屋から脱出する', en: 'Escape rooms full of traps' },
     },
-    shots: [],
+    shots: [
+      {
+        src: '/images/works/wana-cloud.webp',
+        width: 1120,
+        height: 630,
+        alt: { ja: '「安全確認済みの通路」という看板の部屋で、落ちてきた雲につぶされ、「雲の落下に注意　先ほど設置しました」の標識が立った場面', en: 'Crushed by a falling cloud in a room signed as safety-checked' },
+        caption: { ja: '安全は、確認済みです', en: 'The corridor has been safety-checked' },
+      },
+      {
+        src: '/images/works/wana-goal.webp',
+        width: 1120,
+        height: 630,
+        alt: { ja: '「この出口は安全です」という看板の部屋で、出口が爆発した場面', en: 'The goal explodes in a room whose sign says the exit is safe' },
+        caption: { ja: '出口の看板も、信じない', en: 'Do not trust the exit either' },
+      },
+      {
+        src: '/images/works/wana-make.webp',
+        width: 1120,
+        height: 630,
+        alt: { ja: '部屋を作る画面。雲が落ちてくる道すじを矢印で決めている', en: 'The room editor, with an arrow showing where a cloud will fall' },
+        caption: { ja: '部屋を作る画面。雲も罠になる', en: 'The room editor, where even a cloud can be a trap' },
+      },
+    ],
   },
   boolshoot: {
     cover: {
