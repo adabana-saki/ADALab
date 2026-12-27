@@ -14,6 +14,12 @@ export interface NewsItem {
 export const newsData: Record<'ja' | 'en', NewsItem[]> = {
   ja: [
     {
+      date: '2026-12-28',
+      type: 'announcement',
+      title: 'GitHub プロフィール用の「commit-toybox」「commitfolk」を公開しました',
+      content: 'GitHub の名前を入れると自分だけの生き物がトレカになる「commit-toybox」と、1年分の草を世界の14の手仕事で描き直す「commitfolk」を公開しました。どちらも無料のオープンソースで、お試しページなら登録なしですぐ見られます。',
+    },
+    {
       date: '2026-12-12',
       type: 'announcement',
       title: '「Sumio」が Chrome ウェブストアで公開されました',
@@ -111,6 +117,12 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
     },
   ],
   en: [
+    {
+      date: '2026-12-28',
+      type: 'announcement',
+      title: '"commit-toybox" and "commitfolk" for GitHub Profiles Released',
+      content: 'We have released "commit-toybox", which hatches a one-of-a-kind trading card from any GitHub name, and "commitfolk", which redraws your year of contributions in 14 crafts from around the world. Both are free and open source, and you can try them without signing up.',
+    },
     {
       date: '2026-12-12',
       type: 'announcement',
