@@ -77,7 +77,7 @@ export function use2048Leaderboard() {
     setError(null);
 
     try {
-      const response = await fetch(API_BASE);
+      const response = await fetch(`${API_BASE}?limit=100`, { cache: 'no-store' });
       if (!response.ok) throw new Error('Failed to fetch');
 
       const data = await response.json();
@@ -109,7 +109,7 @@ export function use2048Leaderboard() {
       const localEntries = getLocalLeaderboard();
       const newLocalEntries = [...localEntries, entry]
         .sort((a, b) => b.score - a.score)
-        .slice(0, 10);
+        .slice(0, 100);
       saveLocalLeaderboard(newLocalEntries);
       setLeaderboard(newLocalEntries);
 
@@ -166,8 +166,7 @@ export function use2048Leaderboard() {
       // 0 点・読み込み中・ランキングに接続できないときは「ランキング入り」を出さない
       if (score <= 0 || isLoading || error) return false;
       if (leaderboard.length < 10) return true;
-      const minScore = leaderboard[leaderboard.length - 1]?.score || 0;
-      return score > minScore;
+      return score > leaderboard[9].score;
     },
     [leaderboard, isLoading, error]
   );

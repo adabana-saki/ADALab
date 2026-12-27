@@ -137,7 +137,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       `SELECT id, nickname, score, length, time_survived, date, user_id
        FROM snake_leaderboard
        ORDER BY score DESC
-       LIMIT 10`
+       LIMIT 100`
     ).all();
 
     return successResponse({ success: true, leaderboard: leaderboard.results }, corsHeaders);

@@ -83,7 +83,7 @@ export function MergeDropGame() {
     ) : null;
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-[340px_1fr]">
+    <div className="mx-auto grid max-w-4xl grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[340px_minmax(0,1fr)]">
       <div className="mx-auto w-full max-w-[340px]">
         <MergeDropBoard
           boardRef={boardRef}

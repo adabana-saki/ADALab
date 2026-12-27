@@ -37,7 +37,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     const result = await env.DB.prepare(
       `SELECT id, nickname, wpm, accuracy, mode, language, words_typed, time_seconds, date, user_id
-       FROM typing_leaderboard
+       FROM typing_scores
        WHERE mode = ? AND language = ?
        ORDER BY wpm DESC
        LIMIT ?`
@@ -109,7 +109,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
     if (lookupValue) {
       const existing = await env.DB.prepare(
-        `SELECT id, wpm FROM typing_leaderboard WHERE ${lookupField} = ? AND mode = ? AND language = ?`
+        `SELECT id, wpm FROM typing_scores WHERE ${lookupField} = ? AND mode = ? AND language = ?`
       )
         .bind(lookupValue, body.mode, body.language)
         .first();
@@ -118,7 +118,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         // 既存WPMより高い場合のみ更新
         if (body.wpm > (existing.wpm as number)) {
           await env.DB.prepare(
-            `UPDATE typing_leaderboard
+            `UPDATE typing_scores
              SET nickname = ?, wpm = ?, accuracy = ?, words_typed = ?, time_seconds = ?, date = ?, user_id = COALESCE(?, user_id)
              WHERE id = ?`
           )
@@ -136,7 +136,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         } else if (userId) {
           // スコアは低いがuser_idを紐付ける
           await env.DB.prepare(
-            `UPDATE typing_leaderboard SET user_id = ? WHERE id = ?`
+            `UPDATE typing_scores SET user_id = ? WHERE id = ?`
           )
             .bind(userId, existing.id)
             .run();
@@ -144,7 +144,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       } else {
         // 新規挿入
         await env.DB.prepare(
-          `INSERT INTO typing_leaderboard (nickname, wpm, accuracy, mode, language, words_typed, time_seconds, date, device_id, user_id)
+          `INSERT INTO typing_scores (nickname, wpm, accuracy, mode, language, words_typed, time_seconds, date, device_id, user_id)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
           .bind(
@@ -164,7 +164,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     } else {
       // 識別子なしの場合は常に挿入
       await env.DB.prepare(
-        `INSERT INTO typing_leaderboard (nickname, wpm, accuracy, mode, language, words_typed, time_seconds, date)
+        `INSERT INTO typing_scores (nickname, wpm, accuracy, mode, language, words_typed, time_seconds, date)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
       )
         .bind(
@@ -183,10 +183,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     // 更新後のランキング取得
     const leaderboard = await env.DB.prepare(
       `SELECT id, nickname, wpm, accuracy, mode, language, words_typed, time_seconds, date, user_id
-       FROM typing_leaderboard
+       FROM typing_scores
        WHERE mode = ? AND language = ?
        ORDER BY wpm DESC
-       LIMIT 10`
+       LIMIT 100`
     )
       .bind(body.mode, body.language)
       .all();

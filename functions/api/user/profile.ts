@@ -113,11 +113,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     // Tetris ranking
     const tetrisRank = await env.DB.prepare(
       `WITH user_best AS (
-         SELECT MAX(score) as best_score FROM tetris_leaderboard WHERE user_id = ?
+         SELECT MAX(score) as best_score FROM tetris_scores WHERE user_id = ? AND mode = 'endless'
        )
        SELECT CASE
          WHEN user_best.best_score IS NULL THEN NULL
-         ELSE (SELECT COUNT(*) + 1 FROM tetris_leaderboard WHERE score > user_best.best_score)
+         ELSE (SELECT COUNT(*) + 1 FROM tetris_scores WHERE mode = 'endless' AND score > user_best.best_score)
        END as rank
        FROM user_best`
     )
@@ -158,11 +158,11 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     // Typing ranking (by WPM)
     const typingRank = await env.DB.prepare(
       `WITH user_best AS (
-         SELECT MAX(wpm) as best_wpm FROM typing_leaderboard WHERE user_id = ?
+         SELECT MAX(wpm) as best_wpm FROM typing_scores WHERE user_id = ?
        )
        SELECT CASE
          WHEN user_best.best_wpm IS NULL THEN NULL
-         ELSE (SELECT COUNT(*) + 1 FROM typing_leaderboard WHERE wpm > user_best.best_wpm)
+         ELSE (SELECT COUNT(*) + 1 FROM typing_scores WHERE wpm > user_best.best_wpm)
        END as rank
        FROM user_best`
     )

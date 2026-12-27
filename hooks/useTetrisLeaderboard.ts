@@ -92,7 +92,7 @@ export function useTetrisLeaderboard({ mode }: UseTetrisLeaderboardOptions) {
     setError(null);
 
     try {
-      const response = await fetch(`${API_BASE}?mode=${mode}`);
+      const response = await fetch(`${API_BASE}?mode=${mode}&limit=100`, { cache: 'no-store' });
       if (!response.ok) throw new Error('Failed to fetch');
 
       const data = await response.json();
@@ -122,8 +122,8 @@ export function useTetrisLeaderboard({ mode }: UseTetrisLeaderboardOptions) {
     // まずローカルに追加（オプティミスティック更新）
     const localEntries = getLocalLeaderboard();
     const newLocalEntries = [...localEntries, entry]
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 10);
+      .sort(mode === 'sprint' ? (a, b) => (a.time ?? Infinity) - (b.time ?? Infinity) : (a, b) => b.score - a.score)
+      .slice(0, 100);
     saveLocalLeaderboard(newLocalEntries);
     setLeaderboard(newLocalEntries);
 
@@ -170,16 +170,16 @@ export function useTetrisLeaderboard({ mode }: UseTetrisLeaderboardOptions) {
     } finally {
       setIsSubmitting(false);
     }
-  }, [isOnline, isSubmitting, getLocalLeaderboard, saveLocalLeaderboard, user, getIdToken]);
+  }, [mode, isOnline, isSubmitting, getLocalLeaderboard, saveLocalLeaderboard, user, getIdToken]);
 
   // スコアがランキング入りするか判定
-  const isRankingScore = useCallback((score: number): boolean => {
+  const isRankingScore = useCallback((score: number, time = 0): boolean => {
     // 0 点・読み込み中・ランキングに接続できないときは「ランキング入り」を出さない
     if (score <= 0 || isLoading || error) return false;
     if (leaderboard.length < 10) return true;
-    const minScore = leaderboard[leaderboard.length - 1]?.score || 0;
-    return score > minScore;
-  }, [leaderboard, isLoading, error]);
+    const tenth = leaderboard[9];
+    return mode === 'sprint' ? time < (tenth.time ?? Infinity) : score > tenth.score;
+  }, [mode, leaderboard, isLoading, error]);
 
   // 期間フィルタリング
   const [period, setPeriod] = useState<LeaderboardPeriod>('all');

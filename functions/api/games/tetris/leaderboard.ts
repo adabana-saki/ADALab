@@ -6,6 +6,27 @@ interface Env {
   ALLOWED_ORIGIN?: string;
 }
 
+type Mode = 'endless' | 'sprint' | 'timeAttack';
+const MODES: Mode[] = ['endless', 'sprint', 'timeAttack'];
+/** スプリントは、この本数を消した人だけがクリア */
+const SPRINT_LINES = 40;
+
+/** スプリントはクリアした人を速い順、ほかは点数の高い順 */
+function top(db: D1Database, mode: Mode, limit: number) {
+  const where = mode === 'sprint' ? `mode = ? AND lines >= ${SPRINT_LINES} AND time > 0` : 'mode = ?';
+  const order = mode === 'sprint' ? 'time ASC, score DESC' : 'score DESC';
+  return db
+    .prepare(
+      `SELECT id, nickname, score, lines, level, date, mode, time, created_at, user_id
+       FROM tetris_scores
+       WHERE ${where}
+       ORDER BY ${order}
+       LIMIT ?`
+    )
+    .bind(mode, limit)
+    .all();
+}
+
 interface LeaderboardEntry {
   id?: number;
   nickname: string;
@@ -13,7 +34,7 @@ interface LeaderboardEntry {
   lines: number;
   level: number;
   date: string;
-  mode: 'endless' | 'sprint';
+  mode: Mode;
   time?: number;
   device_id?: string;
   created_at?: string;
@@ -26,18 +47,13 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   try {
     const url = new URL(request.url);
-    const mode = url.searchParams.get('mode') || 'endless';
+    const mode = (url.searchParams.get('mode') || 'endless') as Mode;
+    if (!MODES.includes(mode)) {
+      return errorResponse('Invalid mode', 400, corsHeaders);
+    }
     const limit = Math.min(parseInt(url.searchParams.get('limit') || '10'), 100);
 
-    const result = await env.DB.prepare(
-      `SELECT id, nickname, score, lines, level, date, mode, time, created_at, user_id
-       FROM tetris_leaderboard
-       WHERE mode = ?
-       ORDER BY score DESC
-       LIMIT ?`
-    )
-      .bind(mode, limit)
-      .all();
+    const result = await top(env.DB, mode, limit);
 
     return successResponse(
       { leaderboard: result.results },
@@ -71,8 +87,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return errorResponse('Invalid score', 400, corsHeaders);
     }
 
-    if (!['endless', 'sprint'].includes(body.mode)) {
+    if (!MODES.includes(body.mode)) {
       return errorResponse('Invalid mode', 400, corsHeaders);
+    }
+
+    // スプリントは速さを競うので、クリアした記録だけを受け付ける
+    if (body.mode === 'sprint' && !(Number(body.lines) >= SPRINT_LINES && Number(body.time) > 0)) {
+      return errorResponse('Sprint not cleared', 400, corsHeaders);
     }
 
     // ニックネームをサニタイズ
@@ -86,17 +107,22 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (lookupValue) {
       // 既存のレコードを確認
       const existing = await env.DB.prepare(
-        `SELECT id, score FROM tetris_leaderboard WHERE ${lookupField} = ? AND mode = ?`
+        `SELECT id, score, lines, time FROM tetris_scores WHERE ${lookupField} = ? AND mode = ?`
       )
         .bind(lookupValue, body.mode)
-        .first<{ id: number; score: number }>();
+        .first<{ id: number; score: number; lines: number; time: number | null }>();
 
       if (existing) {
         // 既存レコードがある場合
-        if (body.score > existing.score) {
-          // 新しいスコアが高い場合のみ更新
+        // 前の仕様で入った「クリアしていないスプリント」は、どんなクリアでも上書きする
+        const better =
+          body.mode === 'sprint'
+            ? existing.lines < SPRINT_LINES || !existing.time || Number(body.time) < existing.time
+            : body.score > existing.score;
+        if (better) {
+          // 自己ベストを更新した場合のみ書き換える
           await env.DB.prepare(
-            `UPDATE tetris_leaderboard
+            `UPDATE tetris_scores
              SET nickname = ?, score = ?, lines = ?, level = ?, date = ?, time = ?, user_id = COALESCE(?, user_id)
              WHERE id = ?`
           )
@@ -114,7 +140,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         } else if (userId) {
           // スコアは低いがuser_idを紐付ける
           await env.DB.prepare(
-            `UPDATE tetris_leaderboard SET user_id = ? WHERE id = ?`
+            `UPDATE tetris_scores SET user_id = ? WHERE id = ?`
           )
             .bind(userId, existing.id)
             .run();
@@ -122,7 +148,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       } else {
         // 新規レコード
         await env.DB.prepare(
-          `INSERT INTO tetris_leaderboard (nickname, score, lines, level, date, mode, time, device_id, user_id)
+          `INSERT INTO tetris_scores (nickname, score, lines, level, date, mode, time, device_id, user_id)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
           .bind(
@@ -141,7 +167,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     } else {
       // 識別子がない場合は従来通り（レガシー互換）
       await env.DB.prepare(
-        `INSERT INTO tetris_leaderboard (nickname, score, lines, level, date, mode, time)
+        `INSERT INTO tetris_scores (nickname, score, lines, level, date, mode, time)
          VALUES (?, ?, ?, ?, ?, ?, ?)`
       )
         .bind(
@@ -157,15 +183,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     }
 
     // 更新後のランキングを取得
-    const result = await env.DB.prepare(
-      `SELECT id, nickname, score, lines, level, date, mode, time, created_at, user_id
-       FROM tetris_leaderboard
-       WHERE mode = ?
-       ORDER BY score DESC
-       LIMIT 10`
-    )
-      .bind(body.mode)
-      .all();
+    const result = await top(env.DB, body.mode, 100);
 
     return successResponse({ success: true, leaderboard: result.results }, corsHeaders);
   } catch (error) {

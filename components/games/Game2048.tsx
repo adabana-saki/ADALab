@@ -439,7 +439,7 @@ export function Game2048() {
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium"
           >
             <RotateCcw size={18} aria-hidden="true" />
-            <span className="hidden sm:inline">新しいゲーム</span>
+            <span className="hidden whitespace-nowrap sm:inline">新しいゲーム</span>
           </motion.button>
 
           <motion.button
@@ -452,7 +452,7 @@ export function Game2048() {
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted font-medium disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Undo2 size={18} aria-hidden="true" />
-            <span className="text-xs" aria-hidden="true">残り{undosRemaining}</span>
+            <span className="whitespace-nowrap text-xs" aria-hidden="true">残り{undosRemaining}</span>
           </motion.button>
         </div>
 
@@ -728,7 +728,7 @@ export function Game2048() {
               </div>
 
               {/* 期間フィルター */}
-              <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
+              <div className="flex shrink-0 gap-2 mb-4 overflow-x-auto pb-2">
                 {(Object.keys(LEADERBOARD_PERIOD_LABELS) as LeaderboardPeriod[]).map((p) => (
                   <button
                     key={p}

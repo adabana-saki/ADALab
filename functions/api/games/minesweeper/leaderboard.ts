@@ -147,7 +147,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
        FROM minesweeper_leaderboard
        WHERE difficulty = ?
        ORDER BY time_seconds ASC
-       LIMIT 10`
+       LIMIT 100`
     )
       .bind(body.difficulty)
       .all();

@@ -183,10 +183,14 @@ export function useMergeDrop({ random = Math.random, onOver, keyboard = true }: 
   useEffect(() => {
     if (!keyboard) return;
     const onDown = (e: KeyboardEvent) => {
-      if (phaseRef.current !== 'playing') return;
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
       const k = e.key;
+      if (phaseRef.current !== 'playing') {
+        // 終わった直後も連打は続くので、盤面にいる間は画面を動かさない
+        if (phaseRef.current === 'over' && k === ' ' && t?.getAttribute('role') === 'application') e.preventDefault();
+        return;
+      }
       if (k === 'ArrowLeft' || k === 'a' || k === 'A') move(-1);
       else if (k === 'ArrowRight' || k === 'd' || k === 'D') move(1);
       else if (k === 'ArrowDown' || k === 's' || k === 'S') softDrop.current = true;
