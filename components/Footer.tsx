@@ -21,6 +21,8 @@ const footerLinksData = {
       { name: 'PuzzMe', href: 'https://puzzme.adalabtech.com' },
       { name: 'この先ワナあり', href: 'https://konosakiwana.adalab.workers.dev/?f=a1' },
       { name: 'BoolShoot', href: 'https://boolshoot.adalabtech.com' },
+      { name: 'commit-toybox', href: 'https://adabana-saki.github.io/commit-toybox/' },
+      { name: 'commitfolk', href: 'https://adabana-saki.github.io/commitfolk/' },
       { name: 'ゲーム', href: '/games' },
     ],
     en: [
@@ -33,6 +35,8 @@ const footerLinksData = {
       { name: 'PuzzMe', href: 'https://puzzme.adalabtech.com' },
       { name: 'この先ワナあり', href: 'https://konosakiwana.adalab.workers.dev/?f=a1' },
       { name: 'BoolShoot', href: 'https://boolshoot.adalabtech.com' },
+      { name: 'commit-toybox', href: 'https://adabana-saki.github.io/commit-toybox/' },
+      { name: 'commitfolk', href: 'https://adabana-saki.github.io/commitfolk/' },
       { name: 'Games', href: '/games' },
     ],
   },

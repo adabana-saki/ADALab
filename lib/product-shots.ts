@@ -244,4 +244,30 @@ export const productShots: Record<string, ProductImages> = {
     },
     shots: [],
   },
+  'commit-toybox': {
+    cover: {
+      src: '/images/works/cover-commit-toybox.webp',
+      width: 1280,
+      height: 800,
+      alt: {
+        ja: 'commit-toybox の開発者トレカ3枚と、リバーシ・コミット天気図・夜の街の絵（見本のデータ）',
+        en: 'Three commit-toybox trading cards above reversi, a commit weather map and a night city (sample data)',
+      },
+      caption: { ja: 'トレカと、プロフィールに置けるおもちゃ（見本のデータ）', en: 'Trading cards and toys for a profile (sample data)' },
+    },
+    shots: [],
+  },
+  commitfolk: {
+    cover: {
+      src: '/images/works/cover-commitfolk.webp',
+      width: 1280,
+      height: 800,
+      alt: {
+        ja: 'commitfolk の見本。編み物やタイルなど世界の手仕事で描いた HELLO WORLD の文字と、1年分の GitHub の草',
+        en: 'commitfolk sample: HELLO WORLD and a year of GitHub activity drawn in crafts such as knitting and tiles',
+      },
+      caption: { ja: '1年分の草を、9つの手仕事で分けて描く（見本のデータ）', en: 'One year shared by nine crafts (sample data)' },
+    },
+    shots: [],
+  },
 };

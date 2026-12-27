@@ -112,6 +112,24 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       features: ['弾を吸収して反撃', '6機の機体', 'ボス2体', 'PC・スマホ対応'],
       externalUrl: 'https://boolshoot.adalabtech.com',
     },
+    {
+      slug: 'commit-toybox',
+      name: 'commit-toybox',
+      tagline: 'GitHub の名前から生まれる開発者トレカ',
+      description: 'GitHub の名前を入れると、その人だけの生き物が生まれてトレーディングカードになります。技や攻撃力は本物の活動から。プロフィールに置けば、訪れた人が AI とのリバーシやワナ迷路で遊べます。無料のオープンソース',
+      image: '/images/products/commit-toybox.webp',
+      features: ['開発者トレカ', 'リバーシ・ワナ迷路', '登録なしで試せる', 'オープンソース'],
+      externalUrl: 'https://adabana-saki.github.io/commit-toybox/',
+    },
+    {
+      slug: 'commitfolk',
+      name: 'commitfolk',
+      tagline: 'GitHub の草を、世界の手仕事で描き直す',
+      description: 'GitHub の1年分の活動を、ノルウェーの編み物、オランダのタイル、日本の刺し子など、世界の14の手仕事で描き直すプロフィール用の画像セット。長く休んだあとに戻ってきた日は、金継ぎのように金でつなぎます。無料のオープンソース',
+      image: '/images/products/commitfolk.webp',
+      features: ['14の手仕事', '毎日自動で更新', '登録なしで試せる', 'オープンソース'],
+      externalUrl: 'https://adabana-saki.github.io/commitfolk/',
+    },
   ],
   en: [
     {
@@ -215,6 +233,24 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
       features: ['Absorb bullets', '6 ships', '2 bosses', 'PC & mobile'],
       externalUrl: 'https://boolshoot.adalabtech.com',
     },
+    {
+      slug: 'commit-toybox',
+      name: 'commit-toybox',
+      tagline: 'Every GitHub name hatches its own creature',
+      description: 'Type a GitHub name and a one-of-a-kind creature hatches as a trading card, with moves and attack taken from real activity. Put it on your profile and visitors can play reversi against the machine or try a trap maze. Free and open source',
+      image: '/images/products/commit-toybox.webp',
+      features: ['Trading cards', 'Reversi & trap maze', 'Try without sign-up', 'Open source'],
+      externalUrl: 'https://adabana-saki.github.io/commit-toybox/',
+    },
+    {
+      slug: 'commitfolk',
+      name: 'commitfolk',
+      tagline: 'Your GitHub graph, made by hand',
+      description: 'Profile pictures that redraw your year on GitHub in 14 crafts from around the world, such as Norwegian knitting, Dutch tiles and Japanese sashiko. The day you come back after a long rest is mended in gold. Free and open source',
+      image: '/images/products/commitfolk.webp',
+      features: ['14 crafts', 'Updates daily', 'Try without sign-up', 'Open source'],
+      externalUrl: 'https://adabana-saki.github.io/commitfolk/',
+    },
   ],
 };
 
@@ -234,4 +270,6 @@ export const productStatus: Record<string, ProductStatus> = {
   puzzme: 'live',
   konosakiwana: 'live',
   boolshoot: 'live',
+  'commit-toybox': 'live',
+  commitfolk: 'live',
 };
