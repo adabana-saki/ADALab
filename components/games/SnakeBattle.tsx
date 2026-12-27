@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Timer, Skull, Swords, ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BattlePlayerState, GameSettings, GameResult, Position, Direction, PlayerDiedInfo } from '@/hooks/useSnakeBattle';
+import { BATTLE_STAGE, isPhone, isYoko, useBattleStage } from '@/components/games/battle/useBattleStage';
 import { NextGames } from '@/components/games/NextGames';
 import { myLabel } from '@/lib/cpu/my-label';
 
@@ -69,6 +70,13 @@ const getColorStyle = (color: string): { bg: string; border: string; text: strin
   return colorStyles[name] || colorStyles.green;
 };
 
+const PAD = [
+  { dir: 'up', label: '上へ', Icon: ChevronUp, place: 'col-start-2' },
+  { dir: 'left', label: '左へ', Icon: ChevronLeft, place: 'col-start-1 row-start-2' },
+  { dir: 'down', label: '下へ', Icon: ChevronDown, place: 'col-start-2 row-start-2' },
+  { dir: 'right', label: '右へ', Icon: ChevronRight, place: 'col-start-3 row-start-2' },
+] as const;
+
 export function SnakeBattle({
   nickname,
   settings,
@@ -84,9 +92,10 @@ export function SnakeBattle({
   results,
   endReason,
 }: SnakeBattleProps) {
-  const [currentDirection, setCurrentDirection] = useState<Direction>('right');
   const [deathNotification, setDeathNotification] = useState<PlayerDiedInfo | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useBattleStage(!winner);
 
   // 死亡通知を表示
   useEffect(() => {
@@ -100,13 +109,6 @@ export function SnakeBattle({
   // キーボード操作
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const opposites: Record<Direction, Direction> = {
-        up: 'down',
-        down: 'up',
-        left: 'right',
-        right: 'left',
-      };
-
       let newDirection: Direction | null = null;
 
       switch (e.key) {
@@ -132,67 +134,33 @@ export function SnakeBattle({
           break;
       }
 
-      if (newDirection && opposites[newDirection] !== currentDirection) {
+      if (newDirection) {
         e.preventDefault();
-        setCurrentDirection(newDirection);
-        onDirectionChange(newDirection);
+        // 曲がれるかどうか（真後ろは不可）は、今の向きを知っているサーバーが決める
+        if (!e.repeat) onDirectionChange(newDirection);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentDirection, onDirectionChange]);
+  }, [onDirectionChange]);
 
-  // タッチ操作
+  // スワイプ: 指を離すのを待たず、動かした時点で曲がる（続けて動かせばもう一度曲がる）
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     const touch = e.touches[0];
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   }, []);
 
-  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
-    if (!touchStartRef.current) return;
-
-    const touch = e.changedTouches[0];
-    const dx = touch.clientX - touchStartRef.current.x;
-    const dy = touch.clientY - touchStartRef.current.y;
-
-    if (Math.abs(dx) < 30 && Math.abs(dy) < 30) {
-      touchStartRef.current = null;
-      return;
-    }
-
-    const opposites: Record<Direction, Direction> = {
-      up: 'down',
-      down: 'up',
-      left: 'right',
-      right: 'left',
-    };
-
-    let newDirection: Direction;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      newDirection = dx > 0 ? 'right' : 'left';
-    } else {
-      newDirection = dy > 0 ? 'down' : 'up';
-    }
-
-    if (opposites[newDirection] !== currentDirection) {
-      setCurrentDirection(newDirection);
-      onDirectionChange(newDirection);
-    }
-
-    touchStartRef.current = null;
-  }, [currentDirection, onDirectionChange]);
-
-  // モバイル方向ボタン
-  const handleDirectionButton = useCallback((direction: Direction) => {
-    const opposites: Record<Direction, Direction> = {
-      up: 'down', down: 'up', left: 'right', right: 'left',
-    };
-    if (opposites[direction] !== currentDirection) {
-      setCurrentDirection(direction);
-      onDirectionChange(direction);
-    }
-  }, [currentDirection, onDirectionChange]);
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    if (!start) return;
+    const touch = e.touches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    onDirectionChange(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up');
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }, [onDirectionChange]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -201,7 +169,18 @@ export function SnakeBattle({
   };
 
   // グリッドサイズの計算（レスポンシブ）
-  const cellSize = Math.min(Math.floor(400 / settings.gridSize), 13);
+  const [cellSize, setCellSize] = useState(11);
+  useEffect(() => {
+    const fit = () => {
+      const yoko = isYoko();
+      const width = window.innerWidth - (yoko ? 400 : isPhone() ? 28 : 40);
+      const height = window.innerHeight - (yoko ? 50 : isPhone() ? 312 : 330);
+      setCellSize(Math.max(8, Math.min(14, Math.floor(Math.min(width, height) / settings.gridSize))));
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [settings.gridSize]);
   const gridPixelSize = cellSize * settings.gridSize;
 
   // 自分と相手を特定
@@ -245,11 +224,11 @@ export function SnakeBattle({
                 <div className="text-center font-medium">スコア</div>
                 <div className="text-center font-medium">長さ</div>
 
-                <div className="text-left font-medium">{myLabel(nickname)}</div>
+                <div className="text-left font-medium">あなた</div>
                 <div className="text-center text-primary font-bold">{myResult.score}</div>
                 <div className="text-center">{myResult.length}</div>
 
-                <div className="text-left text-muted-foreground">{opponentResult.nickname}</div>
+                <div className="truncate text-left text-muted-foreground">{opponentResult.nickname}</div>
                 <div className="text-center text-muted-foreground">{opponentResult.score}</div>
                 <div className="text-center text-muted-foreground">{opponentResult.length}</div>
               </div>
@@ -277,9 +256,13 @@ export function SnakeBattle({
   }
 
   return (
-    <div className="flex flex-col min-h-screen p-4">
+    <div
+      className={`${BATTLE_STAGE} flex min-h-screen touch-none select-none flex-col p-4 phone:p-3 yoko:grid yoko:grid-cols-[11rem_1fr_11rem] yoko:grid-rows-[auto_1fr] yoko:items-center yoko:gap-x-3`}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+    >
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="mb-4 flex items-center justify-between phone:mb-2 yoko:col-start-1 yoko:row-start-1">
         <button
           onClick={onLeave}
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -287,7 +270,7 @@ export function SnakeBattle({
           <ArrowLeft className="w-4 h-4" />
           退出
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 yoko:hidden">
           <Swords className="w-4 h-4 text-primary" />
           <span className="text-sm font-medium">同一フィールドバトル</span>
         </div>
@@ -298,9 +281,9 @@ export function SnakeBattle({
       </div>
 
       {/* スコア比較 */}
-      <div className="grid grid-cols-2 gap-4 mb-4">
+      <div className="grid grid-cols-2 gap-4 mb-4 phone:mb-2 phone:gap-2 yoko:col-start-1 yoko:row-start-2 yoko:grid-cols-1 yoko:self-start">
         {(() => { const myStyle = getColorStyle(myPlayer?.color || '#22c55e'); return (
-        <div className={`border rounded-lg p-3 text-center ${myStyle.bg} ${myStyle.border}`}>
+        <div className={`border rounded-lg p-3 phone:p-1.5 text-center ${myStyle.bg} ${myStyle.border}`}>
           <p className="text-xs text-muted-foreground mb-1">{myLabel(nickname)}</p>
           <p className={`text-2xl font-bold ${myStyle.text}`}>
             {myPlayer?.score ?? 0}
@@ -312,7 +295,7 @@ export function SnakeBattle({
         </div>
         ); })()}
         {(() => { const opStyle = getColorStyle(opponentPlayer?.color || '#f97316'); return (
-        <div className={`border rounded-lg p-3 text-center ${opStyle.bg} ${opStyle.border}`}>
+        <div className={`border rounded-lg p-3 phone:p-1.5 text-center ${opStyle.bg} ${opStyle.border}`}>
           <p className="text-xs text-muted-foreground mb-1">
             {opponentPlayer?.nickname || '対戦相手'}
           </p>
@@ -334,7 +317,7 @@ export function SnakeBattle({
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="mb-4 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-center"
+            className="mb-4 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-center phone:fixed phone:inset-x-3 phone:top-3 phone:z-10 phone:bg-background"
           >
             <div className="flex items-center justify-center gap-2 text-red-500">
               <Skull className="w-5 h-5" />
@@ -347,15 +330,13 @@ export function SnakeBattle({
       </AnimatePresence>
 
       {/* ゲームフィールド（同一フィールド） */}
-      <div className="flex-1 flex items-center justify-center">
+      <div className="flex flex-1 items-center justify-center yoko:col-start-2 yoko:row-span-2 yoko:row-start-1">
         <div
           className="relative select-none"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
         >
           <div
             className="relative bg-muted/30 border-2 border-border rounded-lg overflow-hidden"
-            style={{ width: gridPixelSize, height: gridPixelSize }}
+            style={{ width: gridPixelSize + 4, height: gridPixelSize + 4 }}
           >
             {/* グリッド線（薄く表示） */}
             <div
@@ -413,7 +394,7 @@ export function SnakeBattle({
           </div>
 
           {/* 凡例 */}
-          <div className="mt-3 flex justify-center gap-4 text-xs text-muted-foreground">
+          <div className="mt-3 phone:mt-1.5 flex justify-center gap-4 text-xs text-muted-foreground">
             {battlePlayers.map(player => (
               <div key={player.id} className="flex items-center gap-1">
                 <div className={`w-3 h-3 rounded-sm ${getColorClass(player.color, true)}`} />
@@ -428,42 +409,23 @@ export function SnakeBattle({
         </div>
       </div>
 
-      {/* 方向ボタン（モバイル用） */}
-      <div className="flex flex-col items-center gap-2 sm:hidden mt-4">
-        <button
-          onTouchStart={(e) => { e.preventDefault(); handleDirectionButton('up'); }}
-          aria-label="上へ"
-          className="w-14 h-14 rounded-xl bg-muted/80 border border-border flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all"
-        >
-          <ChevronUp className="w-7 h-7" />
-        </button>
-        <div className="flex gap-12">
+      {/* 方向ボタン（スマホ用）。左右を上下の間に置かず、2段に収める */}
+      <div className="mx-auto mt-2 hidden w-full max-w-xs grid-cols-3 gap-2 phone:grid yoko:col-start-3 yoko:row-span-2 yoko:row-start-1">
+        {PAD.map(({ dir, label, Icon, place }) => (
           <button
-            onTouchStart={(e) => { e.preventDefault(); handleDirectionButton('left'); }}
-            aria-label="左へ"
-            className="w-14 h-14 rounded-xl bg-muted/80 border border-border flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all"
+            key={dir}
+            type="button"
+            aria-label={label}
+            onPointerDown={() => onDirectionChange(dir)}
+            className={`${place} flex h-14 items-center justify-center rounded-xl border border-border bg-muted/80 active:bg-primary/20`}
           >
-            <ChevronLeft className="w-7 h-7" />
+            <Icon className="h-7 w-7" />
           </button>
-          <button
-            onTouchStart={(e) => { e.preventDefault(); handleDirectionButton('right'); }}
-            aria-label="右へ"
-            className="w-14 h-14 rounded-xl bg-muted/80 border border-border flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all"
-          >
-            <ChevronRight className="w-7 h-7" />
-          </button>
-        </div>
-        <button
-          onTouchStart={(e) => { e.preventDefault(); handleDirectionButton('down'); }}
-          aria-label="下へ"
-          className="w-14 h-14 rounded-xl bg-muted/80 border border-border flex items-center justify-center active:bg-primary/20 active:scale-95 transition-all"
-        >
-          <ChevronDown className="w-7 h-7" />
-        </button>
+        ))}
       </div>
 
       {/* 操作ヒント（PC用） */}
-      <div className="text-center text-xs text-muted-foreground mt-4 hidden sm:block">
+      <div className="mt-4 text-center text-xs text-muted-foreground phone:hidden">
         矢印キー / WASD で操作
       </div>
     </div>

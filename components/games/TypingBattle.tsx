@@ -8,6 +8,7 @@ import { OpponentProgress, OpponentInput, GameSettings, GameResult, StreakAttack
 import { matchPartialRomaji, getFirstRomajiPattern } from '@/lib/romaji-converter';
 import { evaluateTypingInput, normalizeTypingInput } from '@/lib/typing-engine';
 import { useImeSafeInput } from '@/hooks/useImeSafeInput';
+import { BATTLE_STAGE, useBattleStage } from '@/components/games/battle/useBattleStage';
 import { NextGames } from '@/components/games/NextGames';
 import { myLabel } from '@/lib/cpu/my-label';
 
@@ -74,6 +75,7 @@ export function TypingBattle({
   activeAttacks = [],
   myStreak = 0,
 }: TypingBattleProps) {
+  useBattleStage(!winner);
   const [gameState, setGameState] = useState<GameState>({
     words: [],
     currentWordIndex: 0,
@@ -349,14 +351,14 @@ export function TypingBattle({
           {(myResult || gameState.isFinished) && (
             <div className="bg-card border border-border rounded-lg p-4">
               <h3 className="font-medium mb-3">結果</h3>
-              <div className="grid grid-cols-5 gap-2 text-sm">
+              <div className="grid grid-cols-[1.6fr_1fr_1fr_1.2fr_1fr] gap-2 text-sm phone:gap-x-1">
                 <div></div>
                 <div className="text-center font-medium">WPM</div>
                 <div className="text-center font-medium">精度</div>
-                <div className="text-center font-medium">最大連続</div>
+                <div className="whitespace-nowrap text-center font-medium">連続</div>
                 <div className="text-center font-medium">攻撃</div>
 
-                <div className="text-left font-medium">{myLabel(nickname)}</div>
+                <div className="text-left font-medium">あなた</div>
                 <div className="text-center text-primary font-bold">{myResult?.wpm || wpm}</div>
                 <div className="text-center">{myResult?.accuracy || accuracy}%</div>
                 <div className="text-center">
@@ -371,7 +373,7 @@ export function TypingBattle({
 
                 {opponentResult && (
                   <>
-                    <div className="text-left text-muted-foreground">{opponentResult.nickname}</div>
+                    <div className="truncate text-left text-muted-foreground">{opponentResult.nickname}</div>
                     <div className="text-center text-muted-foreground">{opponentResult.wpm}</div>
                     <div className="text-center text-muted-foreground">{opponentResult.accuracy}%</div>
                     <div className="text-center text-muted-foreground">
@@ -410,9 +412,9 @@ export function TypingBattle({
   }
 
   return (
-    <div className="flex flex-col min-h-screen p-4">
+    <div className={`${BATTLE_STAGE} flex min-h-screen flex-col p-4 phone:p-3`}>
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between mb-6 phone:mb-2">
         <button
           onClick={onLeave}
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -433,14 +435,14 @@ export function TypingBattle({
       </div>
 
       {/* Progress bars */}
-      <div className="space-y-3 mb-8">
+      <div className="mb-8 space-y-3 phone:mb-4 phone:space-y-2">
         {/* My progress */}
         <div className="space-y-1">
           <div className="flex justify-between text-sm">
             <span className="font-medium text-primary">{myLabel(nickname)}</span>
             <span className="text-muted-foreground">{gameState.currentWordIndex}/{gameState.words.length}</span>
           </div>
-          <div className="h-4 bg-muted rounded-full overflow-hidden">
+          <div className="h-4 phone:h-2 bg-muted rounded-full overflow-hidden">
             <div
               className="h-full bg-primary transition-all duration-300"
               style={{ width: `${myProgress}%` }}
@@ -467,7 +469,7 @@ export function TypingBattle({
               {opponentProgress?.isFinished && ' (完了)'}
             </span>
           </div>
-          <div className="h-4 bg-muted rounded-full overflow-hidden">
+          <div className="h-4 phone:h-2 bg-muted rounded-full overflow-hidden">
             <div
               className={`h-full transition-all duration-300 ${
                 opponentProgress?.isFinished ? 'bg-green-500' : 'bg-orange-500'
@@ -490,25 +492,25 @@ export function TypingBattle({
 
         {/* 相手のリアルタイム入力表示 */}
         {opponentProgress && opponentInput && !opponentProgress.isFinished && gameState.words.length > 0 && (
-          <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-3">
-            <div className="flex items-center gap-2 mb-2">
+          <div className="rounded-lg border border-orange-500/20 bg-orange-500/10 p-3 phone:flex phone:items-center phone:justify-between phone:gap-3 phone:px-3 phone:py-1.5">
+            <div className="mb-2 flex min-w-0 items-center gap-2 phone:mb-0">
               <div className="w-6 h-6 bg-orange-500/30 rounded-full flex items-center justify-center">
                 <span className="text-orange-500 text-xs font-bold">
                   {opponentProgress.nickname.charAt(0).toUpperCase()}
                 </span>
               </div>
-              <span className="text-sm text-orange-500 font-medium">{opponentProgress.nickname}が入力中...</span>
+              <span className="truncate text-sm font-medium text-orange-500">{opponentProgress.nickname}が入力中...</span>
             </div>
             {(() => {
               const oppWord = gameState.words[opponentInput.wordIndex];
               if (!oppWord) return null;
               const oppTargetText = settings.language === 'ja' && oppWord.reading ? oppWord.reading : oppWord.text;
               return (
-                <div className="text-center">
+                <div className="shrink-0 text-center">
                   {settings.language === 'ja' && oppWord.reading && (
-                    <div className="text-sm text-muted-foreground mb-1">{oppWord.text}</div>
+                    <div className="mb-1 text-sm text-muted-foreground phone:hidden">{oppWord.text}</div>
                   )}
-                  <div className="text-xl font-mono tracking-wider">
+                  <div className="text-xl font-mono tracking-wider phone:text-sm">
                     {oppTargetText.split('').map((char, i) => {
                       const isTyped = i < opponentInput.currentInput.length;
                       const isCorrect = isTyped && opponentInput.currentInput[i] === char;
@@ -552,7 +554,7 @@ export function TypingBattle({
       )}
 
       {/* Main typing area */}
-      <div className={`flex-1 flex flex-col items-center justify-center ${activeAttacks.some(a => a.type === 'blurWord') ? 'blur-word' : ''}`}>
+      <div className={`flex-1 flex flex-col items-center justify-center phone:justify-start ${activeAttacks.some(a => a.type === 'blurWord') ? 'blur-word' : ''}`}>
         {gameState.isFinished ? (
           <div className="text-center space-y-4">
             <Trophy className="w-16 h-16 text-yellow-500 mx-auto" />
@@ -564,7 +566,7 @@ export function TypingBattle({
             <p className="text-sm text-muted-foreground">相手の結果を待っています...</p>
           </div>
         ) : (
-          <div className="w-full max-w-2xl space-y-8">
+          <div className="w-full max-w-2xl space-y-8 phone:space-y-4">
             {/* Word display */}
             <div className="text-center space-y-2">
               {settings.language === 'ja' && currentWord && (
@@ -572,7 +574,7 @@ export function TypingBattle({
                   {currentWord.text}
                 </div>
               )}
-              <div className="text-4xl font-mono tracking-wider">
+              <div className="break-all text-4xl font-mono tracking-wider phone:text-3xl">
                 {targetText.split('').map((char, i) => {
                   const status = getCharacterStatus(i);
                   return (
@@ -597,7 +599,7 @@ export function TypingBattle({
               type="text"
               {...imeInputProps}
               lang="en"
-              className="w-full px-6 py-4 bg-card border border-border rounded-lg text-center text-2xl font-mono focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full px-6 py-4 phone:py-3 bg-card border border-border rounded-lg text-center text-2xl font-mono focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder={gameState.isStarted ? '' : 'ここに入力...'}
               autoComplete="off"
               autoCapitalize="off"
@@ -626,15 +628,15 @@ export function TypingBattle({
         </div>
       )}
 
-      {/* Opponent status bar (sticky bottom) */}
+      {/* Opponent status bar (sticky bottom)。スマホは上に同じ内容があり、キーボードと重なるので出さない */}
       {opponentProgress && !gameState.isFinished && (
-        <div className="fixed bottom-4 left-4 right-4 bg-card/90 backdrop-blur border border-border rounded-lg p-3 flex items-center justify-between">
+        <div className="fixed bottom-4 left-4 right-4 flex items-center justify-between rounded-lg border border-border bg-card/90 p-3 backdrop-blur phone:hidden">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-orange-500/20 rounded-full flex items-center justify-center relative">
               <span className="text-orange-500 text-sm font-bold">
                 {opponentProgress.nickname.charAt(0).toUpperCase()}
               </span>
-              {opponentProgress.streak && opponentProgress.streak >= 3 && (
+              {!!opponentProgress.streak && opponentProgress.streak >= 3 && (
                 <div className="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center">
                   <Flame className="w-3 h-3 text-white" />
                 </div>
@@ -643,7 +645,7 @@ export function TypingBattle({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-medium text-sm">{opponentProgress.nickname}</span>
-                {opponentProgress.streak && opponentProgress.streak >= 5 && (
+                {!!opponentProgress.streak && opponentProgress.streak >= 5 && (
                   <span className="px-1.5 py-0.5 bg-orange-500/20 rounded text-xs text-orange-500 font-bold">
                     🔥{opponentProgress.streak}
                   </span>

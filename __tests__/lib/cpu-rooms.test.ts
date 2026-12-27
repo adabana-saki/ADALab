@@ -127,6 +127,22 @@ describe('2048', () => {
   });
 });
 
+describe('2048 の同点', () => {
+  it('点数も最大タイルも同じなら引き分け', async () => {
+    const { send, last } = open(make['2048']('normal', seededRandom(3)));
+    vi.advanceTimersByTime(3000 + 20_000);
+    const { score, maxTile } = last('opponent_update');
+    await send({ type: 'game_over', score, maxTile, moves: 9 });
+    // 5秒後の判定まで CPU も動くので、直前の点数に合わせ直す
+    for (let i = 0; i < 60 && !last('game_end'); i++) {
+      const o = last('opponent_update');
+      await send({ type: 'move_update', score: o.score, maxTile: o.maxTile, moves: 9 });
+      vi.advanceTimersByTime(100);
+    }
+    expect(last('game_end')).toMatchObject({ winner: '', reason: 'draw' });
+  });
+});
+
 describe('スネーク', () => {
   const base = { nickname: '', color: '', score: 0, isAlive: true };
   it('壁・自分・相手の体に、自分からは入らない', () => {
@@ -140,6 +156,16 @@ describe('スネーク', () => {
     vi.advanceTimersByTime(3000 + 5000);
     expect(last('player_died')).toMatchObject({ id: 'me', killedBy: 'wall' });
     expect(last('game_end')).toMatchObject({ winner: 'cpu', reason: 'opponent_died' });
+  });
+
+  it('間を空けずに2回曲がっても、両方効く', async () => {
+    const { send, log } = open(make.snake('hard', seededRandom(5)));
+    vi.advanceTimersByTime(3000);
+    await send({ type: 'direction_change', direction: 'up' });
+    await send({ type: 'direction_change', direction: 'left' });
+    vi.advanceTimersByTime(400);
+    const heads = log.filter((m) => m.type === 'game_state').map((m) => (m.players as Snake[])[0].snake[0]);
+    expect(heads.slice(0, 3)).toEqual([{ x: 5, y: 4 }, { x: 4, y: 4 }, { x: 3, y: 4 }]);
   });
 
   it('よわいほど、壁や自分の体に自分から当たる', async () => {

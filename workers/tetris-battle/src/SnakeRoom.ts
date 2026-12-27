@@ -8,6 +8,7 @@ export interface Position {
 }
 
 export type Direction = 'up' | 'down' | 'left' | 'right';
+const STEP: Record<Direction, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
 // プレイヤーの色（選択可能）
 const AVAILABLE_COLORS = [
@@ -51,7 +52,7 @@ export interface SnakePlayerState {
   nickname: string;
   snake: Position[];
   direction: Direction;
-  nextDirection: Direction; // 次のティックで適用される方向
+  turns: Direction[]; // まだ曲がっていない入力（1ティックに1つずつ使う）
   score: number;
   isReady: boolean;
   isAlive: boolean;
@@ -165,75 +166,39 @@ export class SnakeRoom extends DurableObject<Env> {
     const players = Array.from(this.roomState.players.values());
     const alivePlayers = players.filter(p => p.isAlive);
 
-    // 各プレイヤーのスネークを移動
-    for (const player of alivePlayers) {
-      // 方向を適用（180度反転は禁止）
-      const opposite: Record<Direction, Direction> = { up: 'down', down: 'up', left: 'right', right: 'left' };
-      if (player.nextDirection !== opposite[player.direction]) {
-        player.direction = player.nextDirection;
-      }
-
-      const head = player.snake[0];
-      let newHead: Position;
-      switch (player.direction) {
-        case 'up': newHead = { x: head.x, y: head.y - 1 }; break;
-        case 'down': newHead = { x: head.x, y: head.y + 1 }; break;
-        case 'left': newHead = { x: head.x - 1, y: head.y }; break;
-        case 'right': newHead = { x: head.x + 1, y: head.y }; break;
-      }
-
-      // 壁衝突判定
-      if (newHead.x < 0 || newHead.x >= this.roomState.gridSize ||
-          newHead.y < 0 || newHead.y >= this.roomState.gridSize) {
+    // 2人を同時に動かす。先に全員の行き先を決めてから当たりを見る
+    // （1人ずつ動かすと、まだ離れている2人が「頭どうしの衝突」になることがあった）
+    const moves = alivePlayers.map((player) => {
+      player.direction = player.turns.shift() ?? player.direction;
+      const { x, y } = player.snake[0];
+      const [dx, dy] = STEP[player.direction];
+      return { player, to: { x: x + dx, y: y + dy } };
+    });
+    const on = (snake: Position[], p: Position) => snake.some((s) => s.x === p.x && s.y === p.y);
+    const size = this.roomState.gridSize;
+    const deaths = moves.map(({ player, to }) => {
+      if (to.x < 0 || to.x >= size || to.y < 0 || to.y >= size) return 'wall';
+      if (on(player.snake, to)) return 'self';
+      const others = moves.filter((m) => m.player !== player);
+      if (others.some((m) => m.to.x === to.x && m.to.y === to.y)) return 'opponent';
+      if (others.some((m) => on(m.player.snake, to))) return 'opponent_body';
+      return null;
+    });
+    moves.forEach(({ player, to }, i) => {
+      const killedBy = deaths[i];
+      if (killedBy) {
         player.isAlive = false;
-        this.broadcast({ type: 'player_died', id: player.id, nickname: player.nickname, killedBy: 'wall' });
-        continue;
+        this.broadcast({ type: 'player_died', id: player.id, nickname: player.nickname, killedBy });
+        return;
       }
-
-      // 自分の体への衝突
-      if (player.snake.some(seg => seg.x === newHead.x && seg.y === newHead.y)) {
-        player.isAlive = false;
-        this.broadcast({ type: 'player_died', id: player.id, nickname: player.nickname, killedBy: 'self' });
-        continue;
-      }
-
-      // 相手のスネークへの衝突
-      let hitOpponent = false;
-      for (const other of alivePlayers) {
-        if (other.id === player.id) continue;
-        // 頭同士の衝突（両者死亡）
-        const otherHead = other.snake[0];
-        const otherNewHead = this.getNewHead(other);
-        if (newHead.x === otherNewHead.x && newHead.y === otherNewHead.y) {
-          player.isAlive = false;
-          other.isAlive = false;
-          this.broadcast({ type: 'player_died', id: player.id, nickname: player.nickname, killedBy: 'opponent' });
-          this.broadcast({ type: 'player_died', id: other.id, nickname: other.nickname, killedBy: 'opponent' });
-          hitOpponent = true;
-          break;
-        }
-        // 相手の体への衝突
-        if (other.snake.some(seg => seg.x === newHead.x && seg.y === newHead.y)) {
-          player.isAlive = false;
-          this.broadcast({ type: 'player_died', id: player.id, nickname: player.nickname, killedBy: 'opponent_body' });
-          hitOpponent = true;
-          break;
-        }
-      }
-      if (hitOpponent || !player.isAlive) continue;
-
-      // スネークを移動
-      player.snake.unshift(newHead);
-
-      // フード食べた？
-      if (newHead.x === this.roomState.food.x && newHead.y === this.roomState.food.y) {
+      player.snake.unshift(to);
+      if (to.x === this.roomState.food.x && to.y === this.roomState.food.y) {
         player.score += 10;
-        this.roomState.food = this.generateFood();
-        // 尻尾を残す（成長）
+        this.roomState.food = this.generateFood(); // 尻尾を残して伸びる
       } else {
-        player.snake.pop(); // 尻尾を削除
+        player.snake.pop();
       }
-    }
+    });
 
     // 勝敗判定
     const stillAlive = Array.from(this.roomState.players.values()).filter(p => p.isAlive);
@@ -271,17 +236,6 @@ export class SnakeRoom extends DurableObject<Env> {
       })),
       food: this.roomState.food,
     });
-  }
-
-  private getNewHead(player: SnakePlayerState): Position {
-    const head = player.snake[0];
-    const dir = player.nextDirection;
-    switch (dir) {
-      case 'up': return { x: head.x, y: head.y - 1 };
-      case 'down': return { x: head.x, y: head.y + 1 };
-      case 'left': return { x: head.x - 1, y: head.y };
-      case 'right': return { x: head.x + 1, y: head.y };
-    }
   }
 
   async fetch(request: Request): Promise<Response> {
@@ -408,8 +362,12 @@ export class SnakeRoom extends DurableObject<Env> {
     const player = this.roomState.players.get(session.playerId);
     if (!player || !player.isAlive || this.roomState.gameStatus !== 'playing') return;
 
-    // 180度反転は禁止（次のティックでチェック）
-    player.nextDirection = direction;
+    // すばやい2回の曲がり（上→左など）を取りこぼさないよう、2つまで順番に覚える
+    if (!Object.hasOwn(STEP, direction)) return;
+    const [dx, dy] = STEP[direction];
+    const [lx, ly] = STEP[player.turns.at(-1) ?? player.direction];
+    if (dx * lx + dy * ly !== 0 || player.turns.length >= 2) return; // 同じ向きと真後ろは無視
+    player.turns.push(direction);
   }
 
   // 色選択のハンドリング
@@ -470,7 +428,7 @@ export class SnakeRoom extends DurableObject<Env> {
       nickname: session.nickname,
       snake: [],
       direction: 'right',
-      nextDirection: 'right',
+      turns: [],
       score: 0,
       isReady: false,
       isAlive: true,
@@ -515,7 +473,7 @@ export class SnakeRoom extends DurableObject<Env> {
       nickname: session.nickname,
       snake: [],
       direction: playerIndex === 0 ? 'right' : 'left', // 2人目は左向きスタート
-      nextDirection: playerIndex === 0 ? 'right' : 'left',
+      turns: [],
       score: 0,
       isReady: false,
       isAlive: true,
@@ -617,7 +575,7 @@ export class SnakeRoom extends DurableObject<Env> {
           { x: 3, y: 5 },
         ];
         player.direction = 'right';
-        player.nextDirection = 'right';
+        player.turns = [];
       } else {
         // プレイヤー2: 右下から左向き
         player.snake = [
@@ -626,7 +584,7 @@ export class SnakeRoom extends DurableObject<Env> {
           { x: gridSize - 4, y: gridSize - 6 },
         ];
         player.direction = 'left';
-        player.nextDirection = 'left';
+        player.turns = [];
       }
     });
 

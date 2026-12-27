@@ -6,6 +6,7 @@ import { ArrowLeft, Timer, Trophy, Target } from 'lucide-react';
 import { createSeededRandom } from '@/lib/seededRandom';
 import { OpponentState, GameSettings, GameResult } from '@/hooks/use2048Battle';
 import { getSoundEngine } from '@/lib/sound-engine';
+import { BATTLE_STAGE, isPhone, isYoko, useBattleStage } from '@/components/games/battle/useBattleStage';
 import { NextGames } from '@/components/games/NextGames';
 import { myLabel } from '@/lib/cpu/my-label';
 
@@ -238,8 +239,11 @@ function GridComponent({ grid }: { grid: Grid }) {
   useEffect(() => {
     const updateSize = () => {
       if (containerRef.current) {
-        const containerWidth = containerRef.current.offsetWidth;
-        setCellSize(Math.min(Math.floor((containerWidth - 20) / 4), 70));
+        // 画面に収まるいちばん大きい盤面にする（上の点数と下の案内の分を引く）
+        const yoko = isYoko();
+        const width = window.innerWidth - (yoko ? 280 : isPhone() ? 24 : 32);
+        const height = window.innerHeight - (yoko ? 24 : isPhone() ? 250 : 370);
+        setCellSize(Math.max(52, Math.min(84, Math.floor((Math.min(width, height) - 20) / 4))));
       }
     };
     updateSize();
@@ -276,32 +280,31 @@ function GridComponent({ grid }: { grid: Grid }) {
 
 // Mini Grid Component (相手の盤面表示用)
 function MiniGridComponent({ grid }: { grid?: (number | null)[][] }) {
-  if (!grid) return null;
-
-  const cellSize = 32; // セルサイズを大きく
-  const gap = 3;
-  const gridSize = cellSize * 4 + gap * 3; // 4x4 + gap
+  const cells = grid?.flat() ?? Array<number | null>(16).fill(null);
+  const cellSize = 17;
+  const gap = 2;
+  const gridSize = cellSize * 4 + gap * 5;
 
   return (
     <div
-      className="relative bg-[#bbada0] rounded-lg mx-auto mt-3"
-      style={{ width: gridSize, height: gridSize, padding: 2 }}
+      className="relative shrink-0 rounded bg-[#bbada0]"
+      style={{ width: gridSize, height: gridSize }}
     >
-      {grid.flat().map((value, i) => {
+      {cells.map((value, i) => {
         const row = Math.floor(i / 4);
         const col = i % 4;
         const style = value ? getTileStyle(value) : { bg: 'bg-[#cdc1b4]', text: '' };
-        const fontSize = value && value >= 1000 ? 'text-[8px]' : value && value >= 100 ? 'text-[10px]' : 'text-xs';
+        const fontSize = value && value >= 1000 ? 'text-[7px]' : value && value >= 100 ? 'text-[8px]' : 'text-[10px]';
 
         return (
           <div
             key={i}
-            className={`absolute flex items-center justify-center rounded font-bold ${style.bg} ${style.text} ${fontSize}`}
+            className={`absolute flex items-center justify-center rounded-sm font-bold leading-none ${style.bg} ${style.text} ${fontSize}`}
             style={{
               width: cellSize,
               height: cellSize,
-              left: col * (cellSize + gap) + 2,
-              top: row * (cellSize + gap) + 2,
+              left: col * (cellSize + gap) + gap,
+              top: row * (cellSize + gap) + gap,
             }}
           >
             {value || ''}
@@ -336,6 +339,8 @@ export function Game2048Battle({
   const [gameOver, setGameOver] = useState(false);
   const [reachedTarget, setReachedTarget] = useState(false);
   const [localTime, setLocalTime] = useState(timeRemaining); // ローカルタイマー
+
+  useBattleStage(!winner);
 
   const rngRef = useRef<ReturnType<typeof createSeededRandom> | null>(null);
   const isMovingRef = useRef(false);
@@ -502,28 +507,29 @@ export function Game2048Battle({
 
   // Show results if winner is declared
   if (winner) {
-    const isWinner = winner.id === myPlayerId;
+    const isDraw = !winner.id; // 完全に同点
+    const isWinner = !isDraw && winner.id === myPlayerId;
     const myResult = results.find((r) => r.id === myPlayerId);
     const opponentResult = results.find((r) => r.id !== myPlayerId);
 
     const reasonText = {
-      'reached_target': '2048達成！',
+      'reached_target': `${settings.targetTile}達成！`,
       'time_up': '時間切れ',
       'opponent_quit': '相手が退出',
       'higher_score': 'スコア勝負',
     }[endReason] || '';
 
     return (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-        <div className="bg-card border border-border rounded-2xl p-6 w-full max-w-lg space-y-6 text-center">
+      <div className="fixed inset-0 z-[100] flex overflow-y-auto bg-black/60 p-4 backdrop-blur-sm">
+        <div className="m-auto bg-card border border-border rounded-2xl p-6 phone:p-4 w-full max-w-lg space-y-6 phone:space-y-4 text-center">
           <div className={`text-6xl ${isWinner ? 'text-yellow-500' : 'text-muted-foreground'}`}>
-            {isWinner ? '🏆' : '😢'}
+            {isDraw ? '🤝' : isWinner ? '🏆' : '😢'}
           </div>
           <div>
             <h2 className={`text-3xl font-bold mb-2 ${isWinner ? 'text-yellow-500' : 'text-foreground'}`}>
-              {isWinner ? 'WIN!' : 'LOSE...'}
+              {isDraw ? 'DRAW' : isWinner ? 'WIN!' : 'LOSE...'}
             </h2>
-            <p className="text-muted-foreground">{reasonText} - 勝者: {winner.nickname}</p>
+            <p className="text-muted-foreground">{isDraw ? '引き分け（同点）' : `${reasonText} - 勝者: ${winner.nickname}`}</p>
           </div>
 
           {myResult && opponentResult && (
@@ -534,11 +540,11 @@ export function Game2048Battle({
                 <div className="text-center font-medium">スコア</div>
                 <div className="text-center font-medium">最大タイル</div>
 
-                <div className="text-left font-medium">{myLabel(nickname)}</div>
+                <div className="text-left font-medium">あなた</div>
                 <div className="text-center text-primary font-bold">{myResult?.score || score}</div>
                 <div className="text-center">{myResult?.maxTile || maxTile}</div>
 
-                <div className="text-left text-muted-foreground">{opponentResult.nickname}</div>
+                <div className="truncate text-left text-muted-foreground">{opponentResult.nickname}</div>
                 <div className="text-center text-muted-foreground">{opponentResult.score}</div>
                 <div className="text-center text-muted-foreground">{opponentResult.maxTile}</div>
               </div>
@@ -566,9 +572,13 @@ export function Game2048Battle({
   }
 
   return (
-    <div className="flex flex-col min-h-screen p-4">
+    <div
+      className={`${BATTLE_STAGE} flex min-h-screen select-none flex-col p-4 phone:touch-none phone:p-3 yoko:grid yoko:grid-cols-[15rem_1fr] yoko:grid-rows-[auto_auto_1fr] yoko:gap-x-4`}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-4 phone:mb-2">
         <button
           onClick={onLeave}
           className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -588,10 +598,10 @@ export function Game2048Battle({
         </div>
       </div>
 
-      {/* Score comparison */}
-      <div className="grid grid-cols-2 gap-4 mb-4">
-        <div className="bg-primary/10 border border-primary/20 rounded-lg p-3 text-center">
-          <p className="text-xs text-muted-foreground mb-1">{myLabel(nickname)}</p>
+      {/* Score comparison（相手の盤面は点数の横に小さく出す） */}
+      <div className="mx-auto mb-4 grid w-full max-w-2xl grid-cols-[2fr_3fr] gap-3 phone:mb-2 phone:gap-2 yoko:grid-cols-1">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-primary/20 bg-primary/10 p-2 text-center">
+          <p className="max-w-full truncate text-xs text-muted-foreground">{myLabel(nickname)}</p>
           <motion.p
             key={score}
             initial={{ scale: 1.1 }}
@@ -600,48 +610,42 @@ export function Game2048Battle({
           >
             {score.toLocaleString()}
           </motion.p>
-          <div className="flex justify-center gap-3 text-xs text-muted-foreground">
+          <div className="flex flex-wrap justify-center gap-x-3 text-xs text-muted-foreground">
             <span>最大: {maxTile}</span>
             <span>手数: {moves}</span>
           </div>
         </div>
-        <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-3 text-center relative">
-          <p className="text-xs text-muted-foreground mb-1">
-            {opponentState?.nickname || '対戦相手'}
-          </p>
-          <motion.p
-            key={opponentState?.score || 0}
-            initial={{ scale: 1.1 }}
-            animate={{ scale: 1 }}
-            className="text-2xl font-bold text-orange-500"
-          >
-            {opponentState?.score.toLocaleString() || '---'}
-          </motion.p>
-          <div className="flex justify-center gap-3 text-xs text-muted-foreground">
-            <span>最大: {opponentState?.maxTile || '---'}</span>
-            <span>手数: {opponentState?.moves || '---'}</span>
+        <div className="relative flex items-center justify-center gap-3 rounded-lg border border-orange-500/20 bg-orange-500/10 p-2 text-center">
+          <div className="min-w-0">
+            <p className="truncate text-xs text-muted-foreground">{opponentState?.nickname || '対戦相手'}</p>
+            <motion.p
+              key={opponentState?.score || 0}
+              initial={{ scale: 1.1 }}
+              animate={{ scale: 1 }}
+              className="text-2xl font-bold text-orange-500"
+            >
+              {opponentState?.score.toLocaleString() || '---'}
+            </motion.p>
+            <div className="flex flex-wrap justify-center gap-x-3 text-xs text-muted-foreground">
+              <span>最大: {opponentState?.maxTile || '---'}</span>
+              <span>手数: {opponentState?.moves ?? '---'}</span>
+            </div>
           </div>
-          {/* 相手のミニグリッド */}
           <MiniGridComponent grid={opponentState?.grid} />
-          {/* 相手のステータスバッジ */}
           {opponentState?.reachedTarget && (
-            <div className="absolute -top-2 -right-2 bg-yellow-500 text-white text-xs px-2 py-0.5 rounded-full font-bold">
-              🏆 2048!
+            <div className="absolute -right-2 -top-2 rounded-full bg-yellow-500 px-2 py-0.5 text-xs font-bold text-white">
+              🏆 {settings.targetTile}!
             </div>
           )}
           {opponentState?.isFinished && !opponentState?.reachedTarget && (
-            <div className="absolute -top-2 -right-2 bg-gray-500 text-white text-xs px-2 py-0.5 rounded-full">
-              終了
-            </div>
+            <div className="absolute -right-2 -top-2 rounded-full bg-gray-500 px-2 py-0.5 text-xs text-white">終了</div>
           )}
         </div>
       </div>
 
       {/* Game grid */}
       <div
-        className="flex-1 flex items-center justify-center select-none"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
+        className="flex flex-1 touch-none items-center justify-center yoko:col-start-2 yoko:row-span-3 yoko:row-start-1"
       >
         <div className="relative">
           <GridComponent grid={grid} />
@@ -656,7 +660,7 @@ export function Game2048Battle({
               >
                 <div className="text-center text-white">
                   <Trophy className="w-12 h-12 mx-auto mb-2" />
-                  <h2 className="text-2xl font-bold">2048達成!</h2>
+                  <h2 className="text-2xl font-bold">{settings.targetTile}達成!</h2>
                   <p className="text-sm">相手の結果を待っています...</p>
                 </div>
               </motion.div>
@@ -686,7 +690,7 @@ export function Game2048Battle({
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-orange-500/90 text-white text-center py-2 px-4 rounded-lg mt-2"
+          className="mt-2 rounded-lg bg-orange-500/90 px-4 py-2 text-center text-white phone:fixed phone:inset-x-3 phone:bottom-3 phone:z-10"
         >
           <p className="font-bold animate-pulse">
             相手が終了しました！あと {opponentState.forceEndCountdown} 秒...
@@ -694,17 +698,11 @@ export function Game2048Battle({
         </motion.div>
       )}
 
-      {/* Stats */}
-      <div className="flex justify-center gap-8 text-sm text-muted-foreground mt-4">
-        <div>手数: {moves}</div>
-        <div>最大タイル: {maxTile}</div>
-      </div>
-
       {/* 操作案内 */}
-      <div className="mt-4 p-3 bg-muted/50 rounded-lg">
+      <div className="mt-4 rounded-lg bg-muted/50 p-3 phone:mt-2 phone:p-2 yoko:hidden">
         <p className="text-xs text-muted-foreground text-center">
-          <span className="hidden sm:inline">🎮 操作: 矢印キー または WASD | </span>
-          <span className="sm:hidden">📱 操作: スワイプで移動 | </span>
+          <span className="phone:hidden">🎮 操作: 矢印キー または WASD | </span>
+          <span className="hidden phone:inline">📱 操作: スワイプで移動 | </span>
           <span>🎯 目標: {settings.targetTile}を作れ！</span>
         </p>
       </div>

@@ -43,8 +43,10 @@ export class MinesweeperCpu extends CpuSocket {
     this.progress();
     this.every(1000, () => {
       const remaining = TIME_LIMIT - this.elapsed();
-      if (remaining <= 0) this.end(this.opened.me >= this.opened.cpu ? ME : CPU, null, null);
-      else this.emit({ type: 'time_update', remaining });
+      if (remaining <= 0) {
+        const diff = this.opened.me - this.opened.cpu;
+        this.end(diff === 0 ? '' : diff > 0 ? ME : CPU, null, null);
+      } else this.emit({ type: 'time_update', remaining });
     });
     this.step();
   }

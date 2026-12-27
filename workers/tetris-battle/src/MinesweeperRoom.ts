@@ -481,8 +481,7 @@ export class MinesweeperRoom extends DurableObject<Env> {
       if (players[0].revealedCount > players[1]?.revealedCount) {
         this.endGame(players[0].id, players[0].nickname, 'most_revealed');
       } else {
-        // 同点の場合は引き分け（最初のプレイヤーを勝者とする）
-        this.endGame(players[0].id, players[0].nickname, 'timeout_draw');
+        this.endGame('', '', 'timeout_draw');
       }
     }
   }
@@ -502,17 +501,9 @@ export class MinesweeperRoom extends DurableObject<Env> {
       }
     }
 
-    // 両方クリアした場合、タイムが短い方の勝ち
-    if (finished.length === 2) {
-      finished.sort((a, b) => (a.finishTime || Infinity) - (b.finishTime || Infinity));
+    // 先にクリアした方の勝ち（相手が終わるのを待たせない）
+    if (finished.length > 0) {
       this.endGame(finished[0].id, finished[0].nickname, 'fastest_clear');
-      return;
-    }
-
-    // 一人だけクリアで、もう一人がまだプレイ中
-    if (finished.length === 1 && alive.length === 2) {
-      // まだ待つ（もう一人もクリアするかもしれない）
-      return;
     }
   }
 
