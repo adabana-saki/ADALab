@@ -7,10 +7,17 @@
  * - 落としたブロックの上下左右に同じ数字があれば、全部まとめて落とした場所に合体する
  *   （隣が1つなら ×2、2つなら ×4、3つなら ×8）
  * - 合体で空いた所には上のブロックが落ち、落ちた先でまた合体できれば続けて合体する（連鎖）
+ * - 石（STONE）は合体しない。すぐ隣で合体が起きると壊れる
+ * - ★（WILD）は、落ちた場所の隣で一番大きい数字に変わる
  */
 
 export const COLS = 5;
 export const ROWS = 7;
+
+/** おじゃまの石。盤面では 1 で表す（数字ブロックは 2 から） */
+export const STONE = 1;
+/** 何とでも合体する★。落ちている間と「次」にだけ現れ、盤面には残らない */
+export const WILD = 2 ** 24;
 
 export type Grid = number[][]; // 0 は空き
 
@@ -79,7 +86,7 @@ const DIRS = [
 
 function sameNeighbors(g: Grid, { row, col }: Cell): Cell[] {
   const v = g[row][col];
-  if (v === 0) return [];
+  if (v === 0 || v === STONE) return [];
   const out: Cell[] = [];
   for (const [dr, dc] of DIRS) {
     const r = row + dr;
@@ -109,6 +116,9 @@ export function resolve(grid: Grid, start: Cell[]): PlaceResult {
     const neighbors = sameNeighbors(g, target);
     const value = g[target.row][target.col] * 2 ** neighbors.length;
     for (const n of neighbors) g[n.row][n.col] = 0;
+    for (const { row, col } of [target, ...neighbors]) {
+      for (const [dr, dc] of DIRS) if (g[row + dr]?.[col + dc] === STONE) g[row + dr][col + dc] = 0;
+    }
     g[target.row][target.col] = value;
     chain++;
     gained += value;
@@ -131,12 +141,37 @@ export function resolve(grid: Grid, start: Cell[]): PlaceResult {
   return { grid: g, events, gained };
 }
 
+/** ★が変わる数字。隣で一番大きい数字、数字が無ければ 2 */
+function wildValue(g: Grid, row: number, col: number): number {
+  return Math.max(2, ...DIRS.map(([dr, dc]) => g[row + dr]?.[col + dc] ?? 0));
+}
+
+/** 石を上から降らせる。上の2段には積まない（石だけで終わらせないため） */
+export function dropStones(grid: Grid, cols: number[]): Grid {
+  const g = cloneGrid(grid);
+  for (const c of cols) {
+    const row = c >= 0 && c < COLS ? landingRow(g, c) : -1;
+    if (row >= 2) g[row][c] = STONE;
+  }
+  return g;
+}
+
+/** 積み上がったときの立て直し。大きい数字を count 個だけ残して下に詰める */
+export function keepLargest(grid: Grid, count: number): Grid {
+  const cells = grid.flatMap((row, r) => row.map((v, c) => ({ v, r, c }))).filter((x) => x.v > STONE);
+  const keep = cells.sort((a, b) => b.v - a.v || b.r - a.r).slice(0, count);
+  const g = emptyGrid();
+  for (const { v, r, c } of keep) g[r][c] = v;
+  applyGravity(g);
+  return g;
+}
+
 /** 列にブロックを置いて合体まで進める。列が埋まっていたら null（ゲームオーバー） */
 export function place(grid: Grid, col: number, value: number): PlaceResult | null {
   const row = landingRow(grid, col);
   if (row < 0) return null;
   const g = cloneGrid(grid);
-  g[row][col] = value;
+  g[row][col] = value === WILD ? wildValue(g, row, col) : value;
   return resolve(g, [{ row, col }]);
 }
 

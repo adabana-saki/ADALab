@@ -30,14 +30,14 @@ const games: GameCard[] = [
   {
     id: '2048-tetris',
     title: '2048テトリス',
-    description: '2048×テトリス。数字を合体させる落ちものパズル。オンライン対戦も！',
+    description: '連鎖で大きな数字を作る2分勝負。オンライン・CPU対戦も！',
     thumbnail: '/images/games/2048-tetris-thumbnail.webp',
     isNew: true,
   },
   {
     id: 'typing-tetris',
     title: 'タイピングテトリス',
-    description: 'テトリス×タイピング。単語を打ち切るとピースが落ちる。オンライン対戦も！',
+    description: '続けて打つと下の段が吹き飛ぶ2分勝負。オンライン・CPU対戦も！',
     thumbnail: '/images/games/typing-tetris-thumbnail.webp',
     isNew: true,
   },
@@ -111,8 +111,8 @@ const games: GameCard[] = [
 /** 早見表。操作と特徴は、各ゲームのページに書いてあることだけにする */
 const quickGuide = [
   { href: '/games/tetris', name: 'テトリス', solo: '一人用', controls: 'キーボード・タッチ', point: 'ホールド、次のピースの表示、T-Spin、ランキング。キー割り当ても変えられる' },
-  { href: '/games/2048-tetris', name: '2048テトリス', solo: '一人用', controls: 'キーボード・タッチ', point: '落ちてくる数字を同じ数字の隣に落として合体。連鎖で大きな数字を作る' },
-  { href: '/games/typing-tetris', name: 'タイピングテトリス', solo: '一人用', controls: 'キーボード', point: '単語を打ち切るとピースが落ちる。日本語（ローマ字）と英語に対応' },
+  { href: '/games/2048-tetris', name: '2048テトリス', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・タッチ', point: '落ちてくる数字を同じ数字の隣に落として合体。8回合体すると、何とでも合体する★が出る' },
+  { href: '/games/typing-tetris', name: 'タイピングテトリス', solo: '一人用・CPU対戦（3段階）', controls: 'キーボード・タッチ', point: '単語を打ち切るとピースが落ち、3語続けると下の段が吹き飛ぶ。日本語（ローマ字）と英語に対応' },
   { href: '/games/2048', name: '2048', solo: '一人用', controls: 'キーボード・スワイプ', point: '3回まで1手戻せる。2048を作ったあとも続けられる' },
   { href: '/games/typing', name: 'タイピングゲーム', solo: '一人用', controls: 'キーボード', point: '日本語・英語・プログラミング用語で、速さ（WPM）と正確さを測る' },
   { href: '/games/snake', name: 'スネークゲーム', solo: '一人用', controls: 'キーボード・スワイプ', point: 'エサを食べて長くなる。長くなるほど速くなる' },

@@ -10,7 +10,7 @@ import { useAuth } from '@/contexts/AuthContext';
  * ゲームが終わったら finished に点数を渡すと、名前を入れて登録できる。
  */
 
-export type ArcadeGame = '2048-tetris' | 'typing-tetris';
+export type ArcadeGame = '2048-tetris' | 'typing-tetris' | '2048-tetris-2m' | 'typing-tetris-2m';
 
 interface Entry {
   id: number;
@@ -21,6 +21,7 @@ interface Entry {
 
 interface Props {
   game: ArcadeGame;
+  title?: string;
   /** 終わったゲームの点数と詳細。null の間は登録フォームを出さない */
   finished: { score: number; detail: Record<string, number | string> } | null;
   /** 詳細を1行の文にする（例: 「最大 256・3 連鎖」） */
@@ -30,7 +31,7 @@ interface Props {
 const API = '/api/games/arcade/leaderboard';
 const NICK_KEY = 'arcade-nickname';
 
-export function ArcadeLeaderboard({ game, finished, describe }: Props) {
+export function ArcadeLeaderboard({ game, title = 'ランキング', finished, describe }: Props) {
   const { getIdToken } = useAuth();
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -104,7 +105,7 @@ export function ArcadeLeaderboard({ game, finished, describe }: Props) {
     <section className="rounded-md border border-border p-4" aria-labelledby={`lb-${game}`}>
       <h2 id={`lb-${game}`} className="flex items-center gap-2 text-sm font-semibold">
         <Trophy className="h-4 w-4 text-accent" aria-hidden />
-        ランキング
+        {title}
       </h2>
 
       {canSubmit && (

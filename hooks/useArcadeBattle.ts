@@ -10,11 +10,14 @@ import {
   watchSocket,
 } from './battleSocket';
 import { getDeviceId } from './useDeviceId';
+import { CpuRoom } from '@/lib/cpu-room';
+import type { CpuLevel, CreateCpu } from '@/lib/arcade-cpu';
 
 /**
  * 共通の対戦の土台（workers/tetris-battle/src/framework/BattleRoom.ts）につなぐフック。
  * 部屋の作成・参加・クイックマッチ・準備・カウントダウン・制限時間・決着をここで扱い、
  * ゲーム固有のメッセージ（相手の盤面など）は onMessage でそのまま渡す。
+ * CPU 対戦（startCpu）はサーバーにつながず、同じ形のメッセージを lib/cpu-room.ts から受け取る。
  */
 
 const WORKER_URL = process.env.NEXT_PUBLIC_BATTLE_WORKER_URL || 'https://tetris-battle.info-adalabtech.workers.dev';
@@ -47,13 +50,16 @@ type Msg = { type: string } & Record<string, unknown>;
 interface Options {
   /** URL の名前（例: '2048-tetris'） */
   game: string;
+  /** CPU 対戦の制限時間（秒）。人との対戦はサーバーが決める */
+  cpuTimeLimit: number;
+  createCpu: CreateCpu;
   onGameStart?: (start: GameStart) => void;
   /** 共通以外のメッセージ（opponent_state など）。fromMe は自分自身について届いた知らせか */
   onMessage?: (msg: Msg, fromMe: boolean) => void;
   onGameEnd?: (result: BattleResult) => void;
 }
 
-export function useArcadeBattle({ game, onGameStart, onMessage, onGameEnd }: Options) {
+export function useArcadeBattle({ game, cpuTimeLimit, createCpu, onGameStart, onMessage, onGameEnd }: Options) {
   const [status, setStatus] = useState<BattleStatus>('idle');
   const [roomCode, setRoomCode] = useState<string | null>(null);
   const [players, setPlayers] = useState<BattlePlayer[]>([]);
@@ -68,6 +74,9 @@ export function useArcadeBattle({ game, onGameStart, onMessage, onGameEnd }: Opt
   const wsRef = useRef<WebSocket | null>(null);
   const pingRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const pollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** 「やめる」の後に、待っていた返事で部屋に入ってしまわないための番号 */
+  const queueRun = useRef(0);
+  const cpuRef = useRef<CpuRoom | null>(null);
   const stopWatchRef = useRef<(() => void) | null>(null);
   const handlers = useRef({ onGameStart, onMessage, onGameEnd });
   const myIdRef = useRef<string | null>(null);
@@ -80,6 +89,9 @@ export function useArcadeBattle({ game, onGameStart, onMessage, onGameEnd }: Opt
   useEffect(() => () => setBattleConnection({ selfUnstable: false, opponentUnstable: false }), []);
 
   const cleanup = useCallback(() => {
+    queueRun.current++;
+    cpuRef.current?.close();
+    cpuRef.current = null;
     if (pingRef.current) clearInterval(pingRef.current);
     if (pollRef.current) clearTimeout(pollRef.current);
     pingRef.current = null;
@@ -95,6 +107,10 @@ export function useArcadeBattle({ game, onGameStart, onMessage, onGameEnd }: Opt
   useEffect(() => cleanup, [cleanup]);
 
   const send = useCallback((msg: Msg) => {
+    if (cpuRef.current) {
+      cpuRef.current.receive(msg);
+      return;
+    }
     const ws = wsRef.current;
     if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
   }, []);
@@ -255,9 +271,11 @@ export function useArcadeBattle({ game, onGameStart, onMessage, onGameEnd }: Opt
       setStatus('queueing');
       setError(null);
       const playerId = getDeviceId();
+      const run = ++queueRun.current;
       const poll = async () => {
         try {
           const d = await api('queue', { nickname, playerId });
+          if (run !== queueRun.current) return;
           if (d.matched && d.wsUrl) {
             connect(d.wsUrl, { type: 'join', nickname });
             return;
@@ -266,6 +284,7 @@ export function useArcadeBattle({ game, onGameStart, onMessage, onGameEnd }: Opt
         } catch {
           // 一時的な失敗は次で取り直す
         }
+        if (run !== queueRun.current) return;
         pollRef.current = setTimeout(poll, 1000);
       };
       await poll();
@@ -275,9 +294,25 @@ export function useArcadeBattle({ game, onGameStart, onMessage, onGameEnd }: Opt
 
   const setReady = useCallback((ready: boolean) => send({ type: ready ? 'ready' : 'unready' }), [send]);
 
-  /** 結果画面から待機室に戻る（接続はそのまま） */
+  const startCpu = useCallback(
+    (nickname: string, level: CpuLevel) => {
+      cleanup();
+      setError(null);
+      setResult(null);
+      const room = new CpuRoom({ nickname, level, timeLimit: cpuTimeLimit, createCpu, emit: handle });
+      cpuRef.current = room;
+      room.open();
+    },
+    [cleanup, cpuTimeLimit, createCpu, handle],
+  );
+
+  /** 結果画面から待機室に戻る（接続はそのまま）。CPU 対戦はすぐ次を始める */
   const rematch = useCallback(() => {
     setResult(null);
+    if (cpuRef.current) {
+      cpuRef.current.countdown();
+      return;
+    }
     setStatus('waiting');
   }, []);
 
@@ -309,6 +344,7 @@ export function useArcadeBattle({ game, onGameStart, onMessage, onGameEnd }: Opt
     createRoom,
     joinRoom,
     quickMatch,
+    startCpu,
     setReady,
     send,
     rematch,
