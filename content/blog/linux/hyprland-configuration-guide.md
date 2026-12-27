@@ -1,10 +1,15 @@
 ---
-title: "Hyprlandとは？使い方と設定ガイド｜hyprland.confのキーバインド・マルチモニター"
+title: "Hyprlandとは？使い方と設定ガイド｜hyprland.lua・hyprland.confの書き方"
 date: "2025-12-01"
+updated: "2026-12-27"
 publishDate: "2025-12-01"
-description: "Hyprland（ハイパーランド）とは何かと基本の使い方、hyprland.confの書き方を、キーバインド・アニメーション・ウィンドウルール・フルスクリーン・マルチモニター設定ごとにコピペできる例つきで解説します。"
+description: "Hyprland（ハイパーランド）とは何かと、設定ファイルの書き方を解説。0.57で必須になったhyprland.luaの書き方と、従来のhyprland.confのキーバインド・アニメーション・マルチモニター設定を例つきで紹介します。"
 tags: ["Hyprland", "Linux", "ウィンドウマネージャー", "カスタマイズ", "Omarchy"]
 author: "Adabana Saki"
+summary:
+  - "Hyprland（ハイパーランド）は、ウィンドウを自動で並べてくれる、アニメーションのきれいなLinux用のタイルウィンドウマネージャーです。"
+  - "2026年10月の0.57で設定ファイルが変わりました。0.57以降は hyprland.lua、0.54以前は hyprland.conf に書きます。"
+  - "この記事の前半で新しいLua形式の書き方、後半で従来の hyprland.conf 形式の設定を項目ごとに説明します。"
 ---
 
 # Hyprland設定大全 - タイルウィンドウマネージャーを使いこなす
@@ -17,6 +22,69 @@ author: "Adabana Saki"
 OmarchyやArch Linuxで採用されており、正しく設定すれば非常に効率的な作業環境を構築できます。
 
 この記事では、初心者にもわかりやすくHyprlandの設定方法を解説します。
+
+:::note warn Hyprland 0.57 から hyprland.conf は使えません
+Hyprlandの設定は、0.55でLua形式の `hyprland.lua` が加わり、2026年10月の0.57で従来の `hyprland.conf` が廃止されました。
+
+- **0.57以降**: `~/.config/hypr/hyprland.lua` に書きます。書き方は次の「hyprland.lua の書き方」を見てください
+- **0.54以前**: この記事の `hyprland.conf` の例がそのまま使えます
+- **0.55〜0.56**: `hyprland.lua` があればそちら、なければ `hyprland.conf` が読まれます
+
+バージョンは `hyprctl version` で確認できます。項目の意味や考え方は、どちらの形式でも同じです。
+:::
+
+## hyprland.lua の書き方（0.55以降）
+
+よく使う設定を、新しいLua形式で書くとこうなります。Hyprland 0.57に付属する設定例をもとにしています。
+
+```lua
+-- ~/.config/hypr/hyprland.lua
+local mainMod = "SUPER"
+local terminal = "kitty"
+
+-- モニター
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "auto",
+})
+
+-- 見た目（ウィンドウの隙間と枠）
+hl.config({
+    general = {
+        gaps_in     = 5,
+        gaps_out    = 20,
+        border_size = 2,
+        layout      = "dwindle",
+    },
+})
+
+-- キーバインド
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + W", hl.dsp.window.close())
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
+
+-- ワークスペースの切り替えと、ウィンドウの移動
+for i = 1, 10 do
+    local key = i % 10 -- 10 は 0 キーに割り当てる
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
+```
+
+`hyprland.conf` との対応は次のとおりです。
+
+| 設定 | hyprland.conf（0.54以前） | hyprland.lua（0.55以降） |
+|------|------|------|
+| キーバインド | `bind = SUPER, W, killactive` | `hl.bind("SUPER + W", hl.dsp.window.close())` |
+| アプリの起動 | `bind = SUPER, Return, exec, kitty` | `hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))` |
+| 見た目など | `general { gaps_in = 5 }` | `hl.config({ general = { gaps_in = 5 } })` |
+| モニター | `monitor = , preferred, auto, auto` | `hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })` |
+| 環境変数 | `env = XCURSOR_SIZE, 24` | `hl.env("XCURSOR_SIZE", "24")` |
+
+くわしい項目は[公式Wiki](https://wiki.hypr.land/)で確認できます。ここから先の設定例は `hyprland.conf` 形式です。
 
 ## タイルウィンドウマネージャーとは？
 

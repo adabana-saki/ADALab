@@ -9,22 +9,22 @@ export const metadata: Metadata = {
     default: '無料ブラウザゲーム｜テトリス・2048・タイピングをオンライン対戦',
     template: '%s | ADA Lab Games',
   },
-  description: 'テトリス・2048・タイピング・リバーシ・スネーク・マインスイーパーを無料で。登録なし・インストールなしでブラウザからすぐ遊べて、6タイトルは友達とオンライン対戦もできます。新作はテトリス×タイピングの「タイピングテトリス」。',
+  description: 'テトリス・2048・タイピング・リバーシ・スネーク・マインスイーパーを無料で。登録なし・インストールなしでブラウザからすぐ遊べて、8タイトルは友達とオンライン対戦もできます。新作はテトリス×タイピングの「タイピングテトリス」。',
   keywords: ['ブラウザゲーム', 'オンライン対戦', 'テトリス', '2048', 'タイピングゲーム', '無料ゲーム', 'ADA Lab'],
   alternates: {
     canonical: `${SITE_CONFIG.url}/games`,
   },
   openGraph: {
-    title: 'Games | ADA Lab',
-    description: 'ブラウザで遊べるミニゲームコレクション',
+    title: '無料ブラウザゲーム | ADA Lab',
+    description: 'テトリス・2048・タイピングなどを無料で。登録なしでブラウザからすぐ遊べて、オンライン対戦もできます。',
     url: `${SITE_CONFIG.url}/games`,
     type: 'website',
     locale: 'ja_JP',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Games | ADA Lab',
-    description: 'ブラウザで遊べるミニゲームコレクション',
+    title: '無料ブラウザゲーム | ADA Lab',
+    description: 'テトリス・2048・タイピングなどを無料で。登録なしでブラウザからすぐ遊べて、オンライン対戦もできます。',
   },
 };
 

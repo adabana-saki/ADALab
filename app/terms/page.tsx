@@ -86,7 +86,7 @@ export default function TermsOfServicePage() {
   return (
     <>
       <Navigation />
-      <div className="min-h-screen bg-background">
+      <main id="main-content" className="min-h-screen bg-background">
         <PageHeader eyebrow="Legal" en="Terms" label={t.title} sub={t.lastUpdated} />
 
       <div className="container mx-auto px-4 pt-12 pb-16 max-w-4xl">
@@ -107,7 +107,7 @@ export default function TermsOfServicePage() {
         </div>
 
       </div>
-      </div>
+      </main>
       <Footer />
     </>
   );

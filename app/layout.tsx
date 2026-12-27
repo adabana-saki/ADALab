@@ -88,9 +88,6 @@ export const metadata: Metadata = {
       alt: 'ADA Lab（アダラボ）- AIと一緒に作る個人開発ラボ',
     },
   },
-  alternates: {
-    canonical: 'https://adalabtech.com',
-  },
   robots: {
     index: true,
     follow: true,

@@ -1,10 +1,17 @@
 ---
 title: "LazyVimとは？使い方・インストール・キーマップを初心者向けに解説【2026年版】"
 date: "2025-11-30T15:00:00"
+updated: "2026-12-27"
 description: "LazyVimとは何か、NeovimへのLazyVimのインストール方法、最初に覚えるキーマップ、ファイルエクスプローラー、プラグインの追加までを初心者向けに順番に解説します。"
 tags: ["LazyVim", "Neovim", "Vim", "エディタ", "開発環境", "Omarchy"]
 author: "Adabana Saki"
 draft: false
+summary:
+  - "LazyVimは、Neovimを最初からIDEのように使えるようにする設定一式です。プラグインの選定や設定を自分でしなくても、補完・ファイル検索・Git連携がそろいます。"
+  - "動かすにはNeovim 0.11.2以上（LuaJITつき）とGit 2.19.0以上が必要です。"
+  - "インストールは、設定のひな形（LazyVim/starter）を ~/.config/nvim にクローンして、nvim を起動するだけです。"
+  - "最初に覚えるキーは4つ。Space（メニュー）、Space Space（ファイル検索）、Space /（全文検索）、Space e（ファイルツリー）です。"
+  - "Space f g は全文検索ではなく、Gitで管理しているファイルの検索です。"
 ---
 
 # LazyVim完全ガイド - モダンなNeovim環境を構築しよう
@@ -58,6 +65,8 @@ LazyVimを使うには以下が必要です：
 | Git | 2.19.0以上 |
 | フォント | Nerd Font v3.0以上（推奨） |
 | ターミナル | True Color対応 |
+| tree-sitter-cli と C コンパイラ | 構文の色分け（nvim-treesitter）に必要 |
+| curl | 補完（blink.cmp）に必要 |
 
 ## インストール方法
 
@@ -175,17 +184,22 @@ Space + b → バッファ関連
 | キー | 動作 |
 |------|------|
 | `Space + e` | ファイルエクスプローラーを開く |
-| `Space + f + f` | ファイル検索 |
+| `Space + Space` または `Space + f + f` | ファイル名で検索 |
 | `Space + f + r` | 最近開いたファイル |
-| `Space + f + g` | ファイル内容を検索（grep） |
+| `Space + f + g` | Gitで管理しているファイルから検索 |
+| `Space + /` または `Space + s + g` | ファイルの中身を検索（grep） |
 
-#### ファイルエクスプローラー（neo-tree）
+:::note warn 「Space + f + g」は全文検索ではありません
+`g` は grep ではなく **git-files** の意味で、Gitで管理しているファイルの名前を探すキーです。文字列を探すときは `Space + /` か `Space + s + g` を使います。
+:::
 
-`Space + e`でファイルエクスプローラーが開きます。
+#### ファイルエクスプローラー
+
+`Space + e`でファイルエクスプローラーが開きます。今の標準は **snacks.nvim の Explorer** です。以前は neo-tree が使われていたので、古い記事では neo-tree と書かれていることがあります。
 
 ```
 ┌─────────────────────────────────────────────────┐
-│ neo-tree │ main.py                              │
+│ Explorer │ main.py                              │
 │ ─────────│                                       │
 │ ▼ src/   │ def main():                          │
 │   main.py│     print("Hello")                   │
@@ -213,7 +227,8 @@ Space + b → バッファ関連
 
 | キー | 動作 |
 |------|------|
-| `Space + b + b` | バッファ一覧 |
+| `Space + ,` または `Space + f + b` | バッファ一覧 |
+| `Space + b + b` | 直前のバッファに切り替え |
 | `Space + b + d` | バッファを閉じる |
 | `H` | 前のバッファ |
 | `L` | 次のバッファ |
@@ -248,8 +263,8 @@ Space + b → バッファ関連
 | `/` | 現在のファイル内を検索 |
 | `n` | 次の検索結果 |
 | `N` | 前の検索結果 |
-| `Space + f + g` | プロジェクト全体を検索 |
-| `Space + s + g` | カーソル下の単語を検索 |
+| `Space + /` または `Space + s + g` | プロジェクト全体を検索 |
+| `Space + s + w` | カーソル下の単語を検索 |
 
 ### Git連携
 
@@ -451,7 +466,7 @@ return {
 
 ## 便利なプラグイン
 
-LazyVimに追加すると便利なプラグインを紹介します。
+便利なプラグインを紹介します。Copilotや言語ごとの設定など、よく使うものは **LazyVim Extras** として用意されています。`:LazyExtras` を開き、使いたい項目で `x` を押すと有効になるので、自分で設定を書く前に確認してみてください。
 
 ### コード補助
 
@@ -459,15 +474,15 @@ LazyVimに追加すると便利なプラグインを紹介します。
 |-----------|------|
 | `github/copilot.vim` | GitHub Copilot |
 | `Exafunction/codeium.vim` | Codeium（無料のAI補完） |
-| `windwp/nvim-autopairs` | 括弧の自動補完 |
+| `nvim-mini/mini.pairs` | 括弧の自動補完（最初から入っている） |
 
 ### UI強化
 
 | プラグイン | 説明 |
 |-----------|------|
-| `folke/noice.nvim` | メッセージUI改善 |
-| `rcarriga/nvim-notify` | 通知UI |
-| `akinsho/bufferline.nvim` | タブ表示 |
+| `folke/noice.nvim` | メッセージUI改善（最初から入っている） |
+| `akinsho/bufferline.nvim` | タブ表示（最初から入っている） |
+| `folke/snacks.nvim` | 通知・検索・エクスプローラーなど（最初から入っている） |
 
 ### Git強化
 
@@ -560,10 +575,10 @@ LazyVimの主要な操作をまとめます：
 
 | カテゴリ | よく使うキー |
 |----------|-------------|
-| **ファイル** | `Space + e`, `Space + f + f` |
-| **バッファ** | `Space + b + b`, `H/L` |
+| **ファイル** | `Space + e`, `Space + Space` |
+| **バッファ** | `Space + ,`, `H/L` |
 | **ウィンドウ** | `Ctrl + h/j/k/l`, `Space + w + v/s` |
-| **検索** | `/`, `Space + f + g` |
+| **検索** | `/`, `Space + /` |
 | **Git** | `Space + g + g` |
 | **LSP** | `g + d`, `K`, `Space + c + a` |
 

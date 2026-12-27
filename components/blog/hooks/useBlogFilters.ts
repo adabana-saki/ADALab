@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useMemo, useCallback } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import type { BlogMeta } from '@/lib/blog';
 
 export type SortType = 'date' | 'popular';
@@ -33,28 +32,30 @@ export function useBlogFilters({
   postsPerPage = 12,
   engagement = {},
 }: UseBlogFiltersOptions) {
-  const searchParams = useSearchParams();
-
-  // URLパラメータから初期値を取得
-  const initialCategory = searchParams.get('category') || null;
-  const rawPage = searchParams.get('page');
-  const parsedPage = rawPage ? Number.parseInt(rawPage, 10) : 1;
-  const initialPage = Number.isNaN(parsedPage) || parsedPage < 1 ? 1 : parsedPage;
-  const initialViewTab = (searchParams.get('view') as ViewTab) || 'posts';
-
   // 状態管理
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [sortType, setSortType] = useState<SortType>('date');
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
-  const [currentPage, setCurrentPage] = useState(initialPage);
+  const [currentPage, setCurrentPage] = useState(1);
   const [tagSearchQuery, setTagSearchQuery] = useState('');
   const [tagFilterMode, setTagFilterMode] = useState<'AND' | 'OR'>('OR');
   const [dateRange, setDateRange] = useState<DateRange | null>(null);
-  const [viewTab, setViewTab] = useState<ViewTab>(
-    ['posts', 'archive', 'calendar'].includes(initialViewTab) ? initialViewTab : 'posts'
-  );
+  const [viewTab, setViewTab] = useState<ViewTab>('posts');
+
+  // URL の絞り込み条件は、表示したあとに読む。
+  // useSearchParams を使うと一覧全体がブラウザでの描画に回り、静的 HTML に記事へのリンクが1本も残らない
+  // （検索エンジンや AI のクローラーが一覧から記事をたどれなくなる）。
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get('category');
+    const page = Number.parseInt(params.get('page') || '1', 10);
+    const view = params.get('view') as ViewTab | null;
+    if (category) setSelectedCategory(category);
+    if (page > 1) setCurrentPage(page);
+    if (view && ['posts', 'archive', 'calendar'].includes(view)) setViewTab(view);
+  }, []);
 
   // URLパラメータを更新（Next.jsがpatchしたreplaceStateを回避し、ネイティブAPIを直接使用）
   const updateURL = useCallback((category: string | null, page: number, view?: ViewTab) => {

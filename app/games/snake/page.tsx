@@ -40,7 +40,7 @@ export default function Page() {
   return (
     <>
       <GameStructuredData
-        name="Snake"
+        name="スネークゲーム"
         description="ブラウザで遊べるクラシックなスネークゲーム。エサを食べて長くなろう。キーボード・スワイプ操作対応、オンライン対戦機能付き。"
         url={`${SITE_CONFIG.url}/games/snake`}
         image={`${SITE_CONFIG.url}/images/games/snake-thumbnail.webp`}

@@ -23,7 +23,7 @@ category: "プログラミング"
 
 Rustは、Stack Overflowの開発者調査で8年連続「最も愛されている言語」に選ばれた、注目のプログラミング言語です。安全性と速度を両立させた設計が評価され、Microsoft、Google、Amazon、Discordなど大手企業が採用を進めています。
 
-この記事では、Rustとは何か、なぜ注目されているのか、AI時代における立ち位置を、現役エンジニアの視点からお伝えします。
+この記事では、Rustとは何か、なぜ注目されているのか、AI時代における立ち位置をお伝えします。
 
 ## Rustとは何か？超やさしく説明
 
@@ -200,7 +200,7 @@ Rustは、AI時代においても「人間が深く理解すべき領域」で�
 - [Javaとは？AI時代に学ぶ価値と将来性](/blog/java-review-ai-era)
 - [C#とは？AI時代に学ぶ価値と将来性](/blog/csharp-review-ai-era)
 - [Rubyとは？AI時代に学ぶ価値と将来性](/blog/ruby-review-ai-era)
-- [オブジェクト指向とは？AI時代のエンジニアに必要な設計思考](/blog/object-oriented-programming-ai-era)
+- [オブジェクト指向とは？対戦ゲーム8本のコードで分かる、使いどころ](/blog/object-oriented-programming-ai-era)
 
 ## 参考リンク
 

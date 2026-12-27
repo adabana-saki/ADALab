@@ -2,6 +2,7 @@
 
 import { PageHeader } from '@/components/design/PageHeader';
 import { Navigation } from '@/components/Navigation';
+import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
 import { Footer } from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { motion } from 'framer-motion';
@@ -46,6 +47,7 @@ export default function NewsPage() {
 
   return (
     <>
+      <BreadcrumbStructuredData items={[{ name: 'お知らせ', path: '/news' }]} />
       <Navigation />
       <main id="main-content" className="min-h-screen pb-16">
         <PageHeader eyebrow="Updates" en="News" label={content[language].title} sub={content[language].subtitle} />

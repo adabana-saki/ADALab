@@ -1,10 +1,16 @@
 ---
 title: "pages.devとは？Cloudflare Pagesの無料ドメインと独自ドメインの違い【SEO比較】"
 date: "2025-12-03T10:00:00"
+updated: "2026-12-27"
 description: "pages.devとはCloudflare Pagesが無料で発行するドメインのこと。pages.devのままだとSearch Consoleでサイトマップが取れなかった実体験から、独自ドメインとのSEOの違いを比較します。"
 tags: ["Cloudflare", "SEO", "ドメイン", "Search Console", "Next.js"]
 category: "web"
 draft: false
+summary:
+  - "pages.devは、Cloudflare Pagesでサイトを公開すると無料で自動発行されるドメインです。「プロジェクト名.pages.dev」の形になります。"
+  - "開発中やテスト用ならpages.devのままで十分です。検索から人を集めたいサイトは、最初から独自ドメインにするのが楽です。"
+  - "このサイトでは、pages.devのときに3日間サイトマップを読み込んでもらえず、独自ドメインに変えたら解決しました（1サイトでの体験で、必ず起きるとは限りません）。"
+  - "独自ドメインに移したら、pages.devから301リダイレクトを設定します。"
 ---
 
 # pages.devと独自ドメインのSEO差を実体験から解説【Cloudflare Pages】
@@ -86,7 +92,7 @@ Googleからすれば「このドメイン、怪しいサイトもいっぱい�
 |------|-----------|-------------|
 | **ドメイン信頼性** | 低（共有） | 高（専用） |
 | **Search Console** | 問題発生しやすい | 正常動作 |
-| **ドメインオーソリティ** | 蓄積されにくい | 蓄積される |
+| **サイトの評価** | 引っ越すときに移す手間がかかる | 自分のドメインに積み重なる |
 | **ブランディング** | 弱い | 強い |
 | **URL記憶性** | 低い | 高い |
 | **移行リスク** | Cloudflare依存 | 自由に移行可能 |
@@ -99,15 +105,15 @@ Googleからすれば「このドメイン、怪しいサイトもいっぱい�
 
 これ、賃貸マンションと持ち家の違いに似てる。賃貸だと隣人トラブルの影響を受けるけど、持ち家なら自分の評判は自分で築ける。
 
-### SEO資産が蓄積されない問題
+### あとから引っ越すと手間がかかる問題
 
 これが地味に痛い。
 
-SEOで大事な「ドメインオーソリティ」って、時間をかけて良質なコンテンツを出し続けることで上がっていくもの。被リンクを獲得したりして、じわじわ育てていく。
+サイトの評価は、良質なコンテンツを出し続けたり、被リンクを獲得したりして、時間をかけて育てていくもの。
 
-独自ドメインならこの**SEO資産が確実に蓄積**される。でも`pages.dev`を使い続けて、将来独自ドメインに移行したら…この資産、全部リセットされる可能性がある。
+独自ドメインなら、この**積み重ねがそのまま自分のドメインに残る**。`pages.dev`で育ててから独自ドメインに移す場合も、301リダイレクトで評価は引き継げる。ただ、Googleが新しいURLを見直すまでに時間がかかるし、リダイレクトを忘れると、それまでの被リンクは行き先を失う。
 
-今まで書いた記事、獲得した被リンク、全部パー。考えただけでゾッとする。
+移行そのものが余計な手間とリスクになるので、最初から独自ドメインにしておくほうが楽です。
 
 ### Search Consoleが動かないと何が困るか
 
@@ -156,7 +162,6 @@ https://adalabtech.com
 以下のレジストラで取得できます：
 
 - **Cloudflare Registrar**（Cloudflareで直接購入可能、WHOISプライバシー無料）
-- Google Domains
 - お名前.com
 - ムームードメイン
 
@@ -183,11 +188,31 @@ https://adalabtech.com
 
 古い`pages.dev`のURLがSNSとかに残ってる場合、そこからのアクセスを新ドメインに転送する必要がある。
 
-Cloudflareの「Redirect Rules」で設定：
+`pages.dev`は自分のゾーンではないので、ふつうのRedirect Rulesでは設定できません。使えるのは次の2つです。
 
-1. Cloudflare Dashboard → Rules → Redirect Rules
-2. 新しいルールを作成
-3. `*pages.dev/*`から独自ドメインへの301リダイレクトを設定
+**方法1: Bulk Redirects（画面で設定）**
+
+1. Cloudflare Dashboardのアカウント画面 → Bulk Redirects
+2. リダイレクトのリストを作り、`プロジェクト名.pages.dev`から独自ドメインへの301を登録
+3. 「Subpath matching」「Preserve path suffix」「Preserve query string」を有効にする
+4. リストを使うルールを作って有効にする
+
+**方法2: Pages Functionsのミドルウェア（コードで設定）**
+
+このサイトはこちらを使っています。
+
+```ts
+// functions/_middleware.ts
+export const onRequest: PagesFunction = async (context) => {
+  const url = new URL(context.request.url);
+  if (url.hostname.endsWith('.pages.dev')) {
+    return Response.redirect(new URL(url.pathname + url.search, 'https://example.com').toString(), 301);
+  }
+  return context.next();
+};
+```
+
+この書き方だとプレビュー用のURL（`ブランチ名.プロジェクト名.pages.dev`）も転送されます。プレビューを使いたい場合は、本番のホスト名だけに絞ってください。
 
 これでSEO的にも、古いリンクからの流入も無駄にならない。
 

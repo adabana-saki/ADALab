@@ -1,6 +1,7 @@
 ---
 title: "【2025年版】Omarchy実践ガイド Part 2 - 開発ワークフローを極める"
 date: "2025-11-29"
+updated: "2026-12-27"
 description: "Omarchyの開発ツールを使いこなして、効率的な開発ワークフローを構築する方法を解説します。Neovim、Lazygit、Docker、fzfなど。"
 tags: ["Omarchy", "Linux", "開発環境", "Neovim", "Docker", "Git"]
 author: "Adabana Saki"
@@ -51,8 +52,8 @@ LazyVimでは`Space`キーがリーダーキーです：
 |------|------|
 | `Space + e` | ファイルエクスプローラー |
 | `Space + f + f` | ファイル検索（fuzzy finder） |
-| `Space + f + g` | 文字列検索（grep） |
-| `Space + b + b` | バッファ切り替え |
+| `Space + /` | 文字列検索（grep） |
+| `Space + ,` | バッファ切り替え |
 | `Space + c + a` | コードアクション |
 | `Space + c + r` | リネーム |
 | `Space + x + x` | トラブルリスト（エラー表示） |
@@ -347,7 +348,7 @@ rg --no-ignore "secret"
 
 ### Neovimとの連携
 
-Neovimの`Space + f + g`でripgrepを使ったプロジェクト全体検索ができます。
+Neovimの`Space + /`でripgrepを使ったプロジェクト全体検索ができます。
 
 ## シェル便利関数
 

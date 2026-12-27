@@ -5,6 +5,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import { Code, Mail, Calendar, User, Github } from 'lucide-react';
 import { Navigation } from '@/components/Navigation';
+import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { PERSON_ID } from '@/lib/seo';
 import { Footer } from '@/components/Footer';
 import { WorkFigure } from '@/components/works/WorkFigure';
 import { getWork } from '@/lib/works';
@@ -95,8 +98,18 @@ export default function CompanyInfoPage() {
 
   return (
     <>
+      <BreadcrumbStructuredData items={[{ name: 'プロフィール', path: '/company' }]} />
+      <JsonLd
+        id="profile-structured-data"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          url: 'https://adalabtech.com/company',
+          mainEntity: { '@type': 'Person', '@id': PERSON_ID, name: 'Adabana Saki', alternateName: 'ADA' },
+        }}
+      />
       <Navigation />
-      <div className="min-h-screen bg-background">
+      <main id="main-content" className="min-h-screen bg-background">
         <PageHeader eyebrow="Profile" en="About" label={t.title} sub={t.subtitle}>
           <div className="md:col-span-12 flex flex-wrap gap-3">
             <Link href="/works" className="btn btn-primary h-9 px-4 text-sm">{language === 'ja' ? '制作事例を見る' : 'See case studies'}</Link>
@@ -137,7 +150,7 @@ export default function CompanyInfoPage() {
           ))}
         </div>
       </div>
-      </div>
+      </main>
       <Footer />
     </>
   );

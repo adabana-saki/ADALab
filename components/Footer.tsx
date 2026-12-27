@@ -236,7 +236,8 @@ export function Footer() {
         <div
             className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row"
         >
-          <p className="font-mono text-[13px] text-muted-foreground">
+          {/* 年が変わってから次のビルドまでは、作ったときの年と見る人の年がずれる */}
+          <p className="font-mono text-[13px] text-muted-foreground" suppressHydrationWarning>
             © {new Date().getFullYear()} ADA Lab. All rights reserved.
           </p>
           <MotionToggle ja={language === 'ja'} />

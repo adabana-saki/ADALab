@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { ProductStructuredData } from '@/components/seo/ProductStructuredData';
 
 const baseUrl = 'https://adalabtech.com';
 
@@ -45,10 +46,11 @@ export default function RemLayout({ children }: { children: React.ReactNode }) {
     <>
       <BreadcrumbStructuredData
         items={[
-          { name: 'Products', path: '/products' },
+          { name: 'プロダクト', path: '/products' },
           { name: 'Rem Bot', path: '/products/rem' },
         ]}
       />
+      <ProductStructuredData slug="rem" />
       {children}
     </>
   );

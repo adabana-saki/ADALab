@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/_next/*",
+    "/images/*",
+    "/og/*",
+    "/audio/*",
+    "/fonts/*",
+    "/*.txt",
+    "/*.png",
+    "/*.ico"
+  ]
+}

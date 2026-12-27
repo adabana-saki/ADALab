@@ -23,7 +23,7 @@ category: "プログラミング"
 
 Go言語（Golang）は、Googleが開発した「シンプルで実用的な」プログラミング言語です。Docker、Kubernetes、Terraformなど、現代のクラウドインフラを支える多くのツールがGoで書かれています。
 
-この記事では、Go言語とは何か、なぜクラウド時代に重要なのか、AI時代における立ち位置を、現役エンジニアの視点からお伝えします。
+この記事では、Go言語とは何か、なぜクラウド時代に重要なのか、AI時代における立ち位置をお伝えします。
 
 ## Go言語とは何か？超やさしく説明
 
@@ -203,7 +203,7 @@ AI時代においても、インフラ層の設計・運用は人間の判断が
 - [Javaとは？AI時代に学ぶ価値と将来性](/blog/java-review-ai-era)
 - [C#とは？AI時代に学ぶ価値と将来性](/blog/csharp-review-ai-era)
 - [Rubyとは？AI時代に学ぶ価値と将来性](/blog/ruby-review-ai-era)
-- [オブジェクト指向とは？AI時代のエンジニアに必要な設計思考](/blog/object-oriented-programming-ai-era)
+- [オブジェクト指向とは？対戦ゲーム8本のコードで分かる、使いどころ](/blog/object-oriented-programming-ai-era)
 
 ## 参考リンク
 

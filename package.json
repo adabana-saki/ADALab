@@ -9,6 +9,7 @@
     "preview": "npx wrangler pages dev .vercel/output/static --compatibility-date=2024-01-01",
     "start": "next start",
     "lint": "next lint",
+    "check:seo": "node scripts/check-seo.mjs",
     "format": "prettier --write .",
     "prepare": "husky"
   },

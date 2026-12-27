@@ -2,6 +2,7 @@
 
 import { PageHeader } from '@/components/design/PageHeader';
 import { Navigation } from '@/components/Navigation';
+import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
 import { Footer } from '@/components/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { motion } from 'framer-motion';
@@ -242,6 +243,7 @@ export default function TechStackPage() {
 
   return (
     <>
+      <BreadcrumbStructuredData items={[{ name: '技術スタック', path: '/tech-stack' }]} />
       <Navigation />
       <main id="main-content" className="min-h-screen pb-16">
         {/* 背景の文字は、この背景を描いているプログラム（lib/lab/code.ts）そのもの */}

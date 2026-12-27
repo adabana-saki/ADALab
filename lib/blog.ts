@@ -27,6 +27,10 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
+  /** 内容を直した日（誤字だけの修正では変えない） */
+  updated?: string;
+  /** 記事の要点。本文の前に箇条書きで出す */
+  summary?: string[];
   description: string;
   tags: string[];
   image?: string;
@@ -325,6 +329,7 @@ export function getAllPosts(sortOptions: SortOptions = { type: 'date', order: 'd
         slug,
         title: data.title || 'Untitled',
         date: data.date || new Date().toISOString().split('T')[0],
+        updated: typeof data.updated === 'string' ? data.updated : undefined,
         description: data.description || '',
         tags: Array.isArray(data.tags) ? data.tags : [],
         image: data.image,
@@ -395,6 +400,8 @@ function parsePostFile(filePath: string, slug: string, category?: string): BlogP
     slug,
     title: data.title || 'Untitled',
     date: data.date || new Date().toISOString().split('T')[0],
+    updated: typeof data.updated === 'string' ? data.updated : undefined,
+    summary: Array.isArray(data.summary) ? data.summary.filter((v: unknown): v is string => typeof v === 'string') : undefined,
     description: data.description || '',
     tags: Array.isArray(data.tags) ? data.tags : [],
     image: data.image,

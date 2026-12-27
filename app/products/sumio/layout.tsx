@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { ProductStructuredData } from '@/components/seo/ProductStructuredData';
 
 const baseUrl = 'https://adalabtech.com';
 
@@ -46,10 +47,11 @@ export default function SumioLayout({
     <>
       <BreadcrumbStructuredData
         items={[
-          { name: 'Products', path: '/products' },
+          { name: 'プロダクト', path: '/products' },
           { name: 'Sumio', path: '/products/sumio' },
         ]}
       />
+      <ProductStructuredData slug="sumio" />
       {children}
     </>
   );

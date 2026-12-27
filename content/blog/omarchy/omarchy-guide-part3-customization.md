@@ -1,6 +1,7 @@
 ---
-title: "【2025年版】Omarchyカスタマイズガイド Part 3 - 自分だけの環境を作る"
+title: "Omarchyのカスタマイズ方法｜テーマ・キーバインド・Waybar設定（3系）【Part 3】"
 date: "2025-11-29"
+updated: "2026-12-27"
 description: "Omarchyのテーマ変更、Hyprland設定、キーバインドのカスタマイズなど、上級者向けのカスタマイズ方法を解説します。"
 tags: ["Omarchy", "Linux", "カスタマイズ", "Hyprland", "上級者向け"]
 author: "Adabana Saki"
@@ -14,6 +15,16 @@ author: "Adabana Saki"
 [Part 1](/blog/omarchy-guide-part1-introduction)でインストール、[Part 2](/blog/omarchy-guide-part2-workflow)で開発ツールの使い方を学びました。
 
 この記事では、Omarchyを**自分好みにカスタマイズ**する方法を上級者向けに解説します。
+
+:::note warn この記事は Omarchy 3 系の内容です
+2026年8月に出た Omarchy 4 で、設定のしかたが大きく変わりました。
+
+- トップバーは Waybar から、Quickshell で作られた独自のものに変わりました。下の「Waybar」の章は 4 系では使えません
+- Hyprland の設定は `hyprland.conf` から Lua（`.lua`）の形式に変わりました
+- Omarchyメニューを開くキーは `Super + Alt + Space` から `Super + Space` に変わりました
+
+4 系を使っている人は、[公式マニュアル](https://github.com/omacom/omarchy/tree/quattro/manual)もあわせて確認してください。
+:::
 
 ## 設定ファイルの構造
 

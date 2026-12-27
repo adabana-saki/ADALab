@@ -1,6 +1,7 @@
 ---
 title: "【2025年版】fzf活用テクニック集 - ファイル検索を劇的に効率化"
 date: "2025-11-30T15:02:00"
+updated: "2026-12-27"
 description: "fzf（ファジーファインダー）の使い方を初心者にもわかりやすく解説。ファイル検索、コマンド履歴、Git連携など、作業効率を上げる実践的なテクニックを紹介します。"
 tags: ["fzf", "ターミナル", "コマンドライン", "開発ツール", "Omarchy"]
 author: "Adabana Saki"
@@ -408,12 +409,12 @@ rgf "TODO"  # 「TODO」を含む行を検索してVimで開く
 
 ## Neovimでの活用
 
-LazyVimにはfzf連携が組み込まれています（telescope.nvim）。
+LazyVimには、fzfと同じように候補を絞り込める検索が組み込まれています（標準は snacks.nvim の picker。`:LazyExtras` で fzf-lua に変えることもできます）。
 
 | キー | 動作 |
 |------|------|
 | `Space + f + f` | ファイル検索 |
-| `Space + f + g` | ファイル内容検索（grep） |
+| `Space + /` | ファイル内容検索（grep） |
 | `Space + f + r` | 最近開いたファイル |
 | `Space + f + b` | バッファ検索 |
 

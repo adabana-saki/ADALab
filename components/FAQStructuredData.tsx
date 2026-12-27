@@ -1,35 +1,22 @@
-import Script from 'next/script';
+import { JsonLd } from '@/components/seo/JsonLd';
 
 interface FAQItem {
   question: string;
   answer: string;
 }
 
-interface FAQStructuredDataProps {
-  faqs: FAQItem[];
-}
-
-export function FAQStructuredData({ faqs }: FAQStructuredDataProps) {
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
+export function FAQStructuredData({ faqs }: { faqs: FAQItem[] }) {
   return (
-    <Script
+    <JsonLd
       id="faq-structured-data"
-      type="application/ld+json"
-      strategy="afterInteractive"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(faqSchema),
+      data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
       }}
     />
   );

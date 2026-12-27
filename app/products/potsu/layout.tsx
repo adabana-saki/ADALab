@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BreadcrumbStructuredData } from '@/components/BreadcrumbStructuredData';
+import { ProductStructuredData } from '@/components/seo/ProductStructuredData';
 
 const baseUrl = 'https://adalabtech.com';
 const title = 'おぼえるモールス信号 ポツ - モールス信号の学習アプリ';
@@ -34,10 +35,11 @@ export default function PotsuLayout({ children }: { children: React.ReactNode })
     <>
       <BreadcrumbStructuredData
         items={[
-          { name: 'Products', path: '/products' },
+          { name: 'プロダクト', path: '/products' },
           { name: 'おぼえるモールス信号 ポツ', path: '/products/potsu' },
         ]}
       />
+      <ProductStructuredData slug="potsu" />
       {children}
     </>
   );
