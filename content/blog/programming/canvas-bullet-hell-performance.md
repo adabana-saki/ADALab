@@ -10,7 +10,9 @@ category: "プログラミング"
 
 # Canvas弾幕ゲームを軽くする方法：弾数上限と画面サイズ別の難易度
 
-ブラウザで動く弾幕シューティング [BoolShoot](https://boolshoot.adalabtech.com) を作りました。素の JavaScript と Canvas 2D だけで、画面に数百発の弾が飛びます。
+ブラウザで動く弾幕シューティング BoolShoot を作りました。素の JavaScript と Canvas 2D だけで、画面に数百発の弾が飛びます。
+
+> BoolShoot は2026年12月28日に、[新作の弾幕シューティング](https://boolshoot.adalabtech.com)に置き換わりました。この記事に出てくるのは、置き換える前の BoolShoot のコードです。
 
 作っている途中で、2 種類の問題にぶつかりました。
 
@@ -203,4 +205,4 @@ damage = Math.round(baseDamage * ease);
 - 画面サイズの調整は係数 1 つにまとめ、**敵の数を面積の平方根に比例**させる
 - 計算には HUD を除いた「遊べる範囲」を使う
 
-数字の根拠を説明できるように調整しておくと、後から直すときに迷いません。実際の動きは [BoolShoot](https://boolshoot.adalabtech.com) で、スマホと PC の両方で遊んで比べてみてください。ほかのミニゲームは [ADA Lab のゲーム](/games)にあります。
+数字の根拠を説明できるように調整しておくと、後から直すときに迷いません。ほかのミニゲームは [ADA Lab のゲーム](/games)にあります。

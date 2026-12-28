@@ -6,6 +6,7 @@ import { ItemListStructuredData } from '@/components/seo/ItemListStructuredData'
 import { LabCanvas } from '@/components/lab/LabCanvas';
 import { PokeButton } from '@/components/lab/PokeButton';
 import { ArrowUpRight, Gamepad2, Play } from 'lucide-react';
+import { BOOLSHOOT } from '@/lib/boolshoot';
 
 interface GameCard {
   id: string;
@@ -98,13 +99,13 @@ const games: GameCard[] = [
   },
   {
     id: 'boolshoot',
-    title: 'BoolShoot',
+    title: BOOLSHOOT.name.ja,
     description:
-      '敵の弾幕を吸収してスキルをクラフト！避けるだけじゃない弾幕アクション。',
-    thumbnail: '/images/games/boolshoot-thumbnail.webp',
+      '敵の弾幕を喰って、撃ち返すシューティング。図形を育てて融合させ、2分半後に現れるボスを倒そう！',
+    thumbnail: '/images/games/boolshoot-play.webp',
     isNew: true,
     externalUrl:
-      'https://boolshoot.adalabtech.com/?utm_source=adalabtech&utm_medium=games&utm_campaign=games_list',
+      `${BOOLSHOOT.url}/?utm_source=adalabtech&utm_medium=games&utm_campaign=games_list`,
   },
 ];
 

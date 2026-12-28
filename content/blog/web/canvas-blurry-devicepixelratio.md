@@ -12,7 +12,9 @@ category: "Web開発"
 
 `<canvas>` に描いた文字や線が、**PC では綺麗なのにスマホだとぼやける**。canvas を使い始めた人がほぼ必ず通る道です。
 
-原因は **devicePixelRatio（デバイスピクセル比）**への対応漏れです。この記事では、なぜぼやけるのかを説明したうえで、正しい対応コードを紹介します。ADA Lab の[テトリス](/games/tetris)や弾幕シューティングの [BoolShoot](https://boolshoot.adalabtech.com) で実際に使っている方法です。
+原因は **devicePixelRatio（デバイスピクセル比）**への対応漏れです。この記事では、なぜぼやけるのかを説明したうえで、正しい対応コードを紹介します。ADA Lab の[テトリス](/games/tetris)や弾幕シューティングの BoolShoot で実際に使っている方法です。
+
+> BoolShoot は2026年12月28日に、[新作の弾幕シューティング](https://boolshoot.adalabtech.com)に置き換わりました。この記事に出てくるのは、置き換える前の BoolShoot のコードです。
 
 ## なぜぼやけるのか
 

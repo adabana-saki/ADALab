@@ -1,3 +1,5 @@
+import { BOOLSHOOT } from '@/lib/boolshoot';
+
 export type NewsType = 'announcement' | 'maintenance' | 'important' | 'info';
 
 export interface NewsItem {
@@ -13,6 +15,12 @@ export interface NewsItem {
  */
 export const newsData: Record<'ja' | 'en', NewsItem[]> = {
   ja: [
+    {
+      date: '2026-12-28',
+      type: 'announcement',
+      title: `BoolShoot を、新作「${BOOLSHOOT.name.ja}」に作り直しました`,
+      content: `弾幕アクション「BoolShoot」を一から作り直し、「${BOOLSHOOT.name.ja}（${BOOLSHOOT.origin.ja}）」として公開しました。触れている間は弾を吸い、はなすと撃ち返します。図形を育てて融合させると、返る弾の形が変わります。遊べる場所は ${BOOLSHOOT.host} です。以前の BoolShoot の記録とコインは引き継がれません。`,
+    },
     {
       date: '2026-12-28',
       type: 'announcement',
@@ -35,7 +43,7 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
       date: '2026-12-11',
       type: 'announcement',
       title: '弾幕アクションゲーム「BoolShoot」を公開しました',
-      content: '敵の弾幕を吸収してエネルギーに変え、スキルをクラフトして戦うアクションゲーム「BoolShoot」（boolshoot.adalabtech.com）を公開しました。ブラウザですぐに遊べて、スマホにも対応しています。Games ページからも遊べます。',
+      content: `敵の弾幕を吸収してエネルギーに変え、スキルをクラフトして戦うアクションゲーム「BoolShoot」を公開しました。（追記：現在は新作「${BOOLSHOOT.name.ja}」に置き換わっています）`,
     },
     {
       date: '2026-12-11',
@@ -120,6 +128,12 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
     {
       date: '2026-12-28',
       type: 'announcement',
+      title: `BoolShoot Is Reborn as ${BOOLSHOOT.name.en}`,
+      content: `We rebuilt our bullet-hell game "BoolShoot" from scratch and released it as ${BOOLSHOOT.name.en}, from ${BOOLSHOOT.origin.en}. Hold to absorb bullets and release to fire them back; the shapes you grow and fuse change the pattern they return in. Play it at ${BOOLSHOOT.host}. Records and coins from the old BoolShoot do not carry over. The game is in Japanese.`,
+    },
+    {
+      date: '2026-12-28',
+      type: 'announcement',
       title: '"commit-toybox" and "commitfolk" for GitHub Profiles Released',
       content: 'We have released "commit-toybox", which hatches a one-of-a-kind trading card from any GitHub name, and "commitfolk", which redraws your year of contributions in 14 crafts from around the world. Both are free and open source, and you can try them without signing up.',
     },
@@ -139,7 +153,7 @@ export const newsData: Record<'ja' | 'en', NewsItem[]> = {
       date: '2026-12-11',
       type: 'announcement',
       title: 'Bullet-Hell Action Game "BoolShoot" Released',
-      content: 'We have released "BoolShoot" (boolshoot.adalabtech.com), an action game where you absorb enemy bullets, turn them into energy, and craft skills to fight back. Play it right in your browser, on desktop or mobile. It is also listed on the Games page.',
+      content: `We have released "BoolShoot", an action game where you absorb enemy bullets, turn them into energy, and craft skills to fight back. (Update: it has since been replaced by ${BOOLSHOOT.name.en}.)`,
     },
     {
       date: '2026-12-11',

@@ -8,6 +8,7 @@ import { SiDiscord, SiQiita } from 'react-icons/si';
 import Link from 'next/link';
 import { MotionToggle } from '@/components/lab/MotionToggle';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { BOOLSHOOT } from '@/lib/boolshoot';
 
 const footerLinksData = {
   products: {
@@ -20,7 +21,7 @@ const footerLinksData = {
       { name: 'Sumio', href: '/products/sumio' },
       { name: 'PuzzMe', href: 'https://puzzme.adalabtech.com' },
       { name: 'この先ワナあり', href: 'https://konosakiwana.adalab.workers.dev/?f=a1' },
-      { name: 'BoolShoot', href: 'https://boolshoot.adalabtech.com' },
+      { name: BOOLSHOOT.name.ja, href: BOOLSHOOT.url },
       { name: 'commit-toybox', href: 'https://adabana-saki.github.io/commit-toybox/' },
       { name: 'commitfolk', href: 'https://adabana-saki.github.io/commitfolk/' },
       { name: 'ゲーム', href: '/games' },
@@ -34,7 +35,7 @@ const footerLinksData = {
       { name: 'Sumio', href: '/products/sumio' },
       { name: 'PuzzMe', href: 'https://puzzme.adalabtech.com' },
       { name: 'この先ワナあり', href: 'https://konosakiwana.adalab.workers.dev/?f=a1' },
-      { name: 'BoolShoot', href: 'https://boolshoot.adalabtech.com' },
+      { name: BOOLSHOOT.name.ja, href: BOOLSHOOT.url },
       { name: 'commit-toybox', href: 'https://adabana-saki.github.io/commit-toybox/' },
       { name: 'commitfolk', href: 'https://adabana-saki.github.io/commitfolk/' },
       { name: 'Games', href: '/games' },

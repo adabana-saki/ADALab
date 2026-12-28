@@ -33,8 +33,8 @@ const ICONS: [string, string][] = [
   ['#117a52', '......... .ww...kk. .ww...kk. ......... ......... .kk...ww. .kk...ww. ......... .........'],
   // PuzzMe：ピース
   ['#8a3fa8', '......... ....yy... .yyyyyy.. .yyyyyyy. ..yyyyyyy .yyyyyyy. .yyyyyy.. .yy..yy.. .........'],
-  // BoolShoot：弾幕
-  ['#7c1f3a', 'o...o...o ......... ..o...o.. ....c.... o..ccc..o ...cwc... ..o...o.. ......... o...o...o'],
+  // 弾幕シューティング（lib/boolshoot.ts）：花の形に返る弾と、機体
+  ['#2a0f14', '..o...o.. .o.o.o.o. o...o...o .o..c..o. o..ccc..o .o.c.c.o. o...o...o .o.o.o.o. ..o...o..'],
 ];
 
 export const GAME_ICONS = ICONS.map(([ground, art]) => (x: CanvasRenderingContext2D, size: number) => {

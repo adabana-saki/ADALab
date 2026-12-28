@@ -1,3 +1,5 @@
+import { BOOLSHOOT } from '@/lib/boolshoot';
+
 // プロダクト一覧のデータ（/products とトップページで共通）
 export interface ProductEntry {
   slug: string;
@@ -105,12 +107,12 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
     },
     {
       slug: 'boolshoot',
-      name: 'BoolShoot',
-      tagline: '弾幕を吸収して撃ち返す',
-      description: '敵の弾幕を吸収フィールドでエネルギーに変え、スキルで撃ち返すブラウザ弾幕アクション。6機の機体と2体のボス、レベルアップごとに強化を選べます。PC でもスマホでも、インストールなしで遊べます',
-      image: '/images/products/boolshoot-v2.webp',
-      features: ['弾を吸収して反撃', '6機の機体', 'ボス2体', 'PC・スマホ対応'],
-      externalUrl: 'https://boolshoot.adalabtech.com',
+      name: BOOLSHOOT.name.ja,
+      tagline: BOOLSHOOT.tagline.ja,
+      description: '触れている間は弾を吸い、はなすと撃ち返す弾幕シューティング。槍・花・渦などの図形を集めて融合させると、返る弾の形が変わります。2分半で現れるボスを倒せば、次のステージへ。PC でもスマホでも、インストールなしで遊べます',
+      image: '/images/products/boolshoot-v3.webp',
+      features: ['弾を吸って撃ち返す', '6種の融合', '6つの機体', 'PC・スマホ対応'],
+      externalUrl: BOOLSHOOT.url,
     },
     {
       slug: 'commit-toybox',
@@ -226,12 +228,12 @@ export const productsData: Record<'ja' | 'en', ProductEntry[]> = {
     },
     {
       slug: 'boolshoot',
-      name: 'BoolShoot',
-      tagline: 'Absorb the bullet hell, fire it back',
-      description: 'A bullet-hell action game in the browser: an absorb field turns enemy bullets into energy for skills you fire back. Six ships, two bosses and an upgrade pick on every level-up. Plays on PC and phone with no install',
-      image: '/images/products/boolshoot-v2.webp',
-      features: ['Absorb bullets', '6 ships', '2 bosses', 'PC & mobile'],
-      externalUrl: 'https://boolshoot.adalabtech.com',
+      name: BOOLSHOOT.name.en,
+      tagline: BOOLSHOOT.tagline.en,
+      description: 'A bullet-hell shooter in the browser. Hold to absorb bullets, release to fire them back in the pattern of the shapes you have collected and fused. Beat the boss that arrives after two and a half minutes to reach the next stage. Plays on PC and phone with no install. In Japanese',
+      image: '/images/products/boolshoot-v3.webp',
+      features: ['Absorb & fire back', '6 fusions', '6 ships', 'PC & mobile'],
+      externalUrl: BOOLSHOOT.url,
     },
     {
       slug: 'commit-toybox',

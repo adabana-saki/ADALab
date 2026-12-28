@@ -1,4 +1,5 @@
 import type { Project } from '@/types';
+import { BOOLSHOOT } from '@/lib/boolshoot';
 
 export const PROJECTS: Project[] = [
   {
@@ -230,21 +231,21 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '7',
-    title: 'BoolShoot',
+    title: BOOLSHOOT.name.ja,
     description:
-      '敵の弾幕を吸収してエネルギーに変え、スキルで撃ち返すブラウザ弾幕アクション。',
+      '弾幕を喰って、撃ち返す。図形を育てて融合させる、ブラウザの弾幕シューティング。',
     longDescription:
-      '自機は自動で撃ち続け、プレイヤーは避ける・吸収する・スキルを撃つことに集中します。吸収フィールドで周りの弾をエネルギーに変え、最大3つ装備できるスキルで反撃。8発以上ためて離すと追尾弾で撃ち返す吸収カウンターもあります。性能の違う6機の機体、2体のボス、レベルアップごとのカード選択、ミッションと図鑑つき。PC でもスマホでも、インストールなしで遊べます。',
+      '触れている間は輪が弾を吸い、はなすと撃ち返します。返る弾は、集めた図形の形に変わります。敵が落とす粒を拾うと図形を1つ選べ、槍・花・渦・輪のうち2つを育てると融合（6種）。30秒ごとに押し寄せる弾の波をしのぎ、2分半で現れるボスを倒すと次のステージへ進みます。始まる図形と体のくせが違う6つの機体は、遊ぶほど開いていきます。PC でもスマホでも、インストールなしで遊べます。',
     category: 'game',
-    image: '/images/products/boolshoot-v2.webp',
-    technologies: ['JavaScript', 'Canvas 2D', 'Web Audio API', 'Cloudflare Pages'],
-    link: 'https://boolshoot.adalabtech.com',
+    image: '/images/products/boolshoot-v3.webp',
+    technologies: ['JavaScript', 'WebGL', 'Canvas 2D', 'Web Audio API', 'Cloudflare Pages'],
+    link: BOOLSHOOT.url,
     features: [
-      '弾幕を吸収して反撃',
-      'スキル3枠・Lv5 まで強化',
-      '6機の機体',
-      'ボス2体',
-      'ミッション・図鑑',
+      '弾幕を吸って撃ち返す',
+      '図形の育成と6種の融合',
+      '6つの機体',
+      'ステージごとに違うボス',
+      'コインで強化して再挑戦',
       'PC・スマホ対応',
     ],
     gradient: 'from-violet-500 to-amber-500',
@@ -252,12 +253,12 @@ export const PROJECTS: Project[] = [
     teamSize: '1名',
     role: 'ゲーム開発',
     challenges: [
-      '数百発の弾を描いてもスマホで 60fps を保つ描画',
-      '吸収とグレイズで、避けるだけではない弾幕の手触り',
+      '大量の弾を WebGL でまとめて描く処理',
+      '吸った弾を、集めた図形の模様にして返す手触り',
       '効果音と BGM をファイルなしで合成',
     ],
     results: [
-      'boolshoot.adalabtech.com で公開中',
+      `${BOOLSHOOT.host} で公開中`,
     ],
   },
 ];

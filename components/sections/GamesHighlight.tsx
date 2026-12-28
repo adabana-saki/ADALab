@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRef } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SectionHeading } from '@/components/design/SectionHeading';
+import { BOOLSHOOT } from '@/lib/boolshoot';
 
 interface Game {
   title: string;
@@ -20,7 +21,7 @@ const UTM = '?utm_source=adalabtech&utm_medium=home&utm_campaign=games_strip';
 
 const GAMES: Game[] = [
   { title: 'この先ワナあり', ja: 'みんなで作る初見殺しゲーム', thumbnail: '/images/games/konosakiwana-thumbnail.webp', href: 'https://konosakiwana.adalab.workers.dev/?f=a1', external: true, isNew: true },
-  { title: 'BoolShoot', ja: '弾幕を吸収してスキルをクラフト', thumbnail: '/images/games/boolshoot-thumbnail.webp', href: `https://boolshoot.adalabtech.com/${UTM}`, external: true, isNew: true },
+  { title: BOOLSHOOT.name.ja, ja: '弾幕を喰って撃ち返すシューティング', thumbnail: '/images/games/boolshoot-play.webp', href: `${BOOLSHOOT.url}/${UTM}`, external: true, isNew: true },
   { title: 'PuzzMe', ja: '写真がパズルに', thumbnail: '/images/games/puzzme-thumbnail.webp', href: `https://puzzme.adalabtech.com/${UTM}`, external: true, isNew: true },
   { title: '2048 Tetris', ja: '落ちてくる数字を合体、2048×テトリス', thumbnail: '/images/games/2048-tetris-thumbnail.webp', href: '/games/2048-tetris', isNew: true },
   { title: 'Typing Tetris', ja: '打ち切ると落ちる、テトリス×タイピング', thumbnail: '/images/games/typing-tetris-thumbnail.webp', href: '/games/typing-tetris', isNew: true },
