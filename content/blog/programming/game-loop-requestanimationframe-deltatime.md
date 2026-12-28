@@ -18,7 +18,7 @@ category: "プログラミング"
 
 ADA Lab の[ミニゲーム](/games)や弾幕シューティングの BoolShoot で、私もこのあたりを一通り経験しました。この記事では、`requestAnimationFrame` を使ったゲームループを、これらの問題が起きない形で組み立てていきます。
 
-> BoolShoot は2026年12月28日に、[新作の弾幕シューティング](https://boolshoot.adalabtech.com)に置き換わりました。この記事に出てくるのは、置き換える前の BoolShoot のコードです。
+> BoolShoot は2026年12月28日に、[新作の弾幕シューティング](https://danmakui.adalabtech.com)に置き換わりました。この記事に出てくるのは、置き換える前の BoolShoot のコードです。
 
 ## setInterval ではなく requestAnimationFrame
 

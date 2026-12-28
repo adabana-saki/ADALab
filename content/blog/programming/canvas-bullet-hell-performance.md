@@ -12,7 +12,7 @@ category: "プログラミング"
 
 ブラウザで動く弾幕シューティング BoolShoot を作りました。素の JavaScript と Canvas 2D だけで、画面に数百発の弾が飛びます。
 
-> BoolShoot は2026年12月28日に、[新作の弾幕シューティング](https://boolshoot.adalabtech.com)に置き換わりました。この記事に出てくるのは、置き換える前の BoolShoot のコードです。
+> BoolShoot は2026年12月28日に、[新作の弾幕シューティング](https://danmakui.adalabtech.com)に置き換わりました。この記事に出てくるのは、置き換える前の BoolShoot のコードです。
 
 作っている途中で、2 種類の問題にぶつかりました。
 

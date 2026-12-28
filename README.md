@@ -32,7 +32,7 @@ ADA Lab の公式 Web サイトです。ADA Lab は、自分が困ったもの�
 | [QRaft](https://qraft.adalabtech.com) | Web / PWA | 期限切れしない QR コードの読み取り・生成 | 公開中 |
 | [PuzzMe](https://puzzme.adalabtech.com) | Web ゲーム | 写真をスライド・ジグソーなど7種類のパズルに | 公開中 |
 | [この先ワナあり](https://konosakiwana.adalab.workers.dev) | Web ゲーム | 罠だらけの部屋を作り合い、脱出し合う初見殺しゲーム | 公開中 |
-| [ダンマクイ](https://boolshoot.adalabtech.com) | Web ゲーム | 弾幕を喰って撃ち返す、無料ブラウザシューティング | 公開中 |
+| [ダンマクイ](https://danmakui.adalabtech.com) | Web ゲーム | 弾幕を喰って撃ち返す、無料ブラウザシューティング | 公開中 |
 | [commit-toybox](https://github.com/adabana-saki/commit-toybox) | GitHub Action | GitHub の名前から生まれる開発者トレカと、プロフィールで遊べるおもちゃ箱 | 公開中 |
 | [commitfolk](https://github.com/adabana-saki/commitfolk) | GitHub Action | GitHub の草を世界の14の手仕事で描き直す画像セット | 公開中 |
 | [ナナシノコエ](https://adalabtech.com/products/nanashinokoe) | Web | 18歳以上向けの匿名の音声通話・チャット（ブラウザで完結） | 公開中 |
