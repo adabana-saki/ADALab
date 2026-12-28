@@ -1,3 +1,5 @@
+import { BOOLSHOOT } from '@/lib/boolshoot';
+
 // 製品一覧（/products）と各製品ページに出す画面の画像。
 // 実際の画面か、文字が正しく出る図だけを使う（AI で描いた画面は使わない）。
 export interface ProductShot {
@@ -236,11 +238,11 @@ export const productShots: Record<string, ProductImages> = {
   },
   boolshoot: {
     cover: {
-      src: '/images/games/boolshoot-thumbnail.webp',
-      width: 800,
-      height: 450,
-      alt: { ja: 'BoolShoot のプレイ画面', en: 'BoolShoot gameplay' },
-      caption: { ja: '弾幕を吸収して撃ち返す', en: 'Absorb the bullets and fire back' },
+      src: '/images/games/boolshoot-play.webp',
+      width: 1280,
+      height: 800,
+      alt: { ja: `${BOOLSHOOT.name.ja}のプレイ画面。吸った弾を花の形にして撃ち返し、画面の上にはボスがいる`, en: `${BOOLSHOOT.name.en} gameplay: absorbed bullets fired back as a flower while the boss streams bullets from above` },
+      caption: BOOLSHOOT.tagline,
     },
     shots: [],
   },
