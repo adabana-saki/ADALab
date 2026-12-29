@@ -8,7 +8,7 @@ import { ProductShots } from '@/components/design/ProductShots';
 import { TriangleAlert, Hammer, Footprints, MonitorSmartphone, ArrowLeft, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const PLAY = 'https://konosakiwana.adalab.workers.dev/?f=a1';
+const PLAY = 'https://konosakiwana.adalabtech.com/?f=a1';
 
 const featuresData = {
   ja: [
