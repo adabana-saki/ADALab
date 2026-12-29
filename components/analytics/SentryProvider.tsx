@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import * as Sentry from '@sentry/react';
+import { dropStaleTabError } from '@/lib/stale-tab';
 
 const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -14,6 +15,7 @@ export function SentryProvider({ children }: { children: React.ReactNode }) {
         tracesSampleRate: 0.1,
         replaysSessionSampleRate: 0,
         replaysOnErrorSampleRate: 1.0,
+        beforeSend: (event) => dropStaleTabError(event),
         integrations: [
           Sentry.browserTracingIntegration(),
           Sentry.replayIntegration({
