@@ -68,4 +68,4 @@ image: "/images/blog/diary/wana-floor.webp"
 
 外に出られるのは1つです。数は合っています。
 
-[この先ワナあり](https://konosakiwana.adalab.workers.dev/?f=a1)は、登録なしで、ブラウザからそのまま遊べます。どんなゲームかは[紹介のページ](/products/konosakiwana)にまとめました。足もとは各自でご確認ください。
+[この先ワナあり](https://konosakiwana.adalabtech.com/?f=a1)は、登録なしで、ブラウザからそのまま遊べます。どんなゲームかは[紹介のページ](/products/konosakiwana)にまとめました。足もとは各自でご確認ください。

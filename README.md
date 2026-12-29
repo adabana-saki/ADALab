@@ -31,7 +31,7 @@ ADA Lab の公式 Web サイトです。ADA Lab は、自分が困ったもの�
 | [Sumio](https://adalabtech.com/products/sumio) | Chrome 拡張 | Chrome 内蔵 AI で読んでいるページを要約・質問・クイズ（端末内処理） | [Chrome ウェブストア](https://chromewebstore.google.com/detail/ljfbbdniaebhmhlalpjlnbkmjhpafpoc)で公開中 |
 | [QRaft](https://qraft.adalabtech.com) | Web / PWA | 期限切れしない QR コードの読み取り・生成 | 公開中 |
 | [PuzzMe](https://puzzme.adalabtech.com) | Web ゲーム | 写真をスライド・ジグソーなど7種類のパズルに | 公開中 |
-| [この先ワナあり](https://konosakiwana.adalab.workers.dev) | Web ゲーム | 罠だらけの部屋を作り合い、脱出し合う初見殺しゲーム | 公開中 |
+| [この先ワナあり](https://konosakiwana.adalabtech.com) | Web ゲーム | 罠だらけの部屋を作り合い、脱出し合う初見殺しゲーム | 公開中 |
 | [ダンマクイ](https://danmakui.adalabtech.com) | Web ゲーム | 弾幕を喰って撃ち返す、無料ブラウザシューティング | 公開中 |
 | [commit-toybox](https://github.com/adabana-saki/commit-toybox) | GitHub Action | GitHub の名前から生まれる開発者トレカと、プロフィールで遊べるおもちゃ箱 | 公開中 |
 | [commitfolk](https://github.com/adabana-saki/commitfolk) | GitHub Action | GitHub の草を世界の14の手仕事で描き直す画像セット | 公開中 |

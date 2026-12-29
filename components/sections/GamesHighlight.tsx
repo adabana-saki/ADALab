@@ -20,7 +20,7 @@ interface Game {
 const UTM = '?utm_source=adalabtech&utm_medium=home&utm_campaign=games_strip';
 
 const GAMES: Game[] = [
-  { title: 'この先ワナあり', ja: 'みんなで作る初見殺しゲーム', thumbnail: '/images/games/konosakiwana-thumbnail.webp', href: 'https://konosakiwana.adalab.workers.dev/?f=a1', external: true, isNew: true },
+  { title: 'この先ワナあり', ja: 'みんなで作る初見殺しゲーム', thumbnail: '/images/games/konosakiwana-thumbnail.webp', href: 'https://konosakiwana.adalabtech.com/?f=a1', external: true, isNew: true },
   { title: BOOLSHOOT.name.ja, ja: '弾幕を喰って撃ち返すシューティング', thumbnail: '/images/games/boolshoot-play.webp', href: `${BOOLSHOOT.url}/${UTM}`, external: true, isNew: true },
   { title: 'PuzzMe', ja: '写真がパズルに', thumbnail: '/images/games/puzzme-thumbnail.webp', href: `https://puzzme.adalabtech.com/${UTM}`, external: true, isNew: true },
   { title: '2048 Tetris', ja: '落ちてくる数字を合体、2048×テトリス', thumbnail: '/images/games/2048-tetris-thumbnail.webp', href: '/games/2048-tetris', isNew: true },

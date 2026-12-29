@@ -20,7 +20,7 @@ const GAMES: Record<NextId, Omit<NextGame, 'id'>> = {
   snake: { title: 'スネークゲーム', hook: 'どこまで長くなれる？', href: '/games/snake' },
   minesweeper: { title: 'マインスイーパー', hook: '運に頼らず解ける', href: '/games/minesweeper' },
   othello: { title: 'リバーシ', hook: 'AI と3段階で勝負', href: '/games/othello' },
-  konosakiwana: { title: 'この先ワナあり', hook: '罠だらけの部屋から脱出', href: 'https://konosakiwana.adalab.workers.dev/?f=a1' },
+  konosakiwana: { title: 'この先ワナあり', hook: '罠だらけの部屋から脱出', href: 'https://konosakiwana.adalabtech.com/?f=a1' },
 };
 
 const NEXT: Record<GameId, [NextId, NextId]> = {
