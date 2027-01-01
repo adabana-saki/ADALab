@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { commits, careerTags, laneMeta, type CareerCommit, type Lane } from '@/lib/career';
-import { ProvisioningFigure, CampusFigure } from './CareerFigures';
+import { CampusFigure } from './CareerFigures';
 
 const LANE_X = [10, 30, 50];
 const laneColor: Record<Lane, string> = {
@@ -46,7 +46,7 @@ function Graph({ index, lane, active }: { index: number; lane: Lane; active: boo
 
 function Commit({ c, index, dim }: { c: CareerCommit; index: number; dim: boolean }) {
   const expandable = Boolean(c.details?.length || c.added?.length || c.figure || c.link);
-  const [open, setOpen] = useState(c.figure === 'provisioning');
+  const [open, setOpen] = useState(false);
   const id = `commit-${shortHash(c.title)}`;
 
   return (
@@ -99,7 +99,6 @@ function Commit({ c, index, dim }: { c: CareerCommit; index: number; dim: boolea
                 ))}
               </pre>
             ) : null}
-            {c.figure === 'provisioning' ? <ProvisioningFigure /> : null}
             {c.figure === 'campus' ? <CampusFigure /> : null}
             {c.link ? (
               <Link href={c.link.href} className="inline-flex items-center gap-1 font-mono text-sm text-accent underline-offset-4 hover:underline">

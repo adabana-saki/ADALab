@@ -23,7 +23,7 @@ export interface CareerCommit {
   tags: string[];
   link?: { label: string; href: string };
   /** 図を出す場合のキー */
-  figure?: 'provisioning' | 'campus';
+  figure?: 'campus';
 }
 
 export const careerTags = ['AI', 'TypeScript', 'Python', 'Go', 'C#', '認証', 'テスト', '自動化', 'Cloudflare', '語学'] as const;
@@ -85,27 +85,16 @@ export const commits: CareerCommit[] = [
   {
     date: '2024-12',
     lane: 0,
-    title: 'SaaS 企業に入社（SaaS 管理サービスの開発）',
-    summary:
-      '会社で使う SaaS のアカウントを一か所で管理するサービスの開発チームで、外部 SaaS との連携を担当。',
-    details: [
-      '十数種類の外部 SaaS の API を調べて連携を実装（初めて触るものばかりで、公式ドキュメントを読み込み、早めに先輩に相談しながら進めた）',
-      '入社・異動・退職に合わせたアカウントの自動作成・権限変更・停止・削除（プロビジョニング／デプロビジョニング）',
-      'OAuth 2.0 / PKCE と、AWS AssumeRole + External ID によるアカウントをまたぐ認証の調査から実装まで',
-      '単体テストとシナリオテストの作成',
-      '人事・管理部門の確認作業（反社チェックなど）の自動化と、AI を使った業務の自動化',
-      '調べた内容を OpenAPI の仕様書や Wiki に残し、次の人が同じ調査をしなくて済むようにした',
-    ],
+    title: 'SaaS 企業に入社',
+    summary: 'SaaS 管理サービスの開発チームで、外部サービスとの連携を担当（〜2026-02）。',
     added: ['Go', 'AWS（Lambda・S3・IAM）', 'OAuth 2.0 / PKCE', 'OpenAPI', 'GitLab'],
     tags: ['TypeScript', 'Go', 'Python', '認証', 'テスト', '自動化', 'AI'],
-    figure: 'provisioning',
   },
   {
     date: '2024-09',
     lane: 0,
     title: 'インターン：ゲーム開発会社',
-    summary: 'クイズゲームの新しい出題の仕組みを作り、バグを直した（〜2024-11）。',
-    details: ['Unity と C# での機能開発とバグ修正', 'かんばんでのタスク管理とチームでの開発'],
+    summary: 'クイズゲームの機能開発とバグ修正を担当（〜2024-11）。',
     added: ['C#', 'Unity'],
     tags: ['C#'],
   },
@@ -113,8 +102,7 @@ export const commits: CareerCommit[] = [
     date: '2024-04',
     lane: 0,
     title: 'インターン：AI 活用のスタートアップ',
-    summary: '生成 AI を使ったサービスのデモを作った（〜2024-11）。',
-    details: ['AI チャットサービスのデモ作成', '社内資料を読ませて答える RAG チャットボットの試作'],
+    summary: '生成 AI を使ったチャットサービスのデモを作成（〜2024-11）。',
     added: ['Python', 'LangChain', 'Dify', 'RAG'],
     tags: ['AI', 'Python', 'TypeScript'],
   },
