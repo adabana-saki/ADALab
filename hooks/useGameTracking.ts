@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { trackCustomEvent } from '@/components/analytics/GoogleAnalytics';
+import { countPlay } from '@/lib/play-count';
 import type { GameId } from '@/lib/next-games';
 
 /**
@@ -10,6 +11,7 @@ import type { GameId } from '@/lib/next-games';
  *
  * - game_start 始めた / game_end 最後まで遊んだ / game_quit 途中でやめた
  * - battle_queue 相手を探し始めた / battle_matched 見つかった / battle_cpu CPU に切り替えた / battle_cancel あきらめた
+ * 始めた時は、自分のサーバーにも回数だけを足す（lib/play-count.ts）。
  * value は秒数（遊んだ時間、または待った時間）。
  */
 
@@ -43,6 +45,7 @@ export function useGameTracking(game: GameId, mode: string, phase: PlayPhase | n
       r.at = now();
       r.mode = mode;
       trackCustomEvent('game_start', { game, mode });
+      countPlay(game);
     } else if (r.phase === 'playing') {
       trackCustomEvent(phase === 'over' ? 'game_end' : 'game_quit', { game, mode: r.mode, value: secondsSince(r.at) });
     }
