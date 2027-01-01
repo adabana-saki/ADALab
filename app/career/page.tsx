@@ -11,7 +11,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 export const metadata: Metadata = {
   title: '経歴｜Adabana Saki — SaaS 連携・認証・AI 活用',
   description:
-    'Adabana Saki（ADA Lab）の経歴。台湾の大学（情報・EC とマーケティング・外国語）、AI スタートアップとゲーム開発のインターン、SaaS 管理サービスでの外部 SaaS 連携・アカウントの自動作成と削除・認証・テスト・業務の自動化、そして個人開発まで。',
+    'Adabana Saki（ADA Lab）の経歴。台湾の大学（情報・EC とマーケティング・外国語）、AI スタートアップとゲーム開発のインターン、SaaS 管理サービスの開発、そして個人開発まで。',
   alternates: { canonical: `${SITE_CONFIG.url}/career` },
   openGraph: {
     title: '経歴 | Adabana Saki（ADA Lab）',
@@ -40,7 +40,7 @@ export default function CareerPage() {
           eyebrow="Profile"
           en="Career"
           label="経歴"
-          sub="大学、インターン、SaaS 連携の仕事、個人開発を、git log の形で並べました。枝は「仕事・インターン」「個人開発」「大学」の3本です。行を押すと、やったことと身についたスキルが開きます。"
+          sub="大学、インターン、SaaS 連携の仕事、個人開発を、git log の形で並べました。枝は「仕事・インターン」「個人開発」「大学」の3本です。行を押すと、使った技術などが開きます。"
           meta={[
             { value: '2', label: 'Interns' },
             { value: '1y2m', label: 'SaaS dev' },
@@ -60,7 +60,6 @@ export default function CareerPage() {
                 ['得意', '外部 API 連携、認証（OAuth・AWS IAM）、テスト、Cloudflare での個人開発'],
                 ['興味', 'AI を組み込んだプロダクトと、AI を使った開発の進め方'],
                 ['言語', '日本語（母語）・中国語（日常会話）・英語（技術文書の読み書き）'],
-                ['探しているもの', '研修や OJT のある環境で、基礎から学びながら AI 活用のプロダクトに関われる仕事'],
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="font-mono text-[12px] text-muted-foreground">{k}</dt>
