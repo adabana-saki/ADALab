@@ -126,6 +126,15 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 );
 CREATE INDEX IF NOT EXISTS idx_contact_created ON contact_messages(created_at);
 
+-- 遊ばれた回数（日本時間の日付とゲームごとの件数だけ。だれが遊んだかは持たない）
+CREATE TABLE IF NOT EXISTS play_count (
+  day TEXT NOT NULL,
+  game TEXT NOT NULL,
+  plays INTEGER NOT NULL,
+  people INTEGER NOT NULL,
+  PRIMARY KEY (day, game)
+) WITHOUT ROWID;
+
 -- テトリスとタイピングの記録（2026-12-28〜）
 -- 前の表（tetris_leaderboard / typing_leaderboard）は、作ったときの CHECK 制約で
 -- タイムアタックや難易度つきの記録を入れられない。SQLite は制約だけを外せないので、新しい表に移した。
