@@ -44,10 +44,6 @@ export default function CompanyInfoPage() {
           content: '実装の多くは Claude Code などの AI と一緒に書いています。そのかわり、何を作るか・何を保存しないか・どの構成にするかは自分で決め、仕様書と決定メモに理由を残します。\n\nナナシノコエでは、実装する AI とレビューする AI を別のセッションに分け、AI が自分の変更を自分で承認しない決まりにしました。テストと CI で確かめてから、本番に出すのは自分の手で行います。\n\nAI が書いたコードを自分の言葉で説明できることを大事にしていて、今もコードを読み解きながら理解を深めています。',
         },
         {
-          title: 'これからやりたいこと',
-          content: 'AI を組み込んだプロダクトづくりと、AI を使った開発の進め方そのものに関わる仕事に興味があります。制作事例では、代表作5つの設計と判断をくわしく書いています。',
-        },
-        {
           title: '連絡先',
           content: 'メール: info.adalabtech@gmail.com\nX: @adasaki_159tech\nGitHub: github.com/adabana-saki',
         },
@@ -79,10 +75,6 @@ export default function CompanyInfoPage() {
         {
           title: 'How I build with AI',
           content: 'Much of the code is written with AI such as Claude Code. What to build, what not to store and which architecture to use are my decisions, recorded with reasons in specs and decision memos.\n\nFor Nanashinokoe, the implementing AI and the reviewing AI run in separate sessions, and no AI approves its own change. I ship to production by hand after tests and CI pass.\n\nI care about being able to explain AI-written code in my own words, and I keep reading the code to deepen that understanding.',
-        },
-        {
-          title: 'What I want to do next',
-          content: 'I am interested in building products with AI inside, and in how teams develop with AI. See the case studies for the design decisions behind five main products.',
         },
         {
           title: 'Contact',
